@@ -1,19 +1,29 @@
 # Proljetni Trč-Trk Tuzla 2027
 
-Zvanični web-sajt manifestacije: LIVE 5 KM u Tuzli i VIRTUAL BiH (3, 5 i 10 KM).
+Zvanična informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 
-## Trenutno stanje
-- Javni sajt i admin portal su postavljeni na GitHub Pages.
-- Supabase projekat je povezan kroz javni publishable key.
-- Tabela `public.registrations` je kreirana i RLS je uključen.
-- **Javna registracija je namjerno zatvorena.** Nema INSERT privilegije ni INSERT RLS politike za javne/ulogovane korisnike.
-- Formular na javnoj stranici je onemogućen i služi samo kao pregled.
-- Admin portal je konfigurisan, ali zahtijeva poseban Auth nalog s trusted `app_metadata.role = organizer`.
+## Planirani program
+- LIVE Tuzla: 1. mart 2027.
+- VIRTUAL BiH: 27. februar – 7. mart 2027.
+- Predložene distance za oba formata: 5K, 10K, 15K, 21K i 42K.
+- Konačni program, uslovi, trase, starosna pravila i tehnički detalji još nisu potvrđeni.
+- **Javna registracija i uplate su zatvorene.** Na sajtu nema aktivnog obrasca za prijavu niti slanja GPS dokaza.
+
+## Informativne stranice
+- `pravila.html` — informativni nacrt pravila i uslova; nije konačni pravilnik.
+- `privatnost.html` — informativni nacrt o planiranoj obradi podataka; nije konačna politika privatnosti.
+- `rezultati.html` — status buduće GPS verifikacije; trenutno nema rezultata ni javnog upload-a.
+- `kontakt.html` — status podataka o odgovornom organizatoru; kontakt još nije potvrđen.
+- `discipline.html` i `vodic.html` — pregled planiranih disciplina i vodič.
+
+Sve stavke koje nisu potvrđene jasno su označene. Ne objavljivati izmišljene kontakte, rezultate, rute, cijene ili organizacione detalje.
 
 ## Supabase
 Projekat: `proljetni-trc-trk-2027` (region eu-west-1).
 
-U browser konfiguraciji se koristi samo Supabase URL i publishable key. Nikada ne dodavati `service_role` ili secret key u frontend, GitHub Pages ili ovaj repozitorij.
+U browser konfiguraciji koristi se samo Supabase URL i publishable key. Nikada ne dodavati `service_role` ili secret key u frontend, GitHub Pages ili ovaj repozitorij.
+
+**Važno:** trenutna SQL šema sadrži starija ograničenja distanci (LIVE 5K; VIRTUAL 3K, 5K i 10K), koja nisu usklađena s pet distanci prikazanih kao plan na sajtu. Šema nije mijenjana i javni INSERT ostaje onemogućen. Prije eventualne registracije odgovorna organizacija mora pripremiti i pregledati zasebnu migraciju, pravila, saglasnosti, privatnost, sigurnost i kompletan prijavni tok.
 
 Organizatorski Auth nalog treba kreirati i dodijeliti mu ulogu kroz siguran administratorski postupak. Uloga se mora čuvati u `app_metadata`, ne u `user_metadata`. Nemoj javno dijeliti pristupne podatke. Admin pristup treba pripadati odgovornoj odrasloj osobi/registrovanom organizatoru.
 
@@ -21,11 +31,4 @@ Organizatorski Auth nalog treba kreirati i dodijeliti mu ulogu kroz siguran admi
 Workflow `.github/workflows/pages.yml` objavljuje sajt pri push-u na `main`.
 Adresa: https://maidcorbic.github.io/proljetni-trc-trk-2027/
 
-## Prije eventualnog otvaranja registracije
-- odgovorna odrasla/registrovana organizacija treba potvrditi pravila, saglasnosti i politiku privatnosti;
-- pribaviti potrebna odobrenja i potvrditi LIVE rutu, medicinski i sigurnosni plan;
-- provjeriti starosna pravila i saglasnost roditelja/staratelja za maloljetnike;
-- pregledati RLS i testirati prijavni tok, spam zaštitu i čuvanje/brisanje podataka;
-- zasebno odlučiti o uplati, dostavi i obradi GPS dokaza.
-
-Ne otvarati prijave prije ovih provjera. Cijene na sajtu su i dalje prijedlog, ne potvrđena konačna ponuda. Online naplata, GPS upload i automatizacija dostave nisu implementirani.
+Ne otvarati prijave prije provjere pravila, dozvola, sigurnosnog i medicinskog plana, privatnosti, RLS politika i testiranja.
