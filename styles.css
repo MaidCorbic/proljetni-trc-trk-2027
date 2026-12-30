@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 /* =====================================================
    PROLJETNI TRČ-TRK TUZLA 2027
@@ -7,20 +7,20 @@
 ===================================================== */
 
 :root {
-  --ink: #102c31;
-  --deep: #09272b;
-  --deep2: #164b43;
-  --green: #27846a;
-  --lime: #dfff72;
-  --coral: #ff795f;
-  --mint: #b8edcf;
-  --paper: #f5f7ef;
-  --white: #ffffff;
-  --muted: #6c7d7b;
-  --line: #dfe8df;
+  --ink: #241F35;
+  --deep: #211B3A;
+  --deep2: #3A3260;
+  --green: #6755A5;
+  --lime: #D7F171;
+  --coral: #FF826E;
+  --mint: #D7D1F0;
+  --paper: #F7F6F2;
+  --white: #FFFFFF;
+  --muted: #716B7F;
+  --line: #E5E0EE;
 
-  --display: "Space Grotesk", sans-serif;
-  --body: "DM Sans", sans-serif;
+  --display: "Outfit", sans-serif;
+  --body: "Inter", sans-serif;
 
   --radius: 8px;
   --shadow: 0 20px 60px rgba(9,39,43,.09);
@@ -199,7 +199,7 @@ svg {
   background:
     radial-gradient(ellipse at 78% 30%, rgba(91,173,123,.28), transparent 34%),
     radial-gradient(ellipse at 10% 90%, rgba(255,121,95,.12), transparent 35%),
-    linear-gradient(125deg,#09272b 0%,#12453f 55%,#1b6650 100%);
+    linear-gradient(125deg,#211B3A 0%,#352B59 55%,#51427F 100%);
 }
 
 .hero::before {
@@ -720,13 +720,13 @@ svg {
 .race-live {
   background:
     radial-gradient(circle at 90% 10%,rgba(255,255,255,.6),transparent 30%),
-    linear-gradient(145deg,#a7e4c7,#d9f0b0);
+    linear-gradient(145deg,#D7D1F0,#BEB4E8);
 }
 
 .race-virtual {
   background:
     radial-gradient(circle at 90% 10%,rgba(255,255,255,.45),transparent 30%),
-    linear-gradient(145deg,#ff8a70,#f5bd83);
+    linear-gradient(145deg,#FFC0A9,#F5D6A1);
 }
 
 .race-card-top {
@@ -2476,3 +2476,29 @@ html::-webkit-scrollbar-thumb:hover {
     font-size: 9px;
   }
 }
+
+/* =====================================================
+   QUICK ACCESS — original event navigation module
+===================================================== */
+.quick-access { padding: 82px 8.5% 88px; background: #EFEDF6; color: var(--deep); }
+.quick-access-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 28px; }
+.quick-kicker { color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: 2px; }
+.quick-access-head h2 { margin: 12px 0 0; font: 800 clamp(38px,5vw,58px)/.95 var(--display); letter-spacing: -.065em; }
+.quick-access-head h2 em { color: var(--green); font-style: normal; }
+.quick-access-head > p { max-width: 310px; margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.quick-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.quick-card { position: relative; min-height: 150px; display: flex; flex-direction: column; align-items: flex-start; padding: 20px 22px; overflow: hidden; border: 1px solid rgba(103,85,165,.16); border-radius: 7px; background: #fff; box-shadow: 0 10px 28px rgba(33,27,58,.045); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.quick-card:hover { transform: translateY(-5px); border-color: var(--green); box-shadow: 0 17px 35px rgba(33,27,58,.1); }
+.quick-index { color: var(--green); font-size: 8px; font-weight: 800; letter-spacing: 1.5px; }
+.quick-card strong { margin-top: 19px; color: var(--deep); font: 700 20px/1.1 var(--display); letter-spacing: -.035em; }
+.quick-card small { margin-top: 8px; padding-right: 22px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+.quick-card > b { position: absolute; right: 19px; bottom: 18px; color: var(--coral); font-size: 18px; transition: transform .25s ease; }
+.quick-card:hover > b { transform: translate(3px,-3px); }
+@media (max-width: 900px) { .quick-access { padding-left: 6%; padding-right: 6%; } .quick-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 700px) { .quick-access { padding: 62px 7%; } .quick-access-head { display: block; } .quick-access-head > p { margin-top: 15px; } .quick-grid { grid-template-columns: 1fr 1fr; gap: 9px; } .quick-card { min-height: 142px; padding: 16px 13px; } .quick-card strong { font-size: 17px; } .quick-card small { font-size: 8px; } }
+@media (max-width: 390px) { .quick-grid { grid-template-columns: 1fr; } .quick-card { min-height: 125px; } }
+
+/* Refined indigo-and-citrus theme; keep the scroll indicator neon-lime. */
+html { scrollbar-color: var(--green) var(--paper); }
+html::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--green), #A99BDA); }
+html::-webkit-scrollbar-thumb:hover { background: var(--coral); }
