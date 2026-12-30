@@ -120,6 +120,79 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =======================================================
+     HERO PHOTO GALLERY
+     Five unique Tuzla photos on desktop; one static image on phones.
+  ======================================================= */
+
+  const heroGallery = $(".hero-gallery");
+  if (heroGallery) {
+    const heroSlides = $(".hero-photo-slide", heroGallery);
+    const heroDots = $("[data-hero-dot]", heroGallery);
+    const heroPrev = $("[data-hero-prev]", heroGallery);
+    const heroNext = $("[data-hero-next]", heroGallery);
+    const heroCount = $("[data-hero-count]", heroGallery);
+    const mobileHero = window.matchMedia("(max-width: 700px)");
+    let activeHeroSlide = 0;
+    let heroTimer = null;
+    let heroPaused = false;
+
+    function showHeroSlide(nextIndex) {
+      if (!heroSlides.length) return;
+      activeHeroSlide = (nextIndex + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((slide, index) => {
+        const active = index === activeHeroSlide;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+      heroDots.forEach((dot, index) => {
+        dot.setAttribute("aria-pressed", String(index === activeHeroSlide));
+      });
+      safeText(heroCount, String(activeHeroSlide + 1).padStart(2, "0") +
+        " / " + String(heroSlides.length).padStart(2, "0"));
+    }
+
+    function stopHeroTimer() {
+      if (heroTimer) {
+        clearInterval(heroTimer);
+        heroTimer = null;
+      }
+    }
+
+    function startHeroTimer() {
+      stopHeroTimer();
+      if (mobileHero.matches || prefersReducedMotion || document.hidden || heroSlides.length < 2) return;
+      heroTimer = setInterval(() => {
+        if (!heroPaused) showHeroSlide(activeHeroSlide + 1);
+      }, 6200);
+    }
+
+    heroPrev?.addEventListener("click", () => showHeroSlide(activeHeroSlide - 1));
+    heroNext?.addEventListener("click", () => showHeroSlide(activeHeroSlide + 1));
+    heroDots.forEach(dot => {
+      dot.addEventListener("click", () => {
+        const requested = Number(dot.dataset.heroDot);
+        if (Number.isInteger(requested)) showHeroSlide(requested);
+      });
+    });
+    heroGallery.addEventListener("pointerenter", () => { heroPaused = true; });
+    heroGallery.addEventListener("pointerleave", () => { heroPaused = false; });
+    heroGallery.addEventListener("focusin", () => { heroPaused = true; });
+    heroGallery.addEventListener("focusout", event => {
+      if (!heroGallery.contains(event.relatedTarget)) heroPaused = false;
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopHeroTimer();
+      else startHeroTimer();
+    });
+    mobileHero.addEventListener?.("change", () => {
+      if (mobileHero.matches) showHeroSlide(0);
+      startHeroTimer();
+    });
+    showHeroSlide(0);
+    startHeroTimer();
+  }
+
+  /* =======================================================
      DISTANCE SELECTOR
      Informational only — no registration.
   ======================================================= */
