@@ -16,6 +16,7 @@ create table if not exists public.registrations (
   shipping_address text,
   rules_consent boolean not null default false check (rules_consent = true),
   privacy_consent boolean not null default false check (privacy_consent = true),
+  guardian_consent boolean not null default false check (guardian_consent = true),
   payment_status text not null default 'pending' check (payment_status in ('pending','paid','refunded')),
   registration_status text not null default 'pending' check (registration_status in ('pending','confirmed','verified','rejected')),
   result_proof_url text,
@@ -32,6 +33,7 @@ on public.registrations for insert to anon, authenticated
 with check (
   rules_consent = true
   and privacy_consent = true
+  and guardian_consent = true
   and registration_status = 'pending'
   and payment_status = 'pending'
   and medal_status = 'not_ready'
