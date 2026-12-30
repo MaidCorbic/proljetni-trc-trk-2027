@@ -29,19 +29,31 @@ document.addEventListener("DOMContentLoaded", () => {
   ======================================================= */
 
   const progressBar = $("#scrollProgressBar");
+  const scrollDistanceValue = $("#scrollDistanceValue");
+  const visualDistanceKm = 42;
   let scrollTicking = false;
 
   function updateScrollProgress() {
-    if (!progressBar) return;
+    if (!progressBar && !scrollDistanceValue) return;
 
     const scrollableHeight =
       document.documentElement.scrollHeight - window.innerHeight;
 
     const progress = scrollableHeight > 0
-      ? Math.min(100, Math.max(0, (window.scrollY / scrollableHeight) * 100))
+      ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
       : 0;
 
-    progressBar.style.width = progress + "%";
+    if (progressBar) {
+      progressBar.style.width = (progress * 100) + "%";
+    }
+
+    // This is a visual metaphor for progress through the website,
+    // not a measurement of kilometres actually run by participants.
+    if (scrollDistanceValue) {
+      const displayedKm = (progress * visualDistanceKm).toFixed(1);
+      scrollDistanceValue.textContent = displayedKm.replace(".", ",");
+    }
+
     scrollTicking = false;
   }
 
