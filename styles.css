@@ -2635,3 +2635,96 @@ html::-webkit-scrollbar-thumb:hover { background: var(--coral); }
 @media (prefers-reduced-motion: reduce) {
   .skip-link, .menu-toggle span, .button, .tool-button, .distance-option, .quick-card { transition: none !important; }
 }
+
+
+/* =====================================================
+   CENTERED DESKTOP NAV + HEADER-LEVEL SITE PROGRESS
+===================================================== */
+.site-header {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) auto minmax(170px, 1fr);
+  justify-content: initial;
+  column-gap: clamp(14px, 2vw, 30px);
+  padding-inline: clamp(28px, 5vw, 7%);
+}
+.site-header > .brand { grid-column: 1; justify-self: start; }
+.site-header > .nav {
+  grid-column: 2;
+  justify-self: center;
+  gap: clamp(13px, 1.8vw, 27px);
+}
+.site-header > .scroll-distance-label {
+  grid-column: 3;
+  justify-self: end;
+  position: static;
+  top: auto;
+  right: auto;
+  transform: none;
+  min-width: 118px;
+  justify-content: center;
+  padding: 9px 11px;
+  background: var(--deep);
+  border: 1px solid rgba(215,241,113,.35);
+  border-radius: 5px;
+  box-shadow: 0 5px 18px rgba(33,27,58,.12);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.site-header > .scroll-distance-label .scroll-distance-caption {
+  color: #D7D1F0;
+  font-size: 7px;
+  letter-spacing: .7px;
+}
+.site-header > .scroll-distance-label strong {
+  color: var(--lime);
+  font-size: 16px;
+}
+.site-header > .scroll-distance-label .scroll-distance-unit {
+  color: rgba(255,255,255,.78);
+  font-size: 9px;
+}
+.scroll-progress { z-index: 10000; }
+@media (max-width: 1100px) and (min-width: 701px) {
+  .site-header {
+    grid-template-columns: minmax(145px, .8fr) auto minmax(115px, .8fr);
+    column-gap: 10px;
+    padding-inline: 3.5%;
+  }
+  .site-header > .nav { gap: 11px; font-size: 9px; }
+  .site-header > .nav .nav-cta { padding: 12px 11px; }
+  .site-header > .scroll-distance-label { min-width: 105px; padding: 8px 8px; }
+  .site-header > .scroll-distance-label .scroll-distance-caption { font-size: 6px; }
+  .site-header > .scroll-distance-label strong { font-size: 14px; }
+}
+@media (max-width: 700px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) 44px;
+    column-gap: 10px;
+    padding-inline: 5%;
+  }
+  .site-header > .brand { grid-column: 1; }
+  .site-header > .scroll-distance-label {
+    grid-column: 2;
+    justify-self: end;
+    min-width: 0;
+    gap: 4px;
+    padding: 7px 8px;
+  }
+  .site-header > .scroll-distance-label .scroll-distance-caption {
+    margin-right: 2px;
+    font-size: 6px;
+  }
+  .site-header > .scroll-distance-label strong { font-size: 14px; }
+  .site-header > .scroll-distance-label .scroll-distance-unit { font-size: 8px; }
+  .site-header > .menu-toggle { grid-column: 3; grid-row: 1; }
+  .site-header > .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+  }
+}
+@media (max-width: 370px) {
+  .site-header > .scroll-distance-label .scroll-distance-caption { display: none; }
+  .site-header > .scroll-distance-label { padding-inline: 7px; }
+}
