@@ -6826,3 +6826,32 @@ h1, h2, h3, .brand-symbol, .quick-card strong, .event-status-card strong,
   .live-status-row strong { text-align:left; }
   .live-status-row small { grid-column:auto; }
 }
+
+
+/* Discipline page hero — distinct from the general info-page header. */
+.discipline-hero {
+  background:
+    radial-gradient(ellipse at 76% 22%, rgba(255,121,95,.18), transparent 27%),
+    radial-gradient(ellipse at 18% 92%, rgba(215,241,113,.13), transparent 31%),
+    linear-gradient(128deg, #211B3A 0%, #51417B 62%, #2B3154 100%);
+}
+.discipline-hero::before {
+  content: "5K  /  10K  /  15K  /  21K  /  42K";
+  position: absolute;
+  right: 7%;
+  bottom: 30px;
+  z-index: 1;
+  color: rgba(255,255,255,.12);
+  font: 800 clamp(13px,2vw,22px)/1 var(--display);
+  letter-spacing: .08em;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .discipline-hero::before {
+    right: 7%;
+    bottom: 18px;
+    max-width: 85%;
+    font-size: 12px;
+    text-align: right;
+  }
+}
