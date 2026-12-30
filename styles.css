@@ -2274,3 +2274,46 @@ button:disabled {
     transition-duration: .01ms !important;
   }
 }
+
+/* JavaScript scroll reveal */
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity .7s ease,
+    transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal-ready.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.selection-animation {
+  animation: selectionPop .35s ease both;
+}
+
+@keyframes selectionPop {
+  from {
+    opacity: .5;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav a[aria-current="location"] {
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready,
+  .selection-animation {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+}
