@@ -2410,3 +2410,69 @@ html::-webkit-scrollbar-thumb:hover {
     animation: none;
   }
 }
+
+
+/* Scroll-distance display: a playful site-progress metaphor, not race data. */
+.scroll-progress {
+  height: 3px;
+}
+
+.scroll-distance-label {
+  position: fixed;
+  top: 91px;
+  right: max(14px, 3vw);
+  z-index: 10001;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 8px 11px;
+  color: #fff;
+  background: rgba(9, 39, 43, .94);
+  border: 1px solid rgba(184, 237, 207, .25);
+  border-radius: 5px;
+  box-shadow: 0 8px 22px rgba(9, 39, 43, .16);
+  font-family: var(--display);
+  line-height: 1;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.scroll-distance-caption {
+  margin-right: 5px;
+  color: var(--mint);
+  font: 700 8px var(--body);
+  letter-spacing: .9px;
+}
+
+.scroll-distance-label strong {
+  color: var(--lime);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll-distance-unit {
+  color: rgba(255,255,255,.8);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .scroll-distance-label {
+    top: 88px;
+    right: 10px;
+    padding: 7px 9px;
+  }
+
+  .scroll-distance-caption {
+    font-size: 7px;
+  }
+
+  .scroll-distance-label strong {
+    font-size: 15px;
+  }
+
+  .scroll-distance-unit {
+    font-size: 9px;
+  }
+}
