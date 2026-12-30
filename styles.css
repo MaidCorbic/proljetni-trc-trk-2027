@@ -6690,3 +6690,139 @@ p {
   .info-step-list li { grid-template-columns: 1fr; gap: 5px; }
   .footer-info-links { justify-content: center; }
 }
+
+
+/* =====================================================
+   REFINED EVENT SYSTEM — CONSISTENT TYPOGRAPHY & LAYOUT
+===================================================== */
+:root {
+  --display: "Barlow Condensed", sans-serif;
+  --body: "DM Sans", sans-serif;
+}
+body { font-family: var(--body); }
+h1, h2, h3, .brand-symbol, .quick-card strong, .event-status-card strong,
+.city-landmark-grid h3, .participant-card h3, .distance-explainer-grid h3,
+.guide-checklist-grid h3, .info-hub-card strong, .info-card h3,
+.results-empty strong, .contact-feature h2 {
+  font-family: var(--display);
+}
+.inner-hero h1 { letter-spacing: -.025em; }
+.inner-intro h2, .guide-next h2 { letter-spacing: -.025em; }
+.quick-grid-compact { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.quick-grid-compact .quick-card { min-height: 142px; }
+.section-anchor { display:block; position:relative; top:-92px; visibility:hidden; }
+.distance-explainer-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
+
+.live-status-board {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    linear-gradient(145deg,rgba(215,241,113,.08),transparent 45%),
+    #211B3A;
+  color: #fff;
+  box-shadow: 8px 8px 0 rgba(81,65,125,.15);
+}
+.live-status-board-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding-bottom:18px;
+  border-bottom:1px solid rgba(255,255,255,.18);
+  color:var(--street-lime);
+  font:800 11px var(--display);
+  letter-spacing:1.2px;
+}
+.live-status-board-head b {
+  padding:7px 9px;
+  background:var(--street-coral);
+  color:var(--street-ink);
+  font-size:9px;
+}
+.live-status-row {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:6px 16px;
+  padding:17px 0;
+  border-bottom:1px solid rgba(255,255,255,.13);
+}
+.live-status-row span {
+  color:rgba(255,255,255,.6);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.live-status-row strong {
+  color:var(--street-lime);
+  font:800 15px var(--display);
+  text-align:right;
+}
+.live-status-row small {
+  grid-column:1/-1;
+  color:rgba(255,255,255,.75);
+  font-size:11px;
+  line-height:1.6;
+}
+.live-status-foot {
+  margin:17px 0 0;
+  color:var(--street-coral);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.7px;
+  line-height:1.6;
+}
+.nav a[aria-current="page"] { color:var(--green); }
+.nav a[aria-current="page"]::after { width:100%; }
+
+@media (min-width: 1051px) and (max-width: 1280px) {
+  .site-header { padding-left:4%; padding-right:4%; }
+  .nav { gap:12px; font-size:10px; }
+  .nav-cta { padding:12px 13px; }
+  .nav-cta span { margin-left:6px; }
+  .scroll-distance-label { display:none; }
+}
+@media (min-width: 901px) and (max-width: 1050px) {
+  .site-header { padding-left:3%; padding-right:3%; }
+  .nav { gap:8px; font-size:9px; }
+  .nav-cta { padding:10px 10px; }
+  .nav-cta span { margin-left:4px; }
+  .scroll-distance-label { display:none; }
+}
+@media (max-width: 1050px) {
+  .quick-grid-compact { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .distance-explainer-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .site-header { height:70px; padding:0 5%; }
+  .menu-toggle { display:block; }
+  .scroll-distance-label { display:none; }
+  .nav {
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    display:none;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+    padding:16px 6%;
+    border-top:1px solid var(--line);
+    background:#fff;
+    box-shadow:0 15px 30px rgba(0,0,0,.09);
+  }
+  .nav.open { display:flex; }
+  .nav > a { padding:11px 12px; }
+  .nav > a:not(.nav-cta)::after { display:none; }
+  .nav-cta { text-align:center; }
+  .footer-info-links { flex-wrap:wrap; }
+}
+@media (max-width: 700px) {
+  .quick-grid-compact { grid-template-columns:1fr; }
+  .distance-explainer-grid { grid-template-columns:1fr; }
+  .live-status-board { padding:19px 16px; }
+  .live-status-row { grid-template-columns:1fr; }
+  .live-status-row strong { text-align:left; }
+  .live-status-row small { grid-column:auto; }
+}
