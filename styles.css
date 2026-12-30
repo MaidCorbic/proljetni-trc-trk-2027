@@ -7755,3 +7755,25 @@ main p {
     overflow-wrap:anywhere;
   }
 }
+
+
+/* OFFICIAL EVENT LOGO */
+.brand-logo {
+  display:flex;
+  align-items:center;
+  width:clamp(150px,16vw,205px);
+  min-width:0;
+  flex:0 0 auto;
+}
+.brand-logo img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:76px;
+  object-fit:contain;
+  object-position:left center;
+}
+@media (max-width:700px) {
+  .brand-logo { width:clamp(132px,37vw,170px); }
+  .brand-logo img { max-height:62px; }
+}
