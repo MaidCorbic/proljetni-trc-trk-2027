@@ -199,7 +199,7 @@
 <li><strong>Bez proizvoljne tolerancije:</strong> numeričko odstupanje distance ne treba objaviti dok se ne testiraju uređaji i ne odabere jedinstvena metoda obračuna.</li>
 <li><strong>Bez pretpostavljenog roka:</strong> datum i vrijeme predaje treba uskladiti s periodom aktivnosti i realnim kapacitetom verifikacije.</li>
 </ul>
-<p class="info-disclaimer"><strong>Definisani prijedlog za testiranje:</strong> minimalno 98% prijavljene distance, obračun iz izvorne datoteke istim alatom za sve učesnike i jedan zapis po distanci. Ovaj prag ostaje prijedlog do testiranja na različitim uređajima. Ostaje potvrditi prihvaćene aplikacije/formate, pravila pauze i automatskog zaustavljanja, ponovni pokušaj i rok predaje. VIRTUAL rezultat nije rangiranje po vremenu.</p>
+<p class="info-disclaimer"><strong>Definisani prijedlog za testiranje:</strong> minimalno 98% prijavljene distance, obračun iz izvorne datoteke istim alatom za sve učesnike, jedan zapis po distanci, dozvoljene pauze unutar iste aktivnosti i bez sabiranja odvojenih aktivnosti. Ovaj prag ostaje prijedlog do testiranja na različitim uređajima. Ostaje potvrditi prihvaćene aplikacije/formate, pravila pauze i automatskog zaustavljanja, ponovni pokušaj i rok predaje. VIRTUAL rezultat nije rangiranje po vremenu.</p>
 </section>
 
 <section class="info-subsection"><h2>USVOJENI PRIJEDLOG ZA TESTIRANJE — DISTANCA I TOLERANCIJA</h2>
@@ -222,11 +222,26 @@
 <p class="info-disclaimer"><strong>Obavezno prije konačnog usvajanja:</strong> probno snimiti i obraditi aktivnosti na više modela telefona i satova, uporediti obračun istih datoteka i potvrditi da prag od 98% ne stvara sistematsku prednost ili štetu za pojedine uređaje. Ako testovi pokažu značajna odstupanja, prag se mora prilagoditi prije otvaranja prijava.</p>
 </section>
 
+<section class="info-subsection"><h2>PAUZIRANJE, AUTO-PAUZA I NASTAVAK SNIMANJA</h2>
+<p><strong>Predloženi model za testiranje:</strong> kratke pauze su dozvoljene, ali se cijela prijavljena distanca mora nalaziti u jednom izvornom zapisu jedne aktivnosti. Vrijeme nije kriterij plasmana.</p>
+<ul class="info-check-list">
+<li><strong>Ručno pauziranje:</strong> učesnik može napraviti pauzu tokom aktivnosti. Preporuka je da snimanje ostane aktivno kako bi vremenske oznake i GPS trag ostali sačuvani. Pauza sama po sebi ne poništava aktivnost.</li>
+<li><strong>Sigurnost ima prednost:</strong> učesnik smije zaustaviti aktivnost ili snimanje ako je to potrebno radi sigurnosti, zdravlja ili tehničkog problema. Ne treba nastavljati kretanje radi očuvanja GPS zapisa.</li>
+<li><strong>Auto-pauza:</strong> preporuka je isključiti automatsko pauziranje prije starta jer različite aplikacije koriste različite pragove. Ako je auto-pauza ipak uključena, zapis se ne odbija automatski; pregledavaju se sačuvane vremenske oznake i kontinuitet.</li>
+<li><strong>Nastavak iste aktivnosti:</strong> ako aplikacija podržava pauzu i nastavak unutar iste snimljene aktivnosti, zapis se može pregledati kao jedna aktivnost.</li>
+<li><strong>Zaustavljanje i novi start:</strong> ako učesnik završi snimanje i pokrene novu, odvojenu aktivnost, dvije datoteke se ne sabiraju. Za prijavljenu distancu koristi se jedan izvorni zapis.</li>
+<li><strong>GPS prekid:</strong> kratki gubitak signala ili praznina u tačkama nije automatski razlog za odbijanje. Veći prekid ili neuobičajeno preskakanje lokacije vodi na ručni pregled prema unaprijed objavljenim kriterijima.</li>
+<li><strong>Trajanje pauze:</strong> ne predlaže se maksimalno vrijeme pauze, jer VIRTUAL rezultat nije takmičenje u brzini. Ipak, početak i završetak aktivnosti moraju biti unutar službenog perioda, a zapis mora predstavljati jednu aktivnost.</li>
+<li><strong>Vrijeme aktivnosti:</strong> ukupno trajanje i pauze mogu se koristiti samo za tehničku provjeru datuma, kontinuiteta i autentičnosti. Ne koriste se za rangiranje.</li>
+</ul>
+<p class="info-disclaimer"><strong>Za potvrdu kroz testiranje:</strong> kako različite aplikacije zapisuju ručne pauze i auto-pauze, kako se u izvoznim datotekama označavaju vremenske praznine i koji prekidi zahtijevaju ručni pregled. Ne uvoditi univerzalni prag trajanja GPS prekida dok se ne provjeri na testnim zapisima.</p>
+</section>
+
 <section class="info-subsection"><h2>14. KONTROLNA LISTA PRIJE AKTIVIRANJA</h2>
 <ul class="info-check-list">
 <li>Odabrati i testirati podržane aplikacije i GPS uređaje.</li>
 <li>Usvojiti format(e) datoteka i provjeriti da li sadrže potrebne podatke.</li>
-<li>Definisati obračun distance, tolerancije, kontinuitet, pauze i ponovne pokušaje.</li>
+<li>Definisati obračun distance, toleranciju, kontinuitet, ručne pauze, auto-pauzu, nastavak snimanja i ponovne pokušaje.</li>
 <li>Odrediti tačan period aktivnosti, rok predaje i vremensku zonu.</li>
 <li>Izraditi siguran kanal predaje, potvrdu prijema i kontrolu pristupa.</li>
 <li>Definisati kriterije pregleda, statusne oznake, odbijanje, izuzetke i prigovore.</li>
