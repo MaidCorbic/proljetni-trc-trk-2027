@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+<title id="title">Proljetni Trč-Trk Tuzla 2027</title>
+<desc id="desc">Trkač ispred proljetnog sunca i Tuzle, iznad naziva Proljetni Trč-Trk Tuzla 2027.</desc>
+<defs>
+ <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE27A"/><stop offset="1" stop-color="#FF826E"/></linearGradient>
+ <linearGradient id="lime" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#D7F171"/><stop offset="1" stop-color="#83C92B"/></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174E55"/><stop offset="1" stop-color="#211B3A"/></linearGradient>
+</defs>
+<circle cx="380" cy="165" r="116" fill="url(#sun)"/>
+<path d="M145 250 Q260 190 380 238 T615 235" fill="none" stroke="#D7F171" stroke-width="17" stroke-linecap="round"/>
+<path d="M105 273 Q265 223 390 264 T650 250" fill="none" stroke="#2F8069" stroke-width="8" stroke-linecap="round"/>
+<!-- Tuzla skyline -->
+<g fill="#174E55">
+ <path d="M135 250v-45h24v45zm5-45 7-13 7 13M170 250v-66h35v66zm9-49h17v8h-17zm0 17h17v8h-17z"/>
+ <path d="M540 251v-88h22v88zm-4-88 15-29 15 29zm7 21h12v8h-12zm0 18h12v8h-12z"/>
+ <path d="M218 250v-38h42v38zm8-28h9v9h-9zm17 0h9v9h-9zM475 250v-31h50v31z"/>
+</g>
+<g fill="#2F8069"><circle cx="116" cy="248" r="19"/><circle cx="285" cy="247" r="17"/><circle cx="594" cy="244" r="22"/><circle cx="635" cy="248" r="15"/></g>
+<!-- runner silhouette -->
+<g stroke="#211B3A" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path d="M377 135l-37 42 50 28 42-42"/>
+ <path d="M381 143l48-15 41 28"/>
+ <path d="M388 202l-52 47-42 2"/>
+ <path d="M402 204l36 43 49 10"/>
+ <path d="M378 139l-16-30"/>
+</g>
+<circle cx="369" cy="94" r="22" fill="#211B3A"/>
+<path d="M374 123l52 8 30 27-32 12-39-19-30 29-28-18z" fill="url(#lime)" stroke="#211B3A" stroke-width="8" stroke-linejoin="round"/>
+<path d="M422 138l42-21 31 8-34 29-27 10" fill="#211B3A"/>
+<path d="M350 179l-48 42-40-2" fill="none" stroke="#211B3A" stroke-width="15" stroke-linecap="round"/>
+<path d="M414 190l35 39 49 10" fill="none" stroke="#211B3A" stroke-width="15" stroke-linecap="round"/>
+<!-- blossom -->
+<g transform="translate(235 105)" fill="#FF826E" stroke="#fff" stroke-width="2">
+ <ellipse cy="-25" rx="13" ry="24"/><ellipse cy="-25" rx="13" ry="24" transform="rotate(72)"/><ellipse cy="-25" rx="13" ry="24" transform="rotate(144)"/><ellipse cy="-25" rx="13" ry="24" transform="rotate(216)"/><ellipse cy="-25" rx="13" ry="24" transform="rotate(288)"/><circle r="9" fill="#FFE27A"/>
+</g>
+<text x="380" y="326" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="900" letter-spacing="2" fill="#211B3A">PROLJETNI</text>
+<text x="380" y="384" text-anchor="middle" font-family="Arial,sans-serif" font-size="66" font-weight="900" letter-spacing="-2" fill="#211B3A">TRČ-<tspan fill="#83C92B">TRK</tspan></text>
+<rect x="252" y="397" width="256" height="30" rx="5" fill="#FF826E"/>
+<text x="380" y="419" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="900" letter-spacing="4" fill="#fff">TUZLA 2027</text>
+</svg>
