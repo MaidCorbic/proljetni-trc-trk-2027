@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ======================================================= */
   const pageSkeleton = document.getElementById("siteSkeleton");
   if (pageSkeleton) {
+    const skeletonStartedAt = performance.now();
     let skeletonFallback;
     let skeletonDismissed = false;
 
@@ -28,10 +29,11 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     window.addEventListener("load", () => {
-      window.setTimeout(dismissPageSkeleton, 320);
+      const elapsed = performance.now() - skeletonStartedAt;
+      window.setTimeout(dismissPageSkeleton, Math.max(0, 2600 - elapsed));
     }, { once: true });
 
-    skeletonFallback = window.setTimeout(dismissPageSkeleton, 4500);
+    skeletonFallback = window.setTimeout(dismissPageSkeleton, 8500);
   }
 
 
