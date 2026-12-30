@@ -2337,9 +2337,9 @@ button:disabled {
 .scroll-progress-bar {
   width: 0;
   height: 100%;
-  background: linear-gradient(90deg, var(--mint), var(--green), var(--lime));
+  background: linear-gradient(90deg, #B7F34A 0%, #DFFF72 100%);
   border-radius: 0 5px 5px 0;
-  box-shadow: 0 0 9px rgba(184, 237, 207, .45);
+  box-shadow: 0 0 11px rgba(183, 243, 74, .58);
   will-change: width;
 }
 
@@ -2358,7 +2358,7 @@ html::-webkit-scrollbar-track {
 }
 
 html::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--green), #a6d96a);
+  background: linear-gradient(180deg, #B7F34A, #DFFF72);
   border: 2px solid var(--paper);
   border-radius: 999px;
 }
@@ -2428,7 +2428,7 @@ html::-webkit-scrollbar-thumb:hover {
   padding: 8px 11px;
   color: #fff;
   background: rgba(9, 39, 43, .94);
-  border: 1px solid rgba(184, 237, 207, .25);
+  border: 1px solid rgba(183, 243, 74, .35);
   border-radius: 5px;
   box-shadow: 0 8px 22px rgba(9, 39, 43, .16);
   font-family: var(--display);
@@ -2446,7 +2446,7 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 .scroll-distance-label strong {
-  color: var(--lime);
+  color: #B7F34A;
   font-size: 17px;
   font-variant-numeric: tabular-nums;
 }
