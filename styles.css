@@ -6781,14 +6781,12 @@ h1, h2, h3, .brand-symbol, .quick-card strong, .event-status-card strong,
   .nav { gap:12px; font-size:10px; }
   .nav-cta { padding:12px 13px; }
   .nav-cta span { margin-left:6px; }
-  .scroll-distance-label { display:none; }
 }
 @media (min-width: 901px) and (max-width: 1050px) {
   .site-header { padding-left:3%; padding-right:3%; }
   .nav { gap:8px; font-size:9px; }
   .nav-cta { padding:10px 10px; }
   .nav-cta span { margin-left:4px; }
-  .scroll-distance-label { display:none; }
 }
 @media (max-width: 1050px) {
   .quick-grid-compact { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -6797,7 +6795,6 @@ h1, h2, h3, .brand-symbol, .quick-card strong, .event-status-card strong,
 @media (max-width: 900px) {
   .site-header { height:70px; padding:0 5%; }
   .menu-toggle { display:block; }
-  .scroll-distance-label { display:none; }
   .nav {
     position:absolute;
     top:70px;
