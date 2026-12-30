@@ -16,6 +16,7 @@ Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 - `pravila.html` — informativni nacrt pravila i uslova; nije konačni pravilnik.
 - `privatnost.html` — informativni nacrt obrade podataka; nije konačna politika privatnosti.
 - `rezultati.html` — planirani koncept GPS verifikacije; trenutno nema rezultata ni javnog upload-a.
+- `gps-validator.html` i `gps-validator.js` — interni testni GPS validator za lokalnu analizu GPX, FIT i TCX datoteka; ne šalje podatke na server i nije službena verifikacija.
 - `kontakt.html` — status podataka odgovorne organizacije; službeni kontakt još nije potvrđen.
 - `admin.html` i `admin.js` — zaključan administratorski interfejs; nije javna registracija.
 
