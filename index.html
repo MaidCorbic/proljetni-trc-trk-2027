@@ -3,7 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#102d32">
+  <meta name="theme-color" content="#211B3A">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Proljetni Trč-Trk Tuzla 2027">
+  <meta property="og:description" content="Pet planiranih distanci. LIVE Tuzla i VIRTUAL BiH. Proljeće počinje korakom.">
+  <meta property="og:url" content="https://maidcorbic.github.io/proljetni-trc-trk-2027/">
+  <meta name="twitter:card" content="summary">
   <meta name="description" content="Proljetni Trč-Trk Tuzla 2027 — LIVE utrke i virtualne distance 5K, 10K, 15K, 21K i 42K širom Bosne i Hercegovine.">
   <title>Proljetni Trč-Trk Tuzla 2027 | Proljeće počinje korakom</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +18,7 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
   <div class="scroll-progress" id="scrollProgress">
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
     <div class="scroll-distance-label" aria-live="off">
@@ -25,13 +32,13 @@
     <span class="brand-symbol">T<span>·</span>T</span>
     <span class="brand-name">PROLJETNI<br><b>TRČ-TRK</b></span>
   </a>
-  <button class="menu-toggle" aria-label="Otvori meni" aria-expanded="false">☰</button>
-  <nav class="nav" aria-label="Glavna navigacija">
+  <button class="menu-toggle" type="button" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+  <nav class="nav" id="main-navigation" aria-label="Glavna navigacija">
     <a href="#dogadjaj">O događaju</a><a href="#utrke">Discipline</a><a href="#live">LIVE detalji</a><a href="#paket">Medalja</a><a href="#pitanja">FAQ</a>
     <a class="nav-cta" href="#prijava">Prijave zatvorene <span>↗</span></a>
   </nav>
 </header>
-<main>
+<main id="glavni-sadrzaj">
   <section class="hero" id="pocetna">
     <div class="hero-noise"></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
     <div class="hero-inner">
@@ -147,12 +154,12 @@
   </section>
 
   <section class="medal-section section" id="paket">
-    <div class="section-label light-label"><span>06</span> / USPOMENA NA CILJ</div>
+    <div class="section-label light-label"><span>05</span> / USPOMENA NA CILJ</div>
     <div class="medal-grid"><div><h2>TRČI SVOJU<br>PRIČU. PONESI<br><em>USPOMENU.</em></h2><p>Jedinstvena finišerska medalja planirana je za učesnike LIVE i VIRTUAL utrke. Dizajn medalje bit će predstavljen naknadno.</p><span class="medal-status">DIZAJN U PRIPREMI</span></div><div class="medal-stage"><div class="medal-ribbon"></div><div class="medal-shape"><div><small>PROLJETNI</small><b>TRČ<br>TRK</b><span>TUZLA · 2027</span><i>FINISHER</i></div></div></div></div>
   </section>
 
   <section class="section faq-section" id="pitanja">
-    <div class="section-label"><span>07</span> / DOBRO JE ZNATI</div><div class="faq-grid"><h2>IMAŠ<br><em>PITANJE?</em></h2><div class="faq-list">
+    <div class="section-label"><span>06</span> / DOBRO JE ZNATI</div><div class="faq-grid"><h2>IMAŠ<br><em>PITANJE?</em></h2><div class="faq-list">
       <details><summary>Moram li doći u Tuzlu?</summary><p>Ne. Možeš odabrati VIRTUAL BiH i trčati na lokaciji po svom izboru.</p></details>
       <details><summary>Koje distance su dostupne?</summary><p>Za LIVE Tuzla i VIRTUAL BiH planirane su distance 5, 10, 15, 21 i 42 KM. Konačan program biće potvrđen prije prijava.</p></details>
       <details><summary>Kako se potvrđuje virtualni rezultat?</summary><p>Planirano je dostavljanje GPS zapisa iz aplikacije za trčanje ili sportskog sata. Detaljne upute bit će objavljene prije prijava.</p></details>
@@ -162,9 +169,9 @@
     </div></div>
   </section>
 
-  <section class="final-cta" id="prijava"><div class="final-mark">T<span>·</span>T</div><div class="section-label light-label">01. MART 2027. · TUZLA / BiH</div><h2>SPREMI SE ZA<br><em>SVOJ START.</em></h2><p>Proljeće počinje korakom. Sve važne informacije bit će objavljene ovdje.</p><span class="registration-status">REGISTRACIJA JOŠ NIJE OTVORENA</span></section>
+  <section class="final-cta" id="prijava"><div class="final-mark">T<span>·</span>T</div><div class="section-label light-label">07 / PLANIRANO IZDANJE · TUZLA / BiH</div><h2>SPREMI SE ZA<br><em>SVOJ START.</em></h2><p>Proljeće počinje korakom. Sve važne informacije bit će objavljene ovdje.</p><span class="registration-status">REGISTRACIJA JOŠ NIJE OTVORENA</span></section>
 </main>
-<footer class="footer"><a class="brand footer-brand" href="#pocetna"><span class="brand-symbol">T<span>·</span>T</span><span class="brand-name">PROLJETNI<br><b>TRČ-TRK</b></span></a><span>© 2027 Proljetni Trč-Trk Tuzla</span><a href="./admin.html">Organizator / Admin ↗</a></footer>
+<footer class="footer" aria-label="Podnožje stranice"><a class="brand footer-brand" href="#pocetna"><span class="brand-symbol">T<span>·</span>T</span><span class="brand-name">PROLJETNI<br><b>TRČ-TRK</b></span></a><span>© 2027 Proljetni Trč-Trk Tuzla</span><a href="./admin.html">Organizator / Admin ↗</a></footer>
 <script type="module" src="./app.js"></script>
 </body>
 </html>
