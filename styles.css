@@ -14,3 +14,68 @@
 @media(max-width:700px){html{scroll-padding-top:72px}.site-header{height:70px;padding:0 5%}.menu-toggle{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:18px 6%;box-shadow:0 12px 24px #0001;flex-direction:column;align-items:stretch;gap:8px}.nav.open{display:flex}.nav>a{padding:12px}.nav-cta{text-align:center}.hero{min-height:720px;padding:76px 7% 80px;align-items:flex-start}.hero-inner{width:100%}.hero h1{font-size:clamp(48px,13vw,72px);letter-spacing:-.075em}.hero-copy{font-size:14px;max-width:430px}.hero-art{top:330px;right:-24%;width:83%;height:340px;opacity:.28}.sun-disc{width:245px;height:245px}.track-one{width:420px;height:160px}.track-two{width:390px;height:130px}.art-km{font-size:95px}.art-side{font-size:16px}.hero-facts{margin-top:43px;flex-wrap:wrap;gap:15px}.hero-facts div{padding:0 12px}.hero-facts b{font-size:10px}.hero-facts small{font-size:7px}.hero-bottom{padding:13px 7%;font-size:7px}.ticker-track{justify-content:flex-start;gap:20px;font-size:10px}.section{padding:75px 7%}.about-grid,.live-grid,.medal-grid,.faq-grid{grid-template-columns:1fr;gap:25px}.section h2{font-size:clamp(43px,11vw,60px)}.fact-strip{grid-template-columns:1fr 1fr;row-gap:22px;margin-top:42px}.fact-strip div:nth-child(3){padding-left:0;border-left:0}.fact-strip b{font-size:25px}.section-title-row{display:block;margin:25px 0 30px}.section-title-row>p{margin-top:18px}.race-grid,.price-grid{grid-template-columns:1fr}.race-card{min-height:390px;padding:24px}.race-distance{font-size:125px}.virtual-distances{font-size:68px}.route-visual{height:300px}.steps-grid{grid-template-columns:1fr 1fr;gap:25px}.medal-stage{height:340px}.medal-shape{width:205px;height:205px}.faq-grid h2{margin-bottom:5px}.footer{flex-wrap:wrap;gap:18px}.footer>*{width:44%}.footer span{text-align:right}}
 @media(max-width:390px){.hero-buttons{flex-direction:column;align-items:stretch}.hero-facts{gap:11px}.hero-facts div{padding:0 8px}.hero-facts b{font-size:9px}.race-card-bottom{font-size:7px}.steps-grid{grid-template-columns:1fr}.footer>*{width:100%}.footer span{text-align:left}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Refined spring palette — editorial race identity */
+:root{
+  --ink:#17243a;
+  --deep:#14233d;
+  --deep2:#203b62;
+  --green:#315caa;
+  --lime:#b9d8f2;
+  --coral:#f0785e;
+  --mint:#d9e9f5;
+  --paper:#faf8f3;
+  --white:#fffefa;
+  --muted:#687487;
+  --line:#e5e2da;
+}
+.site-header{background:rgba(255,254,250,.96);backdrop-filter:blur(14px);border-bottom-color:#e8e4dc}
+.brand-symbol{border-color:var(--deep);background:#f1f5f8}
+.nav-cta{background:var(--deep);border-radius:2px}
+.hero{background:radial-gradient(ellipse at 82% 38%,#385e9a 0,transparent 34%),linear-gradient(115deg,#14233d 0%,#203b62 62%,#172c4b 100%)}
+.hero h1 em,.section h2 em,.final-cta h2 em{color:#f6a184}
+.live-dot,.status-dot{background:#f6a184;box-shadow:0 0 0 5px #f6a18422}
+.button-lime{background:#f6a184;color:#17243a}
+.hero-art .sun-disc{background:linear-gradient(135deg,#f8c2a8,#f3a17e 62%,#f5d5a7);box-shadow:0 0 100px #f6a18430}
+.track-two{border-color:#d8e8f5}
+.art-km{color:#17243a}
+.art-sticker{border-color:#ffffffa0}
+.ticker{background:#f3a17e;color:#17243a}
+.ticker i{color:#fff4e8}
+.section-label{color:#315caa}
+.section-label span{color:#e8755e}
+.fact-strip b{color:#203b62}
+.races{background:linear-gradient(145deg,#172944,#203d65);color:#fff}
+.race-live{background:linear-gradient(145deg,#dcecf7,#c7ddf0)}
+.race-virtual{background:linear-gradient(145deg,#f8c3a9,#f4d8bb)}
+.race-card{border-radius:3px}
+.race-decoration{opacity:.08}
+.status-note{border-left-color:#315caa}
+.status-dot{background:#e8755e;box-shadow:0 0 0 5px #e8755e20}
+.route-visual{background:linear-gradient(145deg,#edf2f6,#dbe7ef);color:#203b62;border:1px solid #d5e0e8}
+.route-path{stroke:#315caa}
+.route-point{fill:#f0785e}
+.route-bottom{border-top-color:#cbd8e2}
+.steps-grid article{border-top-color:#cbd5df}
+.steps-grid article>span{color:#e8755e}
+.price-card{background:#fffefa;border:1px solid #e7e2d8;border-radius:3px}
+.price-featured{background:#203b62;color:#fff;border-color:#203b62}
+.price-link{background:#f3a17e;color:#17243a}
+.price-card li:before{color:#315caa}
+.price-featured li:before{color:#f6a184}
+.medal-section{background:linear-gradient(145deg,#172944,#203d65)}
+.medal-status{color:#f6a184}
+.medal-ribbon{background:linear-gradient(90deg,#315caa 0 33%,#f7f3e9 33% 66%,#f0785e 66%)}
+.medal-shape{background:linear-gradient(135deg,#fff8e8,#e7edf0 48%,#b9d8f2 78%,#f5c5a9);box-shadow:0 25px 60px #07132670}
+.medal-shape>div{border-color:#315caa;outline-color:#315caa;color:#203b62}
+.faq-grid h2 em{color:#315caa}
+.faq-list summary:after{color:#e8755e}
+.final-cta{background:radial-gradient(ellipse at 80% 10%,#385e9a 0,transparent 36%),#14233d}
+.final-mark{border-color:#ffffff80}
+.registration-status{border-color:#f6a18490;color:#f6a184}
+.footer{background:#101b30}
+.footer a:last-child{color:#f6a184}
+@media(max-width:700px){
+  .hero{background:radial-gradient(ellipse at 85% 45%,#31558b 0,transparent 42%),linear-gradient(115deg,#14233d,#203b62)}
+  .nav{background:#fffefa}
+}
