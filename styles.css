@@ -7511,3 +7511,59 @@ main p {
   .participant-card:nth-child(2),.participant-card:nth-child(3) { transform:none; }
   .city-landmark-grid article:nth-child(odd),.city-landmark-grid article:nth-child(even) { transform:none; }
 }
+
+
+/* MOBILE READABILITY FIX — stronger contrast and comfortable type sizes */
+@media (max-width: 700px) {
+  .why-heading > p,
+  .why-poster p,
+  .why-footnote,
+  .city-intro > p,
+  .city-landmark-grid article p,
+  .city-disclaimer,
+  .participant-intro > p,
+  .participant-card ul,
+  .participant-note {
+    color: #292536 !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    opacity: 1 !important;
+  }
+
+  .why-poster-violet p,
+  .why-poster-violet .why-number {
+    color: #fff !important;
+  }
+
+  .why-poster strong {
+    font-size: clamp(40px, 11vw, 54px);
+    line-height: .9;
+  }
+
+  .city-landmark-grid article > span,
+  .participant-card > span,
+  .why-number {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .city-landmark-grid h3,
+  .participant-card h3 {
+    font-size: 29px;
+    line-height: 1;
+  }
+
+  .participant-card ul {
+    padding-left: 20px;
+  }
+
+  .participant-card a {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .why-footnote,
+  .participant-note {
+    padding: 15px 16px;
+  }
+}
