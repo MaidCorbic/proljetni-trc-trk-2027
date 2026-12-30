@@ -204,6 +204,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const remaining = countdownTarget - Date.now();
 
     if (remaining <= 0) {
+      $(".countdown")?.classList.remove("is-loading");
+
       Object.values(countdownNodes).forEach(node => {
         safeText(node, "00");
       });
