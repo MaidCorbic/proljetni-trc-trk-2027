@@ -6852,3 +6852,8 @@ h1, h2, h3, .brand-symbol, .quick-card strong, .event-status-card strong,
     text-align: right;
   }
 }
+
+/* Global paragraph typography — match the display typeface used by headings. */
+p {
+  font-family: var(--display);
+}
