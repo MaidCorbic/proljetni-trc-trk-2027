@@ -7402,3 +7402,112 @@ main p {
   .footer-link-column a { font-size: 11px; }
   .footer-bottom { align-items: flex-start; flex-direction: column; gap: 7px; }
 }
+
+
+/* =====================================================
+   STREET-ART EDITION — EVENT IDENTITY / CITY / PREP
+===================================================== */
+.why-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(64px,8vw,112px) max(7%,calc((100% - 1240px)/2));
+  background:
+    radial-gradient(circle at 90% 12%,rgba(255,130,110,.17),transparent 22%),
+    repeating-linear-gradient(135deg,transparent 0 38px,rgba(33,27,58,.025) 38px 40px),
+    #F0EBDD;
+}
+.why-spray {
+  position:absolute; z-index:-1; right:4%; top:7%;
+  color:rgba(81,65,125,.07);
+  font:900 clamp(68px,13vw,180px)/.72 var(--display);
+  letter-spacing:-.04em; transform:rotate(-8deg);
+  pointer-events:none;
+}
+.why-heading {
+  display:grid; grid-template-columns:1.1fr .9fr; align-items:end;
+  gap:30px; margin:30px 0 38px;
+}
+.why-heading h2 {
+  margin:12px 0 0; color:var(--street-ink);
+  font:900 clamp(48px,7vw,88px)/.83 var(--display);
+  letter-spacing:-.025em;
+}
+.why-heading h2 em { color:var(--street-purple); font-style:normal; }
+.why-heading > p { max-width:480px; margin:0; color:var(--street-muted); }
+.why-poster-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.why-poster {
+  position:relative; min-height:300px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start;
+  padding:25px; border:2px solid var(--street-ink);
+  box-shadow:7px 7px 0 var(--street-ink);
+  transform:rotate(-1deg);
+}
+.why-poster:nth-child(2) { transform:rotate(1.2deg); }
+.why-poster:nth-child(3) { transform:rotate(-.5deg); }
+.why-poster-lime { background:var(--street-lime); color:var(--street-ink); }
+.why-poster-coral { background:var(--street-coral); color:var(--street-ink); }
+.why-poster-violet { background:var(--street-purple); color:#fff; }
+.why-number { font:900 11px/1 var(--display); letter-spacing:1.5px; }
+.why-poster strong {
+  margin:35px 0 16px; font:900 clamp(38px,4.2vw,58px)/.82 var(--display);
+  letter-spacing:-.02em;
+}
+.why-poster p { max-width:34ch; margin:0 0 28px; font-size:13px; line-height:1.7; }
+.why-stamp {
+  margin-top:auto; padding:7px 10px; border:2px solid currentColor;
+  font:900 11px/1 var(--display); letter-spacing:1.2px; transform:rotate(-4deg);
+}
+.why-footnote {
+  margin:35px 0 0; padding:13px 17px;
+  border-left:4px solid var(--street-coral);
+  background:rgba(255,255,255,.62); color:var(--street-muted);
+  font-size:12px;
+}
+.city-section {
+  position:relative;
+  background:linear-gradient(135deg,#F8F4EA 0%,#EEE8DD 100%);
+}
+.city-landmark-grid article {
+  position:relative; overflow:hidden;
+  border:1px solid rgba(33,27,58,.24);
+  box-shadow:5px 5px 0 rgba(81,65,125,.2);
+}
+.city-landmark-grid article:nth-child(odd) { transform:rotate(-.45deg); }
+.city-landmark-grid article:nth-child(even) { transform:rotate(.45deg); }
+.city-landmark-grid article::after {
+  content:"TUZLA / URBAN NOTES";
+  display:inline-block; margin-top:16px; padding:5px 7px;
+  background:var(--street-lime); color:var(--street-ink);
+  font:900 9px/1 var(--display); letter-spacing:1px;
+}
+.participant-section {
+  position:relative;
+  background:
+    radial-gradient(circle at 95% 10%,rgba(255,130,110,.12),transparent 20%),
+    #EAE6F0;
+}
+.participant-card {
+  border:1px solid rgba(33,27,58,.25);
+  box-shadow:6px 6px 0 var(--street-purple);
+}
+.participant-card:nth-child(2) { transform:translateY(10px); }
+.participant-card:nth-child(3) { transform:translateY(20px); }
+.participant-card > span {
+  display:inline-block; padding:7px 9px;
+  background:var(--street-lime); color:var(--street-ink);
+  font:900 10px/1.2 var(--display); letter-spacing:.8px;
+}
+.participant-card h3 { margin-top:22px; }
+.participant-note {
+  border:2px solid var(--street-ink);
+  box-shadow:5px 5px 0 var(--street-coral);
+}
+@media (max-width:800px) {
+  .why-heading { grid-template-columns:1fr; gap:14px; }
+  .why-poster-grid { grid-template-columns:1fr; gap:20px; }
+  .why-poster { min-height:240px; transform:none; }
+  .why-poster:nth-child(2),.why-poster:nth-child(3) { transform:none; }
+  .participant-card:nth-child(2),.participant-card:nth-child(3) { transform:none; }
+  .city-landmark-grid article:nth-child(odd),.city-landmark-grid article:nth-child(even) { transform:none; }
+}
