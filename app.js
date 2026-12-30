@@ -24,6 +24,38 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   /* =======================================================
+     SCROLL PROGRESS
+     Lightweight, passive and responsive.
+  ======================================================= */
+
+  const progressBar = $("#scrollProgressBar");
+  let scrollTicking = false;
+
+  function updateScrollProgress() {
+    if (!progressBar) return;
+
+    const scrollableHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = scrollableHeight > 0
+      ? Math.min(100, Math.max(0, (window.scrollY / scrollableHeight) * 100))
+      : 0;
+
+    progressBar.style.width = progress + "%";
+    scrollTicking = false;
+  }
+
+  function onPageScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(updateScrollProgress);
+  }
+
+  window.addEventListener("scroll", onPageScroll, { passive: true });
+  window.addEventListener("resize", onPageScroll, { passive: true });
+  updateScrollProgress();
+
+  /* =======================================================
      MOBILE NAVIGATION
   ======================================================= */
 
@@ -199,6 +231,10 @@ document.addEventListener("DOMContentLoaded", () => {
         String(value).padStart(2, "0")
       );
     });
+
+    // Remove the skeleton after the first real countdown values are rendered.
+    const countdown = $(".countdown");
+    countdown?.classList.remove("is-loading");
   }
 
   updateCountdown();
