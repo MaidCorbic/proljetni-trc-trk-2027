@@ -92,6 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "aria-label",
       isOpen ? "Zatvori navigaciju" : "Otvori navigaciju"
     );
+    if (isOpen) nav.querySelector("a")?.focus({ preventScroll: true });
   }
 
   menuButton?.addEventListener("click", toggleMenu);
@@ -101,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape" && nav?.classList.contains("open")) { closeMenu(); menuButton?.focus(); }
   });
 
   document.addEventListener("click", event => {
