@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
 <header class="site-header">
   <a class="brand" href="#pocetna" aria-label="Proljetni Trč-Trk početna">
     <span class="brand-symbol">T<span>·</span>T</span>
@@ -89,7 +92,7 @@
         <span class="distance-kicker">PLANIRANI DATUM DOGAĐAJA</span>
         <h3>Odbrojavanje do starta.</h3>
         <p>Datum LIVE događaja je planiran za 1. mart 2027. Tačno vrijeme starta još nije objavljeno.</p>
-        <div class="countdown" aria-label="Odbrojavanje do planiranog datuma">
+        <div class="countdown is-loading" aria-label="Odbrojavanje do planiranog datuma">
           <div><strong id="count-days">--</strong><span>DANA</span></div>
           <div><strong id="count-hours">--</strong><span>SATI</span></div>
           <div><strong id="count-minutes">--</strong><span>MIN</span></div>
