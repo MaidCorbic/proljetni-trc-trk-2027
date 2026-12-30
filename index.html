@@ -29,7 +29,7 @@
   </a>
   <button class="menu-toggle" type="button" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
   <nav class="nav" id="main-navigation" aria-label="Glavna navigacija">
-    <a href="#dogadjaj">O događaju</a><a href="./discipline.html">Discipline</a><a href="./vodic.html">Vodič</a><a href="#live">LIVE detalji</a><a href="#pitanja">FAQ</a>
+    <a href="#dogadjaj">O događaju</a><a href="./discipline.html">Discipline</a><a href="#gps-model">GPS format</a><a href="./vodic.html">Vodič</a><a href="#pitanja">FAQ</a>
     <a class="nav-cta" href="#prijava">Prijave zatvorene <span>↗</span></a>
   </nav>
       <div class="scroll-distance-label" aria-live="off">
@@ -53,11 +53,24 @@
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <div class="sun-disc"></div><div class="track track-one"></div><div class="track track-two"></div>
-      <div class="art-km">5<span>KM</span></div><div class="art-side">RUN YOUR<br>OWN STORY</div>
+      <div class="hero-art-topline"><span>TRACK / 01</span><span>TUZLA · BiH</span></div>
+      <div class="sun-disc"></div>
+      <svg class="hero-track-svg" viewBox="0 0 680 540" aria-hidden="true">
+        <ellipse class="hero-lane hero-lane-coral" cx="350" cy="270" rx="292" ry="126" transform="rotate(-24 350 270)"/>
+        <ellipse class="hero-lane hero-lane-white" cx="350" cy="270" rx="264" ry="104" transform="rotate(-24 350 270)"/>
+        <ellipse class="hero-lane hero-lane-lime" cx="350" cy="270" rx="236" ry="82" transform="rotate(-24 350 270)"/>
+        <ellipse class="hero-lane hero-lane-dash" cx="350" cy="270" rx="208" ry="60" transform="rotate(-24 350 270)"/>
+        <path class="hero-track-cut" d="M68 380 C145 320 162 210 273 190 S455 250 587 112"/>
+        <circle class="hero-track-point" cx="68" cy="380" r="9"/>
+        <circle class="hero-track-point hero-track-point-end" cx="587" cy="112" r="9"/>
+        <path class="hero-track-mark" d="M110 406 L150 384 M121 418 L161 396 M530 94 L570 72 M541 106 L581 84"/>
+      </svg>
+      <div class="art-km">5–42<span>KM</span></div>
+      <div class="art-side">GPS<br>RUN / RECORD</div>
       <div class="art-sticker">TUZLA<br><b>2027</b></div>
+      <div class="hero-art-bottom">SPRING TRACK SERIES / 01</div>
     </div>
-    <div class="hero-bottom"><span>01 / 03 — PROLJETNO IZDANJE</span><span>SVAKI KORAK JE VAŽAN <b>✳</b></span></div>
+    <div class="hero-bottom"><span>01 / PROLJETNO IZDANJE · TUZLA</span><span>GPS FORMAT · PET DISTANCI <b>✳</b></span></div>
   </section>
 
   <section class="ticker" aria-label="Planirane distance"><div class="ticker-track"><span>LIVE 5K · 10K · 15K · 21K · 42K</span><i>✳</i><span>VIRTUAL BiH</span><i>✳</i><span>TRČIMO ZAJEDNO</span><i>✳</i><span>LIVE TUZLA · PET DISTANCI</span><i>✳</i><span>VIRTUAL BiH · PET DISTANCI</span><i>✳</i></div></section>
@@ -142,34 +155,79 @@
     </div>
   </section>
 
+  <section class="gps-section section" id="gps-model">
+    <div class="section-label"><span>04</span> / GPS MODEL UČEŠĆA</div>
+    <div class="gps-intro">
+      <div>
+        <span class="gps-kicker">BEZ KLASIČNOG STARTNOG PAKETA</span>
+        <h2>TRKA SE BILJEŽI.<br><em>REZULTAT SE POTVRĐUJE.</em></h2>
+      </div>
+      <p>Učešće je zamišljeno kao jednostavan GPS proces — bez dolaska po startni paket. LIVE učesnici prate potvrđenu i označenu trasu u Tuzli, dok VIRTUAL učesnici trče na lokaciji po svom izboru u Bosni i Hercegovini.</p>
+    </div>
+    <div class="gps-mode-grid">
+      <article class="gps-mode-card gps-live-mode">
+        <span class="gps-card-index">01 / LIVE TUZLA</span>
+        <div class="gps-mode-heading"><strong>JEDNA OZNAČENA TRASA.</strong><span>GPS / LIVE</span></div>
+        <p>Trči se na službeno potvrđenoj i označenoj ruti u Tuzli. GPS zapis bilježi aktivnost, a tačna trasa, vrijeme i način dostave rezultata bit će objavljeni prije prijava.</p>
+        <div class="gps-route-art" aria-hidden="true">
+          <svg viewBox="0 0 520 100">
+            <path d="M12 76 C65 76 65 20 130 20 S195 80 258 54 S330 14 388 42 S455 78 508 15"/>
+            <circle cx="12" cy="76" r="7"/><circle cx="508" cy="15" r="7"/>
+          </svg>
+          <span>START</span><b>FINIŠ</b>
+        </div>
+        <span class="gps-mode-foot">TUZLA · POTVRĐENA TRASA · GPS ZAPIS</span>
+      </article>
+      <article class="gps-mode-card gps-virtual-mode">
+        <span class="gps-card-index">02 / VIRTUAL BiH</span>
+        <div class="gps-mode-heading"><strong>TVOJ GRAD. TVOJ RITAM.</strong><span>GPS / VIRTUAL</span></div>
+        <p>Trčiš na lokaciji po svom izboru u BiH. Aktivnost se planira evidentirati aplikacijom ili sportskim satom koji bilježi GPS, prema pravilima organizatora.</p>
+        <div class="gps-city-art" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <b>RUN ANYWHERE</b>
+        </div>
+        <span class="gps-mode-foot">CIJELA BiH · GPS ZAPIS · PLANIRANI PERIOD</span>
+      </article>
+    </div>
+    <div class="gps-flow" aria-label="Planirani koraci GPS učešća">
+      <div class="gps-flow-step"><span>01</span><b>Odaberi format</b><small>LIVE ili VIRTUAL</small></div>
+      <div class="gps-flow-step"><span>02</span><b>Primi upute</b><small>Nakon potvrde prijave</small></div>
+      <div class="gps-flow-step"><span>03</span><b>Zabilježi GPS</b><small>Aplikacija ili sat</small></div>
+      <div class="gps-flow-step"><span>04</span><b>Pošalji zapis</b><small>Službenim kanalom</small></div>
+      <div class="gps-flow-step"><span>05</span><b>Potvrda finiša</b><small>Prema pravilima</small></div>
+    </div>
+    <p class="gps-disclaimer">Ovo je planirani model učešća. Tehnička pravila, format GPS dokaza, rokovi i kanal slanja rezultata bit će objavljeni prije otvaranja prijava. Nemoj slati rezultate niti lične podatke putem neslužbenih kanala.</p>
+  </section>
+
   <section class="section how-section" id="kako">
-    <div class="section-label"><span>04</span> / JEDNOSTAVNO JE</div><div class="section-title-row"><h2>OD PRVOG<br>KORAKA DO <em>CILJA.</em></h2><p>Jasni koraci za LIVE i VIRTUAL učesnike.</p></div>
+    <div class="section-label"><span>05</span> / JEDNOSTAVAN TOK</div><div class="section-title-row"><h2>OD PRIJAVE<br>DO <em>FINIŠA.</em></h2><p>Digitalne upute i GPS evidencija umjesto klasičnog preuzimanja startnog paketa.</p></div>
     <div class="steps-grid">
-      <article><span>01</span><h3>Odaberi format</h3><p>Izaberi LIVE Tuzla ili jednu od virtualnih distanci.</p></article>
-      <article><span>02</span><h3>Prijava i potvrda</h3><p>Prijave će biti otvorene nakon potvrde disciplina, uslova i sigurnosne organizacije.</p></article>
-      <article><span>03</span><h3>Istrči svoju trku</h3><p>LIVE u Tuzli, VIRTUAL na lokaciji po svom izboru — uz potvrđene uslove svake distance.</p></article>
-      <article><span>04</span><h3>Pošalji rezultat</h3><p>Virtualni učesnici dostavljaju GPS zapis prema objavljenim uputama.</p></article>
-      <article><span>05</span><h3>Finiširaj</h3><p>Preuzmi svoju finišersku medalju prema instrukcijama organizatora.</p></article>
+      <article><span>01</span><h3>Odaberi format</h3><p>LIVE u Tuzli ili VIRTUAL u svom gradu u BiH.</p></article>
+      <article><span>02</span><h3>Primi digitalne upute</h3><p>Nakon otvaranja prijava dobijaš potvrđena pravila i GPS instrukcije.</p></article>
+      <article><span>03</span><h3>Zabilježi aktivnost</h3><p>Koristi GPS aplikaciju ili sportski sat prema pravilima događaja.</p></article>
+      <article><span>04</span><h3>Pošalji GPS zapis</h3><p>Rezultat dostavljaš kroz službeni kanal koji će organizator objaviti.</p></article>
+      <article><span>05</span><h3>Potvrdi finiš</h3><p>Rezultat se provjerava prema pravilima; informacije o medalji slijede naknadno.</p></article>
     </div>
   </section>
 
   <section class="medal-section section" id="paket">
-    <div class="section-label light-label"><span>05</span> / USPOMENA NA CILJ</div>
-    <div class="medal-grid"><div><h2>TRČI SVOJU<br>PRIČU. PONESI<br><em>USPOMENU.</em></h2><p>Za učesnike LIVE i VIRTUAL formata planirana je zajednička finišerska medalja. Konačni dizajn, način preuzimanja i eventualna dostava bit će objavljeni nakon potvrde organizacije.</p><span class="medal-status">DIZAJN U PRIPREMI</span></div><div class="medal-stage"><div class="medal-ribbon"></div><div class="medal-shape"><div><small>PROLJETNI</small><b>TRČ<br>TRK</b><span>TUZLA · 2027</span><i>FINISHER</i></div></div><span class="medal-illustration-note">ILUSTRATIVNI PRIKAZ · DIZAJN U PRIPREMI</span></div></div>
+    <div class="section-label light-label"><span>06</span> / USPOMENA NA CILJ</div>
+    <div class="medal-grid"><div><h2>TRČI SVOJU<br>PRIČU. PONESI<br><em>USPOMENU.</em></h2><p>Za učesnike LIVE i VIRTUAL formata planirana je zajednička finišerska medalja. Konačni dizajn i način dostave ili preuzimanja bit će objavljeni nakon potvrde organizacije.</p><span class="medal-status">DIZAJN U PRIPREMI</span></div><div class="medal-stage"><div class="medal-ribbon"></div><div class="medal-shape"><div><small>PROLJETNI</small><b>TRČ<br>TRK</b><span>TUZLA · 2027</span><i>FINISHER</i></div></div><span class="medal-illustration-note">ILUSTRATIVNI PRIKAZ · DIZAJN U PRIPREMI</span></div></div>
   </section>
 
   <section class="section faq-section" id="pitanja">
-    <div class="section-label"><span>06</span> / DOBRO JE ZNATI</div><div class="faq-grid"><h2>IMAŠ<br><em>PITANJE?</em></h2><div class="faq-list">
+    <div class="section-label"><span>07</span> / DOBRO JE ZNATI</div><div class="faq-grid"><h2>IMAŠ<br><em>PITANJE?</em></h2><div class="faq-list">
       <details><summary>Moram li doći u Tuzlu?</summary><p>Ne. Možeš odabrati VIRTUAL BiH i trčati na lokaciji po svom izboru.</p></details>
       <details><summary>Koje distance su dostupne?</summary><p>Za LIVE Tuzla i VIRTUAL BiH planirane su distance 5, 10, 15, 21 i 42 KM. Konačan program biće potvrđen prije prijava.</p></details>
       <details><summary>Kako se potvrđuje virtualni rezultat?</summary><p>Planirano je dostavljanje GPS zapisa iz aplikacije za trčanje ili sportskog sata. Detaljne upute bit će objavljene prije prijava.</p></details>
       <details><summary>Je li LIVE ruta potvrđena?</summary><p>Ne još. Konačna ruta, startna lokacija i vrijeme bit će objavljeni nakon provjere terena i potrebnih odobrenja.</p></details>
+      <details><summary>Da li se preuzima startni paket?</summary><p>Ne planira se klasično preuzimanje startnog paketa. Učešće je zamišljeno kroz digitalne upute i GPS evidenciju. Konačna pravila i način potvrde rezultata bit će objavljeni prije prijava.</p></details>
       <details><summary>Kada se otvaraju prijave?</summary><p>Prijave su trenutno zatvorene. Organizator će objaviti datum otvaranja nakon potvrde svih detalja i uslova učešća.</p></details>
       <details><summary>Mogu li odabirom distance završiti prijavu?</summary><p>Ne. Izbor distance na ovoj stranici služi samo za pregled informacija. Nema slanja podataka, rezervacije mjesta ni plaćanja.</p></details>
     </div></div>
   </section>
 
-  <section class="final-cta" id="prijava"><div class="final-mark">T<span>·</span>T</div><div class="section-label light-label">07 / PLANIRANO IZDANJE · TUZLA / BiH</div><h2>SPREMI SE ZA<br><em>SVOJ START.</em></h2><p>Proljeće počinje korakom. Sve važne informacije bit će objavljene ovdje.</p><span class="registration-status">REGISTRACIJA JOŠ NIJE OTVORENA</span></section>
+  <section class="final-cta" id="prijava"><div class="final-mark">T<span>·</span>T</div><div class="section-label light-label">08 / PLANIRANO IZDANJE · TUZLA / BiH</div><h2>SPREMI SE ZA<br><em>SVOJ START.</em></h2><p>Proljeće počinje korakom. Sve važne informacije bit će objavljene ovdje.</p><span class="registration-status">REGISTRACIJA JOŠ NIJE OTVORENA</span></section>
 </main>
 <footer class="footer" aria-label="Podnožje stranice"><a class="brand footer-brand" href="#pocetna"><span class="brand-symbol">T<span>·</span>T</span><span class="brand-name">PROLJETNI<br><b>TRČ-TRK</b></span></a><span>© 2027 Proljetni Trč-Trk Tuzla</span><a href="./admin.html">Organizator / Admin ↗</a></footer>
 <script type="module" src="./app.js"></script>
