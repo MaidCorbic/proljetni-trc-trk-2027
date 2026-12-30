@@ -6150,3 +6150,26 @@ p {
     transition: none !important;
   }
 }
+
+
+/* DESKTOP GALLERY INTERACTION FIX
+   Restore pointer input: the old decorative hero-art layer disabled clicks. */
+.hero-art {
+  pointer-events: auto;
+}
+
+.hero-gallery {
+  cursor: default;
+  touch-action: pan-y;
+}
+
+.hero-gallery:focus-visible {
+  outline: 4px solid var(--street-lime);
+  outline-offset: 7px;
+}
+
+.hero-gallery-controls > button,
+.hero-gallery-dots button,
+.hero-photo-slide figcaption a {
+  pointer-events: auto;
+}
