@@ -174,6 +174,16 @@ document.addEventListener("DOMContentLoaded", () => {
         if (Number.isInteger(requested)) showHeroSlide(requested);
       });
     });
+    heroGallery.addEventListener("keydown", event => {
+      if (event.target !== heroGallery) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showHeroSlide(activeHeroSlide - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showHeroSlide(activeHeroSlide + 1);
+      }
+    });
     heroGallery.addEventListener("pointerenter", () => { heroPaused = true; });
     heroGallery.addEventListener("pointerleave", () => { heroPaused = false; });
     heroGallery.addEventListener("focusin", () => { heroPaused = true; });
