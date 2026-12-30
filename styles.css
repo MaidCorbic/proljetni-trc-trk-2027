@@ -6991,3 +6991,71 @@ p {
     grid-column: 3;
   }
 }
+
+
+/* High-contrast mobile countdown */
+@media (max-width: 700px) {
+  .race-tools .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+    border: 2px solid #D7F171;
+    border-radius: 3px;
+    background: #211B3A;
+    box-shadow: 4px 4px 0 #51417B;
+  }
+
+  .race-tools .countdown > div {
+    min-width: 0;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 3px;
+    border: 1px solid #D7F171;
+    border-radius: 2px;
+    background: #F6F2EA;
+    color: #211B3A;
+    box-shadow: none;
+  }
+
+  .race-tools .countdown strong {
+    color: #211B3A !important;
+    font: 900 clamp(23px, 7vw, 30px)/1 var(--display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .race-tools .countdown span {
+    color: #51417B !important;
+    font: 900 9px/1 var(--display);
+    letter-spacing: .8px;
+  }
+
+  .race-tools .countdown.is-loading > div::after {
+    inset: 5px;
+    background: linear-gradient(100deg, #E5E0D6 20%, #FFFFFF 45%, #E5E0D6 70%);
+    background-size: 220% 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .race-tools .countdown {
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .race-tools .countdown > div {
+    min-height: 69px;
+    padding: 8px 2px;
+  }
+
+  .race-tools .countdown span {
+    font-size: 8px;
+    letter-spacing: .4px;
+  }
+}
