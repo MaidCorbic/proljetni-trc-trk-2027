@@ -6173,3 +6173,288 @@ p {
 .hero-photo-slide figcaption a {
   pointer-events: auto;
 }
+
+
+/* =========================================================
+   FULL EVENT INFO EXPANSION
+   City guide, transparent status board and participant hub.
+========================================================= */
+
+.event-status-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255,130,110,.15), transparent 25%),
+    repeating-linear-gradient(0deg, rgba(81,65,125,.045) 0 1px, transparent 1px 34px),
+    #F6F2EA;
+}
+.status-intro, .city-intro, .participant-intro {
+  display: grid;
+  grid-template-columns: 1fr .8fr;
+  align-items: end;
+  gap: 7%;
+  margin: 25px 0 34px;
+}
+.status-intro h2, .city-intro h2, .participant-intro h2,
+.distance-explainer h2, .guide-checklist h2 {
+  margin: 0;
+  color: var(--street-ink);
+  font-family: var(--display);
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 900;
+  line-height: .88;
+  letter-spacing: -.035em;
+}
+.status-intro h2 em, .city-intro h2 em, .participant-intro h2 em,
+.distance-explainer h2 em, .guide-checklist h2 em {
+  color: var(--street-purple);
+  font-style: normal;
+}
+.status-intro p, .city-intro > p, .participant-intro > p {
+  max-width: 540px;
+  margin: 0 0 5px;
+  color: #625D6B;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.event-status-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+}
+.event-status-card {
+  min-height: 190px;
+  padding: 21px;
+  border: 1px solid var(--street-ink);
+  background: rgba(255,255,255,.8);
+  box-shadow: 5px 5px 0 rgba(81,65,125,.13);
+}
+.status-card-label {
+  display: inline-block;
+  padding: 6px 8px;
+  background: var(--street-lime);
+  color: var(--street-ink);
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.status-card-label.status-pending { background: var(--street-coral); }
+.status-card-label.status-closed { background: #DAD5E4; }
+.event-status-card strong {
+  display: block;
+  margin-top: 20px;
+  color: var(--street-ink);
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.event-status-card p {
+  margin: 9px 0 0;
+  color: var(--street-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.city-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 49.8%, rgba(81,65,125,.07) 50%, transparent 50.2%),
+    #E9E4F0;
+  background-size: 44px 44px, auto;
+}
+.city-kicker {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 7px 10px;
+  border: 1px solid var(--street-ink);
+  background: var(--street-lime);
+  color: var(--street-ink);
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+}
+.city-landmark-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+}
+.city-landmark-grid article {
+  min-height: 225px;
+  padding: 22px;
+  border: 1px solid var(--street-ink);
+  background: #FBF8F1;
+  box-shadow: 5px 5px 0 rgba(81,65,125,.16);
+}
+.city-landmark-grid article:nth-child(even) {
+  transform: translateY(13px);
+  background: #D7F171;
+}
+.city-landmark-grid article > span,
+.participant-card > span,
+.distance-explainer-grid article > span,
+.guide-checklist-grid article > span {
+  color: var(--street-purple);
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+.city-landmark-grid h3 {
+  margin: 25px 0 8px;
+  color: var(--street-ink);
+  font-family: var(--display);
+  font-size: 27px;
+  font-weight: 900;
+  line-height: .95;
+  text-transform: uppercase;
+}
+.city-landmark-grid p {
+  min-height: 62px;
+  margin: 0;
+  color: #5F596C;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.city-landmark-grid a, .participant-card a {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--street-purple);
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.city-landmark-grid a:hover, .participant-card a:hover { text-decoration: underline; }
+.city-disclaimer {
+  margin: 33px 0 0;
+  color: #625D6B;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.participant-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 5% 15%, rgba(255,130,110,.15), transparent 22%),
+    repeating-linear-gradient(135deg, rgba(81,65,125,.035) 0 1px, transparent 1px 18px),
+    #F7F3EB;
+}
+.participant-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+}
+.participant-card {
+  padding: 25px;
+  border: 2px solid var(--street-ink);
+  box-shadow: 6px 6px 0 rgba(81,65,125,.16);
+}
+.participant-live { background: #211B3A; color: white; }
+.participant-virtual { background: var(--street-lime); color: var(--street-ink); }
+.participant-safety { background: #FBF8F1; color: var(--street-ink); }
+.participant-card > span { color: var(--street-coral); }
+.participant-virtual > span { color: var(--street-purple); }
+.participant-card h3 {
+  margin: 17px 0 14px;
+  font-family: var(--display);
+  font-size: 29px;
+  font-weight: 900;
+  line-height: .95;
+  text-transform: uppercase;
+}
+.participant-card ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 17px;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.participant-live ul { color: rgba(255,255,255,.78); }
+.participant-card a { color: inherit; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+.participant-note {
+  margin-top: 22px;
+  padding: 17px 20px;
+  border-left: 4px solid var(--street-coral);
+  background: rgba(255,255,255,.72);
+  color: #625D6B;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.participant-note strong { color: var(--street-ink); }
+
+.distance-explainer, .guide-checklist {
+  margin: 55px 0;
+  padding: clamp(24px,4vw,48px);
+  border: 1px solid var(--street-ink);
+  background: #F2EEE6;
+  box-shadow: 8px 8px 0 rgba(81,65,125,.14);
+}
+.distance-explainer h2, .guide-checklist h2 { margin: 22px 0 25px; }
+.distance-explainer-grid, .guide-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px;
+}
+.distance-explainer-grid article, .guide-checklist-grid article {
+  min-height: 155px;
+  padding: 18px;
+  border: 1px solid rgba(23,20,33,.25);
+  background: rgba(255,255,255,.85);
+}
+.distance-explainer-grid strong {
+  display: block;
+  color: var(--street-purple);
+  font-family: var(--display);
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1;
+}
+.distance-explainer-grid h3, .guide-checklist-grid h3 {
+  margin: 12px 0 7px;
+  color: var(--street-ink);
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.distance-explainer-grid p, .guide-checklist-grid p {
+  margin: 0;
+  color: var(--street-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.distance-explainer-note {
+  margin: 18px 0 0;
+  color: var(--street-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.guide-checklist-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.guide-checklist-grid article { min-height: 135px; }
+
+@media (max-width: 1050px) {
+  .event-status-grid, .city-landmark-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .participant-grid { grid-template-columns: 1fr; }
+  .participant-card { min-height: 0; }
+  .distance-explainer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .status-intro, .city-intro, .participant-intro { grid-template-columns: 1fr; gap: 15px; }
+  .status-intro h2, .city-intro h2, .participant-intro h2,
+  .distance-explainer h2, .guide-checklist h2 { font-size: clamp(42px,11vw,58px); }
+  .event-status-grid, .city-landmark-grid, .distance-explainer-grid,
+  .guide-checklist-grid { grid-template-columns: 1fr; }
+  .event-status-card { min-height: 0; }
+  .city-landmark-grid article:nth-child(even) { transform: none; }
+  .city-landmark-grid article { min-height: 0; }
+  .city-landmark-grid p { min-height: 0; }
+  .distance-explainer, .guide-checklist { margin: 35px 0; padding: 22px 17px; }
+  .distance-explainer-grid article, .guide-checklist-grid article { min-height: 0; }
+}
