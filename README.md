@@ -1,34 +1,43 @@
 # Proljetni Trč-Trk Tuzla 2027
 
-Zvanična informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
+Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 
 ## Planirani program
 - LIVE Tuzla: 1. mart 2027.
 - VIRTUAL BiH: 27. februar – 7. mart 2027.
-- Predložene distance za oba formata: 5K, 10K, 15K, 21K i 42K.
-- Konačni program, uslovi, trase, starosna pravila i tehnički detalji još nisu potvrđeni.
-- **Javna registracija i uplate su zatvorene.** Na sajtu nema aktivnog obrasca za prijavu niti slanja GPS dokaza.
+- Pet predloženih distanci za oba formata: 5K, 10K, 15K, 21K i 42K.
+- Konačni program, trase, satnica, starosni uslovi, sigurnosni plan i GPS pravila još nisu potvrđeni.
+- **Prijave i uplate su zatvorene.** Nema javnog obrasca, rezervacije mjesta niti javnog slanja GPS dokaza.
 
-## Informativne stranice
+## Struktura sajta
+- `index.html` — početna: događaj, status, LIVE/VIRTUAL pregled, Tuzla, GPS model, priprema, medalja, FAQ i Info centar.
+- `discipline.html` — detaljniji pregled pet predloženih distanci u oba formata.
+- `vodic.html` — informativni vodič, priprema, sigurnost, GPS i privatnost.
 - `pravila.html` — informativni nacrt pravila i uslova; nije konačni pravilnik.
-- `privatnost.html` — informativni nacrt o planiranoj obradi podataka; nije konačna politika privatnosti.
-- `rezultati.html` — status buduće GPS verifikacije; trenutno nema rezultata ni javnog upload-a.
-- `kontakt.html` — status podataka o odgovornom organizatoru; kontakt još nije potvrđen.
-- `discipline.html` i `vodic.html` — pregled planiranih disciplina i vodič.
+- `privatnost.html` — informativni nacrt obrade podataka; nije konačna politika privatnosti.
+- `rezultati.html` — planirani koncept GPS verifikacije; trenutno nema rezultata ni javnog upload-a.
+- `kontakt.html` — status podataka odgovorne organizacije; službeni kontakt još nije potvrđen.
+- `admin.html` i `admin.js` — zaključan administratorski interfejs; nije javna registracija.
 
-Sve stavke koje nisu potvrđene jasno su označene. Ne objavljivati izmišljene kontakte, rezultate, rute, cijene ili organizacione detalje.
+Navigacija je ujednačena na svim javnim stranicama. Početna objedinjuje GPS koncept i pet koraka u jednu sekciju, bez dupliranja sadržaja. Informativni tekstovi jasno razlikuju planirane stavke od potvrđenih činjenica.
+
+## Dizajn i pristupačnost
+- Tipografija: Barlow Condensed za naslove, DM Sans za tekst.
+- Vizuelni identitet: urban/street running, tamna ljubičasta, lime i coral paleta.
+- Responzivna navigacija uključuje mobilne i tablet širine.
+- Hero galerija koristi fotografije Tuzle sa vidljivim atribucijama i licencama.
+- Poštovati postavku `prefers-reduced-motion`; ne uklanjati tastaturni fokus i tekstualne alternative.
 
 ## Supabase
-Projekat: `proljetni-trc-trk-2027` (region eu-west-1).
+Browser konfiguracija smije sadržavati samo javni URL i publishable/anon ključ. Nikada ne dodavati `service_role` ili secret key u frontend ili repozitorij.
 
-U browser konfiguraciji koristi se samo Supabase URL i publishable key. Nikada ne dodavati `service_role` ili secret key u frontend, GitHub Pages ili ovaj repozitorij.
+**Važno:** trenutna SQL šema još sadrži starija ograničenja distanci (LIVE 5K; VIRTUAL 3K, 5K i 10K), koja nisu usklađena s pet distanci prikazanih kao plan na sajtu. Šema nije mijenjana. Javni INSERT ostaje onemogućen; prijave se ne smiju otvarati bez zasebne pregledane migracije, testiranja RLS-a, potvrđenih pravila, privatnosti i sigurnosnog plana.
 
-**Važno:** trenutna SQL šema sadrži starija ograničenja distanci (LIVE 5K; VIRTUAL 3K, 5K i 10K), koja nisu usklađena s pet distanci prikazanih kao plan na sajtu. Šema nije mijenjana i javni INSERT ostaje onemogućen. Prije eventualne registracije odgovorna organizacija mora pripremiti i pregledati zasebnu migraciju, pravila, saglasnosti, privatnost, sigurnost i kompletan prijavni tok.
-
-Organizatorski Auth nalog treba kreirati i dodijeliti mu ulogu kroz siguran administratorski postupak. Uloga se mora čuvati u `app_metadata`, ne u `user_metadata`. Nemoj javno dijeliti pristupne podatke. Admin pristup treba pripadati odgovornoj odrasloj osobi/registrovanom organizatoru.
+Admin uloga se mora čuvati u Supabase `app_metadata`, a ne u `user_metadata`. Admin pristup treba pripadati odgovornoj odrasloj osobi/registrovanom organizatoru. Ne dijeliti pristupne podatke.
 
 ## GitHub Pages
 Workflow `.github/workflows/pages.yml` objavljuje sajt pri push-u na `main`.
-Adresa: https://maidcorbic.github.io/proljetni-trc-trk-2027/
 
-Ne otvarati prijave prije provjere pravila, dozvola, sigurnosnog i medicinskog plana, privatnosti, RLS politika i testiranja.
+https://maidcorbic.github.io/proljetni-trc-trk-2027/
+
+Ne objavljivati konačne pravne uslove, kontakt podatke, rute, cijene ili medicinsko-sigurnosne detalje dok ih odgovorni organizator ne potvrdi.
