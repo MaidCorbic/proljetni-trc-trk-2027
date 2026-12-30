@@ -527,7 +527,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ".race-tools, .steps-grid article, .price-card, " +
     ".medal-grid, .faq-list details, .gps-intro, .gps-mode-card, .gps-flow-step, " +
     ".event-status-card, .city-landmark-grid article, .participant-card, " +
-    ".distance-explainer-grid article, .guide-checklist-grid article"
+    ".distance-explainer-grid article, .guide-checklist-grid article, " +
+    ".info-hub-card, .info-card, .results-empty, .contact-feature"
   );
 
   if (!prefersReducedMotion && "IntersectionObserver" in window) {
