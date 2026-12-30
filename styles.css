@@ -97,3 +97,645 @@
  .countdown{gap:6px}.countdown div{min-width:0;flex:1;padding:10px 4px}
  .countdown strong{font-size:22px}
 }
+
+/* =========================================================
+   PROLJETNI TRČ-TRK TUZLA 2027
+   VISUAL UPGRADE — VIBRANT SPRING EDITION
+   Zalijepiti na kraj styles.css
+========================================================= */
+
+/* 1. GLOBALNI OSJEĆAJ */
+:root {
+  --spring-yellow: #e5ff75;
+  --spring-orange: #ff795f;
+  --spring-green: #31866c;
+  --spring-dark: #0b2529;
+  --spring-glass: rgba(255,255,255,.09);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--deep);
+}
+
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button,
+.nav a,
+.distance-option,
+.race-card,
+.price-card,
+.tool-button {
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    background .25s ease,
+    border-color .25s ease,
+    color .25s ease;
+}
+
+/* 2. HEADER — MODERNIJI I ELEGANTNIJI */
+.site-header {
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 5px 25px rgba(16,45,50,.045);
+}
+
+.brand-symbol {
+  transition: transform .4s ease, background .3s ease;
+}
+
+.brand:hover .brand-symbol {
+  transform: rotate(-12deg) scale(1.08);
+  background: var(--lime);
+}
+
+.nav a:not(.nav-cta) {
+  position: relative;
+}
+
+.nav a:not(.nav-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 5px;
+  height: 2px;
+  background: var(--coral);
+  transition: right .25s ease;
+}
+
+.nav a:not(.nav-cta):hover::after {
+  right: 0;
+}
+
+.nav-cta {
+  border-radius: 3px;
+  box-shadow: 0 7px 18px rgba(16,45,50,.15);
+}
+
+.nav-cta:hover {
+  background: var(--green);
+  transform: translateY(-2px);
+}
+
+/* 3. HERO — JAČI PRVI UTISAK */
+.hero {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(213,243,107,.15), transparent 24%),
+    radial-gradient(circle at 10% 90%, rgba(255,118,95,.13), transparent 30%),
+    linear-gradient(125deg, #0b2529 0%, #174b49 55%, #246c58 100%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  right: -160px;
+  bottom: -230px;
+  border: 1px solid rgba(213,243,107,.25);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(213,243,107,.025),
+    0 0 0 75px rgba(213,243,107,.02);
+  pointer-events: none;
+}
+
+.hero h1 {
+  text-shadow: 0 10px 35px rgba(0,0,0,.12);
+}
+
+.hero h1 em {
+  display: inline-block;
+  text-shadow: 0 0 35px rgba(213,243,107,.2);
+}
+
+.eyebrow {
+  display: inline-flex;
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.06);
+  border-radius: 30px;
+}
+
+.live-dot {
+  animation: springPulse 1.8s infinite;
+}
+
+@keyframes springPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 5px #d5f36b20;
+  }
+  50% {
+    box-shadow: 0 0 0 10px #d5f36b08;
+  }
+}
+
+.hero-copy {
+  text-shadow: 0 2px 10px rgba(0,0,0,.1);
+}
+
+.button-lime {
+  border-radius: 3px;
+  box-shadow: 0 8px 25px rgba(213,243,107,.15);
+}
+
+.button-lime:hover {
+  background: #eaff9a;
+  box-shadow: 0 12px 30px rgba(213,243,107,.25);
+}
+
+.button-outline {
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(8px);
+}
+
+.button-outline:hover {
+  background: rgba(255,255,255,.14);
+  border-color: var(--lime);
+}
+
+/* 4. HERO ILUSTRACIJA */
+.sun-disc {
+  box-shadow:
+    0 0 80px rgba(213,243,107,.2),
+    0 0 160px rgba(213,243,107,.08);
+  animation: sunFloat 7s ease-in-out infinite;
+}
+
+@keyframes sunFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(4deg);
+  }
+}
+
+.track {
+  opacity: .85;
+}
+
+.track-one {
+  animation: trackDrift 14s ease-in-out infinite alternate;
+}
+
+.track-two {
+  animation: trackDrift 11s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes trackDrift {
+  from {
+    transform: rotate(-24deg) translateX(0);
+  }
+  to {
+    transform: rotate(-19deg) translateX(12px);
+  }
+}
+
+.art-sticker {
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(8px);
+}
+
+/* 5. POKRETNA TRAKA */
+.ticker {
+  position: relative;
+  overflow: hidden;
+}
+
+.ticker-track {
+  width: max-content;
+  justify-content: flex-start;
+  animation: tickerMove 28s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes tickerMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-30%);
+  }
+}
+
+/* 6. SEKCIJE */
+.section {
+  position: relative;
+}
+
+.section-label {
+  letter-spacing: 2px;
+}
+
+.section h2 {
+  text-wrap: balance;
+}
+
+.about-grid {
+  gap: 8%;
+}
+
+.fact-strip div {
+  transition: transform .25s ease;
+}
+
+.fact-strip div:hover {
+  transform: translateY(-5px);
+}
+
+.fact-strip b {
+  transition: color .25s ease;
+}
+
+.fact-strip div:hover b {
+  color: var(--green);
+}
+
+/* 7. LIVE I VIRTUAL KARTICE */
+.race-card {
+  border-radius: 5px;
+  box-shadow: 0 15px 35px rgba(0,0,0,.08);
+}
+
+.race-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 24px 45px rgba(0,0,0,.17);
+}
+
+.race-live {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255,255,255,.55), transparent 30%),
+    linear-gradient(145deg,#a7e4c7,#d9f0b0);
+}
+
+.race-virtual {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255,255,255,.4), transparent 30%),
+    linear-gradient(145deg,#ff8a70,#f5bd83);
+}
+
+.race-decoration {
+  transition: transform .5s ease;
+}
+
+.race-card:hover .race-decoration {
+  transform: rotate(-90deg) scale(1.12);
+}
+
+.race-distance,
+.virtual-distances {
+  text-shadow: 0 5px 20px rgba(16,45,50,.08);
+}
+
+/* 8. IZBOR DISTANCE */
+.distance-panel {
+  border-radius: 5px;
+  box-shadow: 0 15px 45px rgba(16,45,50,.06);
+}
+
+.distance-option {
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(16,45,50,.025);
+}
+
+.distance-option:hover {
+  box-shadow: 0 12px 25px rgba(16,45,50,.1);
+  background: #f2f8e9;
+}
+
+.distance-option strong {
+  transition: transform .25s ease;
+}
+
+.distance-option:hover strong {
+  transform: scale(1.08);
+}
+
+.distance-option[aria-pressed="true"] {
+  background: #e7f3e8;
+  border-color: var(--green);
+  box-shadow: 0 12px 28px rgba(47,128,105,.15);
+}
+
+.distance-option[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: white;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* 9. COUNTDOWN I ALATI */
+.race-tools {
+  border-radius: 5px;
+  box-shadow: 0 15px 40px rgba(16,45,50,.07);
+}
+
+.countdown div {
+  border-radius: 4px;
+  transition: transform .2s ease;
+}
+
+.countdown div:hover {
+  transform: translateY(-4px);
+  background: #eaf3df;
+}
+
+.countdown strong {
+  color: var(--green);
+}
+
+.tool-button {
+  border-radius: 3px;
+}
+
+.tool-button:hover {
+  transform: translateX(4px);
+}
+
+.tool-primary {
+  box-shadow: 0 8px 18px rgba(16,45,50,.15);
+}
+
+.selection-result {
+  border-radius: 3px;
+  animation: resultAppear .3s ease both;
+}
+
+@keyframes resultAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 10. ROUTE PRIKAZ */
+.route-visual {
+  border-radius: 5px;
+  box-shadow: 0 20px 45px rgba(16,45,50,.15);
+}
+
+.route-path {
+  stroke-dasharray: 12 8;
+  animation: routeFlow 18s linear infinite;
+}
+
+@keyframes routeFlow {
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+
+.route-point {
+  filter: drop-shadow(0 0 7px rgba(213,243,107,.5));
+}
+
+/* 11. KORACI */
+.steps-grid article {
+  padding: 22px 16px 18px 0;
+  transition: transform .25s ease;
+}
+
+.steps-grid article:hover {
+  transform: translateY(-6px);
+}
+
+.steps-grid article > span {
+  display: inline-block;
+  transition: transform .3s ease;
+}
+
+.steps-grid article:hover > span {
+  transform: rotate(-8deg) scale(1.12);
+}
+
+.steps-grid article h3 {
+  transition: color .2s ease;
+}
+
+.steps-grid article:hover h3 {
+  color: var(--green);
+}
+
+/* 12. CIJENE */
+.price-card {
+  border-radius: 5px;
+  box-shadow: 0 12px 30px rgba(16,45,50,.045);
+}
+
+.price-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(16,45,50,.11);
+}
+
+.price-featured {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(213,243,107,.1), transparent 35%),
+    var(--deep);
+}
+
+.price-link {
+  transition: background .2s ease, transform .2s ease;
+}
+
+.price-link:hover {
+  background: #eaff9a;
+  transform: translateY(-2px);
+}
+
+/* 13. MEDALJA */
+.medal-stage {
+  background: radial-gradient(circle, rgba(213,243,107,.1), transparent 60%);
+}
+
+.medal-shape {
+  box-shadow:
+    0 25px 60px rgba(0,0,0,.35),
+    0 0 45px rgba(213,243,107,.12);
+  animation: medalFloat 5s ease-in-out infinite;
+}
+
+@keyframes medalFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+/* 14. FAQ */
+.faq-list details {
+  transition: padding .25s ease;
+}
+
+.faq-list details[open] {
+  padding-left: 12px;
+  border-left: 3px solid var(--lime);
+}
+
+.faq-list summary {
+  transition: color .2s ease;
+}
+
+.faq-list summary:hover {
+  color: var(--green);
+}
+
+/* 15. FINALNI POZIV */
+.final-cta {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 100%, rgba(255,118,95,.12), transparent 30%),
+    radial-gradient(circle at 85% 10%, rgba(213,243,107,.15), transparent 35%),
+    var(--deep);
+}
+
+.final-cta h2 em {
+  text-shadow: 0 0 35px rgba(213,243,107,.2);
+}
+
+.registration-status {
+  border-radius: 3px;
+  background: rgba(213,243,107,.06);
+}
+
+/* 16. FOOTER */
+.footer {
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.footer a {
+  transition: color .2s ease;
+}
+
+.footer a:hover {
+  color: white;
+}
+
+/* 17. FOKUS I PRISTUPAČNOST */
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+/* 18. TABLET */
+@media (max-width: 950px) {
+  .hero {
+    overflow: hidden;
+  }
+
+  .hero-art {
+    opacity: .7;
+  }
+
+  .race-card:hover,
+  .price-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* 19. MOBILNI TELEFONI */
+@media (max-width: 700px) {
+  .site-header {
+    box-shadow: 0 5px 20px rgba(16,45,50,.07);
+  }
+
+  .nav.open {
+    border-top: 1px solid var(--line);
+  }
+
+  .hero {
+    background:
+      radial-gradient(circle at 90% 55%, rgba(213,243,107,.13), transparent 35%),
+      linear-gradient(145deg,#0b2529,#174b49 65%,#246c58);
+  }
+
+  .hero h1 {
+    text-shadow: 0 8px 25px rgba(0,0,0,.15);
+  }
+
+  .hero-art {
+    opacity: .23;
+  }
+
+  .hero-buttons .button {
+    min-height: 52px;
+  }
+
+  .ticker {
+    padding: 12px 0;
+  }
+
+  .section {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+
+  .race-card {
+    min-height: 365px;
+  }
+
+  .distance-option {
+    min-height: 135px;
+  }
+
+  .race-tools {
+    border-radius: 4px;
+  }
+
+  .countdown div {
+    border-radius: 3px;
+  }
+
+  .medal-stage {
+    min-height: 320px;
+  }
+
+  .final-cta {
+    padding: 75px 7%;
+  }
+}
+
+/* 20. MANJE ANIMACIJA ZA KORISNIKE KOJI TO ŽELE */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
