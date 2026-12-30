@@ -1,146 +1,519 @@
-const menuButton=document.querySelector(".menu-toggle");
-const nav=document.querySelector(".nav");
 
-menuButton?.addEventListener("click",()=>{
-  const open=nav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded",String(open));
-});
+"use strict";
 
-nav?.querySelectorAll("a").forEach(link=>{
-  link.addEventListener("click",()=>{
+/* =========================================================
+   PROLJETNI TRČ-TRK TUZLA 2027
+   INTERACTIVE EXPERIENCE
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* =======================================================
+     HELPERS
+  ======================================================= */
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const safeText = (element, value) => {
+    if (element) element.textContent = value;
+  };
+
+  /* =======================================================
+     MOBILE NAVIGATION
+  ======================================================= */
+
+  const menuButton = $(".menu-toggle");
+  const nav = $(".nav");
+
+  function closeMenu() {
+    if (!nav || !menuButton) return;
+
     nav.classList.remove("open");
-    menuButton?.setAttribute("aria-expanded","false");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Otvori navigaciju");
+  }
+
+  function toggleMenu() {
+    if (!nav || !menuButton) return;
+
+    const isOpen = nav.classList.toggle("open");
+
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Zatvori navigaciju" : "Otvori navigaciju"
+    );
+  }
+
+  menuButton?.addEventListener("click", toggleMenu);
+
+  $$(".nav a").forEach(link => {
+    link.addEventListener("click", closeMenu);
   });
-});
 
-// Distance cards: informational selection only. No registration or data submission.
-const distanceCards=[...document.querySelectorAll(".distance-option[data-race-type][data-distance]")];
-const selectionTitle=document.querySelector("#selection-result strong");
-const selectionText=document.querySelector("#selection-result p");
-
-function selectDistance(card){
-  distanceCards.forEach(item=>{
-    const selected=item===card;
-    item.setAttribute("aria-pressed",String(selected));
-    item.classList.toggle("is-selected",selected);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
   });
-  const type=card.dataset.raceType;
-  const distance=card.dataset.distance;
-  const label=distance==="21"?"Polumaraton":distance==="42"?"Maraton":distance+"K";
-  if(selectionTitle) selectionTitle.textContent=type+" · "+label+" ("+distance+" km)";
-  if(selectionText) selectionText.textContent="Ovo je informativni izbor. Prijave još nisu otvorene i odabir ne rezerviše mjesto.";
-}
 
-distanceCards.forEach(card=>{
-  card.addEventListener("click",()=>selectDistance(card));
-  card.addEventListener("keydown",event=>{
-    if(event.key==="Enter"||event.key===" "){
-      event.preventDefault();
+  document.addEventListener("click", event => {
+    if (
+      nav?.classList.contains("open") &&
+      !nav.contains(event.target) &&
+      !menuButton?.contains(event.target)
+    ) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 700) closeMenu();
+  });
+
+  /* =======================================================
+     DISTANCE SELECTOR
+     Informational only — no registration.
+  ======================================================= */
+
+  const distanceCards = $$(
+    ".distance-option[data-race-type][data-distance]"
+  );
+
+  const selectionTitle = $("#selection-result strong");
+  const selectionText = $("#selection-result p");
+  const selectionResult = $("#selection-result");
+
+  const distanceNames = {
+    "5": "5K",
+    "10": "10K",
+    "15": "15K",
+    "21": "Polumaraton",
+    "42": "Maraton"
+  };
+
+  function selectDistance(card) {
+    if (!card) return;
+
+    const type = card.dataset.raceType;
+    const distance = card.dataset.distance;
+    const label = distanceNames[distance] || `${distance}K`;
+
+    // Only one selection per race type.
+    distanceCards
+      .filter(item => item.dataset.raceType === type)
+      .forEach(item => {
+        const selected = item === card;
+
+        item.setAttribute("aria-pressed", String(selected));
+        item.classList.toggle("is-selected", selected);
+      });
+
+    safeText(
+      selectionTitle,
+      `${type} · ${label} (${distance} km)`
+    );
+
+    safeText(
+      selectionText,
+      "Ovo je informativni izbor. Prijave još nisu otvorene i odabir ne rezerviše mjesto."
+    );
+
+    if (selectionResult) {
+      selectionResult.hidden = false;
+      selectionResult.classList.remove("selection-animation");
+
+      // Restart the small result animation.
+      void selectionResult.offsetWidth;
+      selectionResult.classList.add("selection-animation");
+    }
+  }
+
+  distanceCards.forEach(card => {
+    card.setAttribute(
+      "aria-pressed",
+      card.getAttribute("aria-pressed") === "true" ? "true" : "false"
+    );
+
+    card.addEventListener("click", () => {
       selectDistance(card);
+    });
+
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectDistance(card);
+      }
+    });
+  });
+
+  /* =======================================================
+     COUNTDOWN
+     Planned date: 1 March 2027.
+     No start time is implied.
+  ======================================================= */
+
+  const countdownNodes = {
+    days: $("#count-days"),
+    hours: $("#count-hours"),
+    minutes: $("#count-minutes"),
+    seconds: $("#count-seconds")
+  };
+
+  // Local calendar date, without inventing an event start time.
+  const countdownTarget = new Date(2027, 2, 1, 0, 0, 0).getTime();
+
+  let countdownInterval = null;
+
+  function updateCountdown() {
+    const remaining = countdownTarget - Date.now();
+
+    if (remaining <= 0) {
+      Object.values(countdownNodes).forEach(node => {
+        safeText(node, "00");
+      });
+
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+
+      return;
+    }
+
+    const totalSeconds = Math.floor(remaining / 1000);
+
+    const values = {
+      days: Math.floor(totalSeconds / 86400),
+      hours: Math.floor((totalSeconds % 86400) / 3600),
+      minutes: Math.floor((totalSeconds % 3600) / 60),
+      seconds: totalSeconds % 60
+    };
+
+    Object.entries(values).forEach(([key, value]) => {
+      safeText(
+        countdownNodes[key],
+        String(value).padStart(2, "0")
+      );
+    });
+  }
+
+  updateCountdown();
+
+  if (Object.values(countdownNodes).some(Boolean)) {
+    countdownInterval = setInterval(updateCountdown, 1000);
+  }
+
+  /* =======================================================
+     SHARE EVENT
+  ======================================================= */
+
+  const shareButton = $("#share-event");
+  const toolFeedback = $("#tool-feedback");
+
+  let feedbackTimeout = null;
+
+  function showFeedback(message) {
+    safeText(toolFeedback, message);
+
+    if (!toolFeedback) return;
+
+    if (feedbackTimeout) clearTimeout(feedbackTimeout);
+
+    feedbackTimeout = setTimeout(() => {
+      safeText(toolFeedback, "");
+    }, 6500);
+  }
+
+  async function copyText(value) {
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      return true;
+    }
+
+    // Fallback for browsers without Clipboard API.
+    const temporary = document.createElement("textarea");
+
+    temporary.value = value;
+    temporary.setAttribute("readonly", "");
+    temporary.style.position = "fixed";
+    temporary.style.opacity = "0";
+
+    document.body.appendChild(temporary);
+    temporary.select();
+
+    let copied = false;
+
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+
+    temporary.remove();
+
+    return copied;
+  }
+
+  shareButton?.addEventListener("click", async () => {
+    const shareData = {
+      title: "Proljetni Trč-Trk Tuzla 2027",
+      text: "Planirani proljetni trkački događaj u Tuzli i virtualno širom BiH.",
+      url: window.location.href
+    };
+
+    shareButton.disabled = true;
+
+    try {
+      if (navigator.share && navigator.canShare?.(shareData)) {
+        await navigator.share(shareData);
+        showFeedback("Dijeljenje je završeno.");
+      } else {
+        const copied = await copyText(shareData.url);
+
+        showFeedback(
+          copied
+            ? "Link događaja je kopiran."
+            : "Kopiraj adresu stranice iz adresne trake."
+        );
+      }
+    } catch (error) {
+      if (error?.name !== "AbortError") {
+        showFeedback(
+          "Dijeljenje trenutno nije dostupno. Kopiraj link stranice ručno."
+        );
+      }
+    } finally {
+      shareButton.disabled = false;
     }
   });
-});
 
-// Countdown to the planned event date. No start time is implied.
-const countdownTarget=new Date(2027,2,1,0,0,0).getTime();
-const countdownNodes={
-  days:document.querySelector("#count-days"),
-  hours:document.querySelector("#count-hours"),
-  minutes:document.querySelector("#count-minutes"),
-  seconds:document.querySelector("#count-seconds")
-};
-function updateCountdown(){
-  const remaining=countdownTarget-Date.now();
-  if(remaining<=0){
-    if(countdownNodes.days) countdownNodes.days.textContent="0";
-    if(countdownNodes.hours) countdownNodes.hours.textContent="0";
-    if(countdownNodes.minutes) countdownNodes.minutes.textContent="0";
-    if(countdownNodes.seconds) countdownNodes.seconds.textContent="0";
-    return;
+  /* =======================================================
+     CALENDAR EXPORT
+     Planned dates only.
+  ======================================================= */
+
+  function escapeICS(value) {
+    return String(value)
+      .replace(/\\/g, "\\\\")
+      .replace(/,/g, "\\,")
+      .replace(/;/g, "\\;")
+      .replace(/\r?\n/g, "\\n");
   }
-  const totalSeconds=Math.floor(remaining/1000);
-  const values={
-    days:Math.floor(totalSeconds/86400),
-    hours:Math.floor((totalSeconds%86400)/3600),
-    minutes:Math.floor((totalSeconds%3600)/60),
-    seconds:totalSeconds%60
-  };
-  Object.entries(values).forEach(([key,value])=>{
-    if(countdownNodes[key]) countdownNodes[key].textContent=String(value).padStart(2,"0");
-  });
-}
-updateCountdown();
-if(Object.values(countdownNodes).some(Boolean)) setInterval(updateCountdown,1000);
 
-// Share event using the native share sheet when available, otherwise copy the page URL.
-const shareButton=document.querySelector("#share-event");
-const toolFeedback=document.querySelector("#tool-feedback");
-shareButton?.addEventListener("click",async()=>{
-  const shareData={
-    title:"Proljetni Trč-Trk Tuzla 2027",
-    text:"Planirani proljetni trkački događaj u Tuzli i virtualno širom BiH.",
-    url:window.location.href
-  };
-  try{
-    if(navigator.share){
-      await navigator.share(shareData);
-      if(toolFeedback) toolFeedback.textContent="Dijeljenje je pokrenuto.";
-    }else if(navigator.clipboard?.writeText){
-      await navigator.clipboard.writeText(shareData.url);
-      if(toolFeedback) toolFeedback.textContent="Link događaja je kopiran.";
-    }else{
-      if(toolFeedback) toolFeedback.textContent="Kopiraj adresu stranice iz adresne trake preglednika.";
+  function downloadCalendar({
+    filename,
+    summary,
+    start,
+    end,
+    description
+  }) {
+    const timestamp = new Date()
+      .toISOString()
+      .replace(/[-:]/g, "")
+      .replace(/\.\d{3}/, "");
+
+    const content = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Proljetni Trc-Trk Tuzla 2027//BS",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:${filename}@proljetni-trc-trk-2027`,
+      `DTSTAMP:${timestamp}`,
+      `DTSTART;VALUE=DATE:${start}`,
+      `DTEND;VALUE=DATE:${end}`,
+      `SUMMARY:${escapeICS(summary)}`,
+      `DESCRIPTION:${escapeICS(description)}`,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob(
+      [content],
+      { type: "text/calendar;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = `${filename}.ics`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    // Give the browser time to start downloading.
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  $("#calendar-live")?.addEventListener("click", () => {
+    downloadCalendar({
+      filename: "proljetni-trc-trk-live-tuzla-2027",
+      summary: "Proljetni Trč-Trk Tuzla 2027 — planirani LIVE datum",
+      start: "20270301",
+      end: "20270302",
+      description:
+        "Planirani datum LIVE događaja. Tačno vrijeme, lokacija i detalji još nisu potvrđeni."
+    });
+
+    showFeedback(
+      "Kalendar za planirani LIVE datum je pripremljen."
+    );
+  });
+
+  $("#calendar-virtual")?.addEventListener("click", () => {
+    downloadCalendar({
+      filename: "proljetni-trc-trk-virtual-bih-2027",
+      summary: "Proljetni Trč-Trk — planirani VIRTUAL period",
+      start: "20270227",
+      end: "20270308",
+      description:
+        "Planirani virtualni period od 27. februara do 7. marta 2027. Konačni uslovi još nisu potvrđeni."
+    });
+
+    showFeedback(
+      "Kalendar za planirani virtualni period je pripremljen."
+    );
+  });
+
+  /* =======================================================
+     SCROLL REVEAL
+     Animates existing sections and cards.
+  ======================================================= */
+
+  const revealElements = $$(
+    ".section-label, .about-grid, .fact-strip, " +
+    ".race-card, .distance-panel, .live-grid, " +
+    ".race-tools, .steps-grid article, .price-card, " +
+    ".medal-grid, .faq-list details"
+  );
+
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      }
+    );
+
+    revealElements.forEach(element => {
+      element.classList.add("reveal-ready");
+      revealObserver.observe(element);
+    });
+  } else {
+    revealElements.forEach(element => {
+      element.classList.add("is-visible");
+    });
+  }
+
+  /* =======================================================
+     ACTIVE NAVIGATION
+     Highlights the current section.
+  ======================================================= */
+
+  const navLinks = $$(".nav a[href^='#']");
+  const observedSections = navLinks
+    .map(link => $(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && observedSections.length) {
+    const activeObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+
+          const currentId = `#${entry.target.id}`;
+
+          navLinks.forEach(link => {
+            const active = link.getAttribute("href") === currentId;
+
+            if (active) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        });
+      },
+      {
+        rootMargin: "-25% 0px -65% 0px",
+        threshold: 0
+      }
+    );
+
+    observedSections.forEach(section => {
+      activeObserver.observe(section);
+    });
+  }
+
+  /* =======================================================
+     FAQ ENHANCEMENT
+     Keep native details behaviour, improve accessibility.
+  ======================================================= */
+
+  $$(".faq-list details").forEach((item, index) => {
+    const summary = $("summary", item);
+
+    if (!summary) return;
+
+    if (!summary.id) {
+      summary.id = `faq-question-${index + 1}`;
     }
-  }catch(error){
-    if(error?.name!=="AbortError"&&toolFeedback) toolFeedback.textContent="Dijeljenje trenutno nije dostupno. Kopiraj link stranice ručno.";
+
+    summary.setAttribute("aria-expanded", String(item.open));
+
+    item.addEventListener("toggle", () => {
+      summary.setAttribute("aria-expanded", String(item.open));
+    });
+  });
+
+  /* =======================================================
+     REGISTRATION SAFETY GUARD
+     Public registration remains CLOSED.
+  ======================================================= */
+
+  const form = $("#registration-form");
+
+  if (form) {
+    form.querySelectorAll("input, select, textarea, button").forEach(control => {
+      control.disabled = true;
+    });
+
+    const message = $("#form-message");
+
+    safeText(
+      message,
+      "Registracija je trenutno zatvorena. Podaci se ne šalju niti pohranjuju."
+    );
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      showFeedback("Registracija još nije otvorena.");
+    });
   }
-});
 
-// Create simple all-day calendar files for the planned dates.
-function downloadCalendar({filename,summary,start,end,description}){
-  const escapeICS=value=>String(value).replace(/\\/g,"\\\\").replace(/,/g,"\\,").replace(/;/g,"\\;").replace(/\n/g,"\\n");
-  const content=[
-    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Proljetni Trc-Trk Tuzla 2027//BS",
-    "CALSCALE:GREGORIAN","BEGIN:VEVENT",
-    "UID:"+filename+"@proljetni-trc-trk-2027",
-    "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""),
-    "DTSTART;VALUE=DATE:"+start,
-    "DTEND;VALUE=DATE:"+end,
-    "SUMMARY:"+escapeICS(summary),
-    "DESCRIPTION:"+escapeICS(description),
-    "END:VEVENT","END:VCALENDAR"
-  ].join("\r\n");
-  const blob=new Blob([content],{type:"text/calendar;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement("a");
-  link.href=url;link.download=filename+".ics";
-  document.body.appendChild(link);link.click();link.remove();
-  URL.revokeObjectURL(url);
-}
-document.querySelector("#calendar-live")?.addEventListener("click",()=>{
-  downloadCalendar({
-    filename:"proljetni-trc-trk-live-tuzla-2027",
-    summary:"Proljetni Trč-Trk Tuzla 2027 — planirani LIVE datum",
-    start:"20270301",end:"20270302",
-    description:"Planirani datum LIVE događaja. Tačno vrijeme i lokacija još nisu potvrđeni."
-  });
-  if(toolFeedback) toolFeedback.textContent="Kalendar za planirani LIVE datum je pripremljen.";
-});
-document.querySelector("#calendar-virtual")?.addEventListener("click",()=>{
-  downloadCalendar({
-    filename:"proljetni-trc-trk-virtual-bih-2027",
-    summary:"Proljetni Trč-Trk — planirani VIRTUAL period",
-    start:"20270227",end:"20270308",
-    description:"Planirani virtualni period od 27. februara do 7. marta 2027. Konačni uslovi još nisu potvrđeni."
-  });
-  if(toolFeedback) toolFeedback.textContent="Kalendar za planirani virtualni period je pripremljen.";
-});
+  /* =======================================================
+     INITIAL STATE
+  ======================================================= */
 
-// Defensive guard: any legacy registration form remains closed.
-const form=document.querySelector("#registration-form");
-if(form){
-  form.querySelectorAll("input,select,button").forEach(control=>{control.disabled=true;});
-  const message=document.querySelector("#form-message");
-  if(message) message.textContent="Registracija je trenutno zatvorena. Podaci se ne šalju niti pohranjuju.";
-  form.addEventListener("submit",event=>event.preventDefault());
-}
+  closeMenu();
+
+  console.info(
+    "Proljetni Trč-Trk Tuzla 2027 — interaktivni elementi su učitani."
+  );
+
+});
