@@ -75,7 +75,7 @@
       return null;
     };
     while(pos<end){
-      const h=bytes[pos++],compressed=(h&0x80)!==0,isDef=compressed||(h&0x40)!==0,local=compressed?((h>>5)&0x03):(h&0x0f);
+      const h=bytes[pos++],compressed=(h&0x80)!==0,isDef=!compressed&&(h&0x40)!==0,local=compressed?((h>>5)&0x03):(h&0x0f);
       if(isDef){
         if(compressed)throw new Error("FIT compressed definition poruka nije podržana.");
         if(pos+5>end)throw new Error("Prekinuta FIT definicija.");
