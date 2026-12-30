@@ -2502,3 +2502,136 @@ html::-webkit-scrollbar-thumb:hover {
 html { scrollbar-color: var(--green) var(--paper); }
 html::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--green), #A99BDA); }
 html::-webkit-scrollbar-thumb:hover { background: var(--coral); }
+
+
+/* =====================================================
+   PRODUCTION POLISH — accessible, responsive, lightweight
+===================================================== */
+:root {
+  --shadow: 0 18px 55px rgba(33,27,58,.09);
+  --shadow-hover: 0 24px 60px rgba(33,27,58,.15);
+}
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 20000;
+  padding: 12px 16px;
+  color: var(--deep);
+  background: var(--lime);
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  transform: translateY(-160%);
+  transition: transform .2s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+.site-header { border-bottom-color: rgba(36,31,53,.1); }
+.brand { flex-shrink: 0; }
+.nav { min-width: 0; }
+.nav a { white-space: nowrap; }
+.nav a[aria-current="location"] { color: var(--green); }
+.nav a[aria-current="location"]::after { transform: scaleX(1); }
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--deep);
+  cursor: pointer;
+}
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  margin: 5px 0;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+.hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 20%, rgba(215,241,113,.12), transparent 32%),
+    radial-gradient(ellipse at 8% 95%, rgba(255,130,110,.12), transparent 34%),
+    linear-gradient(125deg, #211B3A 0%, #30264F 58%, #493C70 100%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .13;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.11) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.11) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+.hero-art { pointer-events: none; }
+.hero h1 em, .section h2 em { text-wrap: balance; }
+.hero-copy, .about-copy p, .live-grid p, .faq-list p { text-wrap: pretty; }
+.button, .tool-button, .nav-cta, .quick-card, .distance-option {
+  -webkit-tap-highlight-color: transparent;
+}
+.button, .tool-button { min-height: 46px; }
+.distance-option { cursor: pointer; }
+.distance-option:active, .quick-card:active { transform: scale(.985); }
+.distance-option.is-selected { outline: 2px solid var(--lime); outline-offset: -3px; }
+.distance-option.is-selected .select-hint { color: var(--lime); }
+.distance-disclaimer {
+  max-width: 850px;
+  margin: 22px auto 0;
+  color: rgba(255,255,255,.72);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.status-note { border-left-color: var(--green); }
+.route-visual, .distance-panel, .race-tools, .quick-card { box-shadow: var(--shadow); }
+.route-visual svg { display: block; width: 100%; height: auto; }
+.faq-list details { scroll-margin-top: 100px; }
+.faq-list summary { cursor: pointer; }
+.faq-list summary:focus-visible { outline-offset: 5px; }
+.footer { background: #19152B; }
+.footer a:last-child { color: var(--lime); }
+.scroll-progress-bar { background: linear-gradient(90deg, #B7F34A, #DFFF72); }
+@media (hover: hover) and (pointer: fine) {
+  .button, .tool-button, .distance-option, .quick-card { transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, border-color .22s ease; }
+  .button:hover, .tool-button:hover { transform: translateY(-2px); }
+}
+@media (max-width: 1050px) {
+  .site-header { gap: 18px; }
+  .nav { gap: clamp(9px,1.4vw,17px); }
+  .nav > a { font-size: 10px; }
+}
+@media (max-width: 700px) {
+  .menu-toggle { display: grid; align-content: center; }
+  .nav {
+    max-height: calc(100svh - 70px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav.open { display: flex; }
+  .nav > a { min-height: 46px; display: flex; align-items: center; }
+  .nav .nav-cta { justify-content: center; }
+  .hero { min-height: min(790px, calc(100svh - 70px)); }
+  .hero-bottom { gap: 12px; }
+  .hero-bottom span:last-child { text-align: right; }
+  .quick-card { overflow-wrap: anywhere; }
+  .scroll-distance-label { top: 78px; }
+  .distance-option { min-width: 0; }
+  .distance-option .select-hint { font-size: 7px; }
+}
+@media (max-width: 360px) {
+  .hero h1 { font-size: 44px; }
+  .hero-facts { grid-template-columns: 1fr; }
+  .hero-facts div { padding-left: 0; border: 0; }
+  .distance-options { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skip-link, .menu-toggle span, .button, .tool-button, .distance-option, .quick-card { transition: none !important; }
+}
