@@ -9,6 +9,33 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   /* =======================================================
+     PAGE SKELETON
+     Reveal the real page after initial assets are ready.
+     A short fallback prevents the overlay from getting stuck.
+  ======================================================= */
+  const pageSkeleton = document.getElementById("siteSkeleton");
+  if (pageSkeleton) {
+    let skeletonFallback;
+    let skeletonDismissed = false;
+
+    const dismissPageSkeleton = () => {
+      if (skeletonDismissed) return;
+      skeletonDismissed = true;
+      window.clearTimeout(skeletonFallback);
+      pageSkeleton.classList.add("is-hidden");
+      document.body.classList.remove("page-loading");
+      window.setTimeout(() => pageSkeleton.remove(), 350);
+    };
+
+    window.addEventListener("load", () => {
+      window.setTimeout(dismissPageSkeleton, 320);
+    }, { once: true });
+
+    skeletonFallback = window.setTimeout(dismissPageSkeleton, 4500);
+  }
+
+
+  /* =======================================================
      HELPERS
   ======================================================= */
 
