@@ -17,7 +17,7 @@ Zvanični web-sajt manifestacije: LIVE 5 KM u Tuzli i VIRTUAL BiH (3, 5 i 10 KM)
 6. Prije produkcije treba povezati javni formular sa Supabase insert pozivom, provjeriti validaciju, zaštitu od spama/rate limiting, politiku privatnosti i postupak brisanja podataka.
 
 ## 2. GitHub Pages
-U GitHub repozitoriju otvori Settings → Pages → Build and deployment → Deploy from a branch, izaberi `main` i `/(root)`, pa Save.
+U GitHub repozitoriju otvori Settings → Pages → Build and deployment → Source, izaberi `GitHub Actions`. Workflow `.github/workflows/pages.yml` automatski objavljuje sajt pri svakom push-u na `main`.
 Sajt će biti dostupan na:
 https://maidcorbic.github.io/proljetni-trc-trk-2027/
 
