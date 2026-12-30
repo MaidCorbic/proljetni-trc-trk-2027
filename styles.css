@@ -5219,3 +5219,478 @@ p {
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   GPS EXPERIENCE + EDITORIAL STREET-TRACK ART DIRECTION
+   Scoped finishing layer; existing site system remains intact.
+========================================================= */
+.hero {
+  min-height: 790px;
+  background:
+    radial-gradient(ellipse at 76% 24%, rgba(215,241,113,.17), transparent 23%),
+    radial-gradient(ellipse at 18% 92%, rgba(255,130,110,.15), transparent 28%),
+    linear-gradient(132deg, #171421 0%, #29213F 48%, #554482 100%);
+}
+.hero::before {
+  z-index: 0;
+  opacity: .17;
+  background-image:
+    radial-gradient(rgba(255,255,255,.5) .7px, transparent .7px),
+    linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 8px 8px, 58px 58px, 58px 58px;
+}
+.hero::after {
+  inset: auto -310px -245px auto;
+  z-index: 1;
+  width: 740px;
+  height: 370px;
+  border: 2px solid rgba(215,241,113,.55);
+  border-radius: 50%;
+  background: none;
+  mask-image: none;
+  transform: rotate(-24deg);
+}
+.hero-inner, .hero-bottom { z-index: 4; }
+.hero-art {
+  z-index: 2;
+  right: 0;
+  top: 38px;
+  width: 49%;
+  height: 640px;
+  overflow: visible;
+}
+.hero-art-topline, .hero-art-bottom {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  color: rgba(255,255,255,.74);
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+.hero-art-topline { top: 4px; padding: 0 8px; }
+.hero-art-bottom {
+  bottom: 10px;
+  left: 3%;
+  width: 90%;
+  color: var(--street-lime);
+  font-size: 9px;
+}
+.hero-art .sun-disc {
+  z-index: 1;
+  width: min(28vw, 340px);
+  height: min(28vw, 340px);
+  right: 13%;
+  top: 15%;
+  background: radial-gradient(circle at 35% 30%, #F8FFBD 0%, #D7F171 48%, #A5C66E 100%);
+  box-shadow: 0 0 85px rgba(215,241,113,.23), 0 0 0 14px rgba(215,241,113,.055);
+}
+.hero-track-svg {
+  position: absolute;
+  z-index: 2;
+  inset: 2% -3% 4% -4%;
+  width: 108%;
+  height: 94%;
+  overflow: visible;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,.15));
+}
+.hero-track-svg .hero-lane { fill: none; stroke-width: 4; }
+.hero-track-svg .hero-lane-coral { stroke: var(--street-coral); stroke-width: 5; }
+.hero-track-svg .hero-lane-white { stroke: rgba(255,255,255,.84); stroke-width: 3; }
+.hero-track-svg .hero-lane-lime { stroke: var(--street-lime); stroke-width: 4; }
+.hero-track-svg .hero-lane-dash {
+  stroke: rgba(255,255,255,.68);
+  stroke-width: 2;
+  stroke-dasharray: 11 10;
+}
+.hero-track-svg .hero-track-cut {
+  fill: none;
+  stroke: rgba(255,255,255,.78);
+  stroke-width: 2;
+  stroke-dasharray: 4 9;
+}
+.hero-track-svg .hero-track-point {
+  fill: var(--street-lime);
+  stroke: var(--street-ink);
+  stroke-width: 4;
+}
+.hero-track-svg .hero-track-point-end { fill: var(--street-coral); }
+.hero-track-svg .hero-track-mark {
+  fill: none;
+  stroke: rgba(255,255,255,.8);
+  stroke-width: 3;
+  stroke-linecap: square;
+}
+.hero-art .art-km {
+  z-index: 4;
+  right: 19%;
+  top: 30%;
+  color: var(--street-ink);
+  font-family: var(--display);
+  font-size: clamp(72px, 9vw, 116px);
+  font-weight: 900;
+  letter-spacing: -.065em;
+  text-shadow: 3px 3px 0 rgba(255,255,255,.2);
+}
+.hero-art .art-km span {
+  margin-left: 5px;
+  color: var(--street-purple);
+  font-size: 20px;
+  letter-spacing: 0;
+}
+.hero-art .art-side {
+  z-index: 4;
+  right: 1%;
+  bottom: 23%;
+  color: white;
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 900;
+  line-height: .92;
+  letter-spacing: .4px;
+  text-shadow: 2px 2px 0 var(--street-ink);
+}
+.hero-art .art-sticker {
+  z-index: 5;
+  left: 1%;
+  bottom: 17%;
+  border: 2px solid var(--street-ink);
+  background: var(--street-coral);
+  color: var(--street-ink);
+  box-shadow: 6px 6px 0 var(--street-lime);
+  font-family: "Permanent Marker", cursive;
+  transform: rotate(-8deg);
+}
+.hero-art .art-sticker b {
+  font-family: var(--display);
+  font-size: 31px;
+  font-weight: 900;
+}
+.hero-copy { max-width: 555px; font-size: 16px; line-height: 1.9; }
+
+/* Distinct section palettes and textures — not one repeated background. */
+.about {
+  background:
+    radial-gradient(circle at 94% 15%, rgba(255,130,110,.10), transparent 19%),
+    #FBF8F1;
+}
+.about-grid > div:first-child h2::after {
+  content: "SPRING / 2027";
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 11px;
+  border: 1px solid var(--street-ink);
+  background: var(--street-lime);
+  color: var(--street-ink);
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  transform: rotate(-2deg);
+}
+.fact-strip { border-top: 2px solid var(--street-ink); border-bottom: 2px solid var(--street-ink); }
+.live-section {
+  background:
+    linear-gradient(90deg, transparent 49.8%, rgba(81,65,125,.055) 50%, transparent 50.2%),
+    radial-gradient(circle at 8% 90%, rgba(255,130,110,.12), transparent 25%),
+    #F3F0E8;
+  background-size: 36px 36px, auto, auto;
+}
+.how-section {
+  background:
+    radial-gradient(circle at 92% 10%, rgba(255,130,110,.17), transparent 23%),
+    repeating-linear-gradient(135deg, rgba(81,65,125,.035) 0 1px, transparent 1px 17px),
+    #EEEAF5;
+}
+.medal-section {
+  background:
+    radial-gradient(circle at 80% 35%, rgba(215,241,113,.15), transparent 27%),
+    repeating-linear-gradient(135deg, transparent 0 25px, rgba(255,255,255,.025) 25px 27px),
+    #211B3A;
+}
+.faq-section {
+  background: radial-gradient(rgba(81,65,125,.09) .7px, transparent .7px), #FBF8F1;
+  background-size: 10px 10px;
+}
+.final-cta {
+  background:
+    radial-gradient(circle at 7% 15%, rgba(255,130,110,.2), transparent 22%),
+    radial-gradient(circle at 95% 92%, rgba(215,241,113,.16), transparent 25%),
+    repeating-linear-gradient(135deg, transparent 0 27px, rgba(255,255,255,.025) 27px 29px),
+    #171421;
+}
+
+/* GPS section: warm poster panel and two contrasting format cards. */
+.gps-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 95% 0%, rgba(255,130,110,.18), transparent 24%),
+    linear-gradient(135deg, #F6F1E8 0%, #E8E2F0 100%);
+}
+.gps-section::before {
+  content: "GPS";
+  position: absolute;
+  top: -55px;
+  right: -10px;
+  color: rgba(81,65,125,.055);
+  font-family: var(--display);
+  font-size: clamp(160px, 27vw, 340px);
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+.gps-section > * { position: relative; z-index: 1; }
+.gps-intro {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: end;
+  gap: 7%;
+  margin: 28px 0 42px;
+}
+.gps-kicker {
+  display: inline-block;
+  padding: 8px 11px;
+  border: 1px solid var(--street-ink);
+  background: var(--street-lime);
+  color: var(--street-ink);
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  transform: rotate(-1deg);
+}
+.gps-intro h2 {
+  margin: 22px 0 0;
+  color: var(--street-ink);
+  font-family: var(--display);
+  font-size: clamp(48px, 6.5vw, 84px);
+  font-weight: 900;
+  line-height: .86;
+  letter-spacing: -.035em;
+}
+.gps-intro h2 em { color: var(--street-purple); font-style: normal; }
+.gps-intro > p {
+  max-width: 530px;
+  margin: 0 0 5px;
+  color: #5F596C;
+  font-size: 15px;
+  line-height: 1.95;
+}
+.gps-mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.gps-mode-card {
+  position: relative;
+  min-height: 350px;
+  overflow: hidden;
+  padding: 29px;
+  border: 2px solid var(--street-ink);
+  box-shadow: 7px 7px 0 rgba(81,65,125,.22);
+}
+.gps-live-mode {
+  background: radial-gradient(circle at 83% 12%, rgba(215,241,113,.13), transparent 26%), #211B3A;
+  color: white;
+}
+.gps-virtual-mode {
+  background: radial-gradient(circle at 85% 12%, rgba(255,130,110,.22), transparent 25%), #D7F171;
+  color: var(--street-ink);
+}
+.gps-card-index {
+  display: inline-block;
+  padding: 7px 10px;
+  border: 1px solid currentColor;
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+.gps-mode-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 24px;
+}
+.gps-mode-heading strong {
+  max-width: 390px;
+  font-family: var(--display);
+  font-size: clamp(30px, 3.5vw, 46px);
+  font-weight: 900;
+  line-height: .9;
+  letter-spacing: -.025em;
+}
+.gps-mode-heading > span {
+  padding: 6px 8px;
+  border: 1px solid currentColor;
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.gps-mode-card > p {
+  max-width: 520px;
+  margin: 17px 0 0;
+  color: rgba(255,255,255,.76);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.gps-virtual-mode > p { color: rgba(23,20,33,.77); }
+.gps-route-art {
+  position: relative;
+  margin-top: 22px;
+  padding: 10px 0 23px;
+  border-bottom: 1px solid rgba(255,255,255,.25);
+}
+.gps-route-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gps-route-art path {
+  fill: none;
+  stroke: var(--street-lime);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 9 8;
+}
+.gps-route-art circle { fill: var(--street-coral); stroke: var(--street-ink); stroke-width: 3; }
+.gps-route-art circle:last-of-type { fill: var(--street-lime); }
+.gps-route-art span, .gps-route-art b {
+  position: absolute;
+  bottom: 1px;
+  color: rgba(255,255,255,.76);
+  font-family: var(--display);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.gps-route-art span { left: 0; }
+.gps-route-art b { right: 0; color: var(--street-lime); }
+.gps-city-art {
+  position: relative;
+  display: flex;
+  align-items: end;
+  gap: 7px;
+  height: 83px;
+  margin-top: 20px;
+  padding: 0 0 8px;
+  border-bottom: 2px solid var(--street-ink);
+}
+.gps-city-art span { display: block; width: 13%; border: 2px solid var(--street-ink); background: rgba(255,255,255,.34); }
+.gps-city-art span:nth-child(1) { height: 36px; }
+.gps-city-art span:nth-child(2) { height: 59px; }
+.gps-city-art span:nth-child(3) { height: 46px; }
+.gps-city-art span:nth-child(4) { height: 72px; }
+.gps-city-art span:nth-child(5) { height: 29px; }
+.gps-city-art b {
+  align-self: center;
+  margin-left: auto;
+  font-family: "Permanent Marker", cursive;
+  font-size: 16px;
+  transform: rotate(-5deg);
+}
+.gps-mode-foot {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+.gps-flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 9px;
+  margin-top: 24px;
+}
+.gps-flow-step {
+  min-height: 128px;
+  padding: 15px 13px;
+  border: 1px solid rgba(23,20,33,.2);
+  background: rgba(255,255,255,.78);
+  box-shadow: 3px 3px 0 rgba(81,65,125,.11);
+}
+.gps-flow-step > span {
+  display: block;
+  color: var(--street-coral);
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+}
+.gps-flow-step b {
+  display: block;
+  margin-top: 13px;
+  color: var(--street-ink);
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.gps-flow-step small {
+  display: block;
+  margin-top: 5px;
+  color: var(--street-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.gps-disclaimer {
+  max-width: 880px;
+  margin: 21px 0 0;
+  color: #625D6B;
+  font-size: 11px;
+  line-height: 1.85;
+}
+
+@media (max-width: 1050px) {
+  .hero-art { right: -4%; width: 48%; }
+  .gps-intro { grid-template-columns: 1fr; gap: 18px; }
+  .gps-flow { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .hero { min-height: 790px; }
+  .hero-art {
+    top: 435px;
+    right: -19%;
+    width: 88%;
+    height: 315px;
+    opacity: .53;
+  }
+  .hero-art-topline { top: -3px; font-size: 8px; }
+  .hero-art-bottom { display: none; }
+  .hero-art .sun-disc {
+    width: 215px;
+    height: 215px;
+    top: 14%;
+    right: 19%;
+  }
+  .hero-track-svg { inset: 0 -8% 0 -7%; height: 100%; }
+  .hero-art .art-km { top: 32%; right: 22%; font-size: 78px; }
+  .hero-art .art-side { right: 0; bottom: 20%; font-size: 16px; }
+  .hero-art .art-sticker {
+    left: 1%;
+    bottom: 12%;
+    transform: scale(.82) rotate(-8deg);
+    transform-origin: left bottom;
+  }
+  .gps-section { padding-top: 76px; padding-bottom: 76px; }
+  .gps-intro { margin: 22px 0 28px; }
+  .gps-intro h2 { font-size: clamp(43px, 11.5vw, 62px); }
+  .gps-mode-grid { grid-template-columns: 1fr; gap: 14px; }
+  .gps-mode-card { min-height: 0; padding: 22px 19px; box-shadow: 5px 5px 0 rgba(81,65,125,.22); }
+  .gps-mode-heading { flex-direction: column; gap: 10px; }
+  .gps-mode-heading strong { font-size: 36px; }
+  .gps-flow { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .gps-flow-step { min-height: 115px; }
+  .gps-flow-step:last-child { grid-column: 1 / -1; }
+  .gps-disclaimer { font-size: 11px; }
+}
+@media (max-width: 390px) {
+  .hero-art .art-km { right: 17%; font-size: 68px; }
+  .gps-flow-step { padding: 13px 10px; }
+  .gps-flow-step b { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gps-mode-card, .gps-flow-step { transition: none !important; }
+}
