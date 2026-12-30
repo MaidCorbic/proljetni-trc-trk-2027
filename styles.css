@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
 /* =====================================================
    PROLJETNI TRČ-TRK TUZLA 2027
@@ -19,8 +19,8 @@
   --muted: #716B7F;
   --line: #E5E0EE;
 
-  --display: "Outfit", sans-serif;
-  --body: "Inter", sans-serif;
+  --display: "Manrope", sans-serif;
+  --body: "Manrope", sans-serif;
 
   --radius: 8px;
   --shadow: 0 20px 60px rgba(9,39,43,.09);
