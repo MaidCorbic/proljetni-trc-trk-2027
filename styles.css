@@ -6458,3 +6458,12 @@ p {
   .distance-explainer, .guide-checklist { margin: 35px 0; padding: 22px 17px; }
   .distance-explainer-grid article, .guide-checklist-grid article { min-height: 0; }
 }
+
+
+/* Header spacing for the expanded desktop navigation. */
+@media (max-width: 1050px) and (min-width: 701px) {
+  .site-header { padding-left: 4%; padding-right: 4%; }
+  .nav { gap: 11px; font-size: 9px; }
+  .nav-cta { padding: 11px 12px; }
+  .nav-cta span { margin-left: 5px; }
+}
