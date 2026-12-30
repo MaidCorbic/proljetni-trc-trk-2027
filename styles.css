@@ -7567,3 +7567,144 @@ main p {
     padding: 15px 16px;
   }
 }
+
+
+/* RESPONSIVE PAGE SKELETON — desktop and mobile */
+.site-skeleton {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  overflow-y:auto;
+  background:#F7F3EB;
+  color:var(--street-ink,#211B3A);
+  animation:sk-fade-in .18s ease-out both;
+}
+.page-loading { overflow:hidden; }
+.skeleton-header {
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  padding:0 clamp(22px,7vw,110px);
+  border-bottom:1px solid rgba(33,27,58,.1);
+  background:#fff;
+}
+.sk-logo,.sk-nav i,.sk-header-button,.sk-line,.sk-actions i,.sk-facts i,
+.sk-section-heading i,.sk-section-heading b,.sk-section-heading span,
+.sk-card-row i,.sk-image-mark,.sk-loading-label {
+  display:block;
+  position:relative;
+  overflow:hidden;
+  background:#E5E0E8;
+}
+.sk-logo { width:150px;height:34px;border-radius:3px; }
+.sk-nav { display:flex;align-items:center;gap:23px; }
+.sk-nav i { width:52px;height:9px;border-radius:8px; }
+.sk-nav i:nth-child(2) { width:64px; }
+.sk-nav i:nth-child(4) { width:42px; }
+.sk-header-button { width:124px;height:36px;border-radius:3px;background:#E8E4D9; }
+.skeleton-hero {
+  min-height:570px;
+  display:grid;
+  grid-template-columns:1fr .9fr;
+  align-items:center;
+  gap:clamp(30px,6vw,90px);
+  padding:60px clamp(22px,7vw,110px);
+  background:linear-gradient(115deg,#211B3A,#3B315E);
+}
+.sk-hero-copy { max-width:570px; }
+.sk-line { height:13px;margin:0 0 14px;border-radius:3px;background:rgba(255,255,255,.15); }
+.sk-kicker { width:205px;height:10px;margin-bottom:34px;background:rgba(215,241,113,.28); }
+.sk-title { width:94%;height:65px;margin-bottom:12px;background:rgba(255,255,255,.2); }
+.sk-title-short { width:72%;height:65px;margin-bottom:26px; }
+.sk-copy { width:90%;height:11px;background:rgba(255,255,255,.14); }
+.sk-copy-short { width:66%; }
+.sk-actions { display:flex;gap:13px;margin:29px 0 44px; }
+.sk-actions i { width:176px;height:45px;background:#D7F171;border-radius:3px; }
+.sk-actions i+ i { width:120px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2); }
+.sk-facts { display:flex;gap:26px; }
+.sk-facts i { width:105px;height:27px;background:rgba(255,255,255,.12); }
+.sk-hero-image {
+  position:relative;min-height:370px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(135deg,#51417D,#776B9A 50%,#FF826E);
+  box-shadow:10px 10px 0 rgba(215,241,113,.65);
+}
+.sk-image-mark {
+  position:absolute;right:8%;bottom:8%;width:110px;height:110px;
+  border-radius:50%;background:rgba(215,241,113,.5);
+}
+.skeleton-ticker {
+  height:56px;display:flex;align-items:center;justify-content:space-around;
+  gap:20px;padding:0 5%;background:#D7F171;border-block:2px solid #211B3A;
+}
+.skeleton-ticker i { width:15%;height:10px;background:rgba(33,27,58,.2); }
+.skeleton-content { max-width:1240px;margin:0 auto;padding:70px 24px 90px; }
+.sk-section-heading { display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;max-width:500px;margin-bottom:30px; }
+.sk-section-heading i { width:34px;height:25px;background:#FF826E; }
+.sk-section-heading b { width:78%;height:32px;background:#DCD7E3; }
+.sk-section-heading span { grid-column:2;width:55%;height:10px; }
+.sk-card-row { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px; }
+.sk-card-row i { min-height:175px;border:1px solid rgba(33,27,58,.1);box-shadow:5px 5px 0 rgba(81,65,125,.15); }
+.sk-heading-lower { margin-top:65px; }
+.sk-card-row-wide { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.sk-card-row-wide i { min-height:130px; }
+.sk-loading-label {
+  position:fixed;right:22px;bottom:18px;z-index:2;
+  padding:9px 12px;background:#211B3A;color:#D7F171;
+  font:900 10px/1 var(--display);letter-spacing:1.1px;
+}
+.site-skeleton .sk-logo::after,.site-skeleton .sk-nav i::after,
+.site-skeleton .sk-header-button::after,.site-skeleton .sk-line::after,
+.site-skeleton .sk-actions i::after,.site-skeleton .sk-facts i::after,
+.site-skeleton .sk-section-heading i::after,.site-skeleton .sk-section-heading b::after,
+.site-skeleton .sk-section-heading span::after,.site-skeleton .sk-card-row i::after,
+.site-skeleton .sk-image-mark::after {
+  content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  animation:sk-shimmer 1.35s ease-in-out infinite;
+}
+@keyframes sk-shimmer { to { transform:translateX(100%); } }
+@keyframes sk-fade-in { from { opacity:0; } to { opacity:1; } }
+.site-skeleton.is-hidden { opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease; }
+@media (max-width:900px) {
+  .skeleton-header { height:70px;padding:0 5%; }
+  .sk-nav { display:none; }
+  .sk-header-button { width:44px;height:36px; }
+  .skeleton-hero {
+    min-height:0;grid-template-columns:1fr;gap:28px;
+    padding:46px 6% 42px;
+  }
+  .sk-kicker { margin-bottom:25px; }
+  .sk-title,.sk-title-short { height:clamp(43px,10vw,61px); }
+  .sk-actions { margin:24px 0 28px; }
+  .sk-facts { gap:10px;justify-content:space-between; }
+  .sk-facts i { width:30%;height:25px; }
+  .sk-hero-image { min-height:clamp(190px,52vw,330px); }
+  .skeleton-ticker { height:45px;justify-content:flex-start;overflow:hidden; }
+  .skeleton-ticker i { flex:0 0 28%; }
+  .skeleton-content { padding:48px 6% 65px; }
+  .sk-card-row { grid-template-columns:1fr;gap:13px; }
+  .sk-card-row i { min-height:105px; }
+  .sk-heading-lower { margin-top:42px; }
+  .sk-card-row-wide { grid-template-columns:1fr; }
+  .sk-card-row-wide i { min-height:95px; }
+}
+@media (max-width:420px) {
+  .sk-logo { width:125px;height:30px; }
+  .sk-header-button { width:38px;height:32px; }
+  .skeleton-hero { padding-top:38px; }
+  .sk-title,.sk-title-short { height:43px; }
+  .sk-actions i { width:145px;height:42px; }
+  .sk-actions i+i { width:95px; }
+  .sk-loading-label { right:12px;bottom:12px;font-size:9px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-skeleton .sk-logo::after,.site-skeleton .sk-nav i::after,
+  .site-skeleton .sk-header-button::after,.site-skeleton .sk-line::after,
+  .site-skeleton .sk-actions i::after,.site-skeleton .sk-facts i::after,
+  .site-skeleton .sk-section-heading i::after,.site-skeleton .sk-section-heading b::after,
+  .site-skeleton .sk-section-heading span::after,.site-skeleton .sk-card-row i::after,
+  .site-skeleton .sk-image-mark::after { animation:none; }
+}
