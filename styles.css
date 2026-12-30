@@ -2317,3 +2317,96 @@ button:disabled {
     transition: none;
   }
 }
+
+
+/* =====================================================
+   SCROLL PROGRESS + CUSTOM SCROLLBAR + LIGHTWEIGHT SKELETON
+===================================================== */
+
+/* Fixed progress indicator: follows page scroll on desktop and mobile. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 4px;
+  z-index: 10000;
+  background: rgba(16, 44, 49, .16);
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--mint), var(--green), var(--lime));
+  border-radius: 0 5px 5px 0;
+  box-shadow: 0 0 9px rgba(184, 237, 207, .45);
+  will-change: width;
+}
+
+/* Branded scrollbar. Firefox and Chromium/WebKit use their respective rules. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--green) var(--paper);
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--green), #a6d96a);
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--coral);
+}
+
+@media (max-width: 768px) {
+  .scroll-progress {
+    height: 3px;
+  }
+}
+
+/* Skeleton is used only while the countdown's first values are prepared. */
+.countdown.is-loading > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.countdown.is-loading strong,
+.countdown.is-loading span {
+  color: transparent !important;
+}
+
+.countdown.is-loading > div::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    100deg,
+    rgba(255,255,255,.07) 20%,
+    rgba(255,255,255,.25) 42%,
+    rgba(255,255,255,.07) 64%
+  );
+  background-size: 220% 100%;
+  animation: trctrrk-skeleton 1.15s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes trctrrk-skeleton {
+  to { background-position-x: -220%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown.is-loading > div::after {
+    animation: none;
+  }
+}
