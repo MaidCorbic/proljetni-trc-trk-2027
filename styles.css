@@ -7708,3 +7708,50 @@ main p {
   .site-skeleton .sk-section-heading span::after,.site-skeleton .sk-card-row i::after,
   .site-skeleton .sk-image-mark::after { animation:none; }
 }
+
+
+/* SITE-WIDE TYPOGRAPHY ACCESSIBILITY — readable on every page */
+:where(body) {
+  font-size:16px;
+}
+:where(body p) {
+  font-size:clamp(15.5px,1.05vw,17px);
+  line-height:1.78;
+  text-wrap:pretty;
+}
+:where(body li) {
+  font-size:15.5px;
+  line-height:1.75;
+}
+:where(body article p, body section p, body .card p, body [class*="card"] p) {
+  line-height:1.78;
+}
+:where(body article li, body section li, body [class*="card"] li) {
+  line-height:1.72;
+}
+:where(body small, body figcaption, body .eyebrow, body .kicker) {
+  line-height:1.55;
+}
+@media (max-width:700px) {
+  :where(body p, body article p, body section p, body [class*="card"] p) {
+    font-size:16px !important;
+    line-height:1.8 !important;
+    opacity:1;
+  }
+  :where(body li, body article li, body section li, body [class*="card"] li) {
+    font-size:15.5px !important;
+    line-height:1.78 !important;
+  }
+  :where(body small, body article small, body section small, body [class*="card"] small) {
+    font-size:13.5px !important;
+    line-height:1.6 !important;
+    opacity:1;
+  }
+  :where(body label, body figcaption, body .form-hint, body .helper-text) {
+    font-size:14px;
+    line-height:1.65;
+  }
+  :where(body .card, body [class*="card"]) {
+    overflow-wrap:anywhere;
+  }
+}
