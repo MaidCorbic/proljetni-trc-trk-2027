@@ -442,7 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ".section-label, .about-grid, .fact-strip, " +
     ".race-card, .distance-panel, .live-grid, " +
     ".race-tools, .steps-grid article, .price-card, " +
-    ".medal-grid, .faq-list details"
+    ".medal-grid, .faq-list details, .gps-intro, .gps-mode-card, .gps-flow-step"
   );
 
   if (!prefersReducedMotion && "IntersectionObserver" in window) {
