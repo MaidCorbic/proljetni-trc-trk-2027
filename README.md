@@ -54,3 +54,13 @@ Monri nije integrisan. UniCredit pay@web je opisan kao e-commerce usluga za trgo
 Za tehničku integraciju Monri traži testni merchant račun i pristupne API postavke; Monri dokumentacija podržava Redirect/Hosted Form tok. Planirani tok nakon odobrenja: serverski endpoint kreira transakciju i izračuna potpis koristeći tajni ključ iz Supabase Secrets; učesnik se preusmjerava na Monri checkout; povratni URL služi samo za prikaz ishoda, dok se status prijave mijenja tek nakon serverske provjere autentičnog callbacka/statusa. Kartični podaci ne smiju prolaziti kroz ovaj sajt niti se čuvati u njegovoj bazi. Test i produkcija moraju imati odvojene postavke.
 
 **Trenutno stanje PR-a:** nema aktivnog registracionog endpointa, Monri checkouta, obrade uplata ni javnog upisa u bazu. Edge Function ostaje zatvorena (`REGISTRATION_ENABLED = false`), nije deployana i ne obrađuje POST tijelo. Nema Monri ključeva ni merchant naloga u repozitoriju. PR ostaje draft; `main` i javna registracija se ne mijenjaju. Prije nastavka potrebni su potvrda banke/Monrija i odobrenje odgovorne punoljetne osobe, zatim testni merchant pristup i sigurnosni pregled.
+
+
+## Povezivanje prijave i admin panela
+- Prijava koristi Supabase Auth e-mail link; bez potvrđenog e-maila baza odbija upis.
+- Svaki zapis se veže za Auth korisnika (`user_id`). Učesnik vidi samo svoju prijavu; organizatorska uloga vidi sve prijave.
+- Javni INSERT nije omogućen za anon korisnike. RLS zahtijeva potvrđeni e-mail, potvrdu 18+, prihvatanje pravila/privatnosti i uključen prekidač `site_settings.registration_open`.
+- Prekidač je u bazi podrazumijevano `false`; organizator ga mijenja u Admin centru. Naplata ostaje isključena, a status plaćanja počinje kao `pending`.
+- Jedna prijava po Auth nalogu i formatu (LIVE i/ili VIRTUAL).
+- U Supabase Auth URL Configuration dodati dozvoljeni Redirect URL: `https://maidcorbic.github.io/proljetni-trc-trk-2027/registration.html`. Potvrda e-maila mora biti uključena.
+- Prije otvaranja javnih prijava odgovorna punoljetna osoba treba provjeriti konačnu obavijest o privatnosti, ovlaštenje za obradu podataka, pravila događaja i podešavanja e-mail potvrde. Ne koristiti service_role ključ u browseru.
