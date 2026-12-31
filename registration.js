@@ -91,6 +91,8 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
       </section>`;
 
     const email = form.querySelector("#reg-email");
+    const incomingEmail = new URLSearchParams(window.location.search).get("email");
+    if (incomingEmail && !email.value) email.value = incomingEmail.trim().slice(0,160);
     const linkButton = form.querySelector("#reg-send-link");
     const authMessage = form.querySelector("#reg-auth-message");
     const details = form.querySelector("#reg-details");
