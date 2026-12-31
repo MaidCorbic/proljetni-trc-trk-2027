@@ -22,5 +22,11 @@ jobs:
         run: npm install --no-save playwright
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check GPS upload Edge Function
+        run: deno check supabase/functions/gps-evidence-upload/index.ts
       - name: Run local registration browser tests
         run: node --test tests/registration-closed.spec.mjs
