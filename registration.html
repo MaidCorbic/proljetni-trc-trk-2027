@@ -72,45 +72,14 @@
     <div class="reg-closed" role="status"><div><strong>PRIJAVE JOŠ NISU OTVORENE</strong>Ovdje možeš pregledati planirane opcije. Slanje prijave i plaćanje trenutno nisu aktivni.</div></div>
     <section class="reg-card" aria-label="Informativni pregled prijave">
       
-      <form id="registration-form" novalidate>
-        <section data-step="1">
-          <p class="reg-step-label">KORAK 01 / OSNOVNI PODACI</p><h2>Ko trči?</h2><p class="reg-intro">Planirana kotizacija: LIVE 25 KM ili VIRTUAL 20 KM, bez razlike po distanci. Medalja je uključena; dostava za VIRTUAL učesnike obračunava se posebno. Ovo je zatvoren testni prikaz — ne unosi stvarne podatke.</p>
-          <div class="reg-grid">
-            <div class="reg-field"><label for="full-name">IME I PREZIME *</label><input id="full-name" name="full_name" autocomplete="name" required maxlength="100" placeholder="Ime i prezime"></div>
-            <div class="reg-field"><label for="email">EMAIL ADRESA *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="ime@email.com"></div>
-            <div class="reg-field"><label for="age">GODINE *</label><input id="age" name="age" type="number" min="1" max="110" required inputmode="numeric" placeholder="npr. 25"><small class="reg-help">Ako je učesnik maloljetan, konačna prijava mora uključivati odgovarajući postupak saglasnosti roditelja/staratelja.</small></div>
-            <div class="reg-field"><label for="city">GRAD *</label><input id="city" name="city" required maxlength="100" autocomplete="address-level2" placeholder="Grad"></div>
-            <div class="reg-field full"><label for="club">KLUB / TIM (OPCIONALNO)</label><input id="club" name="club" maxlength="120" placeholder="Naziv kluba ili tima"></div>
-            <div class="reg-field"><label for="format">FORMAT *</label><select id="format" name="category" required><option value="">Odaberi format</option><option value="live">LIVE · Tuzla</option><option value="virtual">VIRTUAL · BiH</option></select></div>
-            <div class="reg-field"><label for="distance">DISTANCA *</label><select id="distance" name="distance_km" required><option value="">Prvo odaberi format</option><option value="5">5K</option><option value="10">10K</option><option value="15">15K</option><option value="21">21K</option><option value="42">42K</option></select></div>
-            <div class="reg-field full"><label class="reg-medal"><input type="checkbox" id="medal" name="medal"><span><strong>Želim medalju i dostavu</strong><small>Odabirom ove opcije u sljedećem koraku tražit će se adresa za dostavu. Medalja je uključena u kotizaciju. Za VIRTUAL učesnike trošak dostave obračunava se posebno.</small></span></label></div>
-          </div>
-          <div class="reg-actions"><span class="reg-help">* Obavezna polja</span><button class="reg-btn primary" type="button" id="next-step">NASTAVI →</button></div>
-        </section>
-        <section data-step="2" class="reg-hidden">
-          <p class="reg-step-label">KORAK 02 / DOSTAVA MEDALJE</p><h2>Gdje šaljemo medalju?</h2><p class="reg-intro">Adresa se traži samo ako je označena želja za medaljom. U ovom testnom prikazu ništa se ne šalje.</p>
-          <div class="reg-grid">
-            <div class="reg-field full"><label for="address">ULICA I BROJ *</label><input id="address" name="address" autocomplete="street-address" maxlength="180" placeholder="Ulica i broj" required></div>
-            <div class="reg-field"><label for="postal">POŠTANSKI BROJ *</label><input id="postal" name="postal_code" autocomplete="postal-code" maxlength="20" placeholder="75000" required></div>
-            <div class="reg-field"><label for="delivery-city">GRAD DOSTAVE *</label><input id="delivery-city" name="delivery_city" autocomplete="address-level2" maxlength="100" placeholder="Grad" required></div>
-            <div class="reg-field"><label for="country">DRŽAVA *</label><select id="country" name="country"><option value="BA">Bosna i Hercegovina</option><option value="HR">Hrvatska</option><option value="RS">Srbija</option><option value="ME">Crna Gora</option><option value="OTHER">Druga</option></select></div>
-            <div class="reg-field"><label for="phone">TELEFON ZA DOSTAVU *</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+387…" required></div>
-          </div>
-          <div class="reg-actions"><button class="reg-btn" type="button" id="back-step">← NAZAD</button><button class="reg-btn primary" type="button" id="review-step">PREGLEDAJ PRIJAVU →</button></div>
-        </section>
-        <section data-step="3" class="reg-hidden">
-          <p class="reg-step-label">KORAK 03 / PREGLED I PLAĆANJE</p><h2>Provjeri podatke.</h2><p class="reg-intro">Ovo je samo pregled. Prikazani iznos: LIVE 25 KM ili VIRTUAL 20 KM. Dostava VIRTUAL medalje je dodatna. Ova testna forma ne šalje prijavu niti naplatu.</p>
-          <div class="reg-summary" id="registration-summary"></div>
-          <div class="reg-payment"><strong>PLAĆANJE PREKO MONRIJA</strong><p>Planirano je sigurno preusmjeravanje na Monri checkout nakon potvrde narudžbe. Ova testna forma nema merchant konfiguraciju, ne kreira transakciju i ne traži podatke kartice.</p></div>
-          <div class="reg-actions"><button class="reg-btn" type="button" id="edit-step">← UREDI PODATKE</button><button class="reg-btn primary" type="button" disabled aria-disabled="true">PRIJAVE ZATVORENE</button></div>
-        </section>
-      </form>
+      <form id="registration-form" aria-label="Informativni pregled prijave"></form>
+      <noscript><p class="reg-closed"><strong>PRIJAVE JOŠ NISU OTVORENE</strong> Za prikaz informativnih opcija uključi JavaScript. Prijave i plaćanje nisu aktivni.</p></noscript>
       <p class="reg-legal">Kotizacije i detalji su planirani, a ne konačno potvrđeni. Zvanične prijave i plaćanje ostaju zaključani do potvrde organizatora, uslova događaja i politike privatnosti.</p>
     </section>
   </div>
 </main>
-<script src="./app.js?v=cache-refresh-20261231-4"></script>
-<script src="./registration.js?v=cache-refresh-20261231-4"></script>
+<script src="./app.js?v=official-preview-20261231-2"></script>
+<script src="./registration.js?v=official-preview-20261231-2"></script>
 
 <!-- Isolated synthetic test mode: browser-local only; no production database writes. -->
 <nav class="mobile-bottom-nav" aria-label="Mobilna navigacija">
