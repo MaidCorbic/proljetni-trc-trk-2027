@@ -133,7 +133,7 @@
     const auth = createClient(config.supabaseUrl, config.supabaseAnonKey);
     const check = async session => {
       const isOrganizer = session?.user?.app_metadata?.role === "organizer";
-      if (isOrganizer) document.documentElement.classList.remove("site-access-checking", "site-maintenance");
+      if (isOrganizer) { document.documentElement.classList.remove("site-access-checking", "site-maintenance"); document.getElementById("maintenance-screen")?.remove(); }
       else showMaintenance();
     };
     const { data, error } = await auth.auth.getSession();
