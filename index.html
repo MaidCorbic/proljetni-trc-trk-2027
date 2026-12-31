@@ -425,8 +425,16 @@
         <h2>IMAŠ<br><em>PITANJE?</em></h2>
         <p>Najvažnije informacije o formatima, GPS evidenciji, prijavama i finišu. Sve što još nije potvrđeno jasno je označeno kao plan.</p>
         <span class="faq-total">16 PITANJA / ODGOVORA</span>
+        <div class="faq-search">
+          <label for="faq-search-input">Pretraži pitanja</label>
+          <div class="faq-search-controls">
+            <input id="faq-search-input" type="search" placeholder="Npr. GPS, medalja, prijave…" autocomplete="off" aria-controls="faq-answers">
+            <button id="faq-search-clear" type="button" aria-label="Očisti pretragu pitanja" disabled>Očisti</button>
+          </div>
+          <p id="faq-search-status" role="status" aria-live="polite">Prikazano svih 16 pitanja.</p>
+        </div>
       </div>
-      <div class="faq-list faq-groups">
+      <div class="faq-list faq-groups" id="faq-answers">
         <section class="faq-group">
           <h3>01 / FORMAT I DATUMI</h3>
           <details><summary>Da li je događaj LIVE ili VIRTUAL?</summary><p>Planirana su oba formata. LIVE je predviđen u Tuzli na jednoj službeno označenoj trasi, dok bi VIRTUAL učesnici trčali na lokaciji po svom izboru u Bosni i Hercegovini.</p></details>
