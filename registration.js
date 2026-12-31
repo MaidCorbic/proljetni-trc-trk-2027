@@ -33,7 +33,7 @@
             <option value="21">21K · Polumaraton</option>
             <option value="42">42K · Maraton</option>
           </select>
-          <span class="reg-help">Dostupnost svih distanci zavisi od konačne potvrde organizatora.</span>
+          <span class="reg-help">Planirane distance događaja: 5K, 10K, 15K, 21K i 42K.</span>
         </div>
       </div>
 
@@ -61,7 +61,7 @@
       </div>
 
       <div class="reg-closed reg-submit-locked" role="status" style="margin-top:20px">
-        <div><strong>JAVNA REGISTRACIJA JOŠ NIJE OTVORENA</strong>Slanje prijave i plaćanje su isključeni. Prije aktivacije moraju biti potvrđeni odgovorni organizator, konačna pravila, obavijest o obradi ličnih podataka i način naplate.</div>
+        <div><strong>JAVNA REGISTRACIJA JOŠ NIJE OTVORENA</strong>Slanje prijave i plaćanje su isključeni. Organizator je Maid Čorbić, a pravila događaja su definisana. Prije aktivacije potrebno je dovršiti i provjeriti konačnu obavijest o privatnosti, potvrditi podatke koji se prikupljaju, unijeti broj računa i objaviti tačne instrukcije za bankovnu uplatu.</div>
       </div>
       <div class="reg-actions">
         <span class="reg-help">Informativni pregled · bez slanja podataka</span>
@@ -88,8 +88,8 @@
       ? "LIVE koncept predviđa startnu i ciljnu zonu kod Panonskih jezera. Tačna trasa, način starta i sigurnosni uslovi još nisu potvrđeni. Planirani period: 1. mart – 20. april 2027."
       : "VIRTUAL format je planiran za učešće s lokacije po izboru, u zemlji ili inostranstvu. Planirani period: 5. mart – 25. april 2027.";
     form.querySelector("#official-package-copy").textContent = live
-      ? "Planirana kotizacija je 25 KM. Medalja je planirana, a način uručenja i eventualna poštarina biće potvrđeni prije prijava."
-      : "Planirana kotizacija je 20 KM. Medalja je planirana, a način uručenja i eventualna poštarina biće potvrđeni prije prijava.";
+      ? "Planirana kotizacija je 25 KM. Plaćanje će biti bankovnim transferom na račun organizatora; broj računa i instrukcije bit će objavljeni prije otvaranja prijava. Medalja je planirana, a način uručenja i eventualna poštarina bit će potvrđeni prije prijava."
+      : "Planirana kotizacija je 20 KM. Plaćanje će biti bankovnim transferom na račun organizatora; broj računa i instrukcije bit će objavljeni prije otvaranja prijava. Medalja je planirana, a način uručenja i eventualna poštarina bit će potvrđeni prije prijava.";
   };
 
 
