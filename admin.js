@@ -141,7 +141,7 @@ function exportCsv() {
     ["Distanca KM","distance_km"],["Status uplate","payment_status"],["Status medalje","medal_status"],["Status prijave","registration_status"],
     ["Javni alias","public_display_name"],["Saglasnost za objavu","public_results_opt_in"],["Kreirano","created_at"]
   ];
-  const escape = value => '"' + String(value ?? "").replace(/"/g,'""') + '"';
+  const escape = value => { const raw = String(value ?? ""); const safe = /^[=+\\-@\\t\\r]/.test(raw) ? "'" + raw : raw; return '"' + safe.replace(/"/g,'""') + '"'; };
   const csv = "\uFEFF" + [columns.map(([label]) => escape(label)).join(","), ...rows.map(row => columns.map(([,key]) => escape(row[key])).join(","))].join("\r\n");
   const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
   const link = document.createElement("a");
@@ -381,7 +381,7 @@ function exportTestLedger() {
   const distance = panel.querySelector("#test-ledger-distance").value;
   const rows = readTestLedger().filter(row => (!format || row.category === format) && (!distance || String(row.distance_km) === distance));
   const columns = [["Test ID","id"],["Grad","city"],["Format","category"],["Distanca","distance_km"],["Medalja","medal_status"],["Status uplate","payment_status"],["Vrijeme","created_at"]];
-  const esc = value => '"' + String(value ?? "").replace(/"/g,'""') + '"';
+  const esc = value => { const raw = String(value ?? ""); const safe = /^[=+\\-@\\t\\r]/.test(raw) ? "'" + raw : raw; return '"' + safe.replace(/"/g,'""') + '"'; };
   const csv = "\uFEFF" + [columns.map(([label])=>esc(label)).join(","),...rows.map(row=>columns.map(([,key])=>esc(row[key])).join(","))].join("\r\n");
   const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
   const link = document.createElement("a"); link.href=url; link.download="trc-trk-test-prijave.csv"; document.body.append(link); link.click(); link.remove(); URL.revokeObjectURL(url);
