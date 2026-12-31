@@ -184,7 +184,13 @@ function exportCsv() {
 document.querySelector("#export-csv")?.addEventListener("click", exportCsv);
 
 async function loadMaintenanceSetting() {
-  const {data,error}=await client.from("site_settings").select("maintenance_enabled").eq("setting_key","public_site").single();
+  if (!client || !signedIn) return;
+  let data, error;
+  try {
+    ({ data, error } = await client.from("site_settings").select("maintenance_enabled").eq("setting_key","public_site").single());
+  } catch (requestError) {
+    error = requestError;
+  }
   if(error){say(document.querySelector("#maintenance-state"),"Status nije dostupan: "+error.message);return;}
   const enabled=Boolean(data.maintenance_enabled);
   const state=document.querySelector("#maintenance-state");
@@ -196,8 +202,18 @@ document.querySelector("#toggle-maintenance")?.addEventListener("click",async ev
   const button=event.currentTarget; const next=button.dataset.enabled!=="true";
   if(!window.confirm(next?"Uključiti režim održavanja za javne posjetioce?":"Isključiti režim održavanja i prikazati javni sajt?"))return;
   button.disabled=true;
-  const {error}=await client.from("site_settings").update({maintenance_enabled:next,updated_at:new Date().toISOString(),updated_by:(await client.auth.getUser()).data.user.id}).eq("setting_key","public_site");
-  button.disabled=false;
+  let error;
+  try {
+    const { data: userData, error: userError } = await client.auth.getUser();
+    if (userError || !userData.user || userData.user.app_metadata?.role !== "organizer") {
+      throw userError || new Error("Organizatorska sesija nije važeća.");
+    }
+    ({ error } = await client.from("site_settings").update({maintenance_enabled:next,updated_at:new Date().toISOString(),updated_by:userData.user.id}).eq("setting_key","public_site"));
+  } catch (requestError) {
+    error = requestError;
+  } finally {
+    button.disabled=false;
+  }
   if(error){say(dashboardMessage,"Promjena režima nije sačuvana: "+error.message);return;}
   await loadMaintenanceSetting(); say(dashboardMessage,next?"Režim održavanja je uključen.":"Režim održavanja je isključen.");
 });
@@ -273,8 +289,15 @@ function createRow(row) {
   saveOps.addEventListener("click", async () => {
     saveOps.disabled=true;
     const nextPayment=payment.value, nextMedal=medal.value;
-    const {error}=await client.from("registrations").update({payment_status:nextPayment,medal_status:nextMedal}).eq("id",row.id);
-    saveOps.disabled=false;
+    let error;
+    try {
+      if (!signedIn) throw new Error("Organizatorska sesija nije aktivna.");
+      ({ error } = await client.from("registrations").update({payment_status:nextPayment,medal_status:nextMedal}).eq("id",row.id));
+    } catch (requestError) {
+      error = requestError;
+    } finally {
+      saveOps.disabled=false;
+    }
     if(error){say(dashboardMessage,"Operativni status nije sačuvan: "+error.message);return;}
     row.payment_status=nextPayment; row.medal_status=nextMedal;
     updateSummary(); renderRows();
