@@ -41,7 +41,7 @@
         <div><small>FORMAT</small><strong id="official-summary-format">LIVE · TUZLA</strong></div>
         <div><small>DISTANCA</small><strong id="official-summary-distance">5K</strong></div>
         <div><small>PLANIRANA KOTIZACIJA</small><strong id="official-summary-price">25 KM*</strong></div>
-        <div><small>MEDALJA</small><strong>Planirana finišerska medalja</strong></div>
+        <div><small>MEDALJA</small><strong>Uključena u kotizaciju</strong></div>
         <div><small>PLANIRANI PERIOD</small><strong id="official-summary-period">1. mart – 20. april 2027.</strong></div>
         <div><small>STATUS</small><strong>Prijave nisu aktivne</strong></div>
       </div>
@@ -52,7 +52,7 @@
       </div>
       <div class="reg-payment">
         <strong>ŠTA JE PLANIRANO</strong>
-        <p id="official-package-copy">Kotizacija 25 KM. Finišerska medalja je planirana; konačni uslovi i detalji preuzimanja biće objavljeni prije otvaranja prijava.</p>
+        <p id="official-package-copy">Kotizacija 25 KM, s uključenom finišerskom medaljom. Za područje Tuzlanskog kantona planirano je lično uručenje; za ostala mjesta dostava poštom, uz poštarinu prema važećoj proceduri Pošte.</p>
       </div>
 
       <div class="reg-age">
@@ -88,8 +88,8 @@
       ? "LIVE je planiran kao samostalni izazov u Tuzli, bez zajedničkog starta i organizovanog okupljanja. Učesnik sam bira sigurnu rutu i vlastiti tempo. Planirani period: 1. mart – 20. april 2027."
       : "VIRTUAL format je planiran za učešće s lokacije po izboru unutar Bosne i Hercegovine. Planirani period: 5. mart – 25. april 2027.";
     form.querySelector("#official-package-copy").textContent = live
-      ? "Planirana kotizacija iznosi 25 KM. Finišerska medalja je planirana; konačni uslovi i detalji preuzimanja biće objavljeni prije otvaranja prijava."
-      : "Planirana kotizacija iznosi 20 KM. Finišerska medalja je planirana; dostava može imati dodatni trošak koji će biti objavljen prije otvaranja prijava.";
+      ? "Kotizacija iznosi 25 KM, a finišerska medalja je uključena. Na području TK planirano je lično uručenje; izvan TK dostava poštom uz poštarinu prema važećoj proceduri Pošte."
+      : "Kotizacija iznosi 20 KM, a finišerska medalja je uključena. Na području TK planirano je lično uručenje; izvan TK dostava poštom uz poštarinu prema važećoj proceduri Pošte.";
   };
 
   formatInputs.forEach(input => input.addEventListener("change", refresh));
