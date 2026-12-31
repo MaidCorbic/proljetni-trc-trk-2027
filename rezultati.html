@@ -30,6 +30,45 @@
 </header>
 <main id="glavni-sadrzaj">
 <section class="inner-hero info-page-hero"><div class="inner-hero-content"><span class="inner-kicker">REZULTATI · GPS VERIFIKACIJA</span><h1>REZULTATI I<br><em>VERIFIKACIJA.</em></h1><p>Pregled planiranog načina evidentiranja aktivnosti. Službeni rezultati još nisu dostupni.</p><div class="inner-status">INFORMATIVNA STRANICA · PROGRAM U PRIPREMI</div></div><div class="inner-hero-number" aria-hidden="true">03<span>/ INFO</span></div></section>
+
+<section class="results-dashboard" id="sluzbeni-rezultati" aria-labelledby="results-title">
+  <div class="results-dashboard-head">
+    <div>
+      <span class="results-kicker">SLUŽBENA EVIDENCIJA / FINIŠERI</span>
+      <h2 id="results-title">SVAKI KORAK<br><em>IMA SVOJ TRAG.</em></h2>
+      <p>Ovdje se prikazuju samo rezultati koje je organizator potvrdio i čiji je javni prikaz odobren. Neobjavljeni i nepotvrđeni zapisi nisu dio liste.</p>
+    </div>
+    <div class="results-live-mark"><span class="results-live-dot"></span><span>SLUŽBENI<br>REZULTATI</span></div>
+  </div>
+  <div class="results-stat-grid" aria-live="polite">
+    <div class="results-stat"><span>OBJAVLJENI FINIŠERI</span><strong id="results-total">—</strong><small>Potvrđeni javni zapisi</small></div>
+    <div class="results-stat"><span>LIVE TUZLA</span><strong id="results-live-total">—</strong><small>Potvrđeni finišeri</small></div>
+    <div class="results-stat"><span>VIRTUAL BiH</span><strong id="results-virtual-total">—</strong><small>Potvrđeni finišeri</small></div>
+  </div>
+  <div class="results-toolbar">
+    <label class="results-search"><span>PRETRAGA</span><input id="results-search" type="search" placeholder="Ime / alias ili grad…" autocomplete="off"></label>
+    <label><span>FORMAT</span><select id="results-format"><option value="all">Svi formati</option><option value="live">LIVE Tuzla</option><option value="virtual">VIRTUAL BiH</option></select></label>
+    <label><span>DISTANCA</span><select id="results-distance"><option value="all">Sve distance</option><option value="5">5 KM</option><option value="10">10 KM</option><option value="15">15 KM</option><option value="21">21 KM</option><option value="42">42 KM</option></select></label>
+    <label><span>VERIFIKACIJA</span><select id="results-status"><option value="all">Svi statusi</option><option value="verified">Potvrđeno</option></select></label>
+    <button class="results-reset" id="results-reset" type="button">PONIŠTI FILTERE</button>
+  </div>
+  <div class="results-list-head"><div><span class="results-kicker">SLUŽBENA LISTA</span><h3>FINIŠERI <em>DOGAĐAJA.</em></h3></div><span id="results-count" class="results-count" aria-live="polite">Učitavanje evidencije…</span></div>
+  <div id="results-list" class="results-list" aria-live="polite" aria-busy="true">
+    <div class="results-empty"><span class="results-empty-symbol">T·T</span><strong>Učitavanje rezultata</strong><p>Provjeravamo javno odobrene i potvrđene zapise.</p></div>
+  </div>
+  <p class="results-privacy-note"><strong>Privatnost:</strong> javno se prikazuju samo ime/alias i grad koje je učesnik odobrio za objavu. Privatni podaci i sirovi GPS tragovi nisu dio javne liste.</p>
+</section>
+<section class="results-verification" aria-labelledby="verification-title">
+  <div class="results-verification-intro"><span class="results-kicker">TRANSPARENTAN POSTUPAK</span><h2 id="verification-title">OD ZAPISA<br>DO <em>POTVRDE.</em></h2><p>Svaki rezultat prolazi kroz definisan postupak. Samo potvrđeni finišeri mogu se pojaviti u javnoj evidenciji.</p></div>
+  <div class="results-status-flow">
+    <article><span>01</span><div><b>Zaprimljeno</b><p>Dokaz je evidentiran. To još nije potvrda rezultata.</p></div><i>PRIJEM</i></article>
+    <article><span>02</span><div><b>U provjeri</b><p>Ovlaštena osoba pregleda zapis prema objavljenim kriterijima.</p></div><i>PREGLED</i></article>
+    <article><span>03</span><div><b>Potrebno pojašnjenje</b><p>Ako pravila to dopuštaju, traže se dodatne informacije.</p></div><i>DOPUNA</i></article>
+    <article class="is-verified"><span>04</span><div><b>Potvrđeno</b><p>Rezultat zadovoljava kriterije i može biti objavljen uz saglasnost učesnika.</p></div><i>SLUŽBENO</i></article>
+    <article class="is-rejected"><span>05</span><div><b>Odbijeno</b><p>Zapis ne ispunjava propisane kriterije; primjenjuje se postupak prigovora.</p></div><i>ODLUKA</i></article>
+  </div>
+</section>
+
 <section class="inner-content">
 <div class="inner-intro"><span class="section-label"><span>03</span> / GPS PRAVILNIK</span><h2>DOKAZ.<br><em>PROVJERA. REZULTAT.</em></h2><p>Tehnička pravila verzije 1.0 za VIRTUAL GPS evidenciju aktivnosti. Tehnička kompatibilnost formata i algoritam moraju proći testiranje prije aktiviranja predaje.</p></div>
 <div class="info-status-banner"><b>VERZIJA 1.0 · PROJEKTNI GPS STANDARD</b><p><strong>Projektna GPS pravila verzije 1.0 su odobrena.</strong> Prijave i predaja GPS zapisa nisu otvorene. Prije aktiviranja predaje potrebno je završiti testiranje GPX/FIT/TCX parsera, algoritma obračuna i kompatibilnosti uređaja.</p></div>
@@ -319,7 +358,7 @@
     <div class="footer-link-column">
       <span class="footer-column-title">INFORMACIJE</span>
       <a href="./pravila.html">Pravila i uslovi</a>
-      <a href="./rezultati.html">GPS i rezultati</a>
+      <a href="./rezultati.html">Rezultati i finišeri</a>
       <a href="./privatnost.html">Privatnost</a>
       <a href="./kontakt.html">Kontakt i organizator</a>
     </div>
@@ -331,4 +370,5 @@
   </div>
 </footer>
 <script type="module" src="./app.js"></script>
+<script type="module" src="./rezultati.js"></script>
 </body></html>
