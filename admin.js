@@ -54,6 +54,7 @@ loginForm?.addEventListener("submit", async event => {
   loginForm.classList.add("admin-hidden");
   await loadRows();
   await loadMaintenanceSetting();
+  renderTestLedger();
 });
 
 async function loadRows() {
