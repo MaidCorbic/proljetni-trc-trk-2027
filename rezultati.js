@@ -1,4 +1,3 @@
-import "./supabase-config.js";
 const list = document.querySelector("#results-list");
 const search = document.querySelector("#results-search");
 const format = document.querySelector("#results-format");
