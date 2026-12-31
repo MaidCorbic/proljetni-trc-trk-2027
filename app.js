@@ -213,6 +213,27 @@ document.addEventListener("DOMContentLoaded", () => {
         showHeroSlide(activeHeroSlide + 1);
       }
     });
+    let heroTouchStartX = null;
+    let heroTouchStartY = null;
+    heroGallery.addEventListener("pointerdown", event => {
+      if (event.pointerType === "mouse" || event.target.closest("button,a")) return;
+      heroTouchStartX = event.clientX;
+      heroTouchStartY = event.clientY;
+    }, {passive:true});
+    heroGallery.addEventListener("pointerup", event => {
+      if (heroTouchStartX === null || heroTouchStartY === null) return;
+      const deltaX = event.clientX - heroTouchStartX;
+      const deltaY = event.clientY - heroTouchStartY;
+      heroTouchStartX = null;
+      heroTouchStartY = null;
+      if (Math.abs(deltaX) > 42 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+        showHeroSlide(activeHeroSlide + (deltaX < 0 ? 1 : -1));
+      }
+    }, {passive:true});
+    heroGallery.addEventListener("pointercancel", () => {
+      heroTouchStartX = null;
+      heroTouchStartY = null;
+    }, {passive:true});
     heroGallery.addEventListener("pointerenter", () => { heroPaused = true; });
     heroGallery.addEventListener("pointerleave", () => { heroPaused = false; });
     heroGallery.addEventListener("focusin", () => { heroPaused = true; });
