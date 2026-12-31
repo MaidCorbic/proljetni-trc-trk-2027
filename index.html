@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=logo-brand-20261231">
+  <link rel="stylesheet" href="./styles.css?v=results-redesign-20261231">
 </head>
 <body class="page-loading">
   <div class="site-skeleton" id="siteSkeleton" aria-hidden="true">
@@ -55,14 +55,16 @@
   </a>
   <button class="menu-toggle" type="button" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
   <nav class="nav" id="main-navigation" aria-label="Glavna navigacija">
-    <a href="#dogadjaj">O događaju</a>\n    <a href="#zasto">Zašto Trč-Trk</a>
+    <a href="#dogadjaj">O događaju</a>
+    <a href="#zasto">Zašto Trč-Trk</a>
     <a href="#grad">Tuzla</a>
     <a href="./discipline.html">Discipline</a>
+    <a href="./rezultati.html">Rezultati</a>
     <a href="#gps-model">GPS format</a>
     <a href="./vodic.html">Vodič</a>
     <a href="#informacije">Info centar</a>
     <a href="#pitanja">FAQ</a>
-    <a class="nav-cta" href="#prijava">Prijave zatvorene <span>↗</span></a>
+    <a class="nav-cta" href="#prijava">Prijave zatvorene</a>
   </nav>
       <div class="scroll-distance-label" aria-live="off">
         <span class="scroll-distance-caption">PUT KROZ SAJT</span>
@@ -77,7 +79,7 @@
       <div class="eyebrow"><span class="live-dot"></span> TUZLA · BOSNA I HERCEGOVINA · 2027</div>
       <h1>PROLJEĆE<br>POČINJE <em>KORAKOM.</em></h1>
       <p class="hero-copy">Pet distanci. Dva načina učešća. Jedan proljetni sportski događaj koji povezuje Tuzlu i cijelu Bosnu i Hercegovinu.</p>
-      <div class="hero-buttons"><a class="button button-lime" href="#utrke">PREGLEDAJ DISCIPLINE <span>↘</span></a><a class="button button-outline" href="#dogadjaj">O DOGAĐAJU</a></div>
+      <div class="hero-buttons"><a class="button button-lime" href="#utrke">PREGLEDAJ DISCIPLINE</a><a class="button button-outline" href="#dogadjaj">O DOGAĐAJU</a></div>
       <div class="hero-facts">
         <div><small>PLANIRANI LIVE DATUM</small><b>01. MART 2027.</b></div>
         <div><small>LIVE DISTANCE</small><b>5 · 10 · 15 · 21 · 42K</b></div>
@@ -129,12 +131,13 @@
   <section class="ticker" aria-label="Planirane distance"><div class="ticker-track"><span>LIVE 5K · 10K · 15K · 21K · 42K</span><i>✳</i><span>VIRTUAL BiH</span><i>✳</i><span>TRČIMO ZAJEDNO</span><i>✳</i><span>LIVE TUZLA · PET DISTANCI</span><i>✳</i><span>VIRTUAL BiH · PET DISTANCI</span><i>✳</i></div></section>
 
     <section class="quick-access" aria-labelledby="quick-access-title">
-    <div class="quick-access-head"><div><span class="quick-kicker">SVE NA JEDNOM MJESTU</span><h2 id="quick-access-title">BRZI <em>PRISTUP.</em></h2></div><p>Četiri najvažnija ulaza u informacije o planiranom događaju.</p></div>
+    <div class="quick-access-head"><div><span class="quick-kicker">SVE NA JEDNOM MJESTU</span><h2 id="quick-access-title">BRZI <em>PRISTUP.</em></h2></div><p>Pet najvažnijih ulaza u informacije o planiranom događaju.</p></div>
     <div class="quick-grid quick-grid-compact">
       <a class="quick-card" href="./discipline.html"><span class="quick-index">01 / DISCIPLINE</span><strong>LIVE i VIRTUAL</strong><small>Pet predloženih distanci</small><b aria-hidden="true">↗</b></a>
       <a class="quick-card" href="#live"><span class="quick-index">02 / TUZLA</span><strong>LIVE format</strong><small>Trasa i satnica u pripremi</small><b aria-hidden="true">↗</b></a>
       <a class="quick-card" href="#gps-model"><span class="quick-index">03 / GPS</span><strong>Kako funkcioniše</strong><small>Planirani tok učešća</small><b aria-hidden="true">↗</b></a>
       <a class="quick-card" href="#informacije"><span class="quick-index">04 / INFO CENTAR</span><strong>Pravila i podrška</strong><small>Privatnost, rezultati i kontakt</small><b aria-hidden="true">↗</b></a>
+        <a class="quick-card quick-card-results" href="./rezultati.html"><span class="quick-index">05 / FINIŠERI</span><strong>Rezultati</strong><small>Službena evidencija potvrđenih finišera</small><b aria-hidden="true">↗</b></a>
     </div>
   </section>
 <section class="section about" id="dogadjaj">
@@ -212,22 +215,22 @@
     <div class="distance-panel">
       <div class="distance-panel-head"><div><span class="distance-kicker">01 / ZAJEDNIČKI START</span><h3>LIVE TUZLA</h3><p>Utrke uživo u Tuzli. Konačne trase, startna vremena i uslovi biće objavljeni nakon potvrde organizacije i odobrenja.</p></div><span class="distance-tag">TUZLA · LIVE</span></div>
       <div class="distance-options">
-        <article class="distance-option" data-race-type="LIVE" data-distance="5" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi LIVE 5 kilometara"><span>01</span><strong>5<small>KM</small></strong><b>5K</b><em>LIVE</em><span class="select-hint">ODABERI ↗</span></article>
-        <article class="distance-option" data-race-type="LIVE" data-distance="10" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi LIVE 10 kilometara"><span>02</span><strong>10<small>KM</small></strong><b>10K</b><em>LIVE</em><span class="select-hint">ODABERI ↗</span></article>
-        <article class="distance-option" data-race-type="LIVE" data-distance="15" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi LIVE 15 kilometara"><span>03</span><strong>15<small>KM</small></strong><b>15K</b><em>LIVE</em><span class="select-hint">ODABERI ↗</span></article>
-        <article class="distance-option" data-race-type="LIVE" data-distance="21" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi LIVE 21 kilometara"><span>04</span><strong>21<small>KM</small></strong><b>POLUmaraton</b><em>LIVE</em><span class="select-hint">ODABERI ↗</span></article>
-        <article class="distance-option" data-race-type="LIVE" data-distance="42" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi LIVE 42 kilometara"><span>05</span><strong>42<small>KM</small></strong><b>MARATON</b><em>LIVE</em><span class="select-hint">ODABERI ↗</span></article>
+        <article class="distance-option" data-race-type="LIVE" data-distance="5" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi LIVE 5 kilometara"><span>01</span><strong>5<small>KM</small></strong><b>5K</b><em>LIVE</em><span class="select-hint">ODABERI</span></article>
+        <article class="distance-option" data-race-type="LIVE" data-distance="10" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi LIVE 10 kilometara"><span>02</span><strong>10<small>KM</small></strong><b>10K</b><em>LIVE</em><span class="select-hint">ODABERI</span></article>
+        <article class="distance-option" data-race-type="LIVE" data-distance="15" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi LIVE 15 kilometara"><span>03</span><strong>15<small>KM</small></strong><b>15K</b><em>LIVE</em><span class="select-hint">ODABERI</span></article>
+        <article class="distance-option" data-race-type="LIVE" data-distance="21" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi LIVE 21 kilometara"><span>04</span><strong>21<small>KM</small></strong><b>POLUmaraton</b><em>LIVE</em><span class="select-hint">ODABERI</span></article>
+        <article class="distance-option" data-race-type="LIVE" data-distance="42" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi LIVE 42 kilometara"><span>05</span><strong>42<small>KM</small></strong><b>MARATON</b><em>LIVE</em><span class="select-hint">ODABERI</span></article>
       </div>
       <div class="distance-panel-foot"><span>LOKACIJA: TUZLA</span><span>RUTE I DETALJI U PRIPREMI</span></div>
     </div>
     <div class="distance-panel virtual-panel" id="virtualni-format">
       <div class="distance-panel-head"><div><span class="distance-kicker">02 / TRČI NA SVOJOJ LOKACIJI</span><h3>VIRTUAL BiH</h3><p>Učestvuj iz svog grada u Bosni i Hercegovini. Aktivnost se planira potvrđivati GPS zapisom prema pravilima koja će organizator objaviti.</p></div><span class="distance-tag">CIJELA BiH</span></div>
       <div class="distance-options">
-        <article class="distance-option" data-race-type="VIRTUAL" data-distance="5" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi VIRTUAL 5 kilometara"><span>01</span><strong>5<small>KM</small></strong><b>5K</b><em>VIRTUAL</em><span class="select-hint">ODABERI ↗</span></article>
-        <article class="distance-option" data-race-type="VIRTUAL" data-distance="10" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi VIRTUAL 10 kilometara"><span>02</span><strong>10<small>KM</small></strong><b>10K</b><em>VIRTUAL</em><span class="select-hint">ODABERI ↗</span></article>
-        <article class="distance-option" data-race-type="VIRTUAL" data-distance="15" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi VIRTUAL 15 kilometara"><span>03</span><strong>15<small>KM</small></strong><b>15K</b><em>VIRTUAL</em><span class="select-hint">ODABERI ↗</span></article>
-        <article class="distance-option" data-race-type="VIRTUAL" data-distance="21" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi VIRTUAL 21 kilometara"><span>04</span><strong>21<small>KM</small></strong><b>POLUmaraton</b><em>VIRTUAL</em><span class="select-hint">ODABERI ↗</span></article>
-        <article class="distance-option" data-race-type="VIRTUAL" data-distance="42" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi VIRTUAL 42 kilometara"><span>05</span><strong>42<small>KM</small></strong><b>MARATON</b><em>VIRTUAL</em><span class="select-hint">ODABERI ↗</span></article>
+        <article class="distance-option" data-race-type="VIRTUAL" data-distance="5" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi VIRTUAL 5 kilometara"><span>01</span><strong>5<small>KM</small></strong><b>5K</b><em>VIRTUAL</em><span class="select-hint">ODABERI</span></article>
+        <article class="distance-option" data-race-type="VIRTUAL" data-distance="10" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi VIRTUAL 10 kilometara"><span>02</span><strong>10<small>KM</small></strong><b>10K</b><em>VIRTUAL</em><span class="select-hint">ODABERI</span></article>
+        <article class="distance-option" data-race-type="VIRTUAL" data-distance="15" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi VIRTUAL 15 kilometara"><span>03</span><strong>15<small>KM</small></strong><b>15K</b><em>VIRTUAL</em><span class="select-hint">ODABERI</span></article>
+        <article class="distance-option" data-race-type="VIRTUAL" data-distance="21" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi VIRTUAL 21 kilometara"><span>04</span><strong>21<small>KM</small></strong><b>POLUmaraton</b><em>VIRTUAL</em><span class="select-hint">ODABERI</span></article>
+        <article class="distance-option" data-race-type="VIRTUAL" data-distance="42" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi VIRTUAL 42 kilometara"><span>05</span><strong>42<small>KM</small></strong><b>MARATON</b><em>VIRTUAL</em><span class="select-hint">ODABERI</span></article>
       </div>
       <div class="distance-panel-foot"><span>LOKACIJA: PO IZBORU U BiH</span><span>27. FEB – 07. MART 2027. · PLANIRANI TERMIN</span></div>
     </div>
@@ -245,7 +248,7 @@
         </div>
       </div>
       <div class="race-tool-actions">
-        <button class="tool-button tool-primary" id="share-event" type="button">PODIJELI DOGAĐAJ ↗</button>
+        <button class="tool-button tool-primary" id="share-event" type="button">PODIJELI DOGAĐAJ</button>
         <button class="tool-button" id="calendar-live" type="button">DODAJ LIVE DATUM U KALENDAR</button>
         <button class="tool-button" id="calendar-virtual" type="button">DODAJ VIRTUALNI PERIOD U KALENDAR</button>
         <p class="tool-feedback" id="tool-feedback" aria-live="polite">Odaberi jednu od kartica iznad da vidiš detalje discipline.</p>
@@ -421,8 +424,7 @@
   <div class="footer-main">
     <div class="footer-brand-block">
       <a class="brand footer-brand" href="#pocetna" aria-label="Proljetni Trč-Trk — početna">
-        <span class="brand-symbol">T<span>·</span>T</span>
-        <span class="brand-name">PROLJETNI<br><b>TRČ-TRK</b></span>
+        <img src="./logo.svg" alt="Proljetni Trč-Trk Tuzla 2027">
       </a>
       <p class="footer-tagline">Proljeće počinje korakom. Pet planiranih distanci, dva formata i jedna zajednička priča iz Tuzle.</p>
       <span class="footer-location">TUZLA · BOSNA I HERCEGOVINA</span>

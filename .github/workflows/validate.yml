@@ -1,0 +1,105 @@
+name: Validate website source
+on:
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in ./*.js; do
+            [ -f "$file" ] || continue
+            echo "Checking $file"
+            node --check --input-type=module < "$file"
+          done
+      - name: Check HTML local links and asset references
+        shell: bash
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import sys
+          root = Path(".").resolve()
+          errors = []
+          class PageParser(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.ids = set()
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if attrs.get("id"):
+                      self.ids.add(attrs["id"])
+                  for key in ("href", "src"):
+                      value = attrs.get(key)
+                      if value:
+                          self.refs.append((key, value))
+          pages = sorted(root.glob("*.html"))
+          for page in pages:
+              parser = PageParser()
+              try:
+                  parser.feed(page.read_text(encoding="utf-8"))
+                  parser.close()
+              except Exception as exc:
+                  errors.append(f"{page.name}: HTML parse error: {exc}")
+                  continue
+              for kind, value in parser.refs:
+                  parts = urlsplit(value)
+                  if parts.scheme or value.startswith(("//", "data:", "mailto:", "tel:", "javascript:")):
+                      continue
+                  if kind == "href" and not parts.path:
+                      if parts.fragment and unquote(parts.fragment) not in parser.ids:
+                          errors.append(f"{page.name}: missing in-page target #{unquote(parts.fragment)}")
+                      continue
+                  if not parts.path:
+                      continue
+                  target = (page.parent / unquote(parts.path)).resolve()
+                  if not target.exists():
+                      errors.append(f"{page.name}: missing {kind} target {value}")
+                  elif kind == "href" and parts.fragment and target.suffix == ".html":
+                      try:
+                          target_parser = PageParser()
+                          target_parser.feed(target.read_text(encoding="utf-8"))
+                          if unquote(parts.fragment) not in target_parser.ids:
+                              errors.append(f"{page.name}: missing target {value}")
+                      except Exception:
+                          errors.append(f"{page.name}: could not inspect target {value}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"Checked {len(pages)} HTML pages and all local href/src references.")
+          PY
+      - name: Check CSS brace balance
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, sys
+          failed = False
+          for path in Path(".").glob("*.css"):
+              source = path.read_text(encoding="utf-8")
+              source = re.sub(r"/\*.*?\*/", "", source, flags=re.S)
+              depth = 0
+              for char in source:
+                  if char == "{":
+                      depth += 1
+                  elif char == "}":
+                      depth -= 1
+                      if depth < 0:
+                          break
+              if depth != 0:
+                  print(f"{path}: unbalanced braces (final depth {depth})")
+                  failed = True
+              else:
+                  print(f"{path}: OK")
+          sys.exit(1 if failed else 0)
+          PY

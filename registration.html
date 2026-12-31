@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#211B3A">
+  <title>Prijava · Proljetni Trč-Trk Tuzla 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=registration-preview">
+  <style>
+    .reg-page{min-height:100vh;padding:44px 6% 80px;background:radial-gradient(circle at 90% 3%,rgba(215,241,113,.2),transparent 25rem),var(--paper)}
+    .reg-shell{max-width:980px;margin:0 auto}
+    .reg-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:34px}
+    .reg-back{font-size:11px;font-weight:800;color:var(--deep)}
+    .reg-kicker{font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--green)}
+    .reg-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
+    .reg-heading h1{margin:8px 0 0;font:900 clamp(48px,8vw,86px)/.82 "Barlow Condensed",sans-serif;letter-spacing:-.025em;color:var(--deep)}
+    .reg-heading h1 em{color:var(--green);font-style:normal}
+    .reg-heading p{max-width:300px;color:var(--muted);font-size:13px;line-height:1.75}
+    .reg-closed{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;margin-bottom:22px;background:#fff4ed;border:1px solid rgba(255,130,110,.5);border-left:5px solid var(--coral);color:#5b3a36;font-size:12px;line-height:1.7}
+    .reg-closed strong{display:block;color:#8d392d;font-size:10px;letter-spacing:.1em}
+    .reg-card{padding:clamp(20px,4vw,38px);background:#fff;border:2px solid var(--deep);border-radius:5px;box-shadow:8px 8px 0 rgba(81,65,125,.2)}
+    .reg-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:28px}
+    .reg-progress span{height:6px;background:#e8e4ed}
+    .reg-progress span.active{background:var(--green)}
+    .reg-step-label{margin:0 0 8px;color:var(--green);font-size:9px;font-weight:900;letter-spacing:.14em}
+    .reg-card h2{margin:0 0 8px;font:800 32px/1 "Barlow Condensed",sans-serif;color:var(--deep)}
+    .reg-intro{margin:0 0 24px;color:var(--muted);font-size:12px;line-height:1.7}
+    .reg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+    .reg-field{display:grid;gap:7px;min-width:0}
+    .reg-field.full{grid-column:1/-1}
+    .reg-field label,.reg-label{font-size:10px;font-weight:900;letter-spacing:.06em;color:var(--deep)}
+    .reg-field input,.reg-field select{width:100%;min-height:48px;padding:11px 13px;border:1px solid #d9d4e2;border-radius:4px;background:#fff;color:var(--ink);font:500 13px "DM Sans",sans-serif}
+    .reg-field input:focus,.reg-field select:focus{outline:3px solid rgba(103,85,165,.16);border-color:var(--green)}
+    .reg-help{font-size:10px;color:var(--muted);line-height:1.55}
+    .reg-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .reg-choice{position:relative;display:flex;align-items:center;gap:12px;min-height:74px;padding:15px;border:1.5px solid #dcd7e6;background:#faf9fc;cursor:pointer}
+    .reg-choice:has(input:checked){border:2px solid var(--deep);background:#f1f4dc;box-shadow:4px 4px 0 var(--lime)}
+    .reg-choice input{width:18px;height:18px;accent-color:var(--green)}
+    .reg-choice strong{display:block;color:var(--deep);font-size:13px}
+    .reg-choice small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+    .reg-medal{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1.5px dashed var(--green);background:#f7f8ee}
+    .reg-medal input{width:19px;height:19px;margin-top:2px;accent-color:var(--green)}
+    .reg-medal strong{display:block;font-size:12px;color:var(--deep)}
+    .reg-medal small{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.6}
+    .reg-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid #e9e5ef}
+    .reg-btn{min-height:46px;padding:12px 18px;border:0;border-radius:3px;background:var(--deep);color:#fff;font:900 10px "DM Sans",sans-serif;letter-spacing:.1em;cursor:pointer}
+    .reg-btn.primary{background:var(--lime);color:var(--deep);box-shadow:4px 4px 0 var(--deep)}
+    .reg-btn:disabled{opacity:.5;cursor:not-allowed}
+    .reg-hidden{display:none!important}
+    .reg-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .reg-summary div{padding:13px;background:#f7f5fa;border-left:3px solid var(--lime);min-width:0}
+    .reg-summary small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.08em}
+    .reg-summary strong{display:block;margin-top:5px;color:var(--deep);font-size:13px;overflow-wrap:anywhere}
+    .reg-payment{margin-top:18px;padding:18px;background:#f3f0f7;border:1px solid #ded8e9}
+    .reg-payment strong{color:var(--deep);font-size:12px}
+    .reg-payment p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+    .reg-legal{margin-top:20px;color:var(--muted);font-size:10px;line-height:1.7}
+    @media(max-width:700px){.reg-page{padding:24px 15px 50px}.reg-heading{align-items:flex-start;flex-direction:column;gap:5px}.reg-heading p{margin:8px 0 0}.reg-grid,.reg-choice-grid,.reg-summary{grid-template-columns:1fr}.reg-field.full{grid-column:auto}.reg-actions{align-items:stretch;flex-direction:column-reverse}.reg-btn{width:100%}.reg-top{margin-bottom:26px}}
+  </style>
+</head>
+<body>
+<main class="reg-page">
+  <div class="reg-shell">
+    <header class="reg-top"><a class="brand-logo" href="./index.html"><img src="./logo.svg" alt="Proljetni Trč-Trk Tuzla 2027"></a><a class="reg-back" href="./index.html">← NAZAD NA SAJT</a></header>
+    <div class="reg-heading"><div><span class="reg-kicker">PROLJETNI TRČ-TRK / TUZLA 2027</span><h1>PRIJAVA<br><em>UČESNIKA.</em></h1></div><p>Prijavni tok je pripremljen kao pregled budućeg iskustva. Trenutno se ne šalju podaci i ne pokreće se plaćanje.</p></div>
+    <div class="reg-closed" role="status"><div><strong>PRIJAVE SU ZATVORENE</strong>Ovo je testni prikaz forme. Podaci se ne pohranjuju, ne šalju organizatoru i nema stvarne naplate.</div></div>
+    <section class="reg-card" aria-label="Pregled registracione forme">
+      <div class="reg-progress" aria-hidden="true"><span class="active" data-progress="1"></span><span data-progress="2"></span><span data-progress="3"></span></div>
+      <form id="registration-form" novalidate>
+        <section data-step="1">
+          <p class="reg-step-label">KORAK 01 / OSNOVNI PODACI</p><h2>Ko trči?</h2><p class="reg-intro">Unesi kontakt i osnovne informacije. Godine su informativne; konačni starosni uslovi događaja još moraju biti potvrđeni.</p>
+          <div class="reg-grid">
+            <div class="reg-field"><label for="full-name">IME I PREZIME *</label><input id="full-name" name="full_name" autocomplete="name" required maxlength="100" placeholder="Ime i prezime"></div>
+            <div class="reg-field"><label for="email">EMAIL ADRESA *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="ime@email.com"></div>
+            <div class="reg-field"><label for="age">GODINE *</label><input id="age" name="age" type="number" min="1" max="110" required inputmode="numeric" placeholder="npr. 25"><small class="reg-help">Ako je učesnik maloljetan, konačna prijava mora uključivati odgovarajući postupak saglasnosti roditelja/staratelja.</small></div>
+            <div class="reg-field"><label for="city">GRAD *</label><input id="city" name="city" required maxlength="100" autocomplete="address-level2" placeholder="Grad"></div>
+            <div class="reg-field full"><label for="club">KLUB / TIM (OPCIONALNO)</label><input id="club" name="club" maxlength="120" placeholder="Naziv kluba ili tima"></div>
+            <div class="reg-field"><label for="format">FORMAT *</label><select id="format" name="category" required><option value="">Odaberi format</option><option value="live">LIVE · Tuzla</option><option value="virtual">VIRTUAL · BiH</option></select></div>
+            <div class="reg-field"><label for="distance">DISTANCA *</label><select id="distance" name="distance_km" required><option value="">Prvo odaberi format</option><option value="5">5K</option><option value="10">10K</option><option value="15">15K</option><option value="21">21K</option><option value="42">42K</option></select></div>
+            <div class="reg-field full"><label class="reg-medal"><input type="checkbox" id="medal" name="medal"><span><strong>Želim medalju i dostavu</strong><small>Odabirom ove opcije u sljedećem koraku tražit će se adresa za dostavu. Cijena medalje i dostave još nije potvrđena.</small></span></label></div>
+          </div>
+          <div class="reg-actions"><span class="reg-help">* Obavezna polja</span><button class="reg-btn primary" type="button" id="next-step">NASTAVI →</button></div>
+        </section>
+        <section data-step="2" class="reg-hidden">
+          <p class="reg-step-label">KORAK 02 / DOSTAVA MEDALJE</p><h2>Gdje šaljemo medalju?</h2><p class="reg-intro">Adresa se traži samo ako je označena želja za medaljom. U ovom testnom prikazu ništa se ne šalje.</p>
+          <div class="reg-grid">
+            <div class="reg-field full"><label for="address">ULICA I BROJ *</label><input id="address" name="address" autocomplete="street-address" maxlength="180" placeholder="Ulica i broj" required></div>
+            <div class="reg-field"><label for="postal">POŠTANSKI BROJ *</label><input id="postal" name="postal_code" autocomplete="postal-code" maxlength="20" placeholder="75000" required></div>
+            <div class="reg-field"><label for="delivery-city">GRAD DOSTAVE *</label><input id="delivery-city" name="delivery_city" autocomplete="address-level2" maxlength="100" placeholder="Grad" required></div>
+            <div class="reg-field"><label for="country">DRŽAVA *</label><select id="country" name="country"><option value="BA">Bosna i Hercegovina</option><option value="HR">Hrvatska</option><option value="RS">Srbija</option><option value="ME">Crna Gora</option><option value="OTHER">Druga</option></select></div>
+            <div class="reg-field"><label for="phone">TELEFON ZA DOSTAVU *</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+387…" required></div>
+          </div>
+          <div class="reg-actions"><button class="reg-btn" type="button" id="back-step">← NAZAD</button><button class="reg-btn primary" type="button" id="review-step">PREGLEDAJ PRIJAVU →</button></div>
+        </section>
+        <section data-step="3" class="reg-hidden">
+          <p class="reg-step-label">KORAK 03 / PREGLED I PLAĆANJE</p><h2>Provjeri podatke.</h2><p class="reg-intro">Ovo je samo pregled. Konačna prijava, uslovi i iznos moraju biti potvrđeni prije aktivacije.</p>
+          <div class="reg-summary" id="registration-summary"></div>
+          <div class="reg-payment"><strong>PLAĆANJE PREKO MONRIJA</strong><p>Planirano je sigurno preusmjeravanje na Monri checkout nakon potvrde narudžbe. Ova testna forma nema merchant konfiguraciju, ne kreira transakciju i ne traži podatke kartice.</p></div>
+          <div class="reg-actions"><button class="reg-btn" type="button" id="edit-step">← UREDI PODATKE</button><button class="reg-btn primary" type="button" disabled aria-disabled="true">PRIJAVE ZATVORENE</button></div>
+        </section>
+      </form>
+      <p class="reg-legal">Prije otvaranja prijava potrebno je objaviti konačnu politiku privatnosti, odrediti rukovaoca podacima, rokove čuvanja, cijene, starosne uslove i postupak za maloljetne učesnike. Ne unosi stvarne lične podatke u ovaj testni prikaz.</p>
+    </section>
+  </div>
+</main>
+<script src="./app.js"></script>
+<script src="./registration.js"></script>
+</body>
+</html>
