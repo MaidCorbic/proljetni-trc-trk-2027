@@ -303,7 +303,7 @@ function createRow(row) {
     updateSummary(); renderRows();
     say(dashboardMessage,"Status evidencije uplate i medalje je sačuvan. Nije izvršena nikakva naplata.");
   });
-  operations.append(payment,medal,saveOps); operationsCell.append(operations); tr.append(operationsCell);
+  operations.append(payment,medal,saveOps); operationsCell.append(operations);
 
   const publicCell = document.createElement("td");
   const publicWrap = document.createElement("div");
@@ -360,7 +360,7 @@ function createRow(row) {
   const visibilityCell = document.createElement("td");
   visibilityCell.className = "admin-table-status";
   visibilityCell.textContent = visibilityLabel(row);
-  tr.append(visibilityCell);
+  tr.append(publicCell, visibilityCell, operationsCell);
   return tr;
 }
 
