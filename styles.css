@@ -10463,7 +10463,7 @@ body { overflow-x: clip; }
 
 
 /* FINAL RESPONSIVE FIX — hero on phones + non-overlapping desktop navigation. */
-@media (min-width: 701px) and (max-width: 1450px) {
+@media (min-width: 701px) and (max-width: 1650px) {
   .site-header {
     position: sticky;
     display: grid;
@@ -10533,7 +10533,7 @@ body { overflow-x: clip; }
     margin-top: 5px;
   }
 }
-@media (min-width: 1451px) {
+@media (min-width: 1651px) {
   .site-header > .menu-toggle { display: none; }
 }
 @media (max-width: 700px) {
@@ -10667,4 +10667,106 @@ body { overflow-x: clip; }
     border-bottom: 1px solid rgba(255,255,255,.15);
   }
   .homepage .hero-facts > div:last-child { border-bottom: 0; }
+}
+
+
+/* HOMEPAGE FINAL QA — consistent spacing, readable controls and stable breakpoints. */
+@media (min-width: 701px) and (max-width: 1650px) {
+  .site-header > .nav { display: none; }
+  .site-header > .nav.open { display: flex; }
+}
+@media (min-width: 1651px) {
+  .site-header > .nav { display: flex; }
+  .site-header > .menu-toggle { display: none; }
+}
+@media (max-width: 700px) {
+  .homepage .hero {
+    padding-top: clamp(34px, 7vw, 48px);
+    padding-bottom: 28px;
+  }
+  .homepage .hero h1 {
+    font-size: clamp(39px, 10.2vw, 54px);
+    line-height: .99;
+    letter-spacing: -.052em;
+  }
+  .homepage .hero-buttons .button {
+    min-height: 50px;
+    padding-inline: 9px;
+    font-size: clamp(9px, 2.5vw, 11px);
+    letter-spacing: .35px;
+  }
+  .homepage .hero-countdown-heading span { font-size: 9px; }
+  .homepage .hero-countdown-heading strong { font-size: 11px; }
+  .homepage .hero-countdown-grid span { font-size: 8px; }
+  .homepage .hero-facts small {
+    font-size: 8px;
+    letter-spacing: .45px;
+  }
+  .homepage .hero-facts b {
+    font-size: 10px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .homepage-main .quick-grid-compact {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: stretch;
+  }
+  .homepage-main .quick-card {
+    min-height: 132px;
+    padding: 15px 13px;
+  }
+  .homepage-main .quick-card strong {
+    font-size: clamp(14px, 3.8vw, 17px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .homepage-main .quick-card small {
+    font-size: 10px;
+    line-height: 1.45;
+  }
+  .homepage-main .distance-option {
+    min-width: 0;
+    padding-inline: 11px;
+  }
+  .homepage-main .distance-option strong {
+    font-size: clamp(34px, 9vw, 46px);
+  }
+  .homepage-main .gps-flow {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .homepage-main .pace-tool-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .homepage-main .pace-splits-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .homepage-main .pace-splits-table {
+    min-width: 290px;
+  }
+  .homepage-main .faq-list summary {
+    padding-right: 36px;
+    overflow-wrap: anywhere;
+  }
+  .homepage-main .footer-main {
+    grid-template-columns: minmax(0,1fr) repeat(2,minmax(0,.7fr));
+    gap: 24px;
+  }
+}
+@media (max-width: 420px) {
+  .homepage-main .quick-grid-compact {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .homepage-main .quick-card { min-height: 112px; }
+  .homepage-main .gps-flow {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homepage .ticker-track,
+  .homepage .hero-gallery * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
