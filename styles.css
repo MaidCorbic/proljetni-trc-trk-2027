@@ -11739,3 +11739,18 @@ html.site-maintenance body { visibility:visible; min-height:100vh; margin:0; bac
     animation: none !important;
   }
 }
+
+
+/* LIVE TUZLA — restore strong contrast on the dark section shown in the mobile screenshot. */
+.homepage-main .live-section h2,
+.homepage-main .live-section h2 em { color:#ffffff !important; }
+.homepage-main .live-section h2 em { color:var(--lime) !important; }
+.homepage-main .live-section .live-grid .lead { color:#ffffff !important; }
+.homepage-main .live-section .live-grid > div > p:not(.lead) { color:rgba(255,255,255,.84) !important; }
+.homepage-main .live-section .live-grid > div > p { font-size:clamp(15px,1.1vw,17px); line-height:1.8; }
+.homepage-main .live-section .status-note { color:var(--deep); }
+@media (max-width:700px) {
+  .homepage-main .live-section h2 { font-size:clamp(42px,11vw,58px) !important; line-height:1.02; }
+  .homepage-main .live-section .live-grid .lead { font-size:17px !important; line-height:1.65 !important; }
+  .homepage-main .live-section .live-grid > div > p:not(.lead) { font-size:16px !important; line-height:1.75 !important; }
+}
