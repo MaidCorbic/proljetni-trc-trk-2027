@@ -19,7 +19,7 @@
         </label>
         <label class="reg-choice">
           <input type="radio" name="official-format" value="virtual">
-          <span><strong>VIRTUAL · BiH</strong><small>Učešće s lokacije po izboru u BiH</small></span>
+          <span><strong>VIRTUAL · BiH</strong><small>Učešće s lokacije po izboru</small></span>
         </label>
       </div>
 
@@ -83,10 +83,10 @@
       : "5. mart – 25. april 2027.";
     form.querySelector("#official-route-heading").textContent = live
       ? "LIVE · INDIVIDUALNI IZAZOV"
-      : "VIRTUAL · UČEŠĆE IZ BiH";
+      : "VIRTUAL · UČEŠĆE BILO GDJE";
     form.querySelector("#official-route-copy").textContent = live
       ? "LIVE je planiran kao samostalni izazov u Tuzli, bez zajedničkog starta i organizovanog okupljanja. Učesnik sam bira sigurnu rutu i vlastiti tempo. Planirani period: 1. mart – 20. april 2027."
-      : "VIRTUAL format je planiran za učešće s lokacije po izboru unutar Bosne i Hercegovine. Planirani period: 5. mart – 25. april 2027.";
+      : "VIRTUAL format je planiran za učešće s lokacije po izboru, u zemlji ili inostranstvu. Planirani period: 5. mart – 25. april 2027.";
     form.querySelector("#official-package-copy").textContent = live
       ? "Kotizacija iznosi 25 KM, a finišerska medalja je uključena. Na području TK planirano je lično uručenje; izvan TK dostava poštom uz poštarinu prema važećoj proceduri Pošte."
       : "Kotizacija iznosi 20 KM, a finišerska medalja je uključena. Na području TK planirano je lično uručenje; izvan TK dostava poštom uz poštarinu prema važećoj proceduri Pošte.";
