@@ -52,7 +52,7 @@
       </div>
       <div class="reg-payment">
         <strong>ŠTA JE PLANIRANO</strong>
-        <p id="official-package-copy">Planirana kotizacija 25 KM; medalja je planirana, a konačni uslovi dodjele još nisu potvrđeni. Za područje Tuzlanskog kantona planirano je lično uručenje; za ostala mjesta dostava poštom, uz poštarinu prema važećoj proceduri Pošte.</p>
+        <p id="official-package-copy">Planirana kotizacija je 25 KM. Plaćanje je planirano bankovnim transferom na račun organizatora; broj računa i instrukcije bit će objavljeni prije otvaranja prijava. Medalja je planirana, a način uručenja i eventualna poštarina bit će potvrđeni prije prijava.</p>
       </div>
 
       <div class="reg-age">
