@@ -80,14 +80,22 @@ async function loadRows() {
 }
 
 function updateSummary() {
-  const count = id => { const el = document.querySelector(id); if (el) el.textContent = String(counts[id] ?? 0); };
-  const counts = {
-    "#stat-total": allRows.length,
-    "#stat-confirmed": allRows.filter(row => ["confirmed","verified"].includes(row.registration_status)).length,
-    "#stat-verified": allRows.filter(row => row.registration_status === "verified").length,
-    "#stat-public": allRows.filter(row => row.registration_status === "verified" && row.public_results_opt_in && row.public_display_name).length
-  };
-  Object.keys(counts).forEach(count);
+  const set = (id, value) => { const el = document.querySelector(id); if (el) el.textContent = String(value); };
+  const verified = allRows.filter(row => row.registration_status === "verified");
+  const paid = allRows.filter(row => ["paid","succeeded","successful","completed"].includes(String(row.payment_status || "").toLowerCase()));
+  const paymentBreakdown = [...new Set(allRows.map(row => row.payment_status || "Nije navedeno"))]
+    .map(value => value + ": " + allRows.filter(row => (row.payment_status || "Nije navedeno") === value).length)
+    .join(" · ");
+  set("#stat-total", allRows.length);
+  set("#stat-confirmed", allRows.filter(row => ["confirmed","verified"].includes(row.registration_status)).length);
+  set("#stat-verified", verified.length);
+  set("#stat-public", verified.filter(row => row.public_results_opt_in && row.public_display_name).length);
+  set("#stat-live", allRows.filter(row => row.category === "live").length);
+  set("#stat-virtual", allRows.filter(row => row.category === "virtual").length);
+  set("#stat-pending", allRows.filter(row => row.registration_status === "pending").length);
+  set("#stat-rejected", allRows.filter(row => row.registration_status === "rejected").length);
+  [5,10,15,21,42].forEach(km => set("#stat-distance-" + km, allRows.filter(row => Number(row.distance_km) === km).length));
+  set("#payment-overview", "Evidentirane uplate: " + paid.length + " · Statusi: " + (paymentBreakdown || "nema podataka") + ". Status uplate se prikazuje onako kako je zapisan u bazi.");
 }
 
 function renderRows() {
@@ -113,6 +121,36 @@ function renderRows() {
   say(document.querySelector("#admin-visible-count"), rows.length + (rows.length === 1 ? " prikazana prijava" : " prikazanih prijava"));
   say(dashboardMessage, allRows.length + (allRows.length === 1 ? " prijava u evidenciji." : " prijava u evidenciji."));
 }
+
+function getFilteredRows() {
+  const query = (searchInput?.value || "").trim().toLocaleLowerCase("bs");
+  const category = categoryFilter?.value || "";
+  const status = statusFilter?.value || "";
+  return allRows.filter(row => {
+    const matchesText = !query || [row.full_name,row.city,row.email].some(value => String(value || "").toLocaleLowerCase("bs").includes(query));
+    return matchesText && (!category || row.category === category) && (!status || row.registration_status === status);
+  });
+}
+function exportCsv() {
+  if (!signedIn) return;
+  const rows = getFilteredRows();
+  const columns = [
+    ["Ime i prezime","full_name"],["Email","email"],["Grad","city"],["Format","category"],
+    ["Distanca KM","distance_km"],["Status uplate","payment_status"],["Status prijave","registration_status"],
+    ["Javni alias","public_display_name"],["Saglasnost za objavu","public_results_opt_in"],["Kreirano","created_at"]
+  ];
+  const escape = value => '"' + String(value ?? "").replace(/"/g,'""') + '"';
+  const csv = "\uFEFF" + [columns.map(([label]) => escape(label)).join(","), ...rows.map(row => columns.map(([,key]) => escape(row[key])).join(","))].join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "trc-trk-prijave-" + new Date().toISOString().slice(0,10) + ".csv";
+  document.body.append(link); link.click(); link.remove();
+  URL.revokeObjectURL(url);
+  say(dashboardMessage, "CSV izvoz je pripremljen (" + rows.length + " zapisa). Čuvaj datoteku privatno.");
+}
+
+document.querySelector("#export-csv")?.addEventListener("click", exportCsv);
 
 function createRow(row) {
   const tr = document.createElement("tr");
