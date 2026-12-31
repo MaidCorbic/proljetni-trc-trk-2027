@@ -112,6 +112,11 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
     };
 
     syncSession(currentSession);
+    if (currentSession?.user && (currentSession.user.email_confirmed_at || currentSession.user.confirmed_at)) {
+      client.from("registrations").select("id,category,distance_km").eq("user_id",currentSession.user.id).then(({data,error}) => {
+        if (!error) (data || []).forEach(row => renderGpsUpload(row.id));
+      });
+    }
     linkButton.addEventListener("click", async () => {
       const address = email.value.trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
