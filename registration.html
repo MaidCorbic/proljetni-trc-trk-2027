@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=site-polish-pr2-20261231">
+  <link rel="stylesheet" href="./styles.css?v=footer-mobile-20261231">
   <style>
     .reg-page{min-height:100vh;padding:44px 6% 80px;background:radial-gradient(circle at 90% 3%,rgba(215,241,113,.2),transparent 25rem),var(--paper)}
     .reg-shell{max-width:980px;margin:0 auto}
@@ -61,6 +61,8 @@
     .reg-legal{margin-top:20px;color:var(--muted);font-size:10px;line-height:1.7}
     @media(max-width:700px){.reg-page{padding:24px 15px 50px}.reg-heading{align-items:flex-start;flex-direction:column;gap:5px}.reg-heading p{margin:8px 0 0}.reg-grid,.reg-choice-grid,.reg-summary{grid-template-columns:1fr}.reg-field.full{grid-column:auto}.reg-actions{align-items:stretch;flex-direction:column-reverse}.reg-btn{width:100%}.reg-top{margin-bottom:26px}}
   </style>
+
+  <script>document.documentElement.classList.add("site-access-checking");</script>
 </head>
 <body>
 <main class="reg-page">
@@ -109,5 +111,44 @@
 </main>
 <script src="./app.js?v=site-polish-pr2-20261231"></script>
 <script src="./registration.js"></script>
+
+<script type="module">
+  const showMaintenance = () => {
+    document.documentElement.classList.remove("site-access-checking");
+    document.documentElement.classList.add("site-maintenance");
+    let screen = document.getElementById("maintenance-screen");
+    if (!screen) {
+      screen = document.createElement("main");
+      screen.id = "maintenance-screen";
+      screen.setAttribute("role", "status");
+      screen.setAttribute("aria-live", "polite");
+      screen.innerHTML = '<div class="maintenance-card"><span class="maintenance-mark" aria-hidden="true">TRČ-TRK / 2027</span><span class="maintenance-kicker">PRIVREMENO NEDOSTUPNO</span><h1>Sajt je trenutno u procesu ažuriranja.</h1><p>Radimo na unapređenju stranice. Vraćamo se uskoro.</p><span class="maintenance-rule" aria-hidden="true"></span><small>PROLJETNI TRČ-TRK TUZLA 2027</small></div>';
+      document.body.append(screen);
+    }
+  };
+  const showSite = () => {
+    document.documentElement.classList.remove("site-access-checking", "site-maintenance");
+    document.getElementById("maintenance-screen")?.remove();
+  };
+  try {
+    const config = await import("./supabase-config.js");
+    if (!config.supabaseUrl || !config.supabaseAnonKey || config.supabaseUrl.includes("YOUR_")) throw new Error("Supabase nije konfigurisan");
+    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
+    const client = createClient(config.supabaseUrl, config.supabaseAnonKey);
+    const check = async session => {
+      if (session?.user?.app_metadata?.role === "organizer") { showSite(); return; }
+      const {data,error}=await client.from("site_settings").select("maintenance_enabled").eq("setting_key","public_site").single();
+      if(error) throw error;
+      if(data?.maintenance_enabled) showMaintenance(); else showSite();
+    };
+    const {data,error}=await client.auth.getSession();
+    if(error) throw error;
+    await check(data.session);
+    client.auth.onAuthStateChange((_event,session)=>{void check(session).catch(showMaintenance);});
+  } catch(error) {
+    console.error("Provjera režima sajta nije uspjela; prikazan je režim održavanja.",error);
+    showMaintenance();
+  }
+</script>
 </body>
 </html>

@@ -15,7 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=site-polish-pr2-20261231">
+  <link rel="stylesheet" href="./styles.css?v=footer-mobile-20261231">
+
+  <script>document.documentElement.classList.add("site-access-checking");</script>
 </head>
 <body class="page-loading homepage">
   <div class="site-skeleton" id="siteSkeleton" aria-hidden="true">
@@ -73,11 +75,6 @@
         <span class="scroll-distance-unit">/ 42 KM</span>
       </div>
   </header>
-  <aside class="development-notice" id="developmentNotice" role="status" aria-live="polite">
-    <span class="development-notice-tag">STRANICA JE U RAZVOJU</span>
-    <p>Ovdje su prikazane planirane informacije. Trase, satnica i konačni uslovi još se potvrđuju; prijave su zatvorene.</p>
-    <a href="#status">PREGLEDAJ STATUS</a>
-  </aside>
 <main id="glavni-sadrzaj" class="homepage-main">
   <section class="hero" id="pocetna">
     <div class="hero-noise"></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
@@ -88,7 +85,7 @@
       <div class="hero-buttons"><a class="button button-lime" href="#utrke">PREGLEDAJ DISCIPLINE</a><a class="button button-outline" href="#dogadjaj">O DOGAĐAJU</a></div>
       <div class="hero-countdown" aria-label="Odbrojavanje do planiranog LIVE datuma 1. marta 2027.">
         <div class="hero-countdown-heading"><span>ODBROJAVANJE DO PLANIRANOG STARTA</span><strong>01. MART 2027.</strong></div>
-        <div class="countdown hero-countdown-grid is-loading">
+        <div class="countdown hero-countdown-grid">
           <div><strong id="count-days">--</strong><span>DANA</span></div>
           <div><strong id="count-hours">--</strong><span>SATI</span></div>
           <div><strong id="count-minutes">--</strong><span>MIN</span></div>
@@ -106,23 +103,23 @@
       <div class="hero-gallery" role="region" aria-label="Fotografije Tuzle. Za listanje koristi strelice lijevo i desno." aria-roledescription="carousel" tabindex="0">
         <div class="hero-gallery-top"><span>GRAD DOMAĆIN / TUZLA</span><span>URBAN TRACK · 2027</span></div>
         <figure class="hero-photo-slide is-active" aria-hidden="false">
-          <img src="./assets/tuzla-trg-slobode.svg" alt="Trg Slobode u Tuzli, fontana i historijske gradske fasade" width="1920" height="1080" fetchpriority="high" decoding="async">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Trg_slobode_on_9_Sep._2024_%283%29.jpg/1920px-Trg_slobode_on_9_Sep._2024_%283%29.jpg" alt="Trg Slobode u Tuzli, fontana i historijske gradske fasade" width="1920" height="1080" fetchpriority="high" decoding="async">
           <figcaption><span><b>TRG SLOBODE</b><small>Apokar · CC BY-SA 4.0</small></span><a href="https://commons.wikimedia.org/wiki/File:Trg_slobode_on_9_Sep._2024_(3).jpg" target="_blank" rel="noopener noreferrer">IZVOR I LICENCA ↗</a></figcaption>
         </figure>
         <figure class="hero-photo-slide" aria-hidden="true">
-          <img src="./assets/tuzla-centralni-park.svg" alt="Centralni park u Tuzli" width="1920" height="1436" loading="lazy" decoding="async">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Tuzla_-_Centralni_park_1_%282019%29.jpg/1920px-Tuzla_-_Centralni_park_1_%282019%29.jpg" alt="Centralni park u Tuzli" width="1920" height="1436" loading="lazy" decoding="async">
           <figcaption><span><b>CENTRALNI PARK</b><small>Sebleouf · CC BY-SA 4.0</small></span><a href="https://commons.wikimedia.org/wiki/File:Tuzla_-_Centralni_park_1_(2019).jpg" target="_blank" rel="noopener noreferrer">IZVOR I LICENCA ↗</a></figcaption>
         </figure>
         <figure class="hero-photo-slide" aria-hidden="true">
-          <img src="./assets/tuzla-zlatarska.svg" alt="Ulica Zlatarska u Tuzli" width="1440" height="1920" loading="lazy" decoding="async">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Tuzla_-_Ulica_Zlatarska_%282019%29.jpg/1920px-Tuzla_-_Ulica_Zlatarska_%282019%29.jpg" alt="Ulica Zlatarska u Tuzli" width="1440" height="1920" loading="lazy" decoding="async">
           <figcaption><span><b>ZLATARSKA ULICA</b><small>Sebleouf · CC BY-SA 4.0</small></span><a href="https://commons.wikimedia.org/wiki/File:Tuzla_-_Ulica_Zlatarska_(2019).jpg" target="_blank" rel="noopener noreferrer">IZVOR I LICENCA ↗</a></figcaption>
         </figure>
         <figure class="hero-photo-slide" aria-hidden="true">
-          <img src="./assets/tuzla-panonska-jezera.svg" alt="Slana jezera u Tuzli" width="1920" height="1080" loading="lazy" decoding="async">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Tuzla_-_slana_jezera.jpg/1920px-Tuzla_-_slana_jezera.jpg" alt="Slana jezera u Tuzli" width="1920" height="1080" loading="lazy" decoding="async">
           <figcaption><span><b>SLANA JEZERA</b><small>Szajci · CC BY-SA 4.0</small></span><a href="https://commons.wikimedia.org/wiki/File:Tuzla_-_slana_jezera.jpg" target="_blank" rel="noopener noreferrer">IZVOR I LICENCA ↗</a></figcaption>
         </figure>
         <figure class="hero-photo-slide" aria-hidden="true">
-          <img src="./assets/tuzla-spomenik-tvrtku.svg" alt="Spomenik kralju Tvrtku I u Centralnom parku Tuzle" width="1440" height="1920" loading="lazy" decoding="async">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Tuzla_-_Spomenik_Kralju_Stjepanu_Tvrtku_I_Kotromani%C4%87u_%282019%29.jpg/1920px-Tuzla_-_Spomenik_Kralju_Stjepanu_Tvrtku_I_Kotromani%C4%87u_%282019%29.jpg" alt="Spomenik kralju Tvrtku I u Centralnom parku Tuzle" width="1440" height="1920" loading="lazy" decoding="async">
           <figcaption><span><b>SPOMENIK TVRTKU I</b><small>Sebleouf · CC BY-SA 4.0</small></span><a href="https://commons.wikimedia.org/wiki/File:Tuzla_-_Spomenik_Kralju_Stjepanu_Tvrtku_I_Kotromani%C4%87u_(2019).jpg" target="_blank" rel="noopener noreferrer">IZVOR I LICENCA ↗</a></figcaption>
         </figure>
         <div class="hero-gallery-controls" aria-label="Kontrole fotografija">
@@ -522,6 +519,63 @@
     <a href="#pocetna">NA VRH ↑</a>
   </div>
 </footer>
-<script type="module" src="./app.js?v=site-polish-pr2-20261231"></script>
+<nav class="mobile-bottom-nav" aria-label="Mobilna navigacija">
+  <a class="mobile-bottom-link is-active" href="#pocetna" aria-current="location">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Početna</span>
+  </a>
+  <a class="mobile-bottom-link" href="#utrke">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7 21l2-6-3-3 2-5 5 2 3 4 4 1-1 3-5-2-2-3-2 4-1 5zM4 10l-2 4m12-7 3-2"/></svg><span>Trke</span>
+  </a>
+  <a class="mobile-bottom-link" href="#grad">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ruta</span>
+  </a>
+  <a class="mobile-bottom-link" href="./rezultati.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8m-8 0v-4h8v4"/></svg><span>Rezultati</span>
+  </a>
+  <button class="mobile-bottom-link mobile-bottom-more" type="button" aria-label="Otvori dodatnu navigaciju" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Više</span>
+  </button>
+</nav>
+
+<script type="module" src="./app.js?v=mobile-bottom-nav-20261231"></script>
+
+<script type="module">
+  const showMaintenance = () => {
+    document.documentElement.classList.remove("site-access-checking");
+    document.documentElement.classList.add("site-maintenance");
+    let screen = document.getElementById("maintenance-screen");
+    if (!screen) {
+      screen = document.createElement("main");
+      screen.id = "maintenance-screen";
+      screen.setAttribute("role", "status");
+      screen.setAttribute("aria-live", "polite");
+      screen.innerHTML = '<div class="maintenance-card"><span class="maintenance-mark" aria-hidden="true">TRČ-TRK / 2027</span><span class="maintenance-kicker">PRIVREMENO NEDOSTUPNO</span><h1>Sajt je trenutno u procesu ažuriranja.</h1><p>Radimo na unapređenju stranice. Vraćamo se uskoro.</p><span class="maintenance-rule" aria-hidden="true"></span><small>PROLJETNI TRČ-TRK TUZLA 2027</small></div>';
+      document.body.append(screen);
+    }
+  };
+  const showSite = () => {
+    document.documentElement.classList.remove("site-access-checking", "site-maintenance");
+    document.getElementById("maintenance-screen")?.remove();
+  };
+  try {
+    const config = await import("./supabase-config.js");
+    if (!config.supabaseUrl || !config.supabaseAnonKey || config.supabaseUrl.includes("YOUR_")) throw new Error("Supabase nije konfigurisan");
+    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
+    const client = createClient(config.supabaseUrl, config.supabaseAnonKey);
+    const check = async session => {
+      if (session?.user?.app_metadata?.role === "organizer") { showSite(); return; }
+      const {data,error}=await client.from("site_settings").select("maintenance_enabled").eq("setting_key","public_site").single();
+      if(error) throw error;
+      if(data?.maintenance_enabled) showMaintenance(); else showSite();
+    };
+    const {data,error}=await client.auth.getSession();
+    if(error) throw error;
+    await check(data.session);
+    client.auth.onAuthStateChange((_event,session)=>{void check(session).catch(showMaintenance);});
+  } catch(error) {
+    console.error("Provjera režima sajta nije uspjela; prikazan je režim održavanja.",error);
+    showMaintenance();
+  }
+</script>
 </body>
 </html>
