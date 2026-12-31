@@ -13410,9 +13410,11 @@ body:not(.homepage) main small {
   }
   body.homepage .site-header > .scroll-distance-label .scroll-distance-caption {
     display:inline !important;
-    margin:0 2px 0 0 !important;
-    font-size:6px !important;
-    letter-spacing:.04em !important;
+    margin:0 3px 0 0 !important;
+    font-size:8px !important;
+    font-weight:800 !important;
+    line-height:1.2 !important;
+    letter-spacing:.07em !important;
     white-space:nowrap;
   }
   body.homepage .site-header > .scroll-distance-label strong {
@@ -13428,6 +13430,8 @@ body:not(.homepage) main small {
     max-width:100%; height:auto; max-height:40px !important; object-fit:contain;
   }
   body.homepage .site-header > .menu-toggle {
+    grid-column:3 !important;
+    grid-row:1 !important;
     position:relative !important; inset:auto !important;
     display:flex !important; flex-direction:column !important;
     align-items:center !important; justify-content:center !important;
