@@ -12255,3 +12255,18 @@ body:not(.homepage) main small {
 .discipline-price-grid strong{display:block;margin:10px 0;font-family:var(--display,"Barlow Condensed",sans-serif);font-size:clamp(3rem,6vw,4.5rem);line-height:1;color:var(--lime,#d5f36b)}
 .discipline-price-grid p{margin:0;color:rgba(255,255,255,.78);line-height:1.6}.discipline-price-note{border-left-color:var(--lime,#d5f36b);background:rgba(213,243,107,.1);color:#fff}
 @media(max-width:700px){.pricing-heading{grid-template-columns:1fr;gap:14px}.pricing-cards,.discipline-price-grid{grid-template-columns:1fr}.pricing-card{border-radius:16px}}
+
+
+/* LIVE distance schematic — conceptual, not a geographic route map */
+.live-distance-schematic{margin:0 0 22px;padding:22px 24px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.18)}
+.live-schematic-heading{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:20px;color:var(--lime);font-size:9px;font-weight:900;letter-spacing:1.2px}
+.live-schematic-heading strong{color:#fff;font-size:11px}
+.live-schematic-heading .schematic-note{margin-left:auto;color:#bcb5d0;font-size:8px}
+.live-distance-bars{display:grid;gap:12px}
+.live-distance-row{display:grid;grid-template-columns:48px minmax(0,1fr) 58px;align-items:center;gap:12px}
+.live-distance-row>b{color:#fff;font:900 14px var(--display)}
+.live-distance-row>strong{color:#d9d4e7;text-align:right;font-size:10px;letter-spacing:.4px}
+.live-distance-track{height:12px;display:block;overflow:hidden;background:rgba(255,255,255,.1);border-radius:20px}
+.live-distance-track i{display:block;width:var(--distance);height:100%;border-radius:20px;background:linear-gradient(90deg,var(--lime),#a8e4c8)}
+.live-distance-schematic>p{margin:17px 0 0;color:#bcb5d0;font-size:10px;line-height:1.65}
+@media(max-width:600px){.live-distance-schematic{padding:18px 14px}.live-schematic-heading .schematic-note{width:100%;margin-left:0}.live-distance-row{grid-template-columns:38px minmax(0,1fr) 48px;gap:8px}}
