@@ -19,6 +19,7 @@ Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 - `gps-validator.html` i `gps-validator.js` — interni testni GPS validator za lokalnu analizu GPX, FIT i TCX datoteka; ne šalje podatke na server i nije službena verifikacija.
 - `kontakt.html` — status podataka odgovorne organizacije; službeni kontakt još nije potvrđen.
 - `admin.html` i `admin.js` — zaključan administratorski interfejs; nije javna registracija.
+- `registration.html` i `registration.js` — zatvoreni, lokalni pregled buduće registracione forme s uslovnim korakom za dostavu medalje; ne šalje niti pohranjuje podatke i nema aktivnu naplatu.
 
 Navigacija je ujednačena na svim javnim stranicama. Početna objedinjuje GPS koncept i pet koraka u jednu sekciju, bez dupliranja sadržaja. Informativni tekstovi jasno razlikuju planirane stavke od potvrđenih činjenica.
 
@@ -42,3 +43,9 @@ Workflow `.github/workflows/pages.yml` objavljuje sajt pri push-u na `main`.
 https://maidcorbic.github.io/proljetni-trc-trk-2027/
 
 Ne objavljivati konačne pravne uslove, kontakt podatke, rute, cijene ili medicinsko-sigurnosne detalje dok ih odgovorni organizator ne potvrdi.
+
+## Buduća registracija i Monri
+
+Registraciona forma je trenutno samo lokalni UI prototip. Nije povezana sa Supabase bazom, ne šalje podatke, nema javni link u navigaciji i završni korak je onemogućen. Uslovni unos adrese pojavljuje se samo kada se odabere medalja. Prije aktivacije treba definisati konačne cijene i troškove dostave, potvrditi starosne uslove i saglasnosti za maloljetne učesnike te usvojiti konačnu politiku privatnosti.
+
+Monri nije integrisan. Za stvarnu naplatu potreban je odobren Monri merchant nalog, odgovarajuća produkcijska/sandbox dokumentacija i pristupni podaci koje organizator dobija od Monrija. Integracija treba ići preko serverskog endpointa/Edge Function: server kreira i potpisuje transakciju, korisnik se preusmjerava na Monri checkout, a server provjerava potpisani callback/webhook prije nego što označi uplatu kao uspješnu. Kartični podaci ne smiju prolaziti kroz ovaj sajt niti se čuvati u njegovoj bazi. Bez Monri podataka i testnog okruženja ne može se potvrditi stvarna naplata.
