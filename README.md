@@ -4,7 +4,7 @@ Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 
 ## Planirani program
 - LIVE Tuzla: 1. mart 2027.
-- VIRTUAL BiH: 27. februar – 7. mart 2027.
+- VIRTUAL BiH: 5. mart – 25. april 2027.
 - Pet utvrđenih distanci za oba formata: 5K, 10K, 15K, 21K i 42K.
 - Projektna pravila verzije 1.0 su odobrena. LIVE trasa, satnica, starosni uslovi, dozvole, sigurnosni plan i konačna politika privatnosti još zahtijevaju potvrdu.
 - **Prijave i uplate su zatvorene.** Nema javnog obrasca, rezervacije mjesta niti javnog slanja GPS dokaza.
