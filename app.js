@@ -281,7 +281,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function startHeroTimer() {
       stopHeroTimer();
-      if (mobileHero.matches || prefersReducedMotion || document.hidden || heroSlides.length < 2) return;
+      if (prefersReducedMotion || document.hidden || heroSlides.length < 2) return;
       heroTimer = setInterval(() => {
         if (!heroPaused) showHeroSlide(activeHeroSlide + 1);
       }, 6200);
@@ -336,10 +336,15 @@ document.addEventListener("DOMContentLoaded", () => {
       if (document.hidden) stopHeroTimer();
       else startHeroTimer();
     });
-    mobileHero.addEventListener?.("change", () => {
-      if (mobileHero.matches) showHeroSlide(0);
+    const handleHeroViewportChange = () => {
+      // Keep the same selected slide and controls when crossing the breakpoint.
       startHeroTimer();
-    });
+    };
+    if (typeof mobileHero.addEventListener === "function") {
+      mobileHero.addEventListener("change", handleHeroViewportChange);
+    } else if (typeof mobileHero.addListener === "function") {
+      mobileHero.addListener(handleHeroViewportChange);
+    }
     showHeroSlide(0);
     startHeroTimer();
   }
