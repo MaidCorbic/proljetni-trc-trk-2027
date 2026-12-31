@@ -13400,9 +13400,12 @@ body:not(.homepage) main small {
     justify-self:end !important;
     min-width:0 !important;
     max-width:100% !important;
-    gap:4px !important;
+    gap:6px !important;
     margin:0 3px 0 0 !important;
-    padding:7px 8px !important;
+    padding:10px 12px !important;
+    min-height:42px !important;
+    min-width:132px !important;
+    justify-content:center !important;
     border-radius:7px !important;
     background:var(--deep,#174b49) !important;
     box-shadow:none !important;
@@ -13411,18 +13414,19 @@ body:not(.homepage) main small {
   body.homepage .site-header > .scroll-distance-label .scroll-distance-caption {
     display:inline !important;
     margin:0 3px 0 0 !important;
-    font-size:8px !important;
-    font-weight:800 !important;
+    font-size:9px !important;
+    font-weight:900 !important;
     line-height:1.2 !important;
     letter-spacing:.07em !important;
     white-space:nowrap;
   }
   body.homepage .site-header > .scroll-distance-label strong {
-    font-size:14px !important;
+    font-size:18px !important;
     line-height:1 !important;
   }
   body.homepage .site-header > .scroll-distance-label .scroll-distance-unit {
-    font-size:8px !important;
+    font-size:9px !important;
+    font-weight:800 !important;
     white-space:nowrap;
   }
   body.homepage .site-header > .brand img {
@@ -13491,7 +13495,14 @@ body:not(.homepage) main small {
   }
   body.homepage .hero > .hero-inner > .hero-copy {
     order:3; max-width:42ch; margin:0 !important;
-    font-size:14px !important; line-height:1.55 !important;
+    font-size:16px !important; line-height:1.6 !important;
+    font-weight:500 !important;
+    color:rgba(255,255,255,.96) !important;
+  }
+  /* Mobile: keep the first hero screen focused; LIVE/VIRTUAL formats remain
+     available in the dedicated race section and navigation. */
+  body.homepage .hero > .hero-inner > .hero-format-links {
+    display:none !important;
   }
   body.homepage .hero > .hero-inner > .hero-format-links {
     order:4; display:grid !important;
