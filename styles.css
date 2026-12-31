@@ -13845,3 +13845,111 @@ body:not(.homepage) main small {
   body.homepage .footer-link-column a { font-size:10px; }
   body.homepage .footer-tagline { font-size:12px; }
 }
+
+
+/* HOMEPAGE TYPOGRAPHY SYSTEM
+   One font family, one responsive scale, consistent hierarchy across sections. */
+body.homepage {
+  font-family: var(--body, "Manrope", sans-serif);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+body.homepage .homepage-main {
+  font-family: var(--body, "Manrope", sans-serif);
+  --home-copy-size: clamp(14px, 1.05vw, 16px);
+  --home-copy-line: 1.7;
+  --home-kicker-size: 10px;
+  --home-card-title-size: clamp(18px, 1.45vw, 22px);
+}
+body.homepage .homepage-main :is(h1,h2,h3,h4,h5,h6) {
+  font-family: var(--display, "Manrope", sans-serif);
+  font-synthesis: none;
+  font-weight: 900;
+}
+body.homepage .homepage-main :is(p,li,blockquote,figcaption,label,input,textarea,select,button) {
+  font-family: var(--body, "Manrope", sans-serif);
+}
+body.homepage .homepage-main :is(.about h2,.why-heading h2,.section-title-row h2,
+  .live-section h2,.city-section h2,.gps-section h2,.participant-section h2,
+  .pricing-heading h2,.event-status-section h2,.roadmap-intro h2,
+  .news-section h2,.info-hub-intro h2,.medal-grid h2,.faq-heading h2,
+  .final-cta h2,.pace-tool h2) {
+  font-family: var(--display, "Manrope", sans-serif);
+  font-size: clamp(36px, 5.1vw, 68px);
+  font-weight: 900;
+  line-height: .96;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+body.homepage .homepage-main :is(.section-label,.city-kicker,.distance-kicker,
+  .gps-kicker,.quick-kicker,.news-kicker,.pricing-card-kicker,.roadmap-state,
+  .medal-status,.map-status) {
+  font-family: var(--display, "Manrope", sans-serif);
+  font-size: var(--home-kicker-size);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .12em;
+}
+body.homepage .homepage-main :is(.about p,.why-section p,.section-title-row p,
+  .live-section p,.city-section p,.gps-section p,.participant-section p,
+  .pricing-heading p,.pricing-card p,.event-status-section p,.roadmap-intro p,
+  .roadmap-item p,.news-section p,.info-hub-section p,.medal-grid p,
+  .faq-section p,.final-cta > p,.pace-tool p) {
+  font-family: var(--body, "Manrope", sans-serif);
+  font-size: var(--home-copy-size);
+  line-height: var(--home-copy-line);
+}
+body.homepage .homepage-main :is(.quick-card strong,.distance-option strong,
+  .pricing-card h3,.city-card h3,.roadmap-item h3,.news-card h3,
+  .info-card h3,.guide-card h3,.participant-card h3,.faq-group h3) {
+  font-family: var(--display, "Manrope", sans-serif);
+  font-size: var(--home-card-title-size);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+body.homepage .homepage-main :is(.quick-card small,.distance-option small,
+  .distance-option b,.pricing-card li,.city-section article > span,
+  .roadmap-index,.roadmap-item > b,.news-card > span,.info-card > span,
+  .guide-card > span,.participant-card > span) {
+  font-family: var(--body, "Manrope", sans-serif);
+  line-height: 1.55;
+}
+@media screen and (max-width:700px) {
+  body.homepage .homepage-main {
+    --home-copy-size: 15px;
+    --home-copy-line: 1.65;
+    --home-kicker-size: 9px;
+    --home-card-title-size: 19px;
+  }
+  body.homepage .homepage-main :is(.about h2,.why-heading h2,.section-title-row h2,
+    .live-section h2,.city-section h2,.gps-section h2,.participant-section h2,
+    .pricing-heading h2,.event-status-section h2,.roadmap-intro h2,
+    .news-section h2,.info-hub-intro h2,.medal-grid h2,.faq-heading h2,
+    .final-cta h2,.pace-tool h2) {
+    font-size: clamp(34px, 9.2vw, 46px);
+    line-height: .98;
+    letter-spacing: -.045em;
+  }
+  body.homepage .homepage-main :is(.about p,.why-section p,.section-title-row p,
+    .live-section p,.city-section p,.gps-section p,.participant-section p,
+    .pricing-heading p,.pricing-card p,.event-status-section p,.roadmap-intro p,
+    .roadmap-item p,.news-section p,.info-hub-section p,.medal-grid p,
+    .faq-section p,.final-cta > p,.pace-tool p) {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+}
+@media screen and (max-width:380px) {
+  body.homepage .homepage-main {
+    --home-copy-size: 14px;
+    --home-card-title-size: 18px;
+  }
+  body.homepage .homepage-main :is(.about h2,.why-heading h2,.section-title-row h2,
+    .live-section h2,.city-section h2,.gps-section h2,.participant-section h2,
+    .pricing-heading h2,.event-status-section h2,.roadmap-intro h2,
+    .news-section h2,.info-hub-intro h2,.medal-grid h2,.faq-heading h2,
+    .final-cta h2,.pace-tool h2) {
+    font-size: clamp(32px, 8.8vw, 40px);
+  }
+}
