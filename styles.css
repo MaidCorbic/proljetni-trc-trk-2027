@@ -11672,3 +11672,12 @@ html.site-maintenance body { visibility:visible; min-height:100vh; margin:0; bac
     line-height: 1.5 !important;
   }
 }
+
+
+/* COUNTDOWN — use clear white numerals on the dark hero panel. */
+.homepage-main .hero-countdown-grid strong,
+.hero .hero-countdown .countdown strong {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 8px rgba(0,0,0,.18);
+}
