@@ -68,8 +68,8 @@
 <main class="reg-page">
   <div class="reg-shell">
     <header class="site-header"><a class="brand brand-logo" href="./index.html"><img src="./logo.svg" alt="Proljetni Trč-Trk Tuzla 2027"></a><button class="menu-toggle" type="button" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button><nav class="nav" id="main-navigation" aria-label="Glavna navigacija"><a href="./index.html">Početna</a><a href="./discipline.html">Discipline</a><a href="./vodic.html">Vodič</a><a href="./rezultati.html">Rezultati</a><a href="./pravila.html">Pravila</a><a href="./kontakt.html">Kontakt</a></nav></header>
-    <div class="reg-heading"><div><span class="reg-kicker">PROLJETNI TRČ-TRK / TUZLA 2027</span><h1>PRIJAVA<br><em>UČESNIKA.</em></h1></div><p>Javni pregled budućeg prijavnog toka. Ovo je demonstracija: ne šalje podatke, ne rezerviše mjesto i ne pokreće plaćanje.</p></div>
-    <div class="reg-closed" role="status"><div><strong>PRIJAVE SU ZATVORENE</strong>Ovo je testni prikaz forme. Podaci se ne pohranjuju, ne šalju organizatoru i nema stvarne naplate.</div></div>
+    <div class="reg-heading"><div><span class="reg-kicker">PROLJETNI TRČ-TRK / TUZLA 2027</span><h1>PRIJAVA<br><em>UČESNIKA.</em></h1></div><p>Odvojeni testni prijavni tok. Čuva samo sintetičke zapise lokalno u ovom pregledniku; ne šalje podatke i ne pokreće plaćanje.</p></div>
+    <div class="reg-closed" role="status"><div><strong>TESTNI REŽIM</strong>Možeš sačuvati sintetički testni zapis. Ne unosi stvarne lične podatke; zapis ostaje samo u ovom pregledniku.</div></div>
     <section class="reg-card" aria-label="Pregled registracione forme">
       <div class="reg-progress" aria-hidden="true"><span class="active" data-progress="1"></span><span data-progress="2"></span><span data-progress="3"></span></div>
       <form id="registration-form" novalidate>
@@ -112,8 +112,7 @@
 <script src="./app.js?v=cache-refresh-20261231-4"></script>
 <script src="./registration.js?v=cache-refresh-20261231-4"></script>
 
-<!-- Public preview: this page is intentionally independent of the Supabase maintenance flag.
-     The form remains local-only; no registration data is submitted or stored. -->>
+<!-- Isolated synthetic test mode: browser-local only; no production database writes. -->
 <nav class="mobile-bottom-nav" aria-label="Mobilna navigacija">
   <a class="mobile-bottom-link" href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Početna</span></a>
   <a class="mobile-bottom-link" href="./discipline.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg><span>Discipline</span></a>
