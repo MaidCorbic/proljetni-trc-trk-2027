@@ -16,6 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=footer-mobile-20261231">
+
+  <script>document.documentElement.classList.add("site-access-checking");</script>
 </head>
 <body class="page-loading homepage">
   <div class="site-skeleton" id="siteSkeleton" aria-hidden="true">
@@ -536,5 +538,39 @@
 </nav>
 
 <script type="module" src="./app.js?v=mobile-bottom-nav-20261231"></script>
+
+<script type="module">
+  const showMaintenance = () => {
+    document.documentElement.classList.remove("site-access-checking");
+    document.documentElement.classList.add("site-maintenance");
+    let screen = document.getElementById("maintenance-screen");
+    if (!screen) {
+      screen = document.createElement("main");
+      screen.id = "maintenance-screen";
+      screen.setAttribute("role", "status");
+      screen.setAttribute("aria-live", "polite");
+      screen.innerHTML = '<div class="maintenance-card"><span class="maintenance-mark" aria-hidden="true">TRČ-TRK / 2027</span><span class="maintenance-kicker">PRIVREMENO NEDOSTUPNO</span><h1>Sajt je trenutno u procesu ažuriranja.</h1><p>Radimo na unapređenju stranice. Vraćamo se uskoro.</p><span class="maintenance-rule" aria-hidden="true"></span><small>PROLJETNI TRČ-TRK TUZLA 2027</small></div>';
+      document.body.append(screen);
+    }
+  };
+  try {
+    const config = await import("./supabase-config.js");
+    if (!config.supabaseUrl || !config.supabaseAnonKey || config.supabaseUrl.includes("YOUR_")) throw new Error("Auth nije konfigurisan");
+    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
+    const auth = createClient(config.supabaseUrl, config.supabaseAnonKey);
+    const check = async session => {
+      const isOrganizer = session?.user?.app_metadata?.role === "organizer";
+      if (isOrganizer) document.documentElement.classList.remove("site-access-checking", "site-maintenance");
+      else showMaintenance();
+    };
+    const { data, error } = await auth.auth.getSession();
+    if (error) throw error;
+    await check(data.session);
+    auth.auth.onAuthStateChange((_event, session) => { void check(session); });
+  } catch (error) {
+    console.error("Provjera pristupa nije uspjela; prikazan je režim održavanja.", error);
+    showMaintenance();
+  }
+</script>
 </body>
 </html>
