@@ -21,13 +21,14 @@
     const unique=[];
     for(const p of clean){const prev=unique[unique.length-1];if(!prev||p.time>prev.time)unique.push(p);}
     if(unique.length<2)throw new Error("Datoteka nema najmanje dvije valjane GPS tačke s vremenskim oznakama.");
-    let km=0,segments=0,largeJumps=0;
+    let km=0,segments=0,largeJumps=0,outlierSegments=0;
     for(let i=1;i<unique.length;i++){
       const d=haversine(unique[i-1],unique[i]);
       const seconds=(unique[i].time-unique[i-1].time)/1000;
       if(seconds>0&&d<100){km+=d;segments++;if(seconds>300)largeJumps++;}
+      else if(d>=100){outlierSegments++;}
     }
-    return {points:unique,distance:km,largeJumps,segments};
+    return {points:unique,distance:km,largeJumps,outlierSegments,segments};
   };
   const parseXml=(text,type)=>{
     const doc=new DOMParser().parseFromString(text,"application/xml");
@@ -35,8 +36,10 @@
     const points=[];
     if(type==="GPX"){
       doc.querySelectorAll("trkpt").forEach(el=>{
-        const lat=Number(el.getAttribute("lat")),lon=Number(el.getAttribute("lon")),time=el.querySelector("time")?.textContent?.trim();
-        if(time)points.push({lat,lon,time:new Date(time)});
+        const latText=el.getAttribute("lat"),lonText=el.getAttribute("lon"),time=el.querySelector("time")?.textContent?.trim();
+        if(latText!==null&&latText.trim()!==""&&lonText!==null&&lonText.trim()!==""&&time){
+          points.push({lat:Number(latText),lon:Number(lonText),time:new Date(time)});
+        }
       });
     }else{
       doc.querySelectorAll("Trackpoint").forEach(el=>{
@@ -127,6 +130,7 @@
     add("Datoteka je obrađena lokalno; nije poslana na server.");
     add("Izračun koristi zbir udaljenosti između uzastopnih valjanih GPS tačaka.");
     if(parsed.largeJumps)add("Uočeno je "+parsed.largeJumps+" vremenskih razmaka dužih od 5 minuta; potrebna je ručna provjera.");
+    if(parsed.outlierSegments)add("Izostavljeno je "+parsed.outlierSegments+" GPS segmenata s pomakom od najmanje 100 km između dvije uzastopne tačke; zapis zahtijeva ručnu provjeru.");
     if(parsed.points.length<10)add("Mali broj GPS tačaka; rezultat je posebno osjetljiv na grešku mjerenja.");
     add("Algoritam ne zamjenjuje službenu verifikaciju i može se razlikovati od mjerenja uređaja.");
     result.classList.remove("validator-hidden");updateThreshold();

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=pace-estimator-pr5-20261231">
+  <link rel="stylesheet" href="./styles.css?v=site-polish-pr2-20261231">
 </head>
 <body class="page-loading homepage">
   <div class="site-skeleton" id="siteSkeleton" aria-hidden="true">
@@ -254,6 +254,10 @@
       <article><span>04 / SLANA JEZERA</span><h3>Panonska jezera</h3><p>Prepoznatljiv kompleks slanih jezera po kojem je Tuzla posebno poznata.</p><a href="https://commons.wikimedia.org/wiki/File:Tuzla_-_slana_jezera.jpg" target="_blank" rel="noopener noreferrer">Fotografija i autor ↗</a></article>
     </div>
     <p class="city-disclaimer">Napomena: fotografije i gradske lokacije služe za predstavljanje Tuzle. One ne prikazuju službenu rutu događaja.</p>
+    <div class="city-map-panel">
+      <div class="city-map-copy"><span class="city-kicker">GRAD DOMAĆIN</span><h3>PRONAĐI <em>TUZLU.</em></h3><p>Orijentacioni prikaz centra Tuzle. Ova mapa služi samo za upoznavanje grada i nije navigacija za trku niti prikaz LIVE trase.</p><span class="map-status">LOKATOR GRADA · NE TRKAČKA RUTA</span><a href="https://www.openstreetmap.org/?mlat=44.5384&mlon=18.6671#map=14/44.5384/18.6671" target="_blank" rel="noopener noreferrer">OTVORI VEĆU MAPU ↗</a></div>
+      <div class="city-map-frame"><iframe title="Orijentaciona mapa centra Tuzle — nije trkačka ruta" src="https://www.openstreetmap.org/export/embed.html?bbox=18.625%2C44.515%2C18.705%2C44.56&layer=mapnik&marker=44.5384%2C18.6671" loading="lazy" referrerpolicy="no-referrer" aria-label="Mapa centra Tuzle sa orijentacionim markerom"></iframe></div>
+    </div>
   </section>
 
   <section class="gps-section section" id="gps-model"><span id="kako" class="section-anchor" aria-hidden="true"></span>
@@ -372,6 +376,24 @@
     </div>
   </section>
 
+  <section class="event-roadmap section" id="plan-dogadjaja" aria-labelledby="roadmap-title">
+    <div class="section-label"><span>PLAN</span> / PREGLED DOGAĐAJA</div>
+    <div class="roadmap-intro"><div><span class="city-kicker">OD PRIPREME DO CILJA</span><h2 id="roadmap-title">SVAKI KORAK<br><em>IMA SVOJ RED.</em></h2></div><p>Pregled najvažnijih informacija i planiranih etapa. Datumi koji još nisu potvrđeni neće biti prikazani kao konačni rokovi.</p></div>
+    <div class="roadmap-stats" aria-label="Osnovne informacije o događaju">
+      <article><span>FORMATA</span><strong>02</strong><small>LIVE + VIRTUAL</small></article>
+      <article><span>DISTANCI</span><strong>05</strong><small>5K · 10K · 15K · 21K · 42K</small></article>
+      <article><span>GRAD DOMAĆIN</span><strong>TZ</strong><small>TUZLA · BiH</small></article>
+      <article><span>PRIJAVE</span><strong>ZATVORENE</strong><small>NEMA AKTIVNE REGISTRACIJE</small></article>
+    </div>
+    <ol class="roadmap-list" aria-label="Planirane etape događaja">
+      <li class="roadmap-item roadmap-current"><span class="roadmap-index">01</span><div><span class="roadmap-state">TRENUTNI STATUS</span><h3>Priprema događaja</h3><p>Usklađivanje organizacionih detalja, tehničkih uslova i informacija za učesnike.</p></div><b>U TOKU</b></li>
+      <li class="roadmap-item"><span class="roadmap-index">02</span><div><span class="roadmap-state">NAKON POTVRDE</span><h3>Objava LIVE trase i satnice</h3><p>Jedna službena označena trasa u Tuzli, uz potvrđene lokacije i sigurnosne upute.</p></div><b>U PRIPREMI</b></li>
+      <li class="roadmap-item"><span class="roadmap-index">03</span><div><span class="roadmap-state">BEZ OBJAVLJENOG ROKA</span><h3>Otvaranje prijava</h3><p>Prijave će biti omogućene tek nakon objave konačnih uslova. Trenutno su zatvorene.</p></div><b>ZATVORENO</b></li>
+      <li class="roadmap-item"><span class="roadmap-index">04</span><div><span class="roadmap-state">PLANIRANI DATUM</span><h3>LIVE Tuzla</h3><p>Planirani datum održavanja uživo: 1. mart 2027. Tačno vrijeme starta nije potvrđeno.</p></div><b>01.03.2027.</b></li>
+      <li class="roadmap-item"><span class="roadmap-index">05</span><div><span class="roadmap-state">PLANIRANI PERIOD</span><h3>VIRTUAL BiH</h3><p>Planirani period virtualnog učešća: od 27. februara do 7. marta 2027.</p></div><b>27.02–07.03.</b></li>
+    </ol>
+  </section>
+
   <section class="news-section section" id="novosti" aria-labelledby="news-title">
     <div class="section-label"><span>OBAVJEŠTENJA</span> / VAŽNE INFORMACIJE O DOGAĐAJU</div>
     <div class="news-intro">
@@ -425,8 +447,16 @@
         <h2>IMAŠ<br><em>PITANJE?</em></h2>
         <p>Najvažnije informacije o formatima, GPS evidenciji, prijavama i finišu. Sve što još nije potvrđeno jasno je označeno kao plan.</p>
         <span class="faq-total">16 PITANJA / ODGOVORA</span>
+        <div class="faq-search">
+          <label for="faq-search-input">Pretraži pitanja</label>
+          <div class="faq-search-controls">
+            <input id="faq-search-input" type="search" placeholder="Npr. GPS, medalja, prijave…" autocomplete="off" aria-controls="faq-answers">
+            <button id="faq-search-clear" type="button" aria-label="Očisti pretragu pitanja" disabled>Očisti</button>
+          </div>
+          <p id="faq-search-status" role="status" aria-live="polite">Prikazano svih 16 pitanja.</p>
+        </div>
       </div>
-      <div class="faq-list faq-groups">
+      <div class="faq-list faq-groups" id="faq-answers">
         <section class="faq-group">
           <h3>01 / FORMAT I DATUMI</h3>
           <details><summary>Da li je događaj LIVE ili VIRTUAL?</summary><p>Planirana su oba formata. LIVE je predviđen u Tuzli na jednoj službeno označenoj trasi, dok bi VIRTUAL učesnici trčali na lokaciji po svom izboru u Bosni i Hercegovini.</p></details>
@@ -492,6 +522,6 @@
     <a href="#pocetna">NA VRH ↑</a>
   </div>
 </footer>
-<script type="module" src="./app.js?v=pace-estimator-pr5-20261231"></script>
+<script type="module" src="./app.js?v=site-polish-pr2-20261231"></script>
 </body>
 </html>
