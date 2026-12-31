@@ -20,3 +20,6 @@ create policy "Organizers can update GPS review status"
 on public.gps_evidence for update to authenticated
 using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'organizer')
 with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'organizer');
+
+-- RLS policies require table privileges; the policies above still restrict rows to organizers.
+grant select, update on public.gps_evidence to authenticated;
