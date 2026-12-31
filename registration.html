@@ -88,11 +88,11 @@
         <section data-step="2" class="reg-hidden">
           <p class="reg-step-label">KORAK 02 / DOSTAVA MEDALJE</p><h2>Gdje šaljemo medalju?</h2><p class="reg-intro">Adresa se traži samo ako je označena želja za medaljom. U ovom testnom prikazu ništa se ne šalje.</p>
           <div class="reg-grid">
-            <div class="reg-field full"><label for="address">ULICA I BROJ *</label><input id="address" name="address" autocomplete="street-address" maxlength="180" placeholder="Ulica i broj"></div>
-            <div class="reg-field"><label for="postal">POŠTANSKI BROJ *</label><input id="postal" name="postal_code" autocomplete="postal-code" maxlength="20" placeholder="75000"></div>
-            <div class="reg-field"><label for="delivery-city">GRAD DOSTAVE *</label><input id="delivery-city" name="delivery_city" autocomplete="address-level2" maxlength="100" placeholder="Grad"></div>
+            <div class="reg-field full"><label for="address">ULICA I BROJ *</label><input id="address" name="address" autocomplete="street-address" maxlength="180" placeholder="Ulica i broj" required></div>
+            <div class="reg-field"><label for="postal">POŠTANSKI BROJ *</label><input id="postal" name="postal_code" autocomplete="postal-code" maxlength="20" placeholder="75000" required></div>
+            <div class="reg-field"><label for="delivery-city">GRAD DOSTAVE *</label><input id="delivery-city" name="delivery_city" autocomplete="address-level2" maxlength="100" placeholder="Grad" required></div>
             <div class="reg-field"><label for="country">DRŽAVA *</label><select id="country" name="country"><option value="BA">Bosna i Hercegovina</option><option value="HR">Hrvatska</option><option value="RS">Srbija</option><option value="ME">Crna Gora</option><option value="OTHER">Druga</option></select></div>
-            <div class="reg-field"><label for="phone">TELEFON ZA DOSTAVU *</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+387…"></div>
+            <div class="reg-field"><label for="phone">TELEFON ZA DOSTAVU *</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+387…" required></div>
           </div>
           <div class="reg-actions"><button class="reg-btn" type="button" id="back-step">← NAZAD</button><button class="reg-btn primary" type="button" id="review-step">PREGLEDAJ PRIJAVU →</button></div>
         </section>
