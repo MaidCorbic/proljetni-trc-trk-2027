@@ -150,6 +150,31 @@ jobs:
               sys.exit(1)
           print("Public Supabase configuration contains a publishable key and no service-role/secret key.")
           PY
+      - name: Guard private GPS storage foundation
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          migrations = list(Path("supabase/migrations").glob("*private_gps_storage.sql"))
+          errors = []
+          if len(migrations) != 1:
+              errors.append("Expected exactly one private GPS storage migration")
+          else:
+              sql = migrations[0].read_text(encoding="utf-8").lower()
+              for required in ("'gps-evidence'", "public = false", "26214400", "for select to authenticated", "auth.uid()"):
+                  if required not in sql:
+                      errors.append(f"GPS storage migration missing required guard: {required}")
+              if "for insert to authenticated" in sql or "for all to authenticated" in sql:
+                  errors.append("GPS uploads must remain disabled until the reviewed upload endpoint exists")
+          intake = Path("supabase/functions/registration-intake/index.ts").read_text(encoding="utf-8")
+          if "const REGISTRATION_ENABLED = false;" not in intake:
+              errors.append("Registration intake must remain closed")
+          if errors:
+              print("\\n".join(errors))
+              sys.exit(1)
+          print("Private GPS bucket is non-public; participant upload policy remains disabled.")
+          PY
       - name: Check CSS brace balance
         shell: bash
         run: |
