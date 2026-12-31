@@ -18,7 +18,7 @@
         <div><small>MEDALJA</small><strong>Planirana za učesnike</strong></div>
         <div><small>PLANIRANI PERIOD</small><strong id="official-summary-period">1. mart – 20. april 2027.</strong></div>
       </div>
-      <div class="reg-payment"><strong id="official-route-heading">LIVE · INDIVIDUALNI IZAZOV</strong><p id="official-route-copy">LIVE je zamišljen kao individualni izazov bez zajedničkog starta ili okupljanja. Predložena je jedna označena trasa u Tuzli i GPS evidencija aktivnosti; trasa i postupak još nisu potvrđeni. Period: 1. mart – 20. april 2027.</p></div><div class="reg-payment"><strong>ŠTA JE UKLJUČENO</strong><p>Planirana kotizacija: LIVE 25 KM · VIRTUAL 20 KM. Medalja je planirana za učesnike; dostava za VIRTUAL format može imati dodatni trošak. Cijene i uslovi podliježu konačnoj potvrdi organizatora.</p></div>
+      <div class="reg-payment"><strong id="official-route-heading">LIVE · INDIVIDUALNI IZAZOV</strong><p id="official-route-copy">LIVE je zamišljen kao samostalni rekreativni trening-izazov u Tuzli. Učesnik bira sigurnu rutu i vlastiti tempo; nema službene trase, zajedničkog starta, okupljanja, policijske pratnje ni zatvaranja saobraćaja. Period: 1. mart – 20. april 2027.</p></div><div class="reg-payment"><strong>ŠTA JE UKLJUČENO</strong><p>Planirana kotizacija: LIVE 25 KM · VIRTUAL 20 KM. Medalja je planirana za učesnike; dostava za VIRTUAL format može imati dodatni trošak. Cijene i uslovi podliježu konačnoj potvrdi organizatora.</p></div>
       <div class="reg-closed reg-submit-locked" role="status"><div><strong>PRIJAVE JOŠ NISU OTVORENE</strong>Zvanični prijavni obrazac i plaćanje biće aktivirani nakon potvrde organizatora, pravila događaja i uslova privatnosti.</div></div>
       <div class="reg-actions"><span class="reg-help">Informativni pregled · bez slanja podataka</span><button class="reg-btn primary" type="button" disabled aria-disabled="true">PRIJAVE USKORO</button></div>
     </section>`;
@@ -32,7 +32,7 @@
     form.querySelector("#official-summary-period").textContent = live ? "1. mart – 20. april 2027." : "5. mart – 25. april 2027.";
     form.querySelector("#official-route-heading").textContent = live ? "LIVE · INDIVIDUALNI IZAZOV" : "VIRTUAL · UČEŠĆE IZ BiH";
     form.querySelector("#official-route-copy").textContent = live
-      ? "LIVE je zamišljen kao individualni izazov bez zajedničkog starta ili okupljanja. Predložena je jedna označena trasa u Tuzli i GPS evidencija aktivnosti; trasa i postupak još nisu potvrđeni. Period: 1. mart – 20. april 2027."
+      ? "LIVE je samostalni rekreativni trening-izazov u Tuzli, na sigurnoj ruti po izboru učesnika. Nema službene trase, okupljanja, policijske pratnje ni zatvaranja saobraćaja. Period: 1. mart – 20. april 2027."
       : "Virtualni učesnici mogu trčati na lokaciji po vlastitom izboru u Bosni i Hercegovini. Planirani period: 5. mart – 25. april 2027.";
   };
   format.addEventListener("change", refresh);
