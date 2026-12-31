@@ -96,7 +96,7 @@ async function loadRows() {
   let data, error;
   try {
     ({ data, error } = await client.from("registrations")
-      .select("id,full_name,email,city,category,distance_km,payment_status,medal_status,registration_status,public_display_name,public_results_opt_in,result_verified_at,created_at")
+      .select("id,full_name,email,city,category,distance_km,payment_status,medal_status,registration_status,public_display_name,public_results_opt_in,result_proof_url,result_verified_at,created_at")
       .order("created_at", {ascending:false}));
   } catch (requestError) {
     error = requestError;
@@ -306,10 +306,19 @@ function createRow(row) {
     option.value = value;
     option.textContent = statusLabels[value];
     option.selected = row.registration_status === value;
+    if (value === "verified" && !row.result_proof_url && row.registration_status !== "verified") {
+      option.disabled = true;
+      option.textContent = "Rezultat verifikovan (potreban GPS dokaz)";
+    }
     statusSelect.append(option);
   }
   statusSelect.addEventListener("change", async () => {
     const nextStatus = statusSelect.value;
+    if (nextStatus === "verified" && !row.result_proof_url) {
+      statusSelect.value = row.registration_status;
+      say(dashboardMessage, "Rezultat se ne može označiti verifikovanim bez evidentiranog GPS dokaza. GPS upload još nije aktivan.");
+      return;
+    }
     const update = {
       registration_status: nextStatus,
       result_verified_at: nextStatus === "verified" ? (row.result_verified_at || new Date().toISOString()) : null
