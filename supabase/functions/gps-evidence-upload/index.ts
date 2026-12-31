@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { DOMParser } from "npm:@xmldom/xmldom@0.8.10";
 
 const cors = {
   "Access-Control-Allow-Origin": "https://maidcorbic.github.io",
@@ -20,23 +21,32 @@ function haversine(a: {lat:number;lon:number}, b: {lat:number;lon:number}) {
 }
 function parseTrack(xml: string, format: "GPX"|"TCX") {
   if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error("DOCTYPE/ENTITY nisu dozvoljeni.");
-  const doc = new DOMParser().parseFromString(xml, "application/xml");
-  if (doc.querySelector("parsererror")) throw new Error("XML datoteka nije ispravna.");
-  const nodes = format === "GPX" ? [...doc.querySelectorAll("trkpt")] : [...doc.querySelectorAll("Trackpoint")];
+  const doc = new DOMParser({
+    errorHandler: {
+      warning: () => {},
+      error: (message) => { throw new Error(message); },
+      fatalError: (message) => { throw new Error(message); },
+    },
+  }).parseFromString(xml, "application/xml");
+  const nodes = format === "GPX"
+    ? Array.from(doc.getElementsByTagName("trkpt"))
+    : Array.from(doc.getElementsByTagName("Trackpoint"));
   if (nodes.length < 2 || nodes.length > 250000) throw new Error("Broj GPS tačaka nije dozvoljen.");
+  const childText = (node: Element, tag: string) =>
+    node.getElementsByTagName(tag)[0]?.textContent?.trim() || "";
   const points: {lat:number;lon:number;time:number}[] = [];
   for (const node of nodes) {
-    let lat: number, lon: number, stamp: string | null | undefined;
+    let lat: number, lon: number, stamp: string;
     if (format === "GPX") {
       lat = Number(node.getAttribute("lat"));
       lon = Number(node.getAttribute("lon"));
-      stamp = node.querySelector("time")?.textContent?.trim();
+      stamp = childText(node, "time");
     } else {
-      lat = Number(node.querySelector("Position LatitudeDegrees")?.textContent);
-      lon = Number(node.querySelector("Position LongitudeDegrees")?.textContent);
-      stamp = node.querySelector("Time")?.textContent?.trim();
+      lat = Number(childText(node, "LatitudeDegrees"));
+      lon = Number(childText(node, "LongitudeDegrees"));
+      stamp = childText(node, "Time");
     }
-    const time = Date.parse(stamp || "");
+    const time = Date.parse(stamp);
     if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180 || !Number.isFinite(time)) {
       throw new Error("GPS tačka nema ispravne koordinate i vremensku oznaku.");
     }
