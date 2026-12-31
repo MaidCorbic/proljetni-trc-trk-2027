@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#211B3A">
   <title>Prijava · Proljetni Trč-Trk Tuzla 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +68,7 @@
 <main class="reg-page">
   <div class="reg-shell">
     <header class="site-header"><a class="brand brand-logo" href="./index.html"><img src="./logo.svg" alt="Proljetni Trč-Trk Tuzla 2027"></a><button class="menu-toggle" type="button" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button><nav class="nav" id="main-navigation" aria-label="Glavna navigacija"><a href="./index.html">Početna</a><a href="./discipline.html">Discipline</a><a href="./vodic.html">Vodič</a><a href="./rezultati.html">Rezultati</a><a href="./pravila.html">Pravila</a><a href="./kontakt.html">Kontakt</a></nav></header>
-    <div class="reg-heading"><div><span class="reg-kicker">PROLJETNI TRČ-TRK / TUZLA 2027</span><h1>PRIJAVA<br><em>UČESNIKA.</em></h1></div><p>Prijavni tok je pripremljen kao pregled budućeg iskustva. Trenutno se ne šalju podaci i ne pokreće se plaćanje.</p></div>
+    <div class="reg-heading"><div><span class="reg-kicker">PROLJETNI TRČ-TRK / TUZLA 2027</span><h1>PRIJAVA<br><em>UČESNIKA.</em></h1></div><p>Javni pregled budućeg prijavnog toka. Ovo je demonstracija: ne šalje podatke, ne rezerviše mjesto i ne pokreće plaćanje.</p></div>
     <div class="reg-closed" role="status"><div><strong>PRIJAVE SU ZATVORENE</strong>Ovo je testni prikaz forme. Podaci se ne pohranjuju, ne šalju organizatoru i nema stvarne naplate.</div></div>
     <section class="reg-card" aria-label="Pregled registracione forme">
       <div class="reg-progress" aria-hidden="true"><span class="active" data-progress="1"></span><span data-progress="2"></span><span data-progress="3"></span></div>
@@ -112,44 +112,8 @@
 <script src="./app.js?v=cache-refresh-20261231-4"></script>
 <script src="./registration.js?v=cache-refresh-20261231-4"></script>
 
-<script type="module">
-  const showMaintenance = () => {
-    document.documentElement.classList.remove("site-access-checking");
-    document.documentElement.classList.add("site-maintenance");
-    let screen = document.getElementById("maintenance-screen");
-    if (!screen) {
-      screen = document.createElement("main");
-      screen.id = "maintenance-screen";
-      screen.setAttribute("role", "status");
-      screen.setAttribute("aria-live", "polite");
-      screen.innerHTML = '<div class="maintenance-card"><span class="maintenance-mark" aria-hidden="true">TRČ-TRK / 2027</span><span class="maintenance-kicker">PRIVREMENO NEDOSTUPNO</span><h1>Sajt je trenutno u procesu ažuriranja.</h1><p>Radimo na unapređenju stranice. Vraćamo se uskoro.</p><span class="maintenance-rule" aria-hidden="true"></span><small>PROLJETNI TRČ-TRK TUZLA 2027</small></div>';
-      document.body.append(screen);
-    }
-  };
-  const showSite = () => {
-    document.documentElement.classList.remove("site-access-checking", "site-maintenance");
-    document.getElementById("maintenance-screen")?.remove();
-  };
-  try {
-    const config = await import("./supabase-config.js");
-    if (!config.supabaseUrl || !config.supabaseAnonKey || config.supabaseUrl.includes("YOUR_")) throw new Error("Supabase nije konfigurisan");
-    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
-    const client = createClient(config.supabaseUrl, config.supabaseAnonKey);
-    const check = async session => {
-      if (session?.user?.app_metadata?.role === "organizer") { showSite(); return; }
-      const {data,error}=await client.from("site_settings").select("maintenance_enabled").eq("setting_key","public_site").single();
-      if(error) throw error;
-      if(data?.maintenance_enabled) showMaintenance(); else showSite();
-    };
-    const {data,error}=await client.auth.getSession();
-    if(error) throw error;
-    await check(data.session);
-    client.auth.onAuthStateChange((_event,session)=>{void check(session).catch(showMaintenance);});
-  } catch(error) {
-    console.error("Provjera režima sajta nije uspjela; prikazan je režim održavanja.",error);
-    showMaintenance();
-  }
-</script>
+<!-- Public preview: this page is intentionally independent of the Supabase maintenance flag.
+     The form remains local-only; no registration data is submitted or stored. -->>
 <nav class="mobile-bottom-nav" aria-label="Mobilna navigacija">
   <a class="mobile-bottom-link" href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Početna</span></a>
   <a class="mobile-bottom-link" href="./discipline.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg><span>Discipline</span></a>
