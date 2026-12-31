@@ -12502,6 +12502,23 @@ body:not(.homepage) main small {
   font-size:12px;
 }
 @media (max-width:700px) {
+  .mobile-header-motto {
+    display:block;
+    grid-column:2;
+    grid-row:1;
+    justify-self:center;
+    align-self:center;
+    margin:0 4px;
+    color:var(--street-ink,var(--deep));
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(10px,2.8vw,13px);
+    font-style:italic;
+    font-weight:700;
+    letter-spacing:.035em;
+    white-space:nowrap;
+    text-align:center;
+  }
+  .site-header > .menu-toggle { grid-column:3; grid-row:1; }
   body.homepage { padding-bottom:calc(84px + env(safe-area-inset-bottom)) !important; }
   .site-header {
     min-height:62px;
@@ -12637,4 +12654,11 @@ body:not(.homepage) main small {
 }
 @media (prefers-reduced-motion:reduce) {
   .homepage .hero-registration-link { transition:none; }
+}
+
+
+/* The Latin city motto is intentionally hidden outside phone layouts. */
+.mobile-header-motto { display:none; }
+@media (max-width:360px) {
+  .mobile-header-motto { font-size:9px; letter-spacing:0; }
 }
