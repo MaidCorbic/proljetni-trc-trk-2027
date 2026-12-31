@@ -403,22 +403,27 @@
       document.body.append(screen);
     }
   };
+  const showSite = () => {
+    document.documentElement.classList.remove("site-access-checking", "site-maintenance");
+    document.getElementById("maintenance-screen")?.remove();
+  };
   try {
     const config = await import("./supabase-config.js");
-    if (!config.supabaseUrl || !config.supabaseAnonKey || config.supabaseUrl.includes("YOUR_")) throw new Error("Auth nije konfigurisan");
+    if (!config.supabaseUrl || !config.supabaseAnonKey || config.supabaseUrl.includes("YOUR_")) throw new Error("Supabase nije konfigurisan");
     const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
-    const auth = createClient(config.supabaseUrl, config.supabaseAnonKey);
+    const client = createClient(config.supabaseUrl, config.supabaseAnonKey);
     const check = async session => {
-      const isOrganizer = session?.user?.app_metadata?.role === "organizer";
-      if (isOrganizer) { document.documentElement.classList.remove("site-access-checking", "site-maintenance"); document.getElementById("maintenance-screen")?.remove(); }
-      else showMaintenance();
+      if (session?.user?.app_metadata?.role === "organizer") { showSite(); return; }
+      const {data,error}=await client.from("site_settings").select("maintenance_enabled").eq("setting_key","public_site").single();
+      if(error) throw error;
+      if(data?.maintenance_enabled) showMaintenance(); else showSite();
     };
-    const { data, error } = await auth.auth.getSession();
-    if (error) throw error;
+    const {data,error}=await client.auth.getSession();
+    if(error) throw error;
     await check(data.session);
-    auth.auth.onAuthStateChange((_event, session) => { void check(session); });
-  } catch (error) {
-    console.error("Provjera pristupa nije uspjela; prikazan je režim održavanja.", error);
+    client.auth.onAuthStateChange((_event,session)=>{void check(session).catch(showMaintenance);});
+  } catch(error) {
+    console.error("Provjera režima sajta nije uspjela; prikazan je režim održavanja.",error);
     showMaintenance();
   }
 </script>
