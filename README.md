@@ -6,7 +6,7 @@ Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 - LIVE Tuzla: individualni izazov bez zajedničkog okupljanja, planirano od 1. marta 2027.
 - VIRTUAL BiH: 5. mart – 25. april 2027.
 - Pet utvrđenih distanci za oba formata: 5K, 10K, 15K, 21K i 42K.
-- Projektna pravila verzije 1.0 su nacrt i čekaju konačno usvajanje. LIVE je samostalni rekreativni trening-izazov u Tuzli na ruti po izboru učesnika, bez službene trase, zajedničkog starta, policijske pratnje ili zatvaranja saobraćaja. Prijava i učešće dozvoljeni su isključivo osobama koje imaju najmanje 18 godina. Način provjere punoljetnosti, sigurnosne smjernice i konačna politika privatnosti još zahtijevaju potvrdu.
+- Projektna pravila verzije 1.0 su nacrt i čekaju konačno usvajanje. LIVE je samostalni izazov u Tuzli na označenoj ruti koju organizator objavljuje; učesnici u LIVE formatu ne biraju drugu rutu. To nije klasična ulična utrka sa zajedničkim startom, policijskom pratnjom ili zatvaranjem saobraćaja. Prijava i učešće dozvoljeni su isključivo osobama koje imaju najmanje 18 godina. Način provjere punoljetnosti, sigurnosne smjernice i konačna politika privatnosti još zahtijevaju potvrdu.
 - Objavljene planirane kotizacije za prvo izdanje: LIVE 25 KM i VIRTUAL 20 KM, iste za sve distance. Jedna finišerska medalja uključena je u kotizaciju; dostava VIRTUAL medalje obračunava se posebno.
 - **Prijave i uplate su zatvorene po početnoj postavci.** Obrazac se može otvoriti iz admin centra; potvrda e-maila je obavezna, a naplata nije implementirana.
 
