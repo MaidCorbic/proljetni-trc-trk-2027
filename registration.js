@@ -41,13 +41,13 @@
         <div><small>FORMAT</small><strong id="official-summary-format">LIVE · TUZLA</strong></div>
         <div><small>DISTANCA</small><strong id="official-summary-distance">5K</strong></div>
         <div><small>PLANIRANA KOTIZACIJA</small><strong id="official-summary-price">25 KM*</strong></div>
-        <div><small>MEDALJA</small><strong>Uključena u kotizaciju</strong></div>
+        <div><small>MEDALJA</small><strong>Planirana</strong></div>
         <div><small>PLANIRANI PERIOD</small><strong id="official-summary-period">1. mart – 20. april 2027.</strong></div>
         <div><small>STATUS</small><strong>Prijave nisu aktivne</strong></div>
       </div>
 
       <div class="reg-payment">
-        <strong id="official-route-heading">LIVE · INDIVIDUALNI IZAZOV</strong>
+        <strong id="official-route-heading">LIVE · TUZLA</strong>
         <p id="official-route-copy">LIVE koncept predviđa startnu i ciljnu zonu kod Panonskih jezera. Tačna trasa, način starta i sigurnosni uslovi još nisu potvrđeni.</p>
       </div>
       <div class="reg-payment">
@@ -82,7 +82,7 @@
       ? "1. mart – 20. april 2027."
       : "5. mart – 25. april 2027.";
     form.querySelector("#official-route-heading").textContent = live
-      ? "LIVE · INDIVIDUALNI IZAZOV"
+      ? "LIVE · TUZLA"
       : "VIRTUAL · UČEŠĆE BILO GDJE";
     form.querySelector("#official-route-copy").textContent = live
       ? "LIVE koncept predviđa startnu i ciljnu zonu kod Panonskih jezera. Tačna trasa, način starta i sigurnosni uslovi još nisu potvrđeni. Planirani period: 1. mart – 20. april 2027."
