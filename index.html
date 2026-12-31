@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=mobile-header-motto-20261231-9">
+  <link rel="stylesheet" href="./styles.css?v=homepage-email-entry-20261231-3">
 
 
   <style>
@@ -560,9 +560,17 @@
   <div class="section-label light-label">09 / PRIJAVA I STATUS</div>
   <h2>IZABERI FORMAT<br><em>SVOG STARTA.</em></h2>
   <p>Odaberi LIVE ili VIRTUAL format i jednu od pet distanci. Prijave su otvorene za punoljetne osobe (18+); uplate i predaja GPS zapisa još nisu aktivni.</p>
-  <div class="home-registration-card">
-    <div class="home-registration-note"><strong>REGISTRACIJA JE OTVORENA · 18+</strong> Popuni prijavu nakon potvrde e-mail adrese. Uplate i predaja GPS zapisa još nisu aktivni.</div>
-    <form id="registration-form" aria-label="Informativni pregled registracije"></form>
+  <div class="home-registration-card home-registration-entry">
+    <div class="home-registration-note"><strong>PRVI KORAK · E-MAIL ADRESA</strong> Unesi svoju adresu e-maila. Prihvataju se adrese svih uobičajenih servisa — Gmail, Outlook, Yahoo i druge. Ne moraš imati posebnu ili unaprijed odobrenu domenu.</div>
+    <form id="homepage-email-form" class="homepage-email-form" action="./registration.html" method="get">
+      <label for="homepage-email">TVOJA E-MAIL ADRESA</label>
+      <div class="homepage-email-row">
+        <input id="homepage-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="160" placeholder="npr. ime@gmail.com" required>
+        <button class="homepage-email-submit" type="submit">NASTAVI NA PRIJAVU <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="homepage-email-help">Adresa se koristi za potvrdu prijave. Samo upisivanje ovdje ne šalje niti čuva podatke.</p>
+      <p class="homepage-email-closed" role="status">Javne prijave su trenutno zatvorene. Unos adrese ne predstavlja prijavu niti šalje e-mail.</p>
+    </form>
   </div>
 </section>
 </main>
