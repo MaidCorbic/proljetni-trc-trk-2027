@@ -13454,3 +13454,62 @@ body:not(.homepage) main small {
     flex-basis:18px;
   }
 }
+
+
+/* Animated Latin motto — mobile header */
+@media screen and (max-width:700px) {
+  body.homepage .site-header > .mobile-header-motto {
+    display:flex !important;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    perspective:360px;
+    transform-origin:center;
+    animation:motto-turn 5.4s ease-in-out infinite;
+    font-family:var(--display,"Manrope",sans-serif) !important;
+    font-style:normal;
+    font-weight:800;
+    letter-spacing:-.035em;
+    font-size:clamp(9px,2.7vw,12px);
+    line-height:1;
+  }
+  body.homepage .mobile-header-motto .motto-word {
+    display:inline-block;
+    opacity:0;
+    transform:translateY(7px) scale(.94);
+    animation:motto-word-cycle 5.4s ease-in-out infinite;
+    will-change:opacity,transform;
+  }
+  body.homepage .mobile-header-motto .motto-word-one {animation-delay:0s}
+  body.homepage .mobile-header-motto .motto-word-two {animation-delay:1.15s}
+  body.homepage .mobile-header-motto .motto-word-three {animation-name:motto-word-flicker;animation-delay:2.3s}
+  body.homepage .mobile-header-motto .motto-separator {
+    opacity:.45;
+    font-size:.8em;
+  }
+}
+@keyframes motto-word-cycle {
+  0%,4% {opacity:0;transform:translateY(7px) scale(.94)}
+  9%,23% {opacity:1;transform:translateY(0) scale(1)}
+  29%,100% {opacity:0;transform:translateY(-5px) scale(.96)}
+}
+@keyframes motto-word-flicker {
+  0%,43% {opacity:0;transform:translateY(7px) scale(.94)}
+  46%,49% {opacity:1;transform:translateY(0) scale(1)}
+  51% {opacity:.25}
+  54%,67% {opacity:1;transform:translateY(0) scale(1)}
+  73%,100% {opacity:0;transform:translateY(-5px) scale(.96)}
+}
+@keyframes motto-turn {
+  0%,73% {transform:rotateY(0deg)}
+  82%,91% {transform:rotateY(180deg)}
+  100% {transform:rotateY(360deg)}
+}
+@media (prefers-reduced-motion:reduce) {
+  body.homepage .site-header > .mobile-header-motto,
+  body.homepage .mobile-header-motto .motto-word {
+    animation:none !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
+}
