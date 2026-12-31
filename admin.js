@@ -246,7 +246,7 @@ document.querySelector("#toggle-registration")?.addEventListener("click", async 
   const button = event.currentTarget;
   const next = button.dataset.enabled !== "true";
   const prompt = next
-    ? "Otvoriti prijave? Obrazac će prihvatati podatke punoljetnih učesnika s potvrđenim e-mailom. Nema naplate."
+    ? "Samo odgovorna punoljetna osoba nakon pregleda i odobrenja obavijesti o privatnosti smije otvoriti prijave. Otvoriti prijave? Potvrđeni e-mail i izjava 18+ su obavezni. Nema naplate."
     : "Zatvoriti prijave?";
   if (!window.confirm(prompt)) return;
   button.disabled = true;
