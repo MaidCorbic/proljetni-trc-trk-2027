@@ -6,7 +6,7 @@ Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 - LIVE Tuzla: 1. mart 2027.
 - VIRTUAL BiH: 5. mart – 25. april 2027.
 - Pet utvrđenih distanci za oba formata: 5K, 10K, 15K, 21K i 42K.
-- Projektna pravila verzije 1.0 su odobrena. LIVE trasa, satnica, starosni uslovi, dozvole, sigurnosni plan i konačna politika privatnosti još zahtijevaju potvrdu.
+- Projektna pravila verzije 1.0 su nacrt i čekaju konačno usvajanje. LIVE trasa, satnica, starosni uslovi, dozvole, sigurnosni plan i konačna politika privatnosti još zahtijevaju potvrdu.
 - Objavljene planirane kotizacije za prvo izdanje: LIVE 25 KM i VIRTUAL 20 KM, iste za sve distance. Jedna finišerska medalja uključena je u kotizaciju; dostava VIRTUAL medalje obračunava se posebno.
 - **Prijave i uplate su zatvorene.** Nema javnog obrasca, rezervacije mjesta niti javnog slanja GPS dokaza.
 
@@ -16,7 +16,7 @@ Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 - `vodic.html` — informativni vodič, priprema, sigurnost, GPS i privatnost.
 - `pravila.html` — projektna pravila, verzija 1.0; otvorene operativne i pravne stavke označene su na stranici.
 - `privatnost.html` — informativni pregled zaštite podataka; zasebna konačna obavijest o obradi bit će objavljena prije prikupljanja podataka jer nisu potvrđeni svi podaci o rukovaocu, pravnom osnovu, servisima i rokovima čuvanja.
-- `rezultati.html` — konačni VIRTUAL GPS standard; trenutno nema rezultata ni javnog upload-a.
+- `rezultati.html` — projektni VIRTUAL GPS kriteriji; trenutno nema rezultata ni javnog upload-a.
 - `gps-validator.html` i `gps-validator.js` — interni testni GPS validator za lokalnu analizu GPX, FIT i TCX datoteka; ne šalje podatke na server i nije službena verifikacija.
 - `kontakt.html` — status podataka odgovorne organizacije; službeni kontakt još nije potvrđen.
 - `admin.html` i `admin.js` — zaključan administratorski interfejs; nije javna registracija.
