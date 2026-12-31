@@ -9188,3 +9188,274 @@ body { font-size:16px; }
     transition-duration:.01ms !important;
   }
 }
+
+
+/* =========================================================
+   RESPONSIVE FINISH — desktop, tablet and mobile
+   Keeps the existing identity and components; no new flows.
+========================================================= */
+:root {
+  --content-gutter: clamp(20px, 6.5vw, 104px);
+}
+html { scroll-padding-top: 92px; }
+body { overflow-x: clip; }
+.homepage-main { overflow: clip; }
+.site-header {
+  padding-inline: var(--content-gutter);
+  min-height: 76px;
+}
+.brand-logo img {
+  display: block;
+  width: auto;
+  max-width: min(220px, 42vw);
+  max-height: 48px;
+  object-fit: contain;
+}
+.nav { gap: clamp(12px, 1.55vw, 25px); }
+.nav > a:not(.nav-cta) { white-space: nowrap; }
+.nav-cta {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 17px;
+  border-radius: 7px;
+}
+.hero {
+  min-height: min(790px, calc(100svh - 76px));
+  padding: clamp(74px, 8vw, 118px) var(--content-gutter);
+  isolation: isolate;
+}
+.hero-inner { width: min(690px, 57%); }
+.hero h1 {
+  max-width: 780px;
+  font-size: clamp(54px, 6.6vw, 96px);
+  line-height: .94;
+  letter-spacing: -.075em;
+  text-wrap: balance;
+}
+.hero-copy { max-width: 520px; font-size: clamp(15px, 1.15vw, 18px); }
+.hero-art {
+  right: max(1%, calc((100vw - 1500px) / 2));
+  width: 43%;
+  max-width: 650px;
+}
+.hero-gallery {
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 18px;
+  box-shadow: 0 28px 80px rgba(8,5,25,.32);
+}
+.hero-buttons .button { min-height: 54px; border-radius: 7px; }
+.quick-card,
+.race-card,
+.distance-option,
+.price-card,
+.info-hub-card,
+.news-card {
+  border-radius: 12px;
+}
+.quick-card { min-height: 160px; padding: 23px; }
+.distance-option {
+  min-height: 178px;
+  padding: 20px 17px;
+  border-radius: 10px;
+}
+.distance-option[aria-pressed="true"] {
+  border-color: var(--green);
+  background: linear-gradient(150deg,#fff,#f4f1fb);
+  box-shadow: 0 12px 30px rgba(58,50,96,.13);
+}
+:where(.quick-card,.race-card,.distance-option,.price-card,.news-card,.info-hub-card) {
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+:where(.quick-card,.race-card,.distance-option,.price-card,.news-card,.info-hub-card):focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+}
+.homepage-main :where(p,li) { text-wrap: pretty; }
+.homepage-main :where(.section,.races,.final-cta) { scroll-margin-top: 96px; }
+.footer {
+  padding-inline: var(--content-gutter);
+  flex-wrap: wrap;
+  line-height: 1.7;
+}
+
+@media (min-width: 1500px) {
+  .hero { padding-inline: max(var(--content-gutter), calc((100vw - 1320px)/2)); }
+  .hero-inner { width: 58%; }
+  .homepage-main > .section,
+  .homepage-main > .why-section,
+  .homepage-main > .event-status-section,
+  .homepage-main > .news-section,
+  .homepage-main > .city-section,
+  .homepage-main > .gps-section,
+  .homepage-main > .participant-section,
+  .homepage-main > .info-hub-section,
+  .homepage-main > .medal-section,
+  .homepage-main > .faq-section {
+    padding-inline: max(var(--content-gutter), calc((100vw - 1320px)/2));
+  }
+}
+@media (max-width: 1100px) {
+  .site-header { padding-inline: 4%; }
+  .nav { gap: 12px; font-size: 10px; }
+  .nav-cta { padding-inline: 12px; }
+  .hero-inner { width: 58%; }
+  .hero-art { right: 1%; width: 42%; }
+  .hero h1 { font-size: clamp(52px, 6.3vw, 72px); }
+}
+@media (max-width: 900px) {
+  .site-header { min-height: 72px; }
+  .hero {
+    min-height: auto;
+    padding: 76px 6% 58px;
+  }
+  .hero-inner { width: min(100%, 720px); }
+  .hero h1 { max-width: 760px; font-size: clamp(56px, 9vw, 86px); }
+  .hero-art {
+    position: relative;
+    inset: auto;
+    width: min(100%, 720px);
+    height: auto;
+    max-width: none;
+    margin: 42px auto 0;
+  }
+  .hero-gallery { position: relative; width: 100%; }
+  .hero-facts { gap: 12px; }
+  .distance-options { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  html { scroll-padding-top: 72px; }
+  .site-header {
+    min-height: 68px;
+    height: 68px;
+    padding-inline: 18px;
+  }
+  .brand-logo img { max-width: 190px; max-height: 42px; }
+  .menu-toggle {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .menu-toggle span { width: 19px; height: 2px; border-radius: 3px; }
+  .nav {
+    top: 68px;
+    max-height: calc(100svh - 68px);
+    overflow-y: auto;
+    gap: 2px;
+    padding: 12px 18px 20px;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 18px 34px rgba(25,19,48,.16);
+  }
+  .nav > a:not(.nav-cta) {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .nav-cta { min-height: 46px; margin-top: 7px; }
+  .development-notice {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 13px 18px;
+  }
+  .hero {
+    padding: 58px 20px 42px;
+    min-height: auto;
+  }
+  .hero-inner { width: 100%; }
+  .eyebrow {
+    max-width: 100%;
+    font-size: 8px;
+    letter-spacing: 1.15px;
+    padding: 9px 12px;
+  }
+  .hero h1 {
+    margin-block: 25px 18px;
+    font-size: clamp(43px, 12vw, 68px);
+    line-height: .96;
+    letter-spacing: -.075em;
+  }
+  .hero-copy { font-size: 15px; line-height: 1.65; }
+  .hero-buttons { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 24px; }
+  .hero-buttons .button { width: 100%; min-height: 50px; }
+  .hero-countdown { margin-top: 28px; }
+  .hero-countdown-heading { gap: 8px; align-items: flex-start; flex-direction: column; }
+  .hero-countdown-grid { gap: 7px; }
+  .hero-countdown-grid > div { min-width: 0; padding: 12px 5px; }
+  .hero-countdown-grid strong { font-size: clamp(23px, 7vw, 34px); }
+  .hero-facts { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 24px; }
+  .hero-facts > div { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+  .hero-art { width: 100%; margin-top: 30px; }
+  .hero-gallery { border-radius: 13px; }
+  .hero-gallery-top { gap: 8px; padding: 11px 12px; font-size: 8px; }
+  .hero-photo-slide figcaption {
+    gap: 8px;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+  }
+  .hero-photo-slide figcaption a { font-size: 8px; }
+  .quick-access { padding: 48px 20px; }
+  .quick-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .quick-card { min-height: 138px; padding: 15px 13px; }
+  .quick-card strong { margin-top: 14px; font-size: 16px; }
+  .quick-card small { font-size: 9px; }
+  .homepage-main > .section,
+  .homepage-main > .why-section,
+  .homepage-main > .event-status-section,
+  .homepage-main > .news-section,
+  .homepage-main > .city-section,
+  .homepage-main > .gps-section,
+  .homepage-main > .participant-section,
+  .homepage-main > .info-hub-section,
+  .homepage-main > .medal-section,
+  .homepage-main > .faq-section {
+    padding: 48px 20px;
+  }
+  .section h2,
+  .homepage-main h2 { font-size: clamp(37px, 10vw, 55px); line-height: .99; }
+  .about-grid { grid-template-columns: 1fr; gap: 16px; }
+  .fact-strip { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .distance-options { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .distance-option { min-height: 145px; padding: 14px 12px; }
+  .distance-option strong { margin-top: 12px; font-size: clamp(34px, 10vw, 46px); }
+  .distance-option b { font-size: 11px; }
+  .distance-panel { padding: 20px 15px; }
+  .distance-panel-head { gap: 12px; flex-direction: column; align-items: flex-start; }
+  .section-title-row { display: block; }
+  .section-title-row > p { margin-top: 12px; }
+  .footer { padding: 22px 20px; gap: 12px; }
+  .footer > * { max-width: 100%; }
+}
+@media (max-width: 390px) {
+  .hero { padding-inline: 16px; }
+  .hero h1 { font-size: clamp(39px, 11.7vw, 47px); }
+  .quick-access,
+  .homepage-main > .section,
+  .homepage-main > .why-section,
+  .homepage-main > .event-status-section,
+  .homepage-main > .news-section,
+  .homepage-main > .city-section,
+  .homepage-main > .gps-section,
+  .homepage-main > .participant-section,
+  .homepage-main > .info-hub-section,
+  .homepage-main > .medal-section,
+  .homepage-main > .faq-section { padding-inline: 16px; }
+  .quick-grid { grid-template-columns: 1fr 1fr; }
+  .quick-card { min-height: 132px; }
+  .distance-options { gap: 7px; }
+  .distance-option { min-height: 137px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homepage-main :where(.quick-card,.race-card,.distance-option,.price-card,.news-card,.info-hub-card) {
+    transition: none;
+  }
+}
