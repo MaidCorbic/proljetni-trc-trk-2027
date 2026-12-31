@@ -85,7 +85,7 @@ jobs:
                           errors.append(f"{page.name}: could not inspect target {value}")
 
           if errors:
-              print("\\n".join(errors))
+              print("\n".join(errors))
               sys.exit(1)
           print(f"Checked {len(pages)} HTML pages and all local href/src references.")
           PY
