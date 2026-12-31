@@ -6,7 +6,7 @@ Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 - LIVE Tuzla: individualni izazov bez zajedničkog okupljanja, planirano od 1. marta 2027.
 - VIRTUAL BiH: 5. mart – 25. april 2027.
 - Pet utvrđenih distanci za oba formata: 5K, 10K, 15K, 21K i 42K.
-- Projektna pravila verzije 1.0 su nacrt i čekaju konačno usvajanje. LIVE je samostalni rekreativni trening-izazov u Tuzli na ruti po izboru učesnika, bez službene trase, zajedničkog starta, policijske pratnje ili zatvaranja saobraćaja. Starosni uslovi, sigurnosne smjernice i konačna politika privatnosti još zahtijevaju potvrdu.
+- Projektna pravila verzije 1.0 su nacrt i čekaju konačno usvajanje. LIVE je samostalni rekreativni trening-izazov u Tuzli na ruti po izboru učesnika, bez službene trase, zajedničkog starta, policijske pratnje ili zatvaranja saobraćaja. Učešće je ograničeno na punoljetne osobe (18+); maloljetne osobe ne mogu se prijaviti ni učestvovati. Način provjere punoljetnosti, sigurnosne smjernice i konačna politika privatnosti još zahtijevaju potvrdu.
 - Objavljene planirane kotizacije za prvo izdanje: LIVE 25 KM i VIRTUAL 20 KM, iste za sve distance. Jedna finišerska medalja uključena je u kotizaciju; dostava VIRTUAL medalje obračunava se posebno.
 - **Prijave i uplate su zatvorene.** Nema javnog obrasca, rezervacije mjesta niti javnog slanja GPS dokaza.
 
@@ -47,6 +47,6 @@ Ne objavljivati konačne pravne uslove, kontakt podatke, rute ili medicinsko-sig
 
 ## Buduća registracija i Monri
 
-Registraciona forma je trenutno samo lokalni UI prototip. Nije povezana sa Supabase bazom, ne šalje podatke, nema javni link u navigaciji i završni korak je onemogućen. Uslovni unos adrese pojavljuje se samo kada se odabere medalja. Prije aktivacije treba potvrditi troškove dostave, starosne uslove i saglasnosti za maloljetne učesnike te usvojiti konačnu politiku privatnosti.
+Registraciona forma je trenutno samo lokalni UI prototip. Nije povezana sa Supabase bazom, ne šalje podatke, nema javni link u navigaciji i završni korak je onemogućen. Uslovni unos adrese pojavljuje se samo kada se odabere medalja. Prije aktivacije treba potvrditi troškove dostave, način provjere uslova 18+ i usvojiti konačnu politiku privatnosti.
 
 Monri nije integrisan. Za stvarnu naplatu potreban je odobren Monri merchant nalog, odgovarajuća produkcijska/sandbox dokumentacija i pristupni podaci koje organizator dobija od Monrija. Integracija treba ići preko serverskog endpointa/Edge Function: server kreira i potpisuje transakciju, korisnik se preusmjerava na Monri checkout, a server provjerava potpisani callback/webhook prije nego što označi uplatu kao uspješnu. Kartični podaci ne smiju prolaziti kroz ovaj sajt niti se čuvati u njegovoj bazi. Bez Monri podataka i testnog okruženja ne može se potvrditi stvarna naplata.
