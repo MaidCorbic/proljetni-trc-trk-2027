@@ -283,9 +283,18 @@ function createRow(row) {
     row.distance_km + " KM",
     row.payment_status || "—"
   ];
-  values.forEach(value => {
+  values.forEach((value, index) => {
     const td = document.createElement("td");
-    td.textContent = value ?? "—";
+    if (index === 0) {
+      const name = document.createElement("strong");
+      name.textContent = value ?? "—";
+      const email = document.createElement("small");
+      email.textContent = row.email || "";
+      email.style.cssText = "display:block;margin-top:4px;font-size:10px;font-weight:500;color:#777087;overflow-wrap:anywhere";
+      td.append(name, email);
+    } else {
+      td.textContent = value ?? "—";
+    }
     tr.append(td);
   });
 
