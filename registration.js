@@ -144,6 +144,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
       form.dataset.submitBound = "true";
       form.addEventListener("submit", async event => {
       event.preventDefault();
+      const activeSubmitButton = form.querySelector("#reg-submit");
       if (!currentSession?.user) {
         authMessage.textContent = "Prvo potvrdi e-mail adresu.";
         return;
@@ -154,7 +155,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
         return;
       }
       if (!form.reportValidity()) return;
-      submitButton.disabled = true;
+      activeSubmitButton.disabled = true;
       say(form.querySelector("#reg-result"), "Slanje prijave…");
       const category = form.querySelector('input[name="category"]:checked')?.value;
       const payload = {
@@ -184,7 +185,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
       } catch {
         error = { message: "Provjeri internet vezu i pokušaj ponovo." };
       }
-      submitButton.disabled = false;
+      activeSubmitButton.disabled = false;
       const result = form.querySelector("#reg-result");
       if (error) {
         if (error.code === "23505") {
@@ -197,7 +198,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
         return;
       }
       say(result, "Prijava je zaprimljena. Referenca: " + data.id + ". Status: zaprimljeno. Plaćanje nije izvršeno.");
-      submitButton.disabled = true;
+      activeSubmitButton.disabled = true;
       });
     }
   };
