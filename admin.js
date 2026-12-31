@@ -322,3 +322,66 @@ document.querySelector("#logout")?.addEventListener("click",async () => {
   loginForm.reset();
   say(loginMessage,"Odjavljeni ste.");
 });
+
+/* Isolated browser-local test ledger. Never writes to the production registrations table. */
+const TEST_LEDGER_KEY = "trctrk_test_registrations_v1";
+function readTestLedger() {
+  try {
+    const value = JSON.parse(localStorage.getItem(TEST_LEDGER_KEY) || "[]");
+    return Array.isArray(value) ? value.filter(row => row && row.test_record === true) : [];
+  } catch { return []; }
+}
+function renderTestLedger() {
+  if (!dashboard || dashboard.classList.contains("admin-hidden")) return;
+  let panel = document.querySelector("#local-test-ledger");
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "local-test-ledger";
+    panel.className = "admin-card";
+    panel.innerHTML = `
+      <div class="section-kicker">ODVOJENO OD PRODUKCIJE</div>
+      <h2>Lokalne testne prijave</h2>
+      <p class="admin-help">Ovi sintetički zapisi postoje samo u ovom pregledniku i nisu poslani u Supabase. Nisu stvarne prijave niti uplate.</p>
+      <div class="admin-toolbar">
+        <label class="admin-filter">Format<select id="test-ledger-format"><option value="">Svi formati</option><option value="live">LIVE</option><option value="virtual">VIRTUAL</option></select></label>
+        <label class="admin-filter">Distanca<select id="test-ledger-distance"><option value="">Sve distance</option><option value="5">5K</option><option value="10">10K</option><option value="15">15K</option><option value="21">21K</option><option value="42">42K</option></select></label>
+        <button type="button" class="admin-btn secondary" id="test-ledger-export">Izvezi testni CSV</button>
+        <button type="button" class="admin-btn secondary" id="test-ledger-clear">Obriši testne zapise</button>
+      </div>
+      <div class="admin-results-line"><span id="test-ledger-count" class="admin-status"></span></div>
+      <div class="table-wrap"><table><thead><tr><th>Test ID</th><th>Grad</th><th>Format</th><th>Distanca</th><th>Medalja</th><th>Vrijeme</th></tr></thead><tbody id="test-ledger-rows"></tbody></table></div>`;
+    dashboard.append(panel);
+    panel.querySelector("#test-ledger-format").addEventListener("change", renderTestLedger);
+    panel.querySelector("#test-ledger-distance").addEventListener("change", renderTestLedger);
+    panel.querySelector("#test-ledger-export").addEventListener("click", exportTestLedger);
+    panel.querySelector("#test-ledger-clear").addEventListener("click", () => {
+      if (!window.confirm("Obrisati lokalne testne zapise iz ovog preglednika?")) return;
+      localStorage.removeItem(TEST_LEDGER_KEY);
+      renderTestLedger();
+    });
+  }
+  const format = panel.querySelector("#test-ledger-format").value;
+  const distance = panel.querySelector("#test-ledger-distance").value;
+  const rows = readTestLedger().filter(row => (!format || row.category === format) && (!distance || String(row.distance_km) === distance));
+  const tbody = panel.querySelector("#test-ledger-rows");
+  tbody.replaceChildren();
+  rows.forEach(row => {
+    const tr = document.createElement("tr");
+    [row.id,row.city,row.category === "live" ? "LIVE" : "VIRTUAL",row.distance_km + "K",row.medal_status === "test_requested" ? "Da (test)" : "Ne",new Date(row.created_at).toLocaleString("bs-BA")].forEach(value => {
+      const td = document.createElement("td"); td.textContent = String(value ?? "—"); tr.append(td);
+    });
+    tbody.append(tr);
+  });
+  say(panel.querySelector("#test-ledger-count"), rows.length + " testnih zapisa prikazano · ukupno " + readTestLedger().length);
+}
+function exportTestLedger() {
+  const panel = document.querySelector("#local-test-ledger");
+  const format = panel.querySelector("#test-ledger-format").value;
+  const distance = panel.querySelector("#test-ledger-distance").value;
+  const rows = readTestLedger().filter(row => (!format || row.category === format) && (!distance || String(row.distance_km) === distance));
+  const columns = [["Test ID","id"],["Grad","city"],["Format","category"],["Distanca","distance_km"],["Medalja","medal_status"],["Status uplate","payment_status"],["Vrijeme","created_at"]];
+  const esc = value => '"' + String(value ?? "").replace(/"/g,'""') + '"';
+  const csv = "\uFEFF" + [columns.map(([label])=>esc(label)).join(","),...rows.map(row=>columns.map(([,key])=>esc(row[key])).join(","))].join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const link = document.createElement("a"); link.href=url; link.download="trc-trk-test-prijave.csv"; document.body.append(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+}
