@@ -14006,8 +14006,28 @@ body:not(.homepage) main small {
   .homepage-main :is(.about,.why-section,.races,.live-section,.city-section,.gps-section,.participant-section,.pricing-section,.pace-tool,.event-status-section,.event-roadmap,.news-section,.info-hub-section,.medal-section,.faq) {
     scroll-margin-top:96px;
   }
+  /* Keep anchored sections clear of the fixed header on mobile. */
+  html { scroll-padding-top:112px; }
+  .homepage-main :is(.about,.why-section,.races,.live-section,.city-section,.gps-section,.participant-section,.pricing-section,.pace-tool,.event-status-section,.event-roadmap,.news-section,.info-hub-section,.medal-section,.faq) {
+    scroll-margin-top:112px;
+  }
   .homepage-main .section { padding-left:18px !important; padding-right:18px !important; }
   .homepage-main .section-title-row { gap:13px; }
+  .homepage-main .distance-options {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    align-content:start;
+    gap:9px !important;
+  }
+  .homepage-main .distance-option {
+    min-height:122px !important;
+    padding:12px 10px !important;
+  }
+  /* Five distances: centre the fifth card instead of leaving an empty half-row. */
+  .homepage-main .distance-option:last-child {
+    grid-column:1 / -1;
+    width:calc(50% - 5px);
+    justify-self:center;
+  }
   .homepage-main :is(.distance-panel,.pricing-card,.discipline-format) { min-width:0; }
   .homepage-main :is(button,a,input,select,textarea) { touch-action:manipulation; }
   .homepage-main :is(input,select,textarea) { max-width:100%; }
