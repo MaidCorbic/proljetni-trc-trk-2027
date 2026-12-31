@@ -11338,3 +11338,164 @@ html.site-maintenance body { visibility:visible; min-height:100vh; margin:0; bac
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+
+/* HERO LAYOUT REPAIR — visible copy + city gallery on desktop and mobile */
+@media (min-width: 701px) {
+  .homepage .hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
+    align-items: center;
+    column-gap: clamp(28px, 4vw, 64px);
+    min-height: 760px;
+    padding: 92px clamp(28px, 5vw, 76px) 76px;
+  }
+  .homepage .hero-inner {
+    width: 100% !important;
+    max-width: 760px;
+    min-width: 0;
+    z-index: 5;
+  }
+  .homepage .hero-art {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: clamp(440px, 40vw, 570px) !important;
+    min-height: 440px;
+    margin: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    z-index: 2;
+  }
+  .homepage .hero-gallery {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: block !important;
+  }
+  .homepage .hero-photo-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100%;
+    height: 100%;
+  }
+  .homepage .hero-photo-slide img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+}
+@media (max-width: 700px) {
+  .homepage .hero {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 38px 16px 30px !important;
+    overflow: hidden;
+  }
+  .homepage .hero-inner {
+    position: relative;
+    width: 100% !important;
+    max-width: none;
+    z-index: 5;
+  }
+  .homepage .hero h1 {
+    font-size: clamp(47px, 13vw, 68px);
+    overflow-wrap: anywhere;
+  }
+  .homepage .hero-copy,
+  .homepage .hero-facts,
+  .homepage .hero-countdown,
+  .homepage .hero-buttons {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .homepage .hero-art {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 28px 0 14px !important;
+    transform: none !important;
+  }
+  .homepage .hero-gallery {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .homepage .hero-photo-slide {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .homepage .hero-photo-slide:not(.is-active) { display: none !important; }
+  .homepage .hero-photo-slide.is-active { display: block !important; }
+  .homepage .hero-photo-slide img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .homepage .hero-gallery-top,
+  .homepage .hero-photo-slide figcaption,
+  .homepage .hero-gallery-controls {
+    position: relative !important;
+    inset: auto !important;
+  }
+  .homepage .hero-gallery-sticker,
+  .homepage .hero-gallery-note { display: none !important; }
+  .homepage .hero-bottom {
+    position: relative !important;
+    inset: auto !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: 16px;
+  }
+}
+/* Contrast and visibility repair for the preparation cards on small screens */
+.participant-card,
+.participant-card h3,
+.participant-card ul,
+.participant-card li,
+.participant-card a {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.participant-card.participant-live,
+.participant-card.participant-live h3,
+.participant-card.participant-live ul,
+.participant-card.participant-live li,
+.participant-card.participant-live a {
+  color: #fff !important;
+}
+.participant-card.participant-virtual,
+.participant-card.participant-virtual h3,
+.participant-card.participant-virtual ul,
+.participant-card.participant-virtual li,
+.participant-card.participant-virtual a {
+  color: #211b3a !important;
+}
+.participant-card.participant-safety,
+.participant-card.participant-safety h3,
+.participant-card.participant-safety ul,
+.participant-card.participant-safety li,
+.participant-card.participant-safety a {
+  color: #211b3a !important;
+}
+.participant-card ul { font-size: 13px; line-height: 1.8; }
