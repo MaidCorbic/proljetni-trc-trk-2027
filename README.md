@@ -32,9 +32,9 @@ Navigacija je ujednačena na svim javnim stranicama. Početna objedinjuje GPS ko
 - Poštovati postavku `prefers-reduced-motion`; ne uklanjati tastaturni fokus i tekstualne alternative.
 
 ## Supabase
-Browser konfiguracija smije sadržavati samo javni URL i publishable/anon ključ. Nikada ne dodavati `service_role` ili secret key u frontend ili repozitorij.
+Browser konfiguracija (`supabase-config.js`) sadrži samo javni URL i publishable ključ. Nikada ne dodavati `service_role` ili secret key u frontend ili repozitorij.
 
-**Važno:** trenutna SQL šema još sadrži starija ograničenja distanci (LIVE 5K; VIRTUAL 3K, 5K i 10K), koja nisu usklađena s pet distanci prikazanih kao plan na sajtu. Šema nije mijenjana. Javni INSERT ostaje onemogućen; prijave se ne smiju otvarati bez zasebne pregledane migracije, testiranja RLS-a, potvrđenih pravila, privatnosti i sigurnosnog plana.
+**Stanje baze provjereno 31.12.2026:** `public.registrations` i `public.site_settings` postoje, RLS je uključen, a tabela prijava trenutno ima 0 redova. Zastarjelo dodatno ograničenje distanci je uklonjeno; aktivno ograničenje dopušta LIVE 5K, 10K, 15K, 21K i 42K te VIRTUAL 5K, 10K, 15K, 21K i 42K (uz kompatibilnost za stare VIRTUAL 3K zapise). Javni INSERT i dalje nije dozvoljen. Indeks za `site_settings.updated_by` je dodan. Prijave ostaju zatvorene dok odgovorni organizator ne potvrdi pravne, privatnosne i sigurnosne uslove.
 
 Admin uloga se mora čuvati u Supabase `app_metadata`, a ne u `user_metadata`. Admin pristup treba pripadati odgovornoj odrasloj osobi/registrovanom organizatoru. Ne dijeliti pristupne podatke.
 
