@@ -55,10 +55,16 @@
     if(signature!==".FIT")throw new Error("Nedostaje FIT potpis.");
     const points=[],defs={},lastTime={};
     let pos=headerSize,end=headerSize+dataSize;
+    // FIT base types use distinct widths and signedness. Masking the
+    // architecture flag (0x80) leaves the base-type number.
     const baseInfo={
-      0:{size:1,kind:"u8"},1:{size:1,kind:"s8"},2:{size:2,kind:"u8"},3:{size:2,kind:"s16"},
-      4:{size:4,kind:"u32"},5:{size:4,kind:"s32"},6:{size:4,kind:"f32"},7:{size:1,kind:"str"},
-      8:{size:4,kind:"f32"},9:{size:8,kind:"f64"},10:{size:1,kind:"u8"},11:{size:2,kind:"u16"},12:{size:4,kind:"u16"},13:{size:1,kind:"byte"},14:{size:8,kind:"s64"},15:{size:8,kind:"u64"},16:{size:8,kind:"u64"}
+      0:{size:1,kind:"u8"},1:{size:1,kind:"s8"},2:{size:1,kind:"u8"},
+      3:{size:2,kind:"s16"},4:{size:2,kind:"u16"},
+      5:{size:4,kind:"s32"},6:{size:4,kind:"u32"},
+      7:{size:1,kind:"str"},8:{size:4,kind:"f32"},9:{size:8,kind:"f64"},
+      10:{size:1,kind:"u8"},11:{size:2,kind:"u16"},12:{size:4,kind:"u32"},
+      13:{size:1,kind:"byte"},14:{size:8,kind:"s64"},15:{size:8,kind:"u64"},
+      16:{size:8,kind:"u64"}
     };
     const read=(at,size,kind,little)=>{
       if(at+size>bytes.length)return null;
