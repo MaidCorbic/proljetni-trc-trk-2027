@@ -16,6 +16,7 @@
         <div><small>DISTANCA</small><strong id="official-summary-distance">5K</strong></div>
         <div><small>PLANIRANA KOTIZACIJA</small><strong id="official-summary-price">25 KM</strong></div>
         <div><small>MEDALJA</small><strong>Planirana za učesnike</strong></div>
+        <div><small>PLANIRANI PERIOD</small><strong id="official-summary-period">1. mart – 20. april 2027.</strong></div>
       </div>
       <div class="reg-payment"><strong id="official-route-heading">LIVE · INDIVIDUALNI IZAZOV</strong><p id="official-route-copy">LIVE je zamišljen kao individualni izazov bez zajedničkog starta ili okupljanja. Predložena je jedna označena trasa u Tuzli i GPS evidencija aktivnosti; trasa i postupak još nisu potvrđeni. Period: 1. mart – 20. april 2027.</p></div><div class="reg-payment"><strong>ŠTA JE UKLJUČENO</strong><p>Planirana kotizacija: LIVE 25 KM · VIRTUAL 20 KM. Medalja je planirana za učesnike; dostava za VIRTUAL format može imati dodatni trošak. Cijene i uslovi podliježu konačnoj potvrdi organizatora.</p></div>
       <div class="reg-closed reg-submit-locked" role="status"><div><strong>PRIJAVE JOŠ NISU OTVORENE</strong>Zvanični prijavni obrazac i plaćanje biće aktivirani nakon potvrde organizatora, pravila događaja i uslova privatnosti.</div></div>
