@@ -15,7 +15,7 @@
       <div class="reg-choice-grid" role="radiogroup" aria-label="Format učešća">
         <label class="reg-choice">
           <input type="radio" name="official-format" value="live" checked>
-          <span><strong>LIVE · TUZLA</strong><small>Samostalni izazov u Tuzli</small></span>
+          <span><strong>LIVE · TUZLA</strong><small>Planirana startna i ciljna zona kod Panonskih jezera</small></span>
         </label>
         <label class="reg-choice">
           <input type="radio" name="official-format" value="virtual">
@@ -48,11 +48,11 @@
 
       <div class="reg-payment">
         <strong id="official-route-heading">LIVE · INDIVIDUALNI IZAZOV</strong>
-        <p id="official-route-copy">LIVE je planiran kao samostalni izazov u Tuzli, bez zajedničkog starta i organizovanog okupljanja. Učesnik sam bira sigurnu rutu i vlastiti tempo.</p>
+        <p id="official-route-copy">LIVE koncept predviđa startnu i ciljnu zonu kod Panonskih jezera. Tačna trasa, način starta i sigurnosni uslovi još nisu potvrđeni.</p>
       </div>
       <div class="reg-payment">
         <strong>ŠTA JE PLANIRANO</strong>
-        <p id="official-package-copy">Kotizacija 25 KM, s uključenom finišerskom medaljom. Za područje Tuzlanskog kantona planirano je lično uručenje; za ostala mjesta dostava poštom, uz poštarinu prema važećoj proceduri Pošte.</p>
+        <p id="official-package-copy">Planirana kotizacija 25 KM; medalja je planirana, a konačni uslovi dodjele još nisu potvrđeni. Za područje Tuzlanskog kantona planirano je lično uručenje; za ostala mjesta dostava poštom, uz poštarinu prema važećoj proceduri Pošte.</p>
       </div>
 
       <div class="reg-age">
@@ -85,11 +85,11 @@
       ? "LIVE · INDIVIDUALNI IZAZOV"
       : "VIRTUAL · UČEŠĆE BILO GDJE";
     form.querySelector("#official-route-copy").textContent = live
-      ? "LIVE je planiran kao samostalni izazov u Tuzli, bez zajedničkog starta i organizovanog okupljanja. Učesnik sam bira sigurnu rutu i vlastiti tempo. Planirani period: 1. mart – 20. april 2027."
+      ? "LIVE koncept predviđa startnu i ciljnu zonu kod Panonskih jezera. Tačna trasa, način starta i sigurnosni uslovi još nisu potvrđeni. Planirani period: 1. mart – 20. april 2027."
       : "VIRTUAL format je planiran za učešće s lokacije po izboru, u zemlji ili inostranstvu. Planirani period: 5. mart – 25. april 2027.";
     form.querySelector("#official-package-copy").textContent = live
-      ? "Kotizacija iznosi 25 KM, a finišerska medalja je uključena. Na području TK planirano je lično uručenje; izvan TK dostava poštom uz poštarinu prema važećoj proceduri Pošte."
-      : "Kotizacija iznosi 20 KM, a finišerska medalja je uključena. Na području TK planirano je lično uručenje; izvan TK dostava poštom uz poštarinu prema važećoj proceduri Pošte.";
+      ? "Planirana kotizacija je 25 KM. Medalja je planirana, a način uručenja i eventualna poštarina biće potvrđeni prije prijava."
+      : "Planirana kotizacija je 20 KM. Medalja je planirana, a način uručenja i eventualna poštarina biće potvrđeni prije prijava.";
   };
 
 
