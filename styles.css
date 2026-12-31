@@ -12058,3 +12058,176 @@ html.site-maintenance body { visibility:visible; min-height:100vh; margin:0; bac
     color: rgba(255,255,255,.9) !important;
   }
 }
+
+
+/* SITE-WIDE RESPONSIVE FINISH — one clear palette and comfortable reading. */
+:root {
+  --street-ink: #211B3A;
+  --street-purple: #51417D;
+  --street-lime: #D7F171;
+  --street-coral: #FF826E;
+}
+.homepage-main .hero-art {
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(12,10,28,.28);
+}
+.homepage-main .hero-gallery {
+  border-radius: inherit;
+}
+.homepage-main .hero-gallery-controls,
+.homepage-main .hero-gallery-dots,
+.homepage-main .hero-gallery-count,
+.homepage-main .hero-gallery-sticker {
+  display: none !important;
+}
+.homepage-main .hero-photo-slide figcaption {
+  bottom: 20px;
+}
+.homepage-main .hero-photo-slide figcaption b {
+  font-size: clamp(24px,2.5vw,34px);
+}
+.homepage-main .hero-photo-slide figcaption a {
+  font-size: 11px;
+}
+.homepage-main .hero-gallery-note {
+  top: calc(100% + 14px);
+  font-size: 10px;
+}
+
+/* Consistent section rhythm: cream, lavender and deep-plum surfaces. */
+.homepage-main .about,
+.homepage-main .live-section,
+.homepage-main .event-roadmap,
+.homepage-main .faq-section {
+  background-color: #FBF8F1;
+}
+.homepage-main .why-section,
+.homepage-main .gps-section,
+.homepage-main .participant-section,
+.homepage-main .event-status-section {
+  background-color: #F1EDF5;
+}
+.homepage-main .city-section,
+.homepage-main .news-section,
+.homepage-main .info-hub-section {
+  background-color: #EAE5F1;
+}
+.homepage-main .races,
+.homepage-main .medal-section,
+.homepage-main .final-cta {
+  background-color: #211B3A;
+}
+.homepage-main .about,
+.homepage-main .why-section,
+.homepage-main .live-section,
+.homepage-main .city-section,
+.homepage-main .gps-section,
+.homepage-main .participant-section,
+.homepage-main .event-status-section,
+.homepage-main .event-roadmap,
+.homepage-main .news-section,
+.homepage-main .info-hub-section,
+.homepage-main .faq-section {
+  background-attachment: scroll !important;
+}
+
+/* Comfortable paragraph sizing on desktop and mobile; keep tiny labels compact. */
+.homepage-main p:not(.section-label):not(.city-kicker):not(.news-kicker),
+body:not(.homepage) main p {
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+.homepage-main .section-title-row > p,
+.homepage-main .about-copy p:not(.lead),
+.homepage-main .live-grid p:not(.lead),
+.homepage-main .city-intro > p,
+.homepage-main .news-intro > p,
+.homepage-main .info-hub-intro > p,
+.homepage-main .roadmap-intro > p {
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.8;
+}
+.homepage-main small,
+body:not(.homepage) main small {
+  font-size: 13px;
+  line-height: 1.6;
+}
+@media (min-width: 701px) {
+  .homepage-main .section {
+    padding-left: max(6%, calc((100% - 1320px)/2));
+    padding-right: max(6%, calc((100% - 1320px)/2));
+  }
+  .homepage-main .hero {
+    gap: clamp(30px,4vw,64px);
+  }
+  .homepage-main .hero-art {
+    min-width: 0;
+  }
+  .homepage-main .live-grid,
+  .homepage-main .about-grid {
+    gap: clamp(34px,5vw,76px);
+  }
+}
+@media (max-width: 700px) {
+  .homepage-main p:not(.section-label):not(.city-kicker):not(.news-kicker),
+  body:not(.homepage) main p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+  }
+  .homepage-main small,
+  body:not(.homepage) main small {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+  .homepage-main .section {
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+  .homepage-main .hero-art {
+    width: 100% !important;
+    margin-top: 25px !important;
+    border-radius: 14px;
+  }
+  .homepage-main .hero-photo-slide figcaption {
+    left: 15px;
+    right: 15px;
+    bottom: 14px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .homepage-main .hero-photo-slide figcaption b {
+    font-size: clamp(22px,7vw,30px);
+  }
+  .homepage-main .hero-photo-slide figcaption a {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+  .homepage-main .hero-gallery-note {
+    top: calc(100% + 9px);
+    right: 0;
+    left: 0;
+    font-size: 9px;
+    text-align: left;
+  }
+  .homepage-main .section h2 {
+    font-size: clamp(39px,10.5vw,58px);
+    line-height: .98;
+  }
+  .homepage-main .live-grid,
+  .homepage-main .about-grid {
+    gap: 28px;
+  }
+  .homepage-main .live-status-row small {
+    font-size: 14px !important;
+  }
+  .homepage-main .faq-list summary {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
