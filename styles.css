@@ -10927,6 +10927,8 @@ body { overflow-x: clip; }
     position: relative;
     margin: 0;
   }
+  .homepage .hero-photo-slide:not(.is-active) { display: none; }
+  .homepage .hero-photo-slide.is-active { display: block; }
   .homepage .hero-photo-slide img {
     display: block;
     width: 100%;
