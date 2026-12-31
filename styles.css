@@ -13513,3 +13513,67 @@ body:not(.homepage) main small {
     transform:none !important;
   }
 }
+
+
+/* Mobile safe-area header alignment: keep logo, motto and menu in fixed lanes. */
+@media screen and (max-width:700px) {
+  body.homepage .site-header {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 42px !important;
+    column-gap:clamp(5px,1.8vw,10px) !important;
+    min-height:calc(66px + env(safe-area-inset-top, 0px));
+    padding-top:calc(8px + env(safe-area-inset-top, 0px)) !important;
+    padding-right:calc(12px + env(safe-area-inset-right, 0px)) !important;
+    padding-bottom:8px !important;
+    padding-left:calc(12px + env(safe-area-inset-left, 0px)) !important;
+    width:100%;
+  }
+  body.homepage .site-header > .brand {
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    justify-self:start;
+    overflow:hidden;
+  }
+  body.homepage .site-header > .brand img {
+    display:block;
+    width:clamp(108px,31vw,142px) !important;
+    max-width:100% !important;
+    height:auto !important;
+    max-height:42px !important;
+    object-fit:contain;
+    object-position:left center;
+  }
+  body.homepage .site-header > .mobile-header-motto {
+    width:100%;
+    max-width:100%;
+    justify-self:stretch;
+    overflow:visible;
+    white-space:nowrap;
+    text-align:center;
+    font-size:clamp(8px,2.45vw,11px) !important;
+  }
+  body.homepage .site-header > .menu-toggle {
+    width:42px !important;
+    min-width:42px !important;
+    max-width:42px;
+    justify-self:end;
+    margin:0;
+  }
+}
+@media screen and (max-width:380px) {
+  body.homepage .site-header {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px !important;
+    column-gap:4px !important;
+    padding-right:calc(8px + env(safe-area-inset-right, 0px)) !important;
+    padding-left:calc(8px + env(safe-area-inset-left, 0px)) !important;
+  }
+  body.homepage .site-header > .brand img {
+    width:clamp(98px,29vw,112px) !important;
+    max-height:38px !important;
+  }
+  body.homepage .site-header > .menu-toggle {
+    width:40px !important;
+    min-width:40px !important;
+    max-width:40px;
+  }
+}
