@@ -12662,3 +12662,139 @@ body:not(.homepage) main small {
 @media (max-width:360px) {
   .mobile-header-motto { font-size:9px; letter-spacing:0; }
 }
+
+
+/* REGISTRATION CONTRAST PASS — clearer text and controls on light surfaces. */
+.reg-page {
+  --reg-text:#142c35;
+  --reg-muted:#46565b;
+  --reg-border:#aebdb4;
+  --reg-surface:#ffffff;
+}
+.reg-page .reg-heading h1,
+.reg-page .reg-card h2,
+.reg-page .reg-field label,
+.reg-page .reg-label,
+.reg-page .reg-choice strong,
+.reg-page .reg-medal strong,
+.reg-page .reg-payment strong,
+.reg-page .reg-summary strong,
+.reg-page .reg-age strong {
+  color:#142c35;
+}
+.reg-page .reg-heading p,
+.reg-page .reg-intro,
+.reg-page .reg-help,
+.reg-page .reg-legal,
+.reg-page .reg-choice small,
+.reg-page .reg-medal small,
+.reg-page .reg-payment p,
+.reg-page .reg-summary small {
+  color:#46565b;
+}
+.reg-page .reg-card {
+  background:#fff;
+  border:1px solid #b8c7bd;
+  box-shadow:0 18px 48px rgba(20,44,53,.13);
+}
+.reg-page .reg-progress span { background:#d5ded8; }
+.reg-page .reg-progress span.active { background:#17664f; }
+.reg-page .reg-field input,
+.reg-page .reg-field select {
+  color:#142c35;
+  background:#fff;
+  border:1.5px solid #879b90;
+  box-shadow:inset 0 1px 2px rgba(20,44,53,.04);
+}
+.reg-page .reg-field input::placeholder { color:#68777a; opacity:1; }
+.reg-page .reg-field input:focus,
+.reg-page .reg-field select:focus {
+  outline:3px solid rgba(47,128,105,.22);
+  outline-offset:1px;
+  border-color:#17664f;
+}
+.reg-page .reg-field select option { color:#142c35; background:#fff; }
+.reg-page .reg-choice {
+  color:#142c35;
+  background:#f7faf6;
+  border:1.5px solid #9aaba0;
+}
+.reg-page .reg-choice small { color:#46565b; }
+.reg-page .reg-choice:has(input:checked) {
+  border:2px solid #17664f;
+  background:#edf5e8;
+  box-shadow:0 4px 0 #d5f36b;
+}
+.reg-page .reg-choice input,
+.reg-page .reg-medal input,
+.reg-page .reg-age input { accent-color:#17664f; }
+.reg-page .reg-payment,
+.reg-page .reg-summary div {
+  background:#f1f5ef;
+  border-color:#c1cec4;
+}
+.reg-page .reg-payment { border-left:4px solid #17664f; }
+.reg-page .reg-medal {
+  background:#f4f8ee;
+  border-color:#397b5e;
+}
+.reg-page .reg-age {
+  color:#263f31;
+  background:#eef5e8;
+  border:1px solid #a9c4a9;
+}
+.reg-page .reg-age strong { color:#203c2d; }
+.reg-page .reg-closed {
+  color:#49312c;
+  background:#fff5ef;
+  border-color:#d88972;
+}
+.reg-page .reg-closed strong { color:#842f24; }
+.reg-page .reg-btn {
+  background:#174b49;
+  color:#fff;
+  box-shadow:0 4px 0 #102d32;
+}
+.reg-page .reg-btn.primary {
+  background:#d5f36b;
+  color:#142c35;
+  box-shadow:0 4px 0 #174b49;
+}
+.reg-page .reg-btn:disabled {
+  color:#35443f;
+  background:#dce4dc;
+  box-shadow:none;
+  opacity:1;
+}
+.reg-page .reg-btn:focus-visible {
+  outline:3px solid #ff765f;
+  outline-offset:3px;
+}
+.reg-page .reg-legal a,
+.reg-page .reg-age a {
+  color:#075c4b;
+  font-weight:800;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.reg-page #reg-result,
+.reg-page #reg-auth-message,
+.reg-page [data-status-detail] {
+  color:#263f31;
+  font-weight:600;
+}
+@media (max-width:700px) {
+  .reg-page .reg-heading p,
+  .reg-page .reg-intro,
+  .reg-page .reg-help,
+  .reg-page .reg-legal,
+  .reg-page .reg-choice small,
+  .reg-page .reg-medal small,
+  .reg-page .reg-payment p {
+    color:#3f5054;
+  }
+  .reg-page .reg-field label,
+  .reg-page .reg-label { font-size:12px; }
+  .reg-page .reg-field input,
+  .reg-page .reg-field select { min-height:52px; font-size:15px; }
+}
