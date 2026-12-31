@@ -84,7 +84,7 @@ loginForm?.addEventListener("submit", async event => {
   loginForm.classList.add("admin-hidden");
   await loadRows();
   await loadMaintenanceSetting();
-        await loadRegistrationSetting();
+  await loadRegistrationSetting();
   renderTestLedger();
 });
 
@@ -218,7 +218,7 @@ document.querySelector("#toggle-maintenance")?.addEventListener("click",async ev
   }
   if(error){say(dashboardMessage,"Promjena režima nije sačuvana: "+error.message);return;}
   await loadMaintenanceSetting();
-        await loadRegistrationSetting(); say(dashboardMessage,next?"Režim održavanja je uključen.":"Režim održavanja je isključen.");
+  say(dashboardMessage,next?"Režim održavanja je uključen.":"Režim održavanja je isključen.");
 });
 
 async function loadRegistrationSetting() {
