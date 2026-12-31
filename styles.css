@@ -11822,3 +11822,110 @@ html.site-maintenance body { visibility:visible; min-height:100vh; margin:0; bac
     line-height: 1.7;
   }
 }
+
+
+/* SPRING TRACK VISUAL SYSTEM
+   Subtle, lightweight section backgrounds shared by desktop and mobile.
+   No image assets: gradients and fine CSS textures keep the page fast. */
+.homepage-main .about {
+  background:
+    radial-gradient(ellipse at 92% 12%, rgba(255,130,110,.16), transparent 25%),
+    radial-gradient(ellipse at 8% 88%, rgba(215,241,113,.14), transparent 28%),
+    repeating-linear-gradient(135deg, rgba(81,65,125,.025) 0 1px, transparent 1px 22px),
+    #FBF8F1;
+}
+.homepage-main .why-section {
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(255,130,110,.18), transparent 25%),
+    radial-gradient(ellipse at 8% 92%, rgba(215,241,113,.15), transparent 26%),
+    repeating-linear-gradient(135deg, transparent 0 34px, rgba(81,65,125,.035) 34px 35px),
+    #F0EBDD;
+}
+.homepage-main .races,
+.homepage-main .medal-section {
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(215,241,113,.19), transparent 31%),
+    radial-gradient(ellipse at 8% 95%, rgba(255,130,110,.12), transparent 28%),
+    repeating-linear-gradient(145deg, transparent 0 46px, rgba(255,255,255,.025) 46px 47px),
+    #211B3A;
+}
+.homepage-main .live-section {
+  background:
+    radial-gradient(ellipse at 92% 12%, rgba(215,241,113,.12), transparent 28%),
+    radial-gradient(ellipse at 5% 90%, rgba(255,130,110,.10), transparent 27%),
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(81,65,125,.035) 38px 39px),
+    #F8F5EE;
+}
+.homepage-main .city-section,
+.homepage-main .news-section,
+.homepage-main .info-hub-section {
+  background:
+    radial-gradient(ellipse at 90% 8%, rgba(215,241,113,.20), transparent 25%),
+    radial-gradient(ellipse at 5% 95%, rgba(255,130,110,.13), transparent 28%),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(81,65,125,.035) 39px 40px),
+    #E9E4F0;
+}
+.homepage-main .gps-section,
+.homepage-main .participant-section,
+.homepage-main .event-status-section {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(255,130,110,.15), transparent 25%),
+    radial-gradient(ellipse at 92% 88%, rgba(215,241,113,.17), transparent 27%),
+    repeating-linear-gradient(135deg, transparent 0 42px, rgba(81,65,125,.03) 42px 43px),
+    #F7F3EB;
+}
+.homepage-main .event-roadmap,
+.homepage-main .faq-section {
+  background:
+    radial-gradient(ellipse at 94% 5%, rgba(81,65,125,.10), transparent 26%),
+    radial-gradient(ellipse at 4% 95%, rgba(255,130,110,.10), transparent 25%),
+    #FBF8F1;
+}
+.homepage-main .final-cta {
+  background:
+    radial-gradient(ellipse at 82% 12%, rgba(215,241,113,.20), transparent 30%),
+    radial-gradient(ellipse at 12% 95%, rgba(255,130,110,.16), transparent 29%),
+    repeating-linear-gradient(135deg, transparent 0 48px, rgba(255,255,255,.025) 48px 49px),
+    #102D32;
+}
+
+/* Soft edge highlights give the sections a deliberate editorial rhythm. */
+.homepage-main .about,
+.homepage-main .why-section,
+.homepage-main .live-section,
+.homepage-main .city-section,
+.homepage-main .gps-section,
+.homepage-main .participant-section,
+.homepage-main .event-status-section,
+.homepage-main .event-roadmap,
+.homepage-main .news-section,
+.homepage-main .info-hub-section,
+.homepage-main .faq-section {
+  background-attachment: scroll;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+}
+@media (max-width: 700px) {
+  /* Keep mobile backgrounds calm: fewer layers, no fixed/parallax painting. */
+  .homepage-main .about,
+  .homepage-main .why-section,
+  .homepage-main .live-section,
+  .homepage-main .city-section,
+  .homepage-main .gps-section,
+  .homepage-main .participant-section,
+  .homepage-main .event-status-section,
+  .homepage-main .event-roadmap,
+  .homepage-main .news-section,
+  .homepage-main .info-hub-section,
+  .homepage-main .faq-section {
+    background-attachment: scroll !important;
+    background-size: auto, auto, 30px 30px, auto;
+  }
+  .homepage-main .races,
+  .homepage-main .medal-section,
+  .homepage-main .final-cta {
+    background-size: auto, auto, 38px 38px, auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homepage-main section { scroll-behavior: auto; }
+}
