@@ -8,6 +8,8 @@
   const speedOutput = document.querySelector("#pace-speed");
   const error = document.querySelector("#pace-error");
   const predictions = [...document.querySelectorAll("[data-prediction]")];
+  const splitsBody = document.querySelector("#pace-splits-body");
+  const splitsCaption = document.querySelector("#pace-splits-caption");
   if (![hours, minutes, seconds, distance, paceOutput, speedOutput, error].every(Boolean)) return;
 
   const formatDuration = totalSeconds => {
@@ -35,6 +37,8 @@
       paceOutput.textContent = "—";
       speedOutput.textContent = "—";
       predictions.forEach(node => { node.textContent = "—"; });
+      if (splitsBody) splitsBody.replaceChildren();
+      if (splitsCaption) splitsCaption.textContent = "Unesi ispravne podatke";
       error.textContent = "Unesi ispravno vrijeme i odaberi distancu.";
       return;
     }
@@ -49,6 +53,23 @@
       const predictedSeconds = totalSeconds * Math.pow(targetKm / km, 1.06);
       node.textContent = formatDuration(predictedSeconds);
     });
+    if (splitsBody) {
+      const fragment = document.createDocumentFragment();
+      for (let kmMark = 1; kmMark <= km; kmMark += 1) {
+        const row = document.createElement("tr");
+        const kmCell = document.createElement("th");
+        kmCell.scope = "row";
+        kmCell.textContent = `${kmMark}. km`;
+        const segmentCell = document.createElement("td");
+        segmentCell.textContent = formatDuration(paceSeconds);
+        const totalCell = document.createElement("td");
+        totalCell.textContent = formatDuration(paceSeconds * kmMark);
+        row.append(kmCell, segmentCell, totalCell);
+        fragment.append(row);
+      }
+      splitsBody.replaceChildren(fragment);
+    }
+    if (splitsCaption) splitsCaption.textContent = `Ravnomjeran tempo / ${formatPace(paceSeconds)}`;
   };
   [hours,minutes,seconds,distance].forEach(control => {
     control.addEventListener("input", calculate);
