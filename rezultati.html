@@ -7,7 +7,7 @@
   <title>Rezultati i verifikacija | Proljetni Trč-Trk Tuzla 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=homepage-polish-20261231">
+  <link rel="stylesheet" href="./styles.css?v=readability-pace-20261231">
 </head>
 <body class="inner-page">
 <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
@@ -46,6 +46,50 @@
     <div class="results-stat"><span>LIVE TUZLA</span><strong id="results-live-total">—</strong><small>Potvrđeni finišeri</small></div>
     <div class="results-stat"><span>VIRTUAL</span><strong id="results-virtual-total">—</strong><small>Potvrđeni finišeri</small></div>
   </div>
+  <section class="pace-tool" aria-labelledby="pace-tool-title">
+    <div class="pace-tool-head">
+      <div>
+        <span class="results-kicker">KORISTAN ALAT / TEMPO I PROCJENA</span>
+        <h2 id="pace-tool-title">IZRAČUNAJ<br><em>TEMPO I VRIJEME.</em></h2>
+        <p>Unesi trajanje jedne završene aktivnosti i njenu distancu. Alat računa prosječni tempo po kilometru i informativne procjene za ostale distance.</p>
+      </div>
+      <span class="pace-tool-tag">RAČUNANJE U PREGLEDNIKU</span>
+    </div>
+    <div class="pace-tool-grid">
+      <div class="pace-input-panel">
+        <h3>Podaci aktivnosti</h3>
+        <div class="pace-fields">
+          <label for="pace-hours">Sati<input id="pace-hours" type="number" min="0" max="99" value="0" inputmode="numeric"></label>
+          <label for="pace-minutes">Minute<input id="pace-minutes" type="number" min="0" max="59" value="30" inputmode="numeric"></label>
+          <label for="pace-seconds">Sekunde<input id="pace-seconds" type="number" min="0" max="59" value="0" inputmode="numeric"></label>
+        </div>
+        <div class="pace-fields" style="grid-template-columns:minmax(0,1fr);margin-top:12px">
+          <label for="pace-distance">Distanca aktivnosti
+            <select id="pace-distance">
+              <option value="5">5 km</option><option value="10" selected>10 km</option><option value="15">15 km</option><option value="21">21 km</option><option value="42">42 km</option>
+            </select>
+          </label>
+        </div>
+        <p class="pace-help">Unesi ukupno proteklo vrijeme i odaberi distancu koja odgovara tom vremenu.</p>
+        <p class="pace-error" id="pace-error" role="status" aria-live="polite"></p>
+      </div>
+      <div class="pace-output-panel" aria-live="polite">
+        <h3>Izračun i predikcije</h3>
+        <div class="pace-primary-result">
+          <div class="pace-result-tile"><span>PROSJEČNI TEMPO</span><strong id="pace-average">—</strong></div>
+          <div class="pace-result-tile"><span>BRZINA</span><strong id="pace-speed">—</strong></div>
+        </div>
+        <div class="pace-predictions" id="pace-predictions">
+          <div class="pace-prediction"><span>5K</span><strong data-prediction="5">—</strong></div>
+          <div class="pace-prediction"><span>10K</span><strong data-prediction="10">—</strong></div>
+          <div class="pace-prediction"><span>15K</span><strong data-prediction="15">—</strong></div>
+          <div class="pace-prediction"><span>21K</span><strong data-prediction="21">—</strong></div>
+          <div class="pace-prediction"><span>42K</span><strong data-prediction="42">—</strong></div>
+        </div>
+      </div>
+    </div>
+    <p class="pace-tool-note">Procjene koriste matematički model Riegel (eksponent 1,06) i služe samo kao okvirna računica. Stvarni rezultat zavisi od mnogo faktora; procjena nije obećanje, cilj niti preporuka za tempo. Alat ne šalje niti pohranjuje unesene podatke.</p>
+  </section>
   <div class="results-toolbar">
     <label class="results-search"><span>PRETRAGA</span><input id="results-search" type="search" placeholder="Ime / alias ili grad…" autocomplete="off"></label>
     <label><span>FORMAT</span><select id="results-format"><option value="all">Svi formati</option><option value="live">LIVE Tuzla</option><option value="virtual">VIRTUAL BiH</option></select></label>
@@ -372,4 +416,5 @@
 </footer>
 <script type="module" src="./app.js?v=development-notice-20261231"></script>
 <script type="module" src="./rezultati.js?v=results-data-20261231"></script>
+<script type="module" src="./results-calculator.js?v=pace-tool-20261231"></script>
 </body></html>
