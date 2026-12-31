@@ -713,12 +713,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   $("#calendar-virtual")?.addEventListener("click", () => {
     downloadCalendar({
-      filename: "proljetni-trc-trk-virtual-bih-2027",
+      filename: "proljetni-trc-trk-virtual-bilo-gdje-2027",
       summary: "Proljetni Trč-Trk — VIRTUAL period",
       start: "20270305",
       end: "20270426",
       description:
-        "VIRTUAL period traje od 5. marta do 25. aprila 2027. u Bosni i Hercegovini."
+        "VIRTUAL period traje od 5. marta do 25. aprila 2027. na lokaciji po izboru u BiH ili inostranstvu."
     });
 
     showFeedback(

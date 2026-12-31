@@ -15,7 +15,7 @@
       <div class="reg-choice-grid" role="radiogroup" aria-label="Format učešća">
         <label class="reg-choice">
           <input type="radio" name="official-format" value="live" checked>
-          <span><strong>LIVE · TUZLA</strong><small>Samostalni izazov u Tuzli</small></span>
+          <span><strong>LIVE · TUZLA</strong><small>Planirana startna i ciljna zona kod Panonskih jezera</small></span>
         </label>
         <label class="reg-choice">
           <input type="radio" name="official-format" value="virtual">
@@ -41,18 +41,18 @@
         <div><small>FORMAT</small><strong id="official-summary-format">LIVE · TUZLA</strong></div>
         <div><small>DISTANCA</small><strong id="official-summary-distance">5K</strong></div>
         <div><small>PLANIRANA KOTIZACIJA</small><strong id="official-summary-price">25 KM*</strong></div>
-        <div><small>MEDALJA</small><strong>Uključena u kotizaciju</strong></div>
+        <div><small>MEDALJA</small><strong>Planirana</strong></div>
         <div><small>PLANIRANI PERIOD</small><strong id="official-summary-period">1. mart – 20. april 2027.</strong></div>
         <div><small>STATUS</small><strong>Prijave nisu aktivne</strong></div>
       </div>
 
       <div class="reg-payment">
-        <strong id="official-route-heading">LIVE · INDIVIDUALNI IZAZOV</strong>
-        <p id="official-route-copy">LIVE je planiran kao samostalni izazov u Tuzli, bez zajedničkog starta i organizovanog okupljanja. Učesnik sam bira sigurnu rutu i vlastiti tempo.</p>
+        <strong id="official-route-heading">LIVE · TUZLA</strong>
+        <p id="official-route-copy">LIVE koncept predviđa startnu i ciljnu zonu kod Panonskih jezera. Tačna trasa, način starta i sigurnosni uslovi još nisu potvrđeni.</p>
       </div>
       <div class="reg-payment">
         <strong>ŠTA JE PLANIRANO</strong>
-        <p id="official-package-copy">Kotizacija 25 KM, s uključenom finišerskom medaljom. Za područje Tuzlanskog kantona planirano je lično uručenje; za ostala mjesta dostava poštom, uz poštarinu prema važećoj proceduri Pošte.</p>
+        <p id="official-package-copy">Planirana kotizacija 25 KM; medalja je planirana, a konačni uslovi dodjele još nisu potvrđeni. Za područje Tuzlanskog kantona planirano je lično uručenje; za ostala mjesta dostava poštom, uz poštarinu prema važećoj proceduri Pošte.</p>
       </div>
 
       <div class="reg-age">
@@ -82,102 +82,18 @@
       ? "1. mart – 20. april 2027."
       : "5. mart – 25. april 2027.";
     form.querySelector("#official-route-heading").textContent = live
-      ? "LIVE · INDIVIDUALNI IZAZOV"
+      ? "LIVE · TUZLA"
       : "VIRTUAL · UČEŠĆE BILO GDJE";
     form.querySelector("#official-route-copy").textContent = live
-      ? "LIVE je planiran kao samostalni izazov u Tuzli, bez zajedničkog starta i organizovanog okupljanja. Učesnik sam bira sigurnu rutu i vlastiti tempo. Planirani period: 1. mart – 20. april 2027."
+      ? "LIVE koncept predviđa startnu i ciljnu zonu kod Panonskih jezera. Tačna trasa, način starta i sigurnosni uslovi još nisu potvrđeni. Planirani period: 1. mart – 20. april 2027."
       : "VIRTUAL format je planiran za učešće s lokacije po izboru, u zemlji ili inostranstvu. Planirani period: 5. mart – 25. april 2027.";
     form.querySelector("#official-package-copy").textContent = live
-      ? "Kotizacija iznosi 25 KM, a finišerska medalja je uključena. Na području TK planirano je lično uručenje; izvan TK dostava poštom uz poštarinu prema važećoj proceduri Pošte."
-      : "Kotizacija iznosi 20 KM, a finišerska medalja je uključena. Na području TK planirano je lično uručenje; izvan TK dostava poštom uz poštarinu prema važećoj proceduri Pošte.";
+      ? "Planirana kotizacija je 25 KM. Medalja je planirana, a način uručenja i eventualna poštarina biće potvrđeni prije prijava."
+      : "Planirana kotizacija je 20 KM. Medalja je planirana, a način uručenja i eventualna poštarina biće potvrđeni prije prijava.";
   };
 
 
-  // Browser-only simulation. No personal data, network request, database write,
-  // payment, or persistent storage is used by this test flow.
-  const testFlow = document.createElement("section");
-  testFlow.className = "reg-payment";
-  testFlow.id = "registration-test-flow";
-  testFlow.setAttribute("aria-live", "polite");
-  testFlow.innerHTML = `
-    <strong>TESTNI TOK PRIJAVE</strong>
-    <p>Provjeri korake prijave bez unošenja ličnih podataka. Ovo je samo simulacija i ne predstavlja stvarnu prijavu.</p>
-    <div id="test-flow-content" style="margin-top:14px">
-      <button type="button" class="reg-btn" id="test-flow-start">POKRENI SIMULACIJU</button>
-    </div>
-  `;
-  form.querySelector(".reg-official-preview").append(testFlow);
-
-  let testStep = 0;
-  let termsChecked = false;
-  let privacyChecked = false;
-  const flowContent = testFlow.querySelector("#test-flow-content");
-
-  function renderTestStep() {
-    if (testStep === 0) {
-      flowContent.innerHTML = `
-        <p><strong>Korak 1 od 3 · Izbor</strong></p>
-        <p>Odabrano: <strong>${formatInputs.find(input => input.checked)?.value === "live" ? "LIVE · TUZLA" : "VIRTUAL · BILO GDJE"}</strong>, distanca <strong>${distance.value}K</strong>.</p>
-        <p class="reg-help">Promijeni format ili distancu iznad ako želiš testirati drugu kombinaciju.</p>
-        <button type="button" class="reg-btn" id="test-flow-next">NASTAVI</button>
-      `;
-    } else if (testStep === 1) {
-      flowContent.innerHTML = `
-        <p><strong>Korak 2 od 3 · Simulacija potvrda</strong></p>
-        <label class="reg-medal" style="display:flex;margin:12px 0">
-          <input type="checkbox" id="test-terms" ${termsChecked ? "checked" : ""}>
-          <span><strong>Test potvrde pravila</strong><small>Simuliram da je ovaj korak potvrđen. Ovo nije stvarna saglasnost.</small></span>
-        </label>
-        <label class="reg-medal" style="display:flex;margin:12px 0">
-          <input type="checkbox" id="test-privacy" ${privacyChecked ? "checked" : ""}>
-          <span><strong>Test potvrde obavijesti o privatnosti</strong><small>Simuliram da je ovaj korak pregledan. Ne prikupljaju se lični podaci.</small></span>
-        </label>
-        <div class="reg-actions">
-          <button type="button" class="reg-btn" id="test-flow-back">NAZAD</button>
-          <button type="button" class="reg-btn primary" id="test-flow-next" ${termsChecked && privacyChecked ? "" : "disabled"}>NASTAVI</button>
-        </div>
-      `;
-      flowContent.querySelector("#test-terms").addEventListener("change", event => {
-        termsChecked = event.target.checked;
-        renderTestStep();
-      });
-      flowContent.querySelector("#test-privacy").addEventListener("change", event => {
-        privacyChecked = event.target.checked;
-        renderTestStep();
-      });
-    } else {
-      flowContent.innerHTML = `
-        <p><strong>Korak 3 od 3 · Završna provjera</strong></p>
-        <p>Simulacija je završena za izbor <strong>${formatInputs.find(input => input.checked)?.value === "live" ? "LIVE" : "VIRTUAL"}</strong>, distancu <strong>${distance.value}K</strong>.</p>
-        <p><strong>TEST USPJEŠAN — NIJE POSLANA PRIJAVA.</strong></p>
-        <p class="reg-help">Nisu poslani podaci, nije izvršen upis u Supabase, nije pokrenuto plaćanje i ništa nije sačuvano u pregledniku.</p>
-        <button type="button" class="reg-btn" id="test-flow-reset">PONOVI SIMULACIJU</button>
-      `;
-    }
-    flowContent.querySelector("#test-flow-next")?.addEventListener("click", () => {
-      if (testStep === 0) testStep = 1;
-      else if (termsChecked && privacyChecked) testStep = 2;
-      renderTestStep();
-    });
-    flowContent.querySelector("#test-flow-back")?.addEventListener("click", () => {
-      testStep = 0;
-      renderTestStep();
-    });
-    flowContent.querySelector("#test-flow-reset")?.addEventListener("click", () => {
-      testStep = 0;
-      termsChecked = false;
-      privacyChecked = false;
-      renderTestStep();
-    });
-  }
-
-  testFlow.querySelector("#test-flow-start").addEventListener("click", () => {
-    testStep = 0;
-    termsChecked = false;
-    privacyChecked = false;
-    renderTestStep();
-  });
-
+  // Public preview only: no simulation of consent or registration is exposed.
   formatInputs.forEach(input => input.addEventListener("change", refresh));
   distance.addEventListener("change", refresh);
   refresh();
