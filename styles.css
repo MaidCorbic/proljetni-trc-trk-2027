@@ -12633,8 +12633,6 @@ body:not(.homepage) main small {
 }
 
 
-/* The Latin city motto is intentionally hidden outside phone layouts. */
-.mobile-header-motto { display:none; }
 @media (max-width:360px) {
   .reg-page .reg-field label,
   .reg-page .reg-label { font-size:12px; }
@@ -13140,9 +13138,7 @@ body:not(.homepage) main small {
 
 
 /* FINAL PHONE HEADER + BOTTOM NAV FIX
-   The motto was hidden by a later global display:none rule.
-   The bottom bar had six children but only five grid columns,
-   leaving the More control alone on a second row. */
+   Keep the header on two columns and all six bottom links on one row. */
 @media screen and (max-width:700px) {
   body.homepage .site-header {
     display:grid !important;
@@ -13280,10 +13276,6 @@ body:not(.homepage) main small {
     max-width:40px;
   }
 }
-
-
-/* Latin motto removed from mobile header. */
-.mobile-header-motto { display:none !important; }
 
 
 /* FINAL START SECTION — refined visual hierarchy and slightly tighter transition. */
