@@ -11929,3 +11929,79 @@ html.site-maintenance body { visibility:visible; min-height:100vh; margin:0; bac
 @media (prefers-reduced-motion: reduce) {
   .homepage-main section { scroll-behavior: auto; }
 }
+
+
+/* TICKER 2.0 — seamless, accessible race-information marquee. */
+.ticker {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 17px 0;
+  border-top: 1px solid rgba(33,27,58,.12);
+  border-bottom: 1px solid rgba(33,27,58,.18);
+  background:
+    radial-gradient(ellipse at 12% 50%, rgba(255,255,255,.55), transparent 30%),
+    linear-gradient(105deg,#D7F171 0%,#C9EE65 52%,#DDF58B 100%);
+  color: #211B3A;
+}
+.ticker::before,
+.ticker::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: clamp(22px,5vw,72px);
+  pointer-events: none;
+}
+.ticker::before { left: 0; background: linear-gradient(90deg,#D7F171,transparent); }
+.ticker::after { right: 0; background: linear-gradient(270deg,#DDF58B,transparent); }
+.ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: tickerMarquee 38s linear infinite;
+  will-change: transform;
+}
+.ticker-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(22px,3.2vw,48px);
+  padding-right: clamp(22px,3.2vw,48px);
+  font: 800 12px/1.2 var(--display);
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+.ticker-group span { display: inline-flex; align-items: center; gap: 8px; }
+.ticker-group span b {
+  color: #386D50;
+  font-weight: 900;
+}
+.ticker-group i {
+  color: #FF765F;
+  font-size: 19px;
+  font-style: normal;
+  line-height: 1;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track { animation-play-state: paused; }
+@keyframes tickerMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 700px) {
+  .ticker { padding: 15px 0; }
+  .ticker-track { animation-duration: 31s; }
+  .ticker-group {
+    gap: 19px;
+    padding-right: 19px;
+    font-size: 11px;
+    letter-spacing: .9px;
+  }
+  .ticker-group i { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; transform: none; }
+  .ticker-group[aria-hidden="true"] { display: none; }
+}
