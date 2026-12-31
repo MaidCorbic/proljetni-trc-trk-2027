@@ -12356,3 +12356,98 @@ body:not(.homepage) main small {
  .homepage .hero-bottom span{max-width:48%}
 }
 @media(prefers-reduced-motion:reduce){.homepage .hero-art,.homepage .hero-gallery{scroll-behavior:auto}}
+
+
+/* REGISTRATION PAGE — shared stylesheet, responsive visual system. */
+    .reg-page{min-height:100vh;padding:44px 6% 80px;background:radial-gradient(circle at 90% 3%,rgba(215,241,113,.25),transparent 25rem),radial-gradient(circle at 4% 40%,rgba(81,65,125,.09),transparent 28rem),var(--paper)}
+    .reg-shell{max-width:980px;margin:0 auto}
+    .reg-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:34px}
+    .reg-back{font-size:11px;font-weight:800;color:var(--deep)}
+    .reg-kicker{font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--green)}
+    .reg-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
+    .reg-heading h1{margin:8px 0 0;font:900 clamp(48px,8vw,86px)/.82 "Barlow Condensed",sans-serif;letter-spacing:-.025em;color:var(--deep)}
+    .reg-heading h1 em{color:var(--green);font-style:normal}
+    .reg-heading p{max-width:300px;color:var(--muted);font-size:13px;line-height:1.75}
+    .reg-closed{display:flex;gap:12px;align-items:flex-start;padding:17px 20px;margin-bottom:22px;background:#fff4ed;border:1px solid rgba(255,130,110,.5);border-left:5px solid var(--coral);border-radius:12px;color:#5b3a36;font-size:12px;line-height:1.7}
+    .reg-closed strong{display:block;color:#8d392d;font-size:10px;letter-spacing:.1em}
+    .reg-card{position:relative;overflow:hidden;padding:clamp(22px,4.5vw,44px);background:linear-gradient(145deg,#fff 0%,#fff 72%,#f5f2fa 100%);border:1px solid rgba(33,27,58,.16);border-radius:18px;box-shadow:0 22px 70px rgba(33,27,58,.11)}
+    .reg-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--lime),var(--green),var(--street-purple,var(--deep)))}
+    .reg-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:28px}
+    .reg-progress span{height:6px;background:#e8e4ed}
+    .reg-progress span.active{background:var(--green)}
+    .reg-step-label{margin:0 0 8px;color:var(--green);font-size:9px;font-weight:900;letter-spacing:.14em}
+    .reg-card h2{margin:0 0 8px;font:800 32px/1 "Barlow Condensed",sans-serif;color:var(--deep)}
+    .reg-intro{margin:0 0 24px;color:var(--muted);font-size:12px;line-height:1.7}
+    .reg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+    .reg-field{display:grid;gap:7px;min-width:0}
+    .reg-field.full{grid-column:1/-1}
+    .reg-field label,.reg-label{font-size:10px;font-weight:900;letter-spacing:.06em;color:var(--deep)}
+    .reg-field input,.reg-field select{width:100%;min-height:48px;padding:11px 13px;border:1px solid #d9d4e2;border-radius:4px;background:#fff;color:var(--ink);font:500 13px "DM Sans",sans-serif}
+    .reg-field input:focus,.reg-field select:focus{outline:3px solid rgba(103,85,165,.16);border-color:var(--green)}
+    .reg-help{font-size:10px;color:var(--muted);line-height:1.55}
+    .reg-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .reg-choice{position:relative;display:flex;align-items:center;gap:12px;min-height:74px;padding:15px;border:1.5px solid #dcd7e6;background:#faf9fc;cursor:pointer}
+    .reg-choice:has(input:checked){border:2px solid var(--deep);background:#f1f4dc;box-shadow:4px 4px 0 var(--lime)}
+    .reg-choice input{width:18px;height:18px;accent-color:var(--green)}
+    .reg-choice strong{display:block;color:var(--deep);font-size:13px}
+    .reg-choice small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+    .reg-medal{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1.5px dashed var(--green);background:#f7f8ee}
+    .reg-medal input{width:19px;height:19px;margin-top:2px;accent-color:var(--green)}
+    .reg-medal strong{display:block;font-size:12px;color:var(--deep)}
+    .reg-medal small{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.6}
+    .reg-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid #e9e5ef}
+    .reg-btn{min-height:46px;padding:12px 18px;border:0;border-radius:3px;background:var(--deep);color:#fff;font:900 10px "DM Sans",sans-serif;letter-spacing:.1em;cursor:pointer}
+    .reg-btn.primary{background:var(--lime);color:var(--deep);box-shadow:0 5px 0 var(--deep);border-radius:9px}
+    .reg-btn:disabled{opacity:.5;cursor:not-allowed}
+    .reg-hidden{display:none!important}
+    .reg-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .reg-summary div{padding:16px;background:linear-gradient(145deg,#f8f7fb,#f2eff7);border:1px solid #e8e3ee;border-left:4px solid var(--lime);border-radius:10px;min-width:0}
+    .reg-summary small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.08em}
+    .reg-summary strong{display:block;margin-top:5px;color:var(--deep);font-size:13px;overflow-wrap:anywhere}
+    .reg-payment{margin-top:18px;padding:20px;background:linear-gradient(135deg,#f4f1f8,#fbfafc);border:1px solid #e5dfed;border-radius:12px}
+    .reg-payment strong{color:var(--deep);font-size:12px}
+    .reg-payment p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+    .reg-legal{margin-top:20px;color:var(--muted);font-size:10px;line-height:1.7}
+    .reg-age{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding:16px 18px;border:1px solid #d8e7bf;border-radius:12px;background:#f4f8e9;color:#304b37;font-size:11px;line-height:1.65}
+    .reg-age-mark{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--lime);color:var(--deep);font:900 14px "DM Sans",sans-serif}
+    .reg-age strong{display:block;margin-bottom:3px;color:#203c2d;font-size:11px;letter-spacing:.04em}
+    .reg-choice-grid{gap:14px}
+    .reg-choice{border-radius:12px;transition:border-color .18s,transform .18s,background .18s}
+    .reg-choice:has(input:checked){border-color:var(--green);background:#f3f8e5;box-shadow:0 5px 0 rgba(215,241,113,.9)}
+    .reg-field select{border-radius:10px;background-color:#fff}
+    .reg-heading{margin-bottom:30px}
+    .reg-kicker{display:inline-flex;align-items:center;gap:8px}
+    .reg-kicker::before{content:"";width:22px;height:3px;background:var(--coral);border-radius:3px}
+    @media(max-width:700px){.reg-page{padding:24px 15px 50px}.reg-heading{align-items:flex-start;flex-direction:column;gap:5px}.reg-heading p{margin:8px 0 0}.reg-grid,.reg-choice-grid,.reg-summary{grid-template-columns:1fr}.reg-field.full{grid-column:auto}.reg-actions{align-items:stretch;flex-direction:column-reverse}.reg-btn{width:100%}.reg-top{margin-bottom:26px}}
+
+/* Final registration polish and plain-text fallbacks. */
+.reg-page { color: var(--ink); }
+.reg-page .site-header { margin: 0 0 42px; }
+.reg-page .reg-heading { align-items: flex-end; }
+.reg-page .reg-heading > div { min-width: 0; }
+.reg-page .reg-heading p { margin: 0 0 4px; }
+.reg-page .reg-card { isolation: isolate; }
+.reg-page .reg-official-preview { position: relative; z-index: 1; }
+.reg-page .reg-choice { color: var(--ink); text-align: left; }
+.reg-page .reg-choice input { flex: 0 0 18px; margin: 0; }
+.reg-page .reg-field select { appearance: auto; }
+.reg-page .reg-summary div { overflow: hidden; }
+.reg-page .reg-payment { overflow-wrap: anywhere; }
+.reg-page .reg-payment strong { display: block; }
+.reg-page .reg-closed { position: relative; z-index: 1; }
+.reg-page .reg-actions .reg-help { max-width: 34ch; }
+.reg-page .reg-btn { font-family: "DM Sans",sans-serif; }
+.reg-page .reg-btn:disabled { opacity: .72; }
+.reg-page .reg-legal { max-width: 78ch; }
+@media (max-width: 700px) {
+  .reg-page .site-header { margin-bottom: 30px; }
+  .reg-page .reg-heading { gap: 12px; }
+  .reg-page .reg-card { padding: 22px 17px; }
+  .reg-page .reg-progress { gap: 5px; }
+  .reg-page .reg-choice { min-height: 68px; padding: 13px; }
+  .reg-page .reg-summary { gap: 9px; }
+  .reg-page .reg-actions { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reg-page .reg-choice { transition: none; }
+}
