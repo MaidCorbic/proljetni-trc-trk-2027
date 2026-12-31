@@ -12270,3 +12270,22 @@ body:not(.homepage) main small {
 .live-distance-track i{display:block;width:var(--distance);height:100%;border-radius:20px;background:linear-gradient(90deg,var(--lime),#a8e4c8)}
 .live-distance-schematic>p{margin:17px 0 0;color:#bcb5d0;font-size:10px;line-height:1.65}
 @media(max-width:600px){.live-distance-schematic{padding:18px 14px}.live-schematic-heading .schematic-note{width:100%;margin-left:0}.live-distance-row{grid-template-columns:38px minmax(0,1fr) 48px;gap:8px}}
+
+
+/* Clear distinction between the two participation formats */
+.discipline-format.live-format{position:relative;overflow:hidden;border-top:5px solid var(--street-lime,#d7f171);background:radial-gradient(circle at 100% 0,rgba(215,241,113,.12),transparent 32%),var(--street-deep,#211b3a)}
+.discipline-format.live-format:after{content:"LIVE";position:absolute;right:22px;bottom:-34px;color:rgba(255,255,255,.035);font:900 clamp(6rem,17vw,13rem)/.8 var(--display,"Barlow Condensed",sans-serif);letter-spacing:-.06em;pointer-events:none}
+.discipline-format.virtual-format{position:relative;overflow:hidden;border-top:5px solid var(--street-purple,#6755a5);background:radial-gradient(circle at 100% 0,rgba(103,85,165,.12),transparent 35%),#eeeaf5}
+.discipline-format-head{position:relative;z-index:1}
+.discipline-format-head h2{font-weight:900;text-transform:uppercase}
+.format-pill{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:9px 13px;border-radius:3px;background:rgba(215,241,113,.12);color:var(--street-lime,#d7f171);font-size:9px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.virtual-format .format-pill{background:rgba(103,85,165,.1);color:var(--street-purple,#51417d)}
+.discipline-list{position:relative;z-index:1;gap:10px}
+.discipline-list article{min-height:184px;background:rgba(255,255,255,.035);transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.discipline-list article:hover{transform:translateY(-3px);border-color:var(--street-lime,#d7f171);background:rgba(255,255,255,.075)}
+.virtual-format .discipline-list article{background:rgba(255,255,255,.72);box-shadow:0 8px 24px rgba(42,32,70,.045)}
+.virtual-format .discipline-list article:hover{border-color:var(--street-purple,#6755a5);background:#fff}
+.discipline-list article strong{font-family:var(--display,"Barlow Condensed",sans-serif);font-weight:900}
+.discipline-list article b{font-weight:900}
+@media(max-width:760px){.discipline-format{border-radius:4px}.discipline-list article{min-height:150px}.format-pill{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.discipline-list article{transition:none}.discipline-list article:hover{transform:none}}
