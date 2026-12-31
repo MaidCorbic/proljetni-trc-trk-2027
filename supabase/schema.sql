@@ -7,7 +7,7 @@ create table if not exists public.registrations (
   full_name text not null check (char_length(full_name) between 2 and 100),
   email text not null check (char_length(email) <= 160),
   city text not null check (char_length(city) between 2 and 80),
-  birth_year integer not null check (birth_year between 1900 and 2027),
+  birth_year integer check (birth_year between 1900 and 2027),
   category text not null check (category in ('live','virtual')),
   distance_km integer not null check (
     (category = 'live' and distance_km in (5,10,15,21,42)) or
