@@ -53,6 +53,7 @@ loginForm?.addEventListener("submit", async event => {
   dashboard.classList.remove("admin-hidden");
   loginForm.classList.add("admin-hidden");
   await loadRows();
+  await loadMaintenanceSetting();
 });
 
 async function loadRows() {
@@ -63,7 +64,7 @@ async function loadRows() {
   let data, error;
   try {
     ({ data, error } = await client.from("registrations")
-      .select("id,full_name,email,city,category,distance_km,payment_status,registration_status,public_display_name,public_results_opt_in,result_verified_at,created_at")
+      .select("id,full_name,email,city,category,distance_km,payment_status,medal_status,registration_status,public_display_name,public_results_opt_in,result_verified_at,created_at")
       .order("created_at", {ascending:false}));
   } catch (requestError) {
     error = requestError;
@@ -111,7 +112,7 @@ function renderRows() {
   if (!rows.length) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
-    td.colSpan = 8;
+    td.colSpan = 9;
     td.className = "admin-empty";
     td.textContent = allRows.length ? "Nema prijava koje odgovaraju odabranim filterima." : "Trenutno nema zaprimljenih prijava.";
     tr.append(td);
@@ -136,7 +137,7 @@ function exportCsv() {
   const rows = getFilteredRows();
   const columns = [
     ["Ime i prezime","full_name"],["Email","email"],["Grad","city"],["Format","category"],
-    ["Distanca KM","distance_km"],["Status uplate","payment_status"],["Status prijave","registration_status"],
+    ["Distanca KM","distance_km"],["Status uplate","payment_status"],["Status medalje","medal_status"],["Status prijave","registration_status"],
     ["Javni alias","public_display_name"],["Saglasnost za objavu","public_results_opt_in"],["Kreirano","created_at"]
   ];
   const escape = value => '"' + String(value ?? "").replace(/"/g,'""') + '"';
@@ -151,6 +152,25 @@ function exportCsv() {
 }
 
 document.querySelector("#export-csv")?.addEventListener("click", exportCsv);
+
+async function loadMaintenanceSetting() {
+  const {data,error}=await client.from("site_settings").select("maintenance_enabled").eq("setting_key","public_site").single();
+  if(error){say(document.querySelector("#maintenance-state"),"Status nije dostupan: "+error.message);return;}
+  const enabled=Boolean(data.maintenance_enabled);
+  const state=document.querySelector("#maintenance-state");
+  if(state) state.textContent=enabled ? "UKLJUČENO — javni posjetioci vide ekran održavanja" : "ISKLJUČENO — javni sajt je vidljiv";
+  const button=document.querySelector("#toggle-maintenance");
+  if(button){button.dataset.enabled=String(enabled);button.textContent=enabled?"Isključi održavanje":"Uključi održavanje";}
+}
+document.querySelector("#toggle-maintenance")?.addEventListener("click",async event=>{
+  const button=event.currentTarget; const next=button.dataset.enabled!=="true";
+  if(!window.confirm(next?"Uključiti režim održavanja za javne posjetioce?":"Isključiti režim održavanja i prikazati javni sajt?"))return;
+  button.disabled=true;
+  const {error}=await client.from("site_settings").update({maintenance_enabled:next,updated_at:new Date().toISOString(),updated_by:(await client.auth.getUser()).data.user.id}).eq("setting_key","public_site");
+  button.disabled=false;
+  if(error){say(dashboardMessage,"Promjena režima nije sačuvana: "+error.message);return;}
+  await loadMaintenanceSetting(); say(dashboardMessage,next?"Režim održavanja je uključen.":"Režim održavanja je isključen.");
+});
 
 function createRow(row) {
   const tr = document.createElement("tr");
@@ -204,6 +224,33 @@ function createRow(row) {
   });
   statusCell.append(statusSelect);
   tr.append(statusCell);
+
+  const operationsCell = document.createElement("td");
+  const operations = document.createElement("div");
+  operations.className = "admin-public-controls";
+  const payment = document.createElement("select");
+  payment.setAttribute("aria-label","Status evidencije uplate");
+  [["pending","Nije evidentirano"],["paid","Evidentirano kao plaćeno"],["refunded","Vraćeno"]].forEach(([value,label]) => {
+    const option=document.createElement("option"); option.value=value; option.textContent=label; option.selected=(row.payment_status || "pending")===value; payment.append(option);
+  });
+  const medal = document.createElement("select");
+  medal.setAttribute("aria-label","Status medalje");
+  [["not_ready","Nije spremna"],["ready","Spremna"],["sent","Poslana"],["collected","Preuzeta"]].forEach(([value,label]) => {
+    const option=document.createElement("option"); option.value=value; option.textContent=label; option.selected=(row.medal_status || "not_ready")===value; medal.append(option);
+  });
+  const saveOps = document.createElement("button");
+  saveOps.type="button"; saveOps.className="admin-btn secondary"; saveOps.textContent="Sačuvaj operativni status";
+  saveOps.addEventListener("click", async () => {
+    saveOps.disabled=true;
+    const nextPayment=payment.value, nextMedal=medal.value;
+    const {error}=await client.from("registrations").update({payment_status:nextPayment,medal_status:nextMedal}).eq("id",row.id);
+    saveOps.disabled=false;
+    if(error){say(dashboardMessage,"Operativni status nije sačuvan: "+error.message);return;}
+    row.payment_status=nextPayment; row.medal_status=nextMedal;
+    updateSummary(); renderRows();
+    say(dashboardMessage,"Status evidencije uplate i medalje je sačuvan. Nije izvršena nikakva naplata.");
+  });
+  operations.append(payment,medal,saveOps); operationsCell.append(operations); tr.append(operationsCell);
 
   const publicCell = document.createElement("td");
   const publicWrap = document.createElement("div");
