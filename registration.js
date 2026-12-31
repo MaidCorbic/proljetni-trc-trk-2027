@@ -137,7 +137,12 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
       }
     });
 
-    form.addEventListener("submit", async event => {
+    // renderForm() may run again after an Auth state change. Bind the submit
+    // handler only once so a confirmed magic-link session cannot create
+    // duplicate INSERT requests from stacked listeners.
+    if (form.dataset.submitBound !== "true") {
+      form.dataset.submitBound = "true";
+      form.addEventListener("submit", async event => {
       event.preventDefault();
       if (!currentSession?.user) {
         authMessage.textContent = "Prvo potvrdi e-mail adresu.";
@@ -193,7 +198,8 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
       }
       say(result, "Prijava je zaprimljena. Referenca: " + data.id + ". Status: zaprimljeno. Plaćanje nije izvršeno.");
       submitButton.disabled = true;
-    });
+      });
+    }
   };
 
   try {
