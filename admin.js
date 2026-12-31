@@ -98,7 +98,7 @@ async function loadRows() {
   let data, error;
   try {
     ({ data, error } = await client.from("registrations")
-      .select("id,full_name,email,city,category,distance_km,payment_status,medal_status,registration_status,public_display_name,public_results_opt_in,result_proof_url,result_verified_at,created_at")
+      .select("id,full_name,email,city,age,club,social_link,category,distance_km,payment_status,medal_status,registration_status,public_display_name,public_results_opt_in,result_proof_url,result_verified_at,created_at")
       .order("created_at", {ascending:false}));
   } catch (requestError) {
     error = requestError;
@@ -301,7 +301,18 @@ function createRow(row) {
       const email = document.createElement("small");
       email.textContent = row.email || "";
       email.style.cssText = "display:block;margin-top:4px;font-size:10px;font-weight:500;color:#777087;overflow-wrap:anywhere";
-      td.append(name, email);
+      const profile = document.createElement("small");
+      profile.textContent = [row.age ? row.age + " god." : "", row.club || "", row.social_link || ""].filter(Boolean).join(" · ");
+      profile.style.cssText = "display:block;margin-top:4px;font-size:10px;font-weight:500;color:#777087;overflow-wrap:anywhere";
+      if (row.social_link) {
+        const social = document.createElement("a");
+        social.href = row.social_link;
+        social.target = "_blank";
+        social.rel = "noopener noreferrer";
+        social.textContent = row.social_link;
+        profile.replaceChildren(social);
+      }
+      td.append(name, email, profile);
     } else {
       td.textContent = value ?? "—";
     }
