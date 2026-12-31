@@ -10,7 +10,7 @@ const virtualTotal = document.querySelector("#results-virtual-total");
 const reset = document.querySelector("#results-reset");
 let records = [];
 let loadFailed = false;
-const formatName = value => value === "live" ? "LIVE TUZLA" : "VIRTUAL BiH";
+const formatName = value => value === "live" ? "LIVE TUZLA" : "VIRTUAL";
 function setNumber(el, value) { if (el) el.textContent = String(value); }
 function render() {
   if (!list) return;
@@ -59,7 +59,7 @@ async function load() {
     if (!config.supabaseUrl || !config.supabaseAnonKey) throw new Error("Javni izvor rezultata nije konfigurisan.");
     const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
     const client = createClient(config.supabaseUrl, config.supabaseAnonKey);
-    const { data, error } = await client.from("public_results").select("id,public_display_name,city,category,distance_km,registration_status,result_verified_at").order("result_verified_at",{ascending:true});
+    const { data, error } = await client.from("public_results").select("id,public_display_name,city,category,distance_km,registration_status,result_verified_at").order("result_verified_at",{ascending:false});
     if (error) throw error;
     records = Array.isArray(data) ? data : [];
     setNumber(total, records.length);
