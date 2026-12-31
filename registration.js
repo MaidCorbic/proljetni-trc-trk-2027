@@ -60,6 +60,9 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
           <div class="reg-grid">
             <div class="reg-field"><label for="reg-name">IME I PREZIME</label><input id="reg-name" type="text" minlength="2" maxlength="100" autocomplete="name" required></div>
             <div class="reg-field"><label for="reg-city">GRAD</label><input id="reg-city" type="text" minlength="2" maxlength="80" autocomplete="address-level2" required></div>
+            <div class="reg-field"><label for="reg-age">GODINE</label><input id="reg-age" type="number" min="18" max="120" step="1" inputmode="numeric" autocomplete="off" required placeholder="18 ili više"></div>
+            <div class="reg-field"><label for="reg-club">KLUB (OPCIONALNO)</label><input id="reg-club" type="text" maxlength="120" autocomplete="organization" placeholder="Naziv kluba ili tima"></div>
+            <div class="reg-field full"><label for="reg-social">INSTAGRAM / FACEBOOK LINK (OPCIONALNO)</label><input id="reg-social" type="url" maxlength="300" inputmode="url" placeholder="https://instagram.com/... ili facebook.com/..."><span class="reg-help">Unesi samo javni profil ako želiš. Lozinku ili privatne podatke ne tražimo.</span></div>
             <div class="reg-field full">
               <label for="reg-distance">DISTANCA</label>
               <select id="reg-distance" required>
@@ -171,6 +174,9 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
         email: user.email.toLowerCase(),
         city: form.querySelector("#reg-city").value.trim(),
         birth_year: null,
+        age: Number(form.querySelector("#reg-age").value),
+        club: form.querySelector("#reg-club").value.trim() || null,
+        social_link: form.querySelector("#reg-social").value.trim() || null,
         category,
         distance_km: Number(form.querySelector("#reg-distance").value),
         adult_confirmation: form.querySelector("#reg-adult").checked,
