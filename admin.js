@@ -33,11 +33,17 @@ loginForm?.addEventListener("submit", async event => {
   const submit = loginForm.querySelector('button[type="submit"]');
   submit.disabled = true;
   say(loginMessage, "Provjera pristupa…");
-  const { data, error } = await client.auth.signInWithPassword({
-    email: document.querySelector("#admin-email").value,
-    password: document.querySelector("#admin-password").value
-  });
-  submit.disabled = false;
+  let data, error;
+  try {
+    ({ data, error } = await client.auth.signInWithPassword({
+      email: document.querySelector("#admin-email").value.trim(),
+      password: document.querySelector("#admin-password").value
+    }));
+  } catch (requestError) {
+    error = requestError;
+  } finally {
+    submit.disabled = false;
+  }
   if (error) return say(loginMessage, "Prijava nije uspjela. Provjeri podatke i pokušaj ponovo.");
   if (data.user?.app_metadata?.role !== "organizer") {
     await client.auth.signOut();
@@ -54,10 +60,16 @@ async function loadRows() {
   const refresh = document.querySelector("#refresh");
   if (refresh) refresh.disabled = true;
   say(dashboardMessage, "Učitavanje prijava…");
-  const { data, error } = await client.from("registrations")
-    .select("id,full_name,email,city,category,distance_km,payment_status,registration_status,public_display_name,public_results_opt_in,result_verified_at,created_at")
-    .order("created_at", {ascending:false});
-  if (refresh) refresh.disabled = false;
+  let data, error;
+  try {
+    ({ data, error } = await client.from("registrations")
+      .select("id,full_name,email,city,category,distance_km,payment_status,registration_status,public_display_name,public_results_opt_in,result_verified_at,created_at")
+      .order("created_at", {ascending:false}));
+  } catch (requestError) {
+    error = requestError;
+  } finally {
+    if (refresh) refresh.disabled = false;
+  }
   if (error) {
     say(dashboardMessage, "Greška pri učitavanju. Provjeri migracije i administratorske dozvole: " + error.message);
     return;
@@ -134,8 +146,14 @@ function createRow(row) {
       result_verified_at: nextStatus === "verified" ? (row.result_verified_at || new Date().toISOString()) : null
     };
     statusSelect.disabled = true;
-    const { error } = await client.from("registrations").update(update).eq("id",row.id);
-    statusSelect.disabled = false;
+    let error;
+    try {
+      ({ error } = await client.from("registrations").update(update).eq("id",row.id));
+    } catch (requestError) {
+      error = requestError;
+    } finally {
+      statusSelect.disabled = false;
+    }
     if (error) {
       statusSelect.value = row.registration_status;
       say(dashboardMessage, "Status nije sačuvan: " + error.message);
@@ -177,11 +195,17 @@ function createRow(row) {
       return;
     }
     savePublic.disabled = true;
-    const { error } = await client.from("registrations").update({
-      public_display_name: consent.checked ? publicName : null,
-      public_results_opt_in: consent.checked
-    }).eq("id",row.id);
-    savePublic.disabled = false;
+    let error;
+    try {
+      ({ error } = await client.from("registrations").update({
+        public_display_name: consent.checked ? publicName : null,
+        public_results_opt_in: consent.checked
+      }).eq("id",row.id));
+    } catch (requestError) {
+      error = requestError;
+    } finally {
+      savePublic.disabled = false;
+    }
     if (error) {
       say(dashboardMessage, "Javna postavka nije sačuvana: " + error.message);
       return;
