@@ -58,3 +58,14 @@ grant execute on function private.trctrk_claim_gps_upload(uuid) to authenticated
 
 comment on table public.gps_evidence is
 'Private GPS evidence metadata. Writes are performed only by the authenticated server function using service credentials; never expose precise tracks publicly.';
+
+create or replace function public.trctrk_claim_gps_upload()
+returns boolean
+language sql
+security definer
+set search_path = ''
+as $$
+  select private.trctrk_claim_gps_upload((select auth.uid()));
+$$;
+revoke all on function public.trctrk_claim_gps_upload() from public, anon;
+grant execute on function public.trctrk_claim_gps_upload() to authenticated;
