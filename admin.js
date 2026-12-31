@@ -98,7 +98,7 @@ async function loadRows() {
   let data, error;
   try {
     ({ data, error } = await client.from("registrations")
-      .select("id,full_name,email,city,age,club,social_link,category,distance_km,payment_status,medal_status,registration_status,public_display_name,public_results_opt_in,result_proof_url,result_verified_at,created_at")
+      .select("id,full_name,email,city,country,address,age,club,social_link,medal_requested,category,distance_km,payment_status,medal_status,registration_status,public_display_name,public_results_opt_in,result_proof_url,result_verified_at,created_at")
       .order("created_at", {ascending:false}));
   } catch (requestError) {
     error = requestError;
@@ -139,7 +139,7 @@ function renderRows() {
   const category = categoryFilter?.value || "";
   const status = statusFilter?.value || "";
   const rows = allRows.filter(row => {
-    const matchesText = !query || [row.full_name,row.city,row.email].some(value => String(value || "").toLocaleLowerCase("bs").includes(query));
+    const matchesText = !query || [row.full_name,row.city,row.country,row.address,row.email].some(value => String(value || "").toLocaleLowerCase("bs").includes(query));
     return matchesText && (!category || row.category === category) && (!status || row.registration_status === status);
   });
   body.replaceChildren();
@@ -170,7 +170,7 @@ function exportCsv() {
   if (!signedIn) return;
   const rows = getFilteredRows();
   const columns = [
-    ["Ime i prezime","full_name"],["Email","email"],["Grad","city"],["Format","category"],
+    ["Ime i prezime","full_name"],["Email","email"],["Grad","city"],["Država","country"],["Adresa","address"],["Medalja tražena","medal_requested"],["Format","category"],
     ["Distanca KM","distance_km"],["Status uplate","payment_status"],["Status medalje","medal_status"],["Status prijave","registration_status"],
     ["Javni alias","public_display_name"],["Saglasnost za objavu","public_results_opt_in"],["Kreirano","created_at"]
   ];
@@ -302,7 +302,7 @@ function createRow(row) {
       email.textContent = row.email || "";
       email.style.cssText = "display:block;margin-top:4px;font-size:10px;font-weight:500;color:#777087;overflow-wrap:anywhere";
       const profile = document.createElement("small");
-      profile.textContent = [row.age ? row.age + " god." : "", row.club || "", row.social_link || ""].filter(Boolean).join(" · ");
+      profile.textContent = [row.age ? row.age + " god." : "", row.club || "", row.country || "", row.address || "", row.medal_requested ? "Traži medalju" : "Bez medalje", row.social_link || ""].filter(Boolean).join(" · ");
       profile.style.cssText = "display:block;margin-top:4px;font-size:10px;font-weight:500;color:#777087;overflow-wrap:anywhere";
       if (row.social_link) {
         const social = document.createElement("a");
