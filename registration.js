@@ -19,7 +19,7 @@
         </label>
         <label class="reg-choice">
           <input type="radio" name="official-format" value="virtual">
-          <span><strong>VIRTUAL · BiH</strong><small>Učešće s lokacije po izboru</small></span>
+          <span><strong>VIRTUAL · BILO GDJE</strong><small>Učešće s lokacije po izboru, u BiH ili inostranstvu</small></span>
         </label>
       </div>
 
@@ -74,7 +74,7 @@
 
   const refresh = () => {
     const live = formatInputs.find(input => input.checked)?.value === "live";
-    const formatName = live ? "LIVE · TUZLA" : "VIRTUAL · BiH";
+    const formatName = live ? "LIVE · TUZLA" : "VIRTUAL · BILO GDJE";
     form.querySelector("#official-summary-format").textContent = formatName;
     form.querySelector("#official-summary-distance").textContent = distance.value + "K";
     form.querySelector("#official-summary-price").textContent = live ? "25 KM*" : "20 KM*";
