@@ -7,6 +7,7 @@ Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 - VIRTUAL BiH: 5. mart – 25. april 2027.
 - Pet utvrđenih distanci za oba formata: 5K, 10K, 15K, 21K i 42K.
 - Projektna pravila verzije 1.0 su odobrena. LIVE trasa, satnica, starosni uslovi, dozvole, sigurnosni plan i konačna politika privatnosti još zahtijevaju potvrdu.
+- Objavljene planirane kotizacije za prvo izdanje: LIVE 25 KM i VIRTUAL 20 KM, iste za sve distance. Jedna finišerska medalja uključena je u kotizaciju; dostava VIRTUAL medalje obračunava se posebno.
 - **Prijave i uplate su zatvorene.** Nema javnog obrasca, rezervacije mjesta niti javnog slanja GPS dokaza.
 
 ## Struktura sajta
@@ -42,10 +43,10 @@ Workflow `.github/workflows/pages.yml` objavljuje sajt pri push-u na `main`.
 
 https://maidcorbic.github.io/proljetni-trc-trk-2027/
 
-Ne objavljivati konačne pravne uslove, kontakt podatke, rute, cijene ili medicinsko-sigurnosne detalje dok ih odgovorni organizator ne potvrdi.
+Ne objavljivati konačne pravne uslove, kontakt podatke, rute ili medicinsko-sigurnosne detalje dok ih odgovorni organizator ne potvrdi. Objavljene kotizacije su 25 KM LIVE i 20 KM VIRTUAL; VIRTUAL dostava medalje obračunava se posebno.
 
 ## Buduća registracija i Monri
 
-Registraciona forma je trenutno samo lokalni UI prototip. Nije povezana sa Supabase bazom, ne šalje podatke, nema javni link u navigaciji i završni korak je onemogućen. Uslovni unos adrese pojavljuje se samo kada se odabere medalja. Prije aktivacije treba definisati konačne cijene i troškove dostave, potvrditi starosne uslove i saglasnosti za maloljetne učesnike te usvojiti konačnu politiku privatnosti.
+Registraciona forma je trenutno samo lokalni UI prototip. Nije povezana sa Supabase bazom, ne šalje podatke, nema javni link u navigaciji i završni korak je onemogućen. Uslovni unos adrese pojavljuje se samo kada se odabere medalja. Prije aktivacije treba potvrditi troškove dostave, starosne uslove i saglasnosti za maloljetne učesnike te usvojiti konačnu politiku privatnosti.
 
 Monri nije integrisan. Za stvarnu naplatu potreban je odobren Monri merchant nalog, odgovarajuća produkcijska/sandbox dokumentacija i pristupni podaci koje organizator dobija od Monrija. Integracija treba ići preko serverskog endpointa/Edge Function: server kreira i potpisuje transakciju, korisnik se preusmjerava na Monri checkout, a server provjerava potpisani callback/webhook prije nego što označi uplatu kao uspješnu. Kartični podaci ne smiju prolaziti kroz ovaj sajt niti se čuvati u njegovoj bazi. Bez Monri podataka i testnog okruženja ne može se potvrditi stvarna naplata.
