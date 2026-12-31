@@ -121,15 +121,20 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
       }
       linkButton.disabled = true;
       authMessage.textContent = "Slanje linka za potvrdu…";
-      const redirectTo = new URL("./registration.html", window.location.href).toString();
-      const { error } = await client.auth.signInWithOtp({
-        email: address,
-        options: { shouldCreateUser: true, emailRedirectTo: redirectTo }
-      });
-      linkButton.disabled = false;
-      authMessage.textContent = error
-        ? "Link nije poslan: " + error.message + ". Provjeri Auth podešavanja i dozvoljeni Redirect URL u Supabaseu."
-        : "Link za potvrdu je poslan. Otvori ga iz ovog preglednika, zatim popuni prijavu.";
+      try {
+        const redirectTo = new URL("./registration.html", window.location.href).toString();
+        const { error } = await client.auth.signInWithOtp({
+          email: address,
+          options: { shouldCreateUser: true, emailRedirectTo: redirectTo }
+        });
+        authMessage.textContent = error
+          ? "Link nije poslan: " + error.message + ". Provjeri Auth podešavanja i dozvoljeni Redirect URL u Supabaseu."
+          : "Link za potvrdu je poslan. Otvori ga iz ovog preglednika, zatim popuni prijavu.";
+      } catch {
+        authMessage.textContent = "Zahtjev nije uspio. Provjeri internet vezu i pokušaj ponovo.";
+      } finally {
+        linkButton.disabled = false;
+      }
     });
 
     form.addEventListener("submit", async event => {
@@ -143,7 +148,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
         authMessage.textContent = "E-mail još nije potvrđen. Otvori link iz poruke.";
         return;
       }
-      if (!details.reportValidity()) return;
+      if (!form.reportValidity()) return;
       submitButton.disabled = true;
       say(form.querySelector("#reg-result"), "Slanje prijave…");
       const category = form.querySelector('input[name="category"]:checked')?.value;
@@ -165,10 +170,15 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
         public_results_opt_in: false,
         public_display_name: null
       };
-      const { data, error } = await client.from("registrations")
-        .insert(payload)
-        .select("id,category,distance_km,registration_status,created_at")
-        .single();
+      let data, error;
+      try {
+        ({ data, error } = await client.from("registrations")
+          .insert(payload)
+          .select("id,category,distance_km,registration_status,created_at")
+          .single());
+      } catch {
+        error = { message: "Provjeri internet vezu i pokušaj ponovo." };
+      }
       submitButton.disabled = false;
       const result = form.querySelector("#reg-result");
       if (error) {
