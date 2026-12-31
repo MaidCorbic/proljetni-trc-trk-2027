@@ -9459,3 +9459,189 @@ body { overflow-x: clip; }
     transition: none;
   }
 }
+
+
+/* HERO MOBILE RECOVERY — keep the original art visible and readable */
+@media (max-width: 700px) {
+  .homepage .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 48px 20px 34px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .homepage .hero-inner {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+  .homepage .hero h1 {
+    max-width: 100%;
+    margin: 22px 0 16px;
+    font-size: clamp(42px, 11.8vw, 64px);
+    line-height: .94;
+    letter-spacing: -.065em;
+    overflow-wrap: normal;
+  }
+  .homepage .hero-copy {
+    max-width: 54ch;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .homepage .hero-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 21px;
+  }
+  .homepage .hero-buttons .button {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: 10px 11px;
+    font-size: 9px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .homepage .hero-countdown {
+    margin-top: 23px;
+  }
+  .homepage .hero-countdown-heading {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .homepage .hero-countdown-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .homepage .hero-countdown-grid > div {
+    min-width: 0;
+    padding: 11px 4px;
+  }
+  .homepage .hero-countdown-grid strong {
+    font-size: clamp(22px, 6.8vw, 31px);
+  }
+  .homepage .hero-facts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 17px;
+  }
+  .homepage .hero-facts > div {
+    min-width: 0;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,.16);
+  }
+  .homepage .hero-facts b {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .homepage .hero-art {
+    position: relative;
+    inset: auto;
+    z-index: 3;
+    display: block;
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+    min-height: 0;
+    margin: 26px auto 0;
+    overflow: visible;
+    opacity: 1;
+  }
+  .homepage .hero-gallery {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+  }
+  .homepage .hero-gallery .hero-photo-slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .homepage .hero-gallery-top {
+    min-height: 35px;
+    font-size: 8px;
+  }
+  .homepage .hero-photo-slide figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+  }
+  .homepage .hero-gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    padding: 9px 11px;
+  }
+  .homepage .hero-gallery-dots {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 5px;
+  }
+  .homepage .hero-gallery-dots button {
+    min-width: 30px;
+    min-height: 34px;
+    padding: 5px;
+  }
+  .homepage .hero-gallery-sticker,
+  .homepage .hero-gallery-note {
+    display: none;
+  }
+  .homepage .hero-bottom {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    width: 100%;
+    margin-top: 20px;
+    font-size: 8px;
+  }
+  .homepage .hero-orbit {
+    opacity: .45;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .homepage .hero { padding: 42px 16px 30px; }
+  .homepage .eyebrow {
+    display: inline-flex;
+    max-width: 100%;
+    font-size: 7px;
+    letter-spacing: .8px;
+    white-space: normal;
+  }
+  .homepage .hero h1 {
+    font-size: clamp(38px, 11.2vw, 46px);
+    letter-spacing: -.06em;
+  }
+  .homepage .hero-buttons { grid-template-columns: 1fr; }
+  .homepage .hero-gallery-dots button {
+    min-width: 27px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage .hero * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
