@@ -716,15 +716,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = $("#registration-form");
 
   if (form) {
-    form.querySelectorAll("input, select, textarea, button").forEach(control => {
+    // Keep the local preview navigable so its conditional delivery step
+    // and summary can be reviewed. Only a real submit action stays blocked.
+    form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach(control => {
       control.disabled = true;
+      control.setAttribute("aria-disabled", "true");
     });
 
     const message = $("#form-message");
-
     safeText(
       message,
-      "Registracija je trenutno zatvorena. Podaci se ne šalju niti pohranjuju."
+      "Registracija je zatvorena. Ovaj prikaz je samo testni i ništa se ne šalje niti pohranjuje."
     );
 
     form.addEventListener("submit", event => {
