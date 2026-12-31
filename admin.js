@@ -23,6 +23,35 @@ if (config.supabaseUrl && config.supabaseAnonKey && !config.supabaseUrl.includes
   const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
   client = createClient(config.supabaseUrl, config.supabaseAnonKey);
   say(loginMessage, "Supabase je konfigurisan. Prijavi se organizatorskim nalogom.");
+  // Restore an existing organizer session after refresh; reject non-organizer sessions.
+  try {
+    const { data: sessionData, error: sessionError } = await client.auth.getSession();
+    if (!sessionError && sessionData.session) {
+      const user = sessionData.session.user;
+      if (user?.app_metadata?.role === "organizer") {
+        signedIn = true;
+        dashboard?.classList.remove("admin-hidden");
+        loginForm?.classList.add("admin-hidden");
+        say(dashboardMessage, "Organizatorska sesija je obnovljena. Učitavanje podataka…");
+        await loadRows();
+        await loadMaintenanceSetting();
+        renderTestLedger();
+      } else {
+        await client.auth.signOut();
+        say(loginMessage, "Sesija nema administratorsku ulogu. Prijavi se organizatorskim nalogom.");
+      }
+    }
+  } catch {
+    say(loginMessage, "Nije moguće provjeriti postojeću sesiju. Prijavi se ponovo.");
+  }
+  client.auth.onAuthStateChange((event) => {
+    if (event === "SIGNED_OUT") {
+      signedIn = false;
+      allRows = [];
+      dashboard?.classList.add("admin-hidden");
+      loginForm?.classList.remove("admin-hidden");
+    }
+  });
 } else {
   say(loginMessage, "Supabase još nije konfigurisan — pogledaj README.md.");
 }
