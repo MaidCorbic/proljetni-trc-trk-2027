@@ -53,6 +53,7 @@ with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'organizer');
 -- Public results directory: expose only verified finishers who explicitly opted in.
 -- The public alias is separate from the private registration name/email.
 drop policy if exists "Public can view opted-in verified results" on public.registrations;
+drop policy if exists "Public can view opted-in verified results" on public.registrations;
 create policy "Public can view opted-in verified results"
 on public.registrations for select to anon
 using (registration_status = 'verified' and public_results_opt_in = true);
