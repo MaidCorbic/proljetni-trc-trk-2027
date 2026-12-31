@@ -1,0 +1,16 @@
+-- Organizer-only GPS evidence review and private-object access.
+drop policy if exists "Organizers can review GPS evidence" on public.gps_evidence;
+create policy "Organizers can review GPS evidence"
+on public.gps_evidence for select to authenticated
+using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'organizer');
+
+drop policy if exists "Organizers can read private GPS evidence" on storage.objects;
+create policy "Organizers can read private GPS evidence"
+on storage.objects for select to authenticated
+using (
+  bucket_id = 'gps-evidence'
+  and (select auth.jwt() -> 'app_metadata' ->> 'role') = 'organizer'
+);
+
+comment on policy "Organizers can review GPS evidence" on public.gps_evidence is
+'Only authenticated users with app_metadata.role=organizer can review GPS submission metadata.';
