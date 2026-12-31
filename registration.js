@@ -60,6 +60,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
           <div class="reg-grid">
             <div class="reg-field"><label for="reg-name">IME I PREZIME</label><input id="reg-name" type="text" minlength="2" maxlength="100" autocomplete="name" required></div>
             <div class="reg-field"><label for="reg-city">GRAD</label><input id="reg-city" type="text" minlength="2" maxlength="80" autocomplete="address-level2" required></div>
+            <div class="reg-field full"><label for="reg-country">DRŽAVA</label><input id="reg-country" type="text" minlength="2" maxlength="100" autocomplete="country-name" required placeholder="Npr. Bosna i Hercegovina"></div>
             <div class="reg-field"><label for="reg-age">GODINE</label><input id="reg-age" type="number" min="18" max="120" step="1" inputmode="numeric" autocomplete="off" required placeholder="18 ili više"></div>
             <div class="reg-field"><label for="reg-club">KLUB (OPCIONALNO)</label><input id="reg-club" type="text" maxlength="120" autocomplete="organization" placeholder="Naziv kluba ili tima"></div>
             <div class="reg-field full"><label for="reg-social">INSTAGRAM / FACEBOOK LINK (OPCIONALNO)</label><input id="reg-social" type="url" maxlength="300" inputmode="url" placeholder="https://instagram.com/... ili facebook.com/..."><span class="reg-help">Unesi samo javni profil ako želiš. Lozinku ili privatne podatke ne tražimo.</span></div>
@@ -72,6 +73,15 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
                 <option value="21">21K · Polumaraton</option>
                 <option value="42">42K · Maraton</option>
               </select>
+            </div>
+          </div>
+          <div class="reg-payment reg-medal-choice" style="margin-top:18px">
+            <strong>MEDALJA</strong>
+            <label class="reg-choice"><input id="reg-medal" type="checkbox"><span><strong>ŽELIM MEDALJU</strong><small>Označi ako želiš medalju. Adresa se traži samo za prijave koje odaberu medalju.</small></span></label>
+            <div class="reg-field full" id="reg-address-wrap" hidden style="margin-top:12px">
+              <label for="reg-address">ADRESA ZA DOSTAVU / PREUZIMANJE</label>
+              <input id="reg-address" type="text" maxlength="240" autocomplete="street-address" placeholder="Ulica i broj, naselje">
+              <span class="reg-help">Unesi adresu samo ako tražiš medalju. Organizator će objaviti način dostave ili preuzimanja.</span>
             </div>
           </div>
           <div class="reg-age" style="margin-top:18px">
@@ -173,6 +183,9 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
         full_name: form.querySelector("#reg-name").value.trim(),
         email: user.email.toLowerCase(),
         city: form.querySelector("#reg-city").value.trim(),
+        country: form.querySelector("#reg-country").value.trim(),
+        address: form.querySelector("#reg-medal").checked ? form.querySelector("#reg-address").value.trim() : null,
+        medal_requested: form.querySelector("#reg-medal").checked,
         birth_year: null,
         age: Number(form.querySelector("#reg-age").value),
         club: form.querySelector("#reg-club").value.trim() || null,
