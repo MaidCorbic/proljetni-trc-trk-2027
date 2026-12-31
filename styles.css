@@ -11272,3 +11272,43 @@ html.site-maintenance body { visibility:visible; min-height:100vh; margin:0; bac
     padding: 14px 11px;
   }
 }
+
+
+/* Keep hero countdown values readable on every viewport */
+.hero .hero-countdown,
+.hero .hero-countdown .countdown,
+.hero .hero-countdown .countdown > div {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.hero .hero-countdown .countdown strong {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: var(--deep) !important;
+  font-variant-numeric: tabular-nums;
+}
+.hero .hero-countdown .countdown span {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #514b61 !important;
+}
+.hero .hero-countdown .countdown.is-loading strong,
+.hero .hero-countdown .countdown.is-loading span {
+  color: var(--deep) !important;
+}
+@media (max-width: 700px) {
+  .hero .hero-countdown {
+    display: block !important;
+    position: relative;
+    z-index: 5;
+    margin-top: 20px;
+  }
+  .hero .hero-countdown .countdown {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .hero .hero-countdown .countdown > div { min-width: 0; min-height: 66px; }
+  .hero .hero-countdown .countdown strong { font-size: clamp(23px, 7vw, 31px) !important; }
+}
