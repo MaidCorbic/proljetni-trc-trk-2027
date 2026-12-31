@@ -8,6 +8,7 @@ const dashboard = document.querySelector("#dashboard");
 const body = document.querySelector("#registrations");
 const dashboardMessage = document.querySelector("#dashboard-message");
 const say = (el, message) => { if (el) el.textContent = message; };
+const statusLabels = {pending:"Zaprimljeno",confirmed:"Prijava potvrđena",verified:"Rezultat verifikovan",rejected:"Odbijeno"};
 
 if (config.supabaseUrl && config.supabaseAnonKey && !config.supabaseUrl.includes("YOUR_")) {
   const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
@@ -60,7 +61,7 @@ async function loadRows() {
     for (const value of ["pending","confirmed","verified","rejected"]) {
       const option = document.createElement("option");
       option.value = value;
-      option.textContent = value;
+      option.textContent = statusLabels[value] || value;
       option.selected = row.registration_status === value;
       statusSelect.append(option);
     }
@@ -78,6 +79,7 @@ async function loadRows() {
       } else {
         row.registration_status = statusSelect.value;
         row.result_verified_at = update.result_verified_at;
+        updateVisibility();
         say(dashboardMessage, "Status verifikacije je ažuriran.");
       }
     });
@@ -105,6 +107,7 @@ async function loadRows() {
     savePublic.textContent = "Sačuvaj";
     savePublic.addEventListener("click", async () => {
       const publicName = alias.value.trim();
+      if (consent.checked && !window.confirm("Potvrđuješ li da je učesnik izričito odobrio objavu ovog javnog aliasa i grada? Označi saglasnost samo ako je zaista pribavljena.")) return;
       if (consent.checked && (publicName.length < 2 || publicName.length > 60)) {
         say(dashboardMessage, "Za javnu objavu unesi alias od 2 do 60 znakova.");
         alias.focus();
@@ -121,7 +124,8 @@ async function loadRows() {
       } else {
         row.public_display_name = consent.checked ? publicName : null;
         row.public_results_opt_in = consent.checked;
-        say(dashboardMessage, consent.checked ? "Javna objava je evidentirana. Pojavit će se tek nakon verifikacije." : "Javna objava je isključena.");
+        updateVisibility();
+        say(dashboardMessage, consent.checked ? "Saglasnost je evidentirana. Alias će biti javan nakon verifikacije." : "Javna objava je isključena.");
       }
     });
     publicWrap.append(alias,consentLabel,savePublic);
@@ -129,7 +133,14 @@ async function loadRows() {
     tr.append(publicCell);
 
     const actionCell = document.createElement("td");
-    actionCell.textContent = row.registration_status === "verified" && row.public_results_opt_in ? "Javno nakon migracije" : "Nije javno";
+    const updateVisibility = () => {
+      actionCell.textContent = row.registration_status === "verified" && row.public_results_opt_in && row.public_display_name
+        ? "Javno objavljeno"
+        : row.registration_status === "verified" && row.public_results_opt_in
+          ? "Čeka javni alias"
+          : "Nije javno";
+    };
+    updateVisibility();
     tr.append(actionCell);
     body.append(tr);
   }
