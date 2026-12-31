@@ -14,3 +14,9 @@ using (
 
 comment on policy "Organizers can review GPS evidence" on public.gps_evidence is
 'Only authenticated users with app_metadata.role=organizer can review GPS submission metadata.';
+
+drop policy if exists "Organizers can update GPS review status" on public.gps_evidence;
+create policy "Organizers can update GPS review status"
+on public.gps_evidence for update to authenticated
+using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'organizer')
+with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'organizer');
