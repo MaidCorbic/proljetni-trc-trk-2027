@@ -110,6 +110,25 @@ jobs:
               sys.exit(1)
           print("Public registration and GPS intake remain closed.")
           PY
+      - name: Guard public Supabase configuration
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, sys
+          config = Path("supabase-config.js").read_text(encoding="utf-8")
+          errors = []
+          if re.search(r"service[_-]?role|sb_secret_|SUPABASE_SECRET_KEY", config, re.I):
+              errors.append("supabase-config.js must never contain a service-role or secret key")
+          if not re.search(r"https://[a-z0-9-]+\\.supabase\\.co", config):
+              errors.append("supabase-config.js must contain the configured Supabase project URL")
+          if not re.search(r"sb_publishable_[A-Za-z0-9_-]+", config):
+              errors.append("supabase-config.js must use a publishable browser key")
+          if errors:
+              print("\\n".join(errors))
+              sys.exit(1)
+          print("Public Supabase configuration contains a publishable key and no service-role/secret key.")
+          PY
       - name: Check CSS brace balance
         shell: bash
         run: |
