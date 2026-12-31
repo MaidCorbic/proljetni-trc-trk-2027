@@ -10,8 +10,9 @@ create table if not exists public.registrations (
   birth_year integer not null check (birth_year between 1900 and 2027),
   category text not null check (category in ('live','virtual')),
   distance_km integer not null check (
-    (category = 'live' and distance_km = 5) or
-    (category = 'virtual' and distance_km in (3,5,10))
+    (category = 'live' and distance_km in (5,10,15,21,42)) or
+    -- Keep 3 km only for compatibility with any legacy VIRTUAL records.
+    (category = 'virtual' and distance_km in (3,5,10,15,21,42))
   ),
   shipping_address text,
   rules_consent boolean not null default false check (rules_consent = true),
@@ -52,7 +53,6 @@ with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'organizer');
 
 -- Public results directory: expose only verified finishers who explicitly opted in.
 -- The public alias is separate from the private registration name/email.
-drop policy if exists "Public can view opted-in verified results" on public.registrations;
 drop policy if exists "Public can view opted-in verified results" on public.registrations;
 create policy "Public can view opted-in verified results"
 on public.registrations for select to anon
