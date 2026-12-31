@@ -10899,62 +10899,97 @@ body { overflow-x: clip; }
 }
 
 
-/* HERO MOBILE REPAIR — keep the gallery in normal flow and show real photo files.
-   Wikimedia photos are linked directly because external SVG image references
-   are not consistently rendered when an SVG is embedded through an img element. */
-.hero-gallery {
-  background: #211b3a;
-}
-.hero-photo-slide img {
-  background: linear-gradient(135deg,#174b49,#211b3a 58%,#2f8069);
-}
+/* MOBILE FINISH — retain the gallery's normal-flow image sizing on phones.
+   The previous absolute-position override collapsed the photo area into a narrow strip. */
 @media (max-width:700px) {
   .homepage .hero {
-    min-height: 0;
-    padding: 64px 7% 76px;
-  }
-  .homepage .hero .hero-inner {
-    width: 100%;
+    padding: 38px clamp(16px,5vw,22px) 30px;
   }
   .homepage .hero-art {
     position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    bottom: auto;
+    inset: auto;
     width: 100%;
-    height: clamp(230px, 72vw, 300px);
-    margin: 30px 0 28px;
+    height: auto;
+    min-height: 0;
+    margin: 24px auto 12px;
     transform: none;
     opacity: 1;
   }
   .homepage .hero-gallery {
-    position: absolute;
-    inset: 0;
-    min-height: 230px;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .homepage .hero-photo-slide {
+    position: relative;
+    margin: 0;
   }
   .homepage .hero-photo-slide img {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
-    object-position: center 48%;
+    object-position: center;
   }
   .homepage .hero-gallery-top {
+    position: relative;
+    inset: auto;
     display: flex;
-  }
-  .homepage .hero-gallery-controls {
-    display: flex;
-  }
-  .homepage .hero-gallery-note {
-    top: calc(100% + 10px);
-    right: 0;
-    left: 0;
-    text-align: center;
+    gap: 8px;
+    padding: 10px 12px;
     font-size: 8px;
   }
+  .homepage .hero-photo-slide figcaption {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 9px 11px;
+  }
+  .homepage .hero-gallery-controls {
+    position: relative;
+    inset: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  .homepage .hero-gallery-dots {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+  }
+  .homepage .hero-gallery-dots button {
+    min-width: 25px;
+    width: auto;
+    height: 32px;
+    padding-inline: 4px;
+  }
+  .homepage .hero-gallery-sticker,
+  .homepage .hero-gallery-note { display: none; }
   .homepage .hero-bottom {
     position: relative;
     inset: auto;
-    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: 14px;
   }
+}
+@media (max-width:390px) {
+  .homepage .hero { padding-inline: 15px; }
+  .homepage .hero-gallery-top { font-size: 7px; }
+  .homepage .hero-gallery-controls { gap: 4px; padding-inline: 7px; }
+  .homepage .hero-gallery-dots button { min-width: 22px; height: 30px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .homepage .hero-photo-slide,
+  .homepage .hero-gallery-controls button { transition: none !important; }
 }
