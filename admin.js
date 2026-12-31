@@ -310,7 +310,7 @@ function createRow(row) {
         social.target = "_blank";
         social.rel = "noopener noreferrer";
         social.textContent = row.social_link;
-        profile.replaceChildren(social);
+        profile.append(document.createTextNode(" · "), social);
       }
       td.append(name, email, profile);
     } else {
