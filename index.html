@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=hero-mobile-desktop-20261231-2">
+  <link rel="stylesheet" href="./styles.css?v=mobile-readable-countdown-20261231-3">
 
   <script>document.documentElement.classList.add("site-access-checking");</script>
 </head>
@@ -95,17 +95,17 @@
       </div>
       <script>
       (() => {
-        const nodes = ["count-days", "count-hours", "count-minutes", "count-seconds"].map(id => document.getElementById(id));
-        if (nodes.some(node => !node)) return;
-        const target = new Date(2027, 2, 1, 0, 0, 0).getTime();
-        const update = () => {
-          const seconds = Math.max(0, Math.floor((target - Date.now()) / 1000));
-          const values = [Math.floor(seconds / 86400), Math.floor((seconds % 86400) / 3600), Math.floor((seconds % 3600) / 60), seconds % 60];
-          nodes.forEach((node, index) => { node.textContent = String(values[index]).padStart(2, "0"); });
-          document.querySelector(".hero-countdown .countdown")?.classList.remove("is-loading");
+        const updateCountdown = () => {
+          const nodes = ["count-days", "count-hours", "count-minutes", "count-seconds"].map(id => document.getElementById(id));
+          if (nodes.some(node => !node)) return;
+          const target = new Date(2027, 2, 1, 0, 0, 0).getTime();
+          const remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
+          const values = [Math.floor(remaining / 86400), Math.floor((remaining % 86400) / 3600), Math.floor((remaining % 3600) / 60), remaining % 60];
+          nodes.forEach((node, index) => { node.textContent = index === 0 ? String(values[index]) : String(values[index]).padStart(2, "0"); });
+          document.querySelector(".hero-countdown-grid")?.classList.remove("is-loading");
         };
-        update();
-        window.setInterval(update, 1000);
+        updateCountdown();
+        window.setInterval(updateCountdown, 1000);
       })();
       </script>
       <div class="hero-facts">
