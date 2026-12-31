@@ -882,9 +882,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const form = $("#registration-form");
 
-  if (form) {
-    // Keep the local preview navigable so its conditional delivery step
-    // and summary can be reviewed. Only a real submit action stays blocked.
+  if (form && form.dataset.liveRegistration !== "true") {
+    // Legacy informational forms remain fail-closed. The dedicated registration
+    // module uses Supabase Auth + RLS and is controlled by registration_open.
     form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach(control => {
       control.disabled = true;
       control.setAttribute("aria-disabled", "true");
@@ -893,7 +893,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const message = $("#form-message");
     safeText(
       message,
-      "Registracija je zatvorena. Ovaj prikaz je samo testni i ništa se ne šalje niti pohranjuje."
+      "Ovaj informativni obrazac ne šalje niti pohranjuje podatke."
     );
 
     form.addEventListener("submit", event => {

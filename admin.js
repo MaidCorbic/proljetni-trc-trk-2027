@@ -35,6 +35,7 @@ if (config.supabaseUrl && config.supabaseAnonKey && !config.supabaseUrl.includes
         say(dashboardMessage, "Organizatorska sesija je obnovljena. Učitavanje podataka…");
         await loadRows();
         await loadMaintenanceSetting();
+        await loadRegistrationSetting();
         renderTestLedger();
       } else {
         await client.auth.signOut();
@@ -83,6 +84,7 @@ loginForm?.addEventListener("submit", async event => {
   loginForm.classList.add("admin-hidden");
   await loadRows();
   await loadMaintenanceSetting();
+  await loadRegistrationSetting();
   renderTestLedger();
 });
 
@@ -215,7 +217,61 @@ document.querySelector("#toggle-maintenance")?.addEventListener("click",async ev
     button.disabled=false;
   }
   if(error){say(dashboardMessage,"Promjena režima nije sačuvana: "+error.message);return;}
-  await loadMaintenanceSetting(); say(dashboardMessage,next?"Režim održavanja je uključen.":"Režim održavanja je isključen.");
+  await loadMaintenanceSetting();
+  say(dashboardMessage,next?"Režim održavanja je uključen.":"Režim održavanja je isključen.");
+});
+
+async function loadRegistrationSetting() {
+  if (!client || !signedIn) return;
+  const { data, error } = await client.from("site_settings")
+    .select("registration_open").eq("setting_key","public_site").single();
+  const state = document.querySelector("#registration-admin-state");
+  const button = document.querySelector("#toggle-registration");
+  if (error) {
+    say(state, "Status prijava nije dostupan: " + error.message);
+    return;
+  }
+  const enabled = Boolean(data.registration_open);
+  say(state, enabled
+    ? "OTVORENO — potvrđeni e-mail nalozi mogu poslati prijavu"
+    : "ZATVORENO — obrazac ne prima prijave");
+  if (button) {
+    button.dataset.enabled = String(enabled);
+    button.textContent = enabled ? "Zatvori prijave" : "Otvori prijave";
+    button.disabled = false;
+  }
+}
+
+document.querySelector("#toggle-registration")?.addEventListener("click", async event => {
+  const button = event.currentTarget;
+  const next = button.dataset.enabled !== "true";
+  const prompt = next
+    ? "Samo odgovorna punoljetna osoba nakon pregleda i odobrenja obavijesti o privatnosti smije otvoriti prijave. Otvoriti prijave? Potvrđeni e-mail i izjava 18+ su obavezni. Nema naplate."
+    : "Zatvoriti prijave?";
+  if (!window.confirm(prompt)) return;
+  button.disabled = true;
+  let error;
+  try {
+    const { data: userData, error: userError } = await client.auth.getUser();
+    if (userError || !userData.user || userData.user.app_metadata?.role !== "organizer") {
+      throw userError || new Error("Organizatorska sesija nije važeća.");
+    }
+    ({ error } = await client.from("site_settings")
+      .update({ registration_open: next, updated_at: new Date().toISOString(), updated_by: userData.user.id })
+      .eq("setting_key","public_site"));
+  } catch (requestError) {
+    error = requestError;
+  } finally {
+    button.disabled = false;
+  }
+  if (error) {
+    say(dashboardMessage, "Promjena statusa prijava nije sačuvana: " + error.message);
+    return;
+  }
+  await loadRegistrationSetting();
+  say(dashboardMessage, next
+    ? "Prijave su otvorene. Nema naplate; u bazu mogu upisati samo potvrđeni e-mail nalozi."
+    : "Prijave su zatvorene. Novi unosi su blokirani na nivou baze.");
 });
 
 function createRow(row) {
@@ -227,9 +283,18 @@ function createRow(row) {
     row.distance_km + " KM",
     row.payment_status || "—"
   ];
-  values.forEach(value => {
+  values.forEach((value, index) => {
     const td = document.createElement("td");
-    td.textContent = value ?? "—";
+    if (index === 0) {
+      const name = document.createElement("strong");
+      name.textContent = value ?? "—";
+      const email = document.createElement("small");
+      email.textContent = row.email || "";
+      email.style.cssText = "display:block;margin-top:4px;font-size:10px;font-weight:500;color:#777087;overflow-wrap:anywhere";
+      td.append(name, email);
+    } else {
+      td.textContent = value ?? "—";
+    }
     tr.append(td);
   });
 

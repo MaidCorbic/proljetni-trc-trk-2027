@@ -6,9 +6,9 @@ Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 - LIVE Tuzla: individualni izazov bez zajedničkog okupljanja, planirano od 1. marta 2027.
 - VIRTUAL BiH: 5. mart – 25. april 2027.
 - Pet utvrđenih distanci za oba formata: 5K, 10K, 15K, 21K i 42K.
-- Projektna pravila verzije 1.0 su nacrt i čekaju konačno usvajanje. LIVE je samostalni rekreativni trening-izazov u Tuzli na ruti po izboru učesnika, bez službene trase, zajedničkog starta, policijske pratnje ili zatvaranja saobraćaja. Prijava i učešće dozvoljeni su isključivo osobama koje imaju najmanje 18 godina. Način provjere punoljetnosti, sigurnosne smjernice i konačna politika privatnosti još zahtijevaju potvrdu.
+- Projektna pravila verzije 1.0 su nacrt i čekaju konačno usvajanje. LIVE je samostalni izazov u Tuzli na označenoj ruti koju organizator objavljuje; učesnici u LIVE formatu ne biraju drugu rutu. To nije klasična ulična utrka sa zajedničkim startom, policijskom pratnjom ili zatvaranjem saobraćaja. Prijava i učešće dozvoljeni su isključivo osobama koje imaju najmanje 18 godina. Način provjere punoljetnosti, sigurnosne smjernice i konačna politika privatnosti još zahtijevaju potvrdu.
 - Objavljene planirane kotizacije za prvo izdanje: LIVE 25 KM i VIRTUAL 20 KM, iste za sve distance. Jedna finišerska medalja uključena je u kotizaciju; dostava VIRTUAL medalje obračunava se posebno.
-- **Prijave i uplate su zatvorene.** Nema javnog obrasca, rezervacije mjesta niti javnog slanja GPS dokaza.
+- **Prijave i uplate su zatvorene po početnoj postavci.** Obrazac se može otvoriti iz admin centra; potvrda e-maila je obavezna, a naplata nije implementirana.
 
 ## Struktura sajta
 - `index.html` — početna: događaj, status, LIVE/VIRTUAL pregled, Tuzla, GPS model, priprema, medalja, FAQ i Info centar.
@@ -20,7 +20,7 @@ Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 - `gps-validator.html` i `gps-validator.js` — interni testni GPS validator za lokalnu analizu GPX, FIT i TCX datoteka; ne šalje podatke na server i nije službena verifikacija.
 - `kontakt.html` — status podataka odgovorne organizacije; službeni kontakt još nije potvrđen.
 - `admin.html` i `admin.js` — zaključan administratorski interfejs; nije javna registracija.
-- `registration.html` i `registration.js` — zatvoreni, lokalni pregled buduće registracione forme s uslovnim korakom za dostavu medalje; ne šalje niti pohranjuje podatke i nema aktivnu naplatu.
+- `registration.html` i `registration.js` — forma za prijave zatvorena po početnoj postavci; kada je organizator otvori, traži potvrđen e-mail i upisuje prijavu u Supabase uz RLS. Nema integrisane naplate.
 
 Navigacija je ujednačena na svim javnim stranicama. Početna objedinjuje GPS koncept i pet koraka u jednu sekciju, bez dupliranja sadržaja. Informativni tekstovi jasno razlikuju planirane stavke od potvrđenih činjenica.
 
@@ -34,7 +34,7 @@ Navigacija je ujednačena na svim javnim stranicama. Početna objedinjuje GPS ko
 ## Supabase
 Browser konfiguracija (`supabase-config.js`) sadrži samo javni URL i publishable ključ. Nikada ne dodavati `service_role` ili secret key u frontend ili repozitorij.
 
-**Stanje baze provjereno 31.12.2026:** `public.registrations` i `public.site_settings` postoje, RLS je uključen, a tabela prijava trenutno ima 0 redova. Zastarjelo dodatno ograničenje distanci je uklonjeno; aktivno ograničenje dopušta LIVE 5K, 10K, 15K, 21K i 42K te VIRTUAL 5K, 10K, 15K, 21K i 42K (uz kompatibilnost za stare VIRTUAL 3K zapise). Javni INSERT i dalje nije dozvoljen. Indeks za `site_settings.updated_by` je dodan. Prijave ostaju zatvorene dok odgovorni organizator ne potvrdi pravne, privatnosne i sigurnosne uslove.
+**Stanje baze provjereno 31.12.2026:** `public.registrations` i `public.site_settings` postoje, RLS je uključen, a tabela prijava trenutno ima 0 redova. Zastarjelo dodatno ograničenje distanci je uklonjeno; aktivno ograničenje dopušta LIVE 5K, 10K, 15K, 21K i 42K te VIRTUAL 5K, 10K, 15K, 21K i 42K (uz kompatibilnost za stare VIRTUAL 3K zapise). Anonimni INSERT nije dozvoljen. Potvrđeni učesnik može poslati samo vlastitu prijavu kada je `registration_open=true`; trigger baze dodatno provjerava potvrđeni e-mail, izjavu 18+ i obavezne potvrde. Prijave su podrazumijevano zatvorene. Indeks za `site_settings.updated_by` je dodan.
 
 Admin uloga se mora čuvati u Supabase `app_metadata`, a ne u `user_metadata`. Admin pristup treba pripadati odgovornoj odrasloj osobi/registrovanom organizatoru. Ne dijeliti pristupne podatke.
 
@@ -47,10 +47,20 @@ Ne objavljivati konačne pravne uslove, kontakt podatke, rute ili medicinsko-sig
 
 ## Buduća registracija i Monri
 
-Registraciona forma je trenutno samo lokalni UI prototip. Nije povezana sa Supabase bazom, ne šalje podatke, nema javni link u navigaciji i završni korak je onemogućen. Uslovni unos adrese pojavljuje se samo kada se odabere medalja. Prije aktivacije treba potvrditi troškove dostave, način provjere uslova 18+ i usvojiti konačnu politiku privatnosti.
+Registraciona forma je povezana sa Supabase Auth i tabelom `registrations`. Učesnik prvo potvrđuje e-mail linkom, a zatim šalje prijavu. RLS veže zapis za Auth korisnika, onemogućava anonimni upis, ograničava korisnika na vlastite zapise i dopušta najviše jednu prijavu po formatu. `site_settings.registration_open` je podrazumijevano `false`; organizator upravlja prekidačem iz Admin centra. Naplata nije integrisana. Prije otvaranja prijava potrebno je podesiti dozvoljeni Auth Redirect URL, potvrditi email confirmation i dovršiti/odobriti konačnu obavijest o privatnosti.
 
 Monri nije integrisan. UniCredit pay@web je opisan kao e-commerce usluga za trgovce/ugovorne partnere; javna dokumentacija ne potvrđuje da se može ugovoriti za privatni lični račun ili neformalno prikupljanje kotizacija. Prije bilo kakve naplate, odgovorna punoljetna osoba/registrovani organizator mora direktno s UniCredit bankom i Monrijem potvrditi ko može biti ugovorna strana, koji račun prima sredstva, naknade, potrebnu dokumentaciju i uslove za organizaciju događaja. Ne unositi lične ili bankovne podatke u GitHub niti slati tajne kroz chat.
 
 Za tehničku integraciju Monri traži testni merchant račun i pristupne API postavke; Monri dokumentacija podržava Redirect/Hosted Form tok. Planirani tok nakon odobrenja: serverski endpoint kreira transakciju i izračuna potpis koristeći tajni ključ iz Supabase Secrets; učesnik se preusmjerava na Monri checkout; povratni URL služi samo za prikaz ishoda, dok se status prijave mijenja tek nakon serverske provjere autentičnog callbacka/statusa. Kartični podaci ne smiju prolaziti kroz ovaj sajt niti se čuvati u njegovoj bazi. Test i produkcija moraju imati odvojene postavke.
 
-**Trenutno stanje PR-a:** nema aktivnog registracionog endpointa, Monri checkouta, obrade uplata ni javnog upisa u bazu. Edge Function ostaje zatvorena (`REGISTRATION_ENABLED = false`), nije deployana i ne obrađuje POST tijelo. Nema Monri ključeva ni merchant naloga u repozitoriju. PR ostaje draft; `main` i javna registracija se ne mijenjaju. Prije nastavka potrebni su potvrda banke/Monrija i odobrenje odgovorne punoljetne osobe, zatim testni merchant pristup i sigurnosni pregled.
+**Stanje naplate:** Monri nije integrisan i nema naplate. Stari Edge Function scaffold `registration-intake` nije dio trenutnog toka prijave i ostaje zatvoren/neobjavljen. Novi tok koristi Supabase Auth + RLS bez `service_role` ključa u browseru. Javno prikupljanje ostaje isključeno dok odgovorna punoljetna osoba ne potvrdi privatnost, ovlaštenje za obradu podataka i Auth postavke.
+
+
+## Povezivanje prijave i admin panela
+- Prijava koristi Supabase Auth e-mail link; bez potvrđenog e-maila baza odbija upis.
+- Svaki zapis se veže za Auth korisnika (`user_id`). Učesnik vidi samo svoju prijavu; organizatorska uloga vidi sve prijave.
+- Javni INSERT nije omogućen za anon korisnike. RLS zahtijeva potvrđeni e-mail, potvrdu 18+, prihvatanje pravila/privatnosti i uključen prekidač `site_settings.registration_open`.
+- Prekidač je u bazi podrazumijevano `false`; organizator ga mijenja u Admin centru. Naplata ostaje isključena, a status plaćanja počinje kao `pending`.
+- Jedna prijava po Auth nalogu i formatu (LIVE i/ili VIRTUAL).
+- U Supabase Auth URL Configuration dodati dozvoljeni Redirect URL: `https://maidcorbic.github.io/proljetni-trc-trk-2027/registration.html`. Potvrda e-maila mora biti uključena.
+- Prije otvaranja javnih prijava odgovorna punoljetna osoba treba provjeriti konačnu obavijest o privatnosti, ovlaštenje za obradu podataka, pravila događaja i podešavanja e-mail potvrde. Ne koristiti service_role ključ u browseru.
