@@ -15,7 +15,7 @@ Supabase injects `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE
 ## Required deployment order
 1. Apply migrations `20261231210000_private_gps_storage.sql`, `20261231220000_gps_evidence_intake.sql`, and `20261231230000_gps_admin_review_access.sql` (already applied to the linked Supabase project).
 2. Configure a Cloudflare Turnstile widget for the exact GitHub Pages origin.
-3. Set the four function secrets in Supabase Edge Function secrets.
+3. Set `TURNSTILE_SECRET_KEY` in Supabase Edge Function secrets.
 4. Deploy `gps-evidence-upload` with JWT verification enabled.
 5. Run tests using synthetic GPX/TCX files and a dedicated test account; verify cross-account access is denied.
 6. Only after the responsible organizer has approved the final privacy notice, retention/deletion schedule, appeal process and GPS rules, activate participant upload.
@@ -33,4 +33,4 @@ Supabase injects `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE
 - Browser upload and organizer review UI are in the PR branch; participant upload remains blocked until Turnstile keys are configured.
 - No retention job deletes evidence yet. A deletion schedule must be approved before GPS evidence collection is activated.
 - No public results are created from an upload.
-- No production migrations or function deployment are performed by this PR.
+- The GPS migrations are already applied to the linked Supabase project and the Edge Function is deployed; this PR still requires review and merge before the static-site changes reach the public GitHub Pages site.
