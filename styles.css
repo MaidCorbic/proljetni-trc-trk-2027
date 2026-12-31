@@ -10308,3 +10308,155 @@ body { overflow-x: clip; }
   .homepage-main :where(h2) { font-size: clamp(32px, 9.5vw, 40px); }
   .homepage-main :where(.quick-access) { padding-inline: 16px; }
 }
+
+
+/* SITE-WIDE CONSISTENCY — shared inner pages and standalone tools. */
+:where(.inner-page) {
+  background: var(--paper);
+  color: var(--ink);
+}
+.inner-page :where(h1,h2,h3) {
+  text-wrap: balance;
+}
+.inner-page .inner-hero h1 {
+  color: #fff;
+}
+.inner-page .inner-hero h1 em {
+  color: var(--lime);
+}
+.inner-page .inner-content :where(h2) {
+  color: #172f37;
+}
+.inner-page .inner-content :where(h2 em) {
+  color: #28745f;
+}
+.inner-page .inner-content :where(p,li) {
+  overflow-wrap: break-word;
+}
+.inner-page .inner-content :where(.info-card,.guide-card,.contact-card,
+  .rule-card,.result-card) {
+  min-width: 0;
+}
+.inner-page .footer-brand img {
+  width: clamp(175px, 18vw, 230px);
+  max-height: 60px;
+}
+.inner-page .nav a[aria-current="page"] {
+  color: var(--green);
+}
+.inner-page .nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+@media (max-width: 700px) {
+  .inner-page .inner-hero {
+    min-height: 0;
+    padding: 62px 20px 48px;
+    gap: 24px;
+  }
+  .inner-page .inner-hero-content {
+    width: 100%;
+    max-width: 680px;
+  }
+  .inner-page .inner-hero h1 {
+    max-width: 100%;
+    font-size: clamp(42px, 10.8vw, 60px);
+    line-height: .98;
+    letter-spacing: -.055em;
+  }
+  .inner-page .inner-hero-number {
+    position: static;
+    align-self: flex-end;
+    font-size: 46px;
+  }
+  .inner-page .inner-content {
+    padding: 42px 18px 58px;
+  }
+  .inner-page .inner-content :where(h2) {
+    font-size: clamp(32px, 9vw, 46px);
+    line-height: 1.02;
+    letter-spacing: -.045em;
+  }
+  .inner-page .inner-content :where(.guide-grid,.info-card-grid,
+    .rules-grid,.contact-grid,.results-grid) {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .inner-page .footer-main {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 24px 18px;
+  }
+  .inner-page .footer-brand-block {
+    grid-column: 1 / -1;
+  }
+  .inner-page .footer-bottom {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+}
+@media (max-width: 390px) {
+  .inner-page .inner-hero { padding: 52px 16px 40px; }
+  .inner-page .inner-content { padding-inline: 16px; }
+  .inner-page .inner-hero h1 { font-size: clamp(38px, 10.5vw, 46px); }
+  .inner-page .footer-main { grid-template-columns: 1fr; }
+  .inner-page .footer-brand-block { grid-column: auto; }
+}
+
+/* Standalone admin, registration and GPS utility layouts. */
+.admin-page, .reg-page, .validator-wrap {
+  box-sizing: border-box;
+}
+.admin-page :where(input,select,button),
+.reg-page :where(input,select,button),
+.validator-wrap :where(input,select,button) {
+  max-width: 100%;
+  font-family: "DM Sans", sans-serif;
+}
+.admin-page :where(h1,h2,h3),
+.reg-page :where(h1,h2,h3),
+.validator-wrap :where(h1,h2,h3) {
+  text-wrap: balance;
+}
+.validator-wrap > h1 {
+  margin: 12px 0;
+  color: var(--deep);
+  font: 900 clamp(42px,7vw,68px)/.92 "Barlow Condensed",sans-serif;
+  letter-spacing: -.025em;
+}
+.validator-wrap > p:not(.eyebrow) {
+  max-width: 70ch;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.validator-wrap .validator-panel h2 {
+  color: var(--deep);
+  font: 800 clamp(24px,4vw,32px)/1.05 "Barlow Condensed",sans-serif;
+}
+.validator-wrap .validator-panel h3 {
+  color: var(--deep);
+  font: 700 21px/1.15 "Barlow Condensed",sans-serif;
+}
+.validator-wrap :where(select,input[type="file"]) {
+  color: var(--ink);
+}
+.validator-wrap :where(button,a,select,input):focus-visible,
+.admin-page :where(button,a,input,select):focus-visible,
+.reg-page :where(button,a,input,select):focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .admin-page { padding: 24px 14px 44px; }
+  .admin-page .admin-card { padding: 17px; }
+  .admin-page .admin-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .reg-page { padding: 22px 14px 44px; }
+  .reg-heading { align-items: flex-start; flex-direction: column; }
+  .reg-heading h1 { font-size: clamp(44px,12vw,64px); }
+  .reg-grid,.reg-choice-grid,.reg-summary { grid-template-columns: minmax(0,1fr); }
+  .validator-wrap { padding: 26px 14px 48px; }
+  .validator-panel { padding: 16px; }
+  .validator-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .validator-actions button { min-width: 0; padding-inline: 10px; }
+}
+@media (max-width: 390px) {
+  .validator-actions { grid-template-columns: 1fr; }
+  .admin-page .admin-summary { gap: 8px; }
+}
