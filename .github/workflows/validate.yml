@@ -94,7 +94,7 @@ jobs:
 
           if "PRIJAVE JOŠ NISU OTVORENE" not in registration_html:
               errors.append("registration.html must visibly state that registration is closed")
-          if not re.search(r'<button[^>]*disabled[^>]*>.*?PRIJAVE USKORO', registration_js, re.S):
+        if not re.search(r'<button[^>]*disabled[^>]*>.*?(?:PRIJAVE USKORO|REGISTRACIJA ZATVORENA)', registration_js, re.S):
               errors.append("registration.js must keep the registration action disabled")
           if re.search(r'<input[^>]+type=["\']file["\']', registration_html + registration_js, re.I):
               errors.append("public registration must not expose a file upload input")
