@@ -10770,3 +10770,71 @@ body { overflow-x: clip; }
     transition: none !important;
   }
 }
+
+
+/* FAQ search — compact, accessible controls consistent with the event palette. */
+.faq-search {
+  width: 100%;
+  max-width: 430px;
+  margin-top: 24px;
+}
+.faq-search > label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.faq-search-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.faq-search-controls input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.faq-search-controls button {
+  min-height: 46px;
+  padding: 9px 13px;
+  border: 1px solid var(--deep2);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--deep2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.faq-search-controls button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.faq-search :where(input,button):focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+.faq-search > p {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.faq-list details[hidden],
+.faq-list .faq-group[hidden] {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  .faq-search { max-width: none; }
+  .faq-search-controls { gap: 6px; }
+  .faq-search-controls button { padding-inline: 10px; }
+}
