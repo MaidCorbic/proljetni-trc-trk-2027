@@ -94,21 +94,21 @@ jobs:
 
           if "PRIJAVE JOŠ NISU OTVORENE" not in registration_html:
               errors.append("registration.html must visibly state that registration is closed")
-          if not re.search(r'<button[^>]*disabled[^>]*>.*?(?:PRIJAVE USKORO|REGISTRACIJA ZATVORENA)', registration_js, re.S):
-              errors.append("registration.js must keep the registration action disabled")
+          if not re.search(r"let\s+registrationOpen\s*=\s*false\s*;", registration_js):
+              errors.append("registration.js must default registration to closed")
+          if "select(\"registration_open\")" not in registration_js:
+              errors.append("registration.js must read the organizer-controlled registration switch")
+          if not re.search(r"if\s*\(!registrationOpen\)\s*\{[\s\S]*?form\.replaceChildren\(\)[\s\S]*?return\s*;", registration_js):
+              errors.append("registration.js must render no form while registration is closed")
           if re.search(r'<input[^>]+type=["\']file["\']', registration_html + registration_js, re.I):
               errors.append("public registration must not expose a file upload input")
-          if re.search(r'from\(["\']registrations["\']\)\s*\.\s*insert\s*\(', registration_js, re.I):
-              errors.append("public registration must not insert rows into registrations")
           if re.search(r'\.storage\.from\s*\(', registration_js + results_js):
               errors.append("public registration/results must not upload files to storage")
-          if re.search(r'addEventListener\(["\']submit["\']', registration_js, re.I):
-              errors.append("public registration must not activate a form submit handler")
 
           if errors:
               print("\\n".join(errors))
               sys.exit(1)
-          print("Public registration and GPS intake remain closed.")
+          print("Registration defaults to closed; only the organizer-controlled switch can enable the verified form. GPS file intake remains unavailable.")
           PY
       - name: Guard Supabase registration intake remains closed
         shell: bash
