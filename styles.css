@@ -12005,3 +12005,56 @@ html.site-maintenance body { visibility:visible; min-height:100vh; margin:0; bac
   .ticker-track { animation: none; transform: none; }
   .ticker-group[aria-hidden="true"] { display: none; }
 }
+
+
+/* LIVE TUZLA CONTRAST FIX — prevent white copy on the pale section background. */
+.homepage-main .live-section {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(215,241,113,.17), transparent 30%),
+    radial-gradient(ellipse at 5% 92%, rgba(255,130,110,.12), transparent 28%),
+    repeating-linear-gradient(135deg, transparent 0 44px, rgba(255,255,255,.025) 44px 45px),
+    linear-gradient(135deg, #211B3A 0%, #30264F 58%, #211B3A 100%) !important;
+  color: #fff !important;
+}
+.homepage-main .live-section > .section-label {
+  color: #D7F171 !important;
+}
+.homepage-main .live-section > .section-label span {
+  color: #FF826E !important;
+}
+.homepage-main .live-section .live-grid h2,
+.homepage-main .live-section .live-grid h2 em {
+  color: #fff !important;
+}
+.homepage-main .live-section .live-grid h2 em {
+  color: #D7F171 !important;
+}
+.homepage-main .live-section .live-grid .lead {
+  color: #fff !important;
+}
+.homepage-main .live-section .live-grid > div > p:not(.lead) {
+  color: rgba(255,255,255,.86) !important;
+}
+.homepage-main .live-section .status-note {
+  background: #F0ECF7 !important;
+  color: #211B3A !important;
+  border-left-color: #FF826E !important;
+}
+.homepage-main .live-section .status-note b { color: #211B3A !important; }
+.homepage-main .live-section .status-note small { color: #625D6B !important; }
+.homepage-main .live-section .live-status-board {
+  background: rgba(20,16,37,.58);
+  border-color: rgba(255,255,255,.16);
+}
+@media (max-width:700px) {
+  .homepage-main .live-section {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+  .homepage-main .live-section .live-grid { gap: 28px; }
+  .homepage-main .live-section .live-grid > div > p:not(.lead) {
+    color: rgba(255,255,255,.9) !important;
+  }
+}
