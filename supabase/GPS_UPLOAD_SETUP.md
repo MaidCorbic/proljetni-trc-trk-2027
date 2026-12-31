@@ -1,36 +1,29 @@
-# GPS upload endpoint — deployment checklist
+# GPS upload and retention deployment
 
-The Edge Function has been deployed with JWT verification enabled. The participant upload UI and organizer review panel are committed in this PR. Upload remains fail-closed until the Turnstile site and secret keys are configured.
+## Upload endpoint
+- Function: `gps-evidence-upload`
+- JWT verification: enabled.
+- Requires a confirmed Auth user, owned registration, Turnstile verification, rate limit and GPX/TCX validation.
+- Requires the custom Edge Function secret `TURNSTILE_SECRET_KEY`. Turnstile setup is intentionally excluded from this change.
 
-## Function
-- Function name: `gps-evidence-upload`
-- Entry point: `supabase/functions/gps-evidence-upload/index.ts`
-- Deploy with JWT verification enabled (`verify_jwt: true`).
-- Required custom Edge Function secret:
-  - `TURNSTILE_SECRET_KEY`
+## Retention
+- Function: `gps-evidence-retention`
+- JWT gateway verification: disabled only because the function enforces its own bearer-secret authentication.
+- Function secret required: `GPS_RETENTION_CRON_SECRET`.
+- The identical high-entropy secret must be stored as a GitHub Actions repository secret named `GPS_RETENTION_CRON_SECRET`.
+- The workflow `.github/workflows/gps-retention.yml` calls the function daily at 02:17 UTC.
+- The planned event ends 25 April 2027. GPS evidence is retained until 30 full days have elapsed; the workflow starts on 26 May 2027 UTC. The function independently refuses deletion before that date.
+- The function deletes each private Storage object first, then deletes its metadata row only when Storage reports success. Failed items remain for retry. Each run processes at most 100 items; further daily runs continue processing.
+- No GPS track or precise route is ever published by the retention workflow.
 
-Supabase injects `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` into hosted Edge Functions automatically. The service-role key must never be added to GitHub Pages or browser config.
-- Cloudflare Turnstile site key is a public browser setting; secret key must remain in Edge Function secrets.
+## Required administrator setup
+1. In Supabase Edge Function Secrets, add `GPS_RETENTION_CRON_SECRET`.
+2. In GitHub repository Settings → Secrets and variables → Actions, add the same value as `GPS_RETENTION_CRON_SECRET`.
+3. Use a long, randomly generated secret; do not put it in source code, issues, PR comments or chat.
+4. Enable Supabase Auth Leaked Password Protection in the Auth security settings.
+5. After the secrets are installed, run the workflow manually once against an empty/test dataset and confirm it returns a successful no-op. Do not upload real GPS tracks until all setup and end-to-end checks are complete.
 
-## Required deployment order
-1. Apply migrations `20261231210000_private_gps_storage.sql`, `20261231220000_gps_evidence_intake.sql`, and `20261231230000_gps_admin_review_access.sql` (already applied to the linked Supabase project).
-2. Configure a Cloudflare Turnstile widget for the exact GitHub Pages origin.
-3. Set `TURNSTILE_SECRET_KEY` in Supabase Edge Function secrets.
-4. Deploy `gps-evidence-upload` with JWT verification enabled.
-5. Run tests using synthetic GPX/TCX files and a dedicated test account; verify cross-account access is denied.
-6. Only after the responsible organizer has approved the final privacy notice, retention/deletion schedule, appeal process and GPS rules, activate participant upload.
-
-## Current server-side behavior
-- Requires a confirmed Supabase Auth user and an owned registration.
-- Requires a successful Turnstile server-side verification.
-- Applies an atomic maximum of 3 upload attempts per account per hour.
-- Accepts GPX and TCX only; FIT is rejected until a tested parser is added.
-- Enforces 25 MB, parses XML without DTD/entity declarations, validates coordinates/timestamps and rejects implausible jumps.
-- Stores original files in the private `gps-evidence` bucket and writes metadata to `public.gps_evidence`.
-- Does not publish GPS tracks or automatically verify race completion. Every upload stays pending manual review.
-
-## Still intentionally blocked
-- Browser upload and organizer review UI are in the PR branch; participant upload remains blocked until Turnstile keys are configured.
-- No retention job deletes evidence yet. A deletion schedule must be approved before GPS evidence collection is activated.
-- No public results are created from an upload.
-- The GPS migrations are already applied to the linked Supabase project and the Edge Function is deployed; this PR still requires review and merge before the static-site changes reach the public GitHub Pages site.
+## Safety state
+- Public registration remains closed.
+- Participant GPS intake remains blocked until Turnstile is configured.
+- No automatic deletion is considered active until both retention secrets are configured and a successful test run is recorded.
