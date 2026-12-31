@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=hero-responsive-pr4-20261231">
+  <link rel="stylesheet" href="./styles.css?v=pace-estimator-pr5-20261231">
 </head>
 <body class="page-loading homepage">
   <div class="site-skeleton" id="siteSkeleton" aria-hidden="true">
@@ -61,6 +61,7 @@
     <a href="./discipline.html">Discipline</a>
     <a href="./rezultati.html">Rezultati</a>
     <a href="#gps-model">GPS format</a>
+    <a href="#tempo">Tempo kalkulator</a>
     <a href="./vodic.html">Vodič</a>
     <a href="#informacije">Info centar</a>
     <a href="#pitanja">FAQ</a>
@@ -325,6 +326,38 @@
     <div class="participant-note"><strong>VAŽNO:</strong> prijave i kotizacije nisu otvorene; dobni uslovi i kanal za predaju GPS zapisa moraju biti objavljeni prije prijava. Ne šalji lične podatke, dokumente, rezultate ni uplate putem neslužbenih kanala.</div>
   </section>
 
+  <section class="pace-tool" id="tempo" aria-labelledby="pace-title">
+    <div class="pace-tool-head"><div>
+      <span class="city-kicker">BESPLATAN ALAT ZA PLANIRANJE</span>
+      <h2 id="pace-title">IZRAČUNAJ SVOJ <em>TEMPO.</em></h2>
+      <p>Unesi okvirni tempo po kilometru i pogledaj informativnu procjenu vremena za planirane distance.</p>
+    </div><span class="pace-tool-tag">BEZ PRIJAVE · BEZ POHRANE</span></div>
+    <div class="pace-tool-grid">
+      <div class="pace-input-panel"><h3>Tvoji podaci</h3>
+        <div class="pace-fields">
+          <label for="pace-minutes">Minute / km<input id="pace-minutes" type="number" inputmode="numeric" min="3" max="20" step="1" value="6"></label>
+          <label for="pace-seconds">Sekunde / km<input id="pace-seconds" type="number" inputmode="numeric" min="0" max="59" step="1" value="0"></label>
+          <label for="pace-distance">Distanca<select id="pace-distance"><option value="5">5K</option><option value="10" selected>10K</option><option value="15">15K</option><option value="21">21K</option><option value="42">42K</option></select></label>
+        </div>
+        <p class="pace-help">Tempo 6:00 znači da je za jedan kilometar potrebno šest minuta.</p>
+        <p class="pace-error" id="pace-error" role="alert" aria-live="polite"></p>
+      </div>
+      <div class="pace-output-panel" aria-live="polite"><h3>Procjena vremena</h3>
+        <div class="pace-primary-result">
+          <div class="pace-result-tile"><span>UNESENI TEMPO</span><strong id="pace-summary">6:00 / km</strong></div>
+          <div class="pace-result-tile"><span>ODABRANA DISTANCA</span><strong id="pace-finish">1:00:00</strong></div>
+        </div>
+        <div class="pace-predictions" id="pace-predictions">
+          <div class="pace-prediction"><span>5K</span><strong>30:00</strong></div><div class="pace-prediction"><span>10K</span><strong>1:00:00</strong></div><div class="pace-prediction"><span>15K</span><strong>1:30:00</strong></div><div class="pace-prediction"><span>21K</span><strong>2:06:00</strong></div><div class="pace-prediction"><span>42K</span><strong>4:12:00</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="pace-splits"><div class="pace-splits-head"><h4>Okvirna prolazna vremena</h4><span id="pace-splits-caption">10K · tempo 6:00 / km</span></div>
+      <div class="pace-splits-scroll"><table class="pace-splits-table"><thead><tr><th scope="col">Kilometar</th><th scope="col">Prolazno vrijeme</th></tr></thead><tbody id="pace-splits-body"><tr><th scope="row">1 km</th><td>00:06:00</td></tr><tr><th scope="row">2 km</th><td>00:12:00</td></tr></tbody></table></div>
+    </div>
+    <p class="pace-tool-note">Ovo je matematička procjena na osnovu unesenog tempa, a ne prognoza rezultata. Stvarno vrijeme može biti drugačije zbog uslova, terena i individualnih okolnosti. Alat ne šalje niti pohranjuje unesene vrijednosti.</p>
+  </section>
+
   <section class="event-status-section section" id="status">
     <div class="section-label"><span>STATUS</span> / ŠTA JE POZNATO, A ŠTA SE JOŠ PRIPREMA</div>
     <div class="status-intro">
@@ -459,6 +492,6 @@
     <a href="#pocetna">NA VRH ↑</a>
   </div>
 </footer>
-<script type="module" src="./app.js?v=hero-responsive-pr4-20261231"></script>
+<script type="module" src="./app.js?v=pace-estimator-pr5-20261231"></script>
 </body>
 </html>

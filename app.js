@@ -426,6 +426,89 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =======================================================
+     PACE & FINISH-TIME ESTIMATOR
+     Local calculation only — no network or storage.
+  ======================================================= */
+  const paceMinutesInput = $("#pace-minutes");
+  const paceSecondsInput = $("#pace-seconds");
+  const paceDistanceInput = $("#pace-distance");
+  const paceError = $("#pace-error");
+  const paceSummary = $("#pace-summary");
+  const paceFinish = $("#pace-finish");
+  const pacePredictions = $("#pace-predictions");
+  const paceSplitsBody = $("#pace-splits-body");
+  const paceSplitsCaption = $("#pace-splits-caption");
+
+  function formatRaceTime(totalSeconds) {
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    return hours > 0
+      ? `${hours}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`
+      : `${minutes}:${String(seconds).padStart(2, "0")}`;
+  }
+
+  function updatePaceEstimate() {
+    if (!paceMinutesInput || !paceSecondsInput || !paceDistanceInput) return;
+    const minutes = Number(paceMinutesInput.value);
+    const seconds = Number(paceSecondsInput.value);
+    const distance = Number(paceDistanceInput.value);
+    const valid = Number.isInteger(minutes) && minutes >= 3 && minutes <= 20
+      && Number.isInteger(seconds) && seconds >= 0 && seconds <= 59
+      && [5, 10, 15, 21, 42].includes(distance);
+
+    if (!valid) {
+      safeText(paceError, "Unesi tempo od 3:00 do 20:59 min/km i odaberi jednu od ponuđenih distanci.");
+      if (paceFinish) safeText(paceFinish, "—");
+      if (pacePredictions) pacePredictions.setAttribute("aria-hidden", "true");
+      if (paceSplitsBody) paceSplitsBody.replaceChildren();
+      return;
+    }
+
+    safeText(paceError, "");
+    if (pacePredictions) pacePredictions.removeAttribute("aria-hidden");
+    const paceSeconds = minutes * 60 + seconds;
+    const paceLabel = `${minutes}:${String(seconds).padStart(2, "0")}`;
+    if (paceSummary) safeText(paceSummary, `${paceLabel} / km`);
+    if (paceFinish) safeText(paceFinish, formatRaceTime(paceSeconds * distance));
+
+    if (pacePredictions) {
+      pacePredictions.replaceChildren();
+      [5, 10, 15, 21, 42].forEach(km => {
+        const tile = document.createElement("div");
+        tile.className = "pace-prediction";
+        const label = document.createElement("span");
+        label.textContent = `${km}K`;
+        const value = document.createElement("strong");
+        value.textContent = formatRaceTime(paceSeconds * km);
+        tile.append(label, value);
+        pacePredictions.append(tile);
+      });
+    }
+
+    if (paceSplitsBody) {
+      paceSplitsBody.replaceChildren();
+      for (let km = 1; km <= distance; km += 1) {
+        const row = document.createElement("tr");
+        const distanceCell = document.createElement("th");
+        distanceCell.scope = "row";
+        distanceCell.textContent = `${km} km`;
+        const timeCell = document.createElement("td");
+        timeCell.textContent = formatRaceTime(paceSeconds * km);
+        row.append(distanceCell, timeCell);
+        paceSplitsBody.append(row);
+      }
+    }
+    safeText(paceSplitsCaption, `${distance}K · tempo ${paceLabel} / km`);
+  }
+
+  [paceMinutesInput, paceSecondsInput, paceDistanceInput].forEach(control => {
+    control?.addEventListener("input", updatePaceEstimate);
+    control?.addEventListener("change", updatePaceEstimate);
+  });
+  updatePaceEstimate();
+
+  /* =======================================================
      COUNTDOWN
      Planned date: 1 March 2027.
      No start time is implied.
