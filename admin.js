@@ -212,7 +212,11 @@ document.querySelector("#toggle-maintenance")?.addEventListener("click",async ev
     if (userError || !userData.user || userData.user.app_metadata?.role !== "organizer") {
       throw userError || new Error("Organizatorska sesija nije važeća.");
     }
-    ({ error } = await client.from("site_settings").update({maintenance_enabled:next,updated_at:new Date().toISOString(),updated_by:userData.user.id}).eq("setting_key","public_site"));
+    const { data: savedSetting, error: saveError } = await client.from("site_settings")
+      .update({maintenance_enabled:next,updated_at:new Date().toISOString(),updated_by:userData.user.id})
+      .eq("setting_key","public_site").select("maintenance_enabled").single();
+    error = saveError || (!savedSetting || Boolean(savedSetting.maintenance_enabled) !== next
+      ? new Error("Baza nije potvrdila promjenu režima održavanja. Provjeri RLS dozvole i red public_site.") : null);
   } catch (requestError) {
     error = requestError;
   } finally {
@@ -225,8 +229,10 @@ document.querySelector("#toggle-maintenance")?.addEventListener("click",async ev
 
 async function loadRegistrationSetting() {
   if (!client || !signedIn) return;
-  const { data, error } = await client.from("site_settings")
-    .select("registration_open").eq("setting_key","public_site").single();
+  let data, error;
+  try {
+    ({ data, error } = await client.from("site_settings").select("registration_open").eq("setting_key","public_site").single());
+  } catch (requestError) { error = requestError; }
   const state = document.querySelector("#registration-admin-state");
   const button = document.querySelector("#toggle-registration");
   if (error) {
@@ -258,9 +264,11 @@ document.querySelector("#toggle-registration")?.addEventListener("click", async 
     if (userError || !userData.user || userData.user.app_metadata?.role !== "organizer") {
       throw userError || new Error("Organizatorska sesija nije važeća.");
     }
-    ({ error } = await client.from("site_settings")
+    const { data: savedSetting, error: saveError } = await client.from("site_settings")
       .update({ registration_open: next, updated_at: new Date().toISOString(), updated_by: userData.user.id })
-      .eq("setting_key","public_site"));
+      .eq("setting_key","public_site").select("registration_open").single();
+    error = saveError || (!savedSetting || Boolean(savedSetting.registration_open) !== next
+      ? new Error("Baza nije potvrdila promjenu. Provjeri administratorsku RLS dozvolu i red public_site u site_settings.") : null);
   } catch (requestError) {
     error = requestError;
   } finally {
