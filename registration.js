@@ -234,15 +234,18 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
   }
 
   async function renderGpsUpload(registrationId) {
-    let panel = form.querySelector("#gps-upload-panel");
-    if (!panel) {
-      panel = document.createElement("section");
-      panel.id = "gps-upload-panel";
-      panel.className = "reg-payment";
-      panel.style.marginTop = "22px";
-      form.querySelector("#reg-result")?.after(panel);
+    let holder = form.querySelector("#gps-upload-panels");
+    if (!holder) {
+      holder = document.createElement("div");
+      holder.id = "gps-upload-panels";
+      form.querySelector("#reg-result")?.after(holder);
     }
-    panel.replaceChildren();
+    if (holder.querySelector('[data-registration-id="' + registrationId + '"]')) return;
+    const panel = document.createElement("section");
+    panel.dataset.registrationId = registrationId;
+    panel.className = "reg-payment";
+    panel.style.marginTop = "22px";
+    holder.append(panel);
     const heading = document.createElement("h3");
     heading.textContent = "GPS DOKAZ";
     const note = document.createElement("p");
