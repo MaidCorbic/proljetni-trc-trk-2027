@@ -160,7 +160,7 @@ async function loadMaintenanceSetting() {
   const state=document.querySelector("#maintenance-state");
   if(state) state.textContent=enabled ? "UKLJUČENO — javni posjetioci vide ekran održavanja" : "ISKLJUČENO — javni sajt je vidljiv";
   const button=document.querySelector("#toggle-maintenance");
-  if(button){button.dataset.enabled=String(enabled);button.textContent=enabled?"Isključi održavanje":"Uključi održavanje";}
+  if(button){button.dataset.enabled=String(enabled);button.textContent=enabled?"Isključi održavanje":"Uključi održavanje";button.disabled=false;}
 }
 document.querySelector("#toggle-maintenance")?.addEventListener("click",async event=>{
   const button=event.currentTarget; const next=button.dataset.enabled!=="true";
