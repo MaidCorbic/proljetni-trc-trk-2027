@@ -7891,3 +7891,150 @@ main p {
 }
 
 .footer-brand img{display:block;width:clamp(180px,19vw,250px);max-height:68px;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)}
+
+/* =====================================================
+   CARD SYSTEM / BOX READABILITY / RESPONSIVE LAYOUT
+   Final override layer: consistent cards across all pages.
+===================================================== */
+:root{
+  --card-border:rgba(36,31,53,.12);
+  --card-shadow:0 10px 28px rgba(36,31,53,.065);
+  --card-shadow-hover:0 18px 42px rgba(36,31,53,.12);
+}
+.race-grid,.price-grid,.about-grid,.live-grid,.medal-grid,
+.participant-grid,.info-hub-grid,.city-landmark-grid,
+.distance-explainer-grid,.guide-checklist-grid,.guide-grid,
+.info-card-grid,.gps-mode-grid,.gps-flow,.faq-groups,
+.results-stat-grid,.steps-grid,.fact-strip{min-width:0}
+.race-grid,.price-grid,.participant-grid,.info-hub-grid,
+.city-landmark-grid,.distance-explainer-grid,.guide-checklist-grid,
+.guide-grid,.info-card-grid,.gps-mode-grid,.gps-flow,
+.faq-groups,.results-stat-grid{align-items:stretch}
+.race-card,.price-card,.info-hub-card,.info-card,.guide-card,
+.participant-card,.city-landmark-grid article,
+.distance-explainer-grid article,.guide-checklist-grid article,
+.gps-mode-card,.gps-flow-step,.results-stat,.faq-group,
+.distance-option{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.price-card,.info-card,.guide-card,.participant-card,
+.city-landmark-grid article,.distance-explainer-grid article,
+.guide-checklist-grid article,.results-stat{
+  border-radius:12px;
+  border-color:var(--card-border);
+  box-shadow:var(--card-shadow);
+}
+.price-card,.info-card,.guide-card,.participant-card,
+.city-landmark-grid article,.distance-explainer-grid article,
+.guide-checklist-grid article,.results-stat{
+  padding:clamp(18px,2.2vw,27px);
+}
+.info-card h3,.guide-card h3,.participant-card h3,
+.city-landmark-grid h3,.distance-explainer-grid h3,
+.guide-checklist-grid h3,.info-hub-card strong{
+  overflow-wrap:anywhere;
+  hyphens:auto;
+}
+.info-card p,.guide-card p,.participant-card li,
+.city-landmark-grid p,.distance-explainer-grid p,
+.guide-checklist-grid p,.info-hub-card p,
+.gps-mode-card>p,.price-card li{
+  max-width:100%;
+  line-height:1.75;
+  overflow-wrap:anywhere;
+}
+.info-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.info-card{min-height:0}
+.info-hub-card{min-height:235px;border-radius:12px;padding:clamp(18px,2vw,25px)}
+.guide-card{min-height:0;border-radius:12px}
+.participant-card{height:100%;display:flex;flex-direction:column;border-width:1px}
+.participant-card ul{padding-left:18px}
+.participant-card a{margin-top:auto;padding-top:15px}
+.city-landmark-grid article{height:100%;min-height:210px}
+.city-landmark-grid article:nth-child(even){transform:none}
+.gps-mode-card{border-radius:14px;border-width:1px;box-shadow:var(--card-shadow)}
+.gps-flow-step{height:100%;border-radius:10px;box-shadow:var(--card-shadow)}
+.distance-option{border-radius:10px}
+.results-stat{border-radius:12px}
+.info-subsection{border-radius:16px;border-color:rgba(36,31,53,.14);box-shadow:0 12px 32px rgba(36,31,53,.045)}
+.info-subsection+.info-subsection{margin-top:30px}
+.info-disclaimer,.participant-note,.gps-disclaimer,.info-hub-note{
+  border-radius:10px;
+  line-height:1.75;
+  overflow-wrap:anywhere;
+}
+.faq-group{padding:0}
+.faq-group h3{border-radius:8px;padding:12px 14px;line-height:1.35}
+.faq-list details{padding:17px 13px;border-radius:7px}
+.faq-list details[open]{background:rgba(215,241,113,.10)}
+.race-card{border-radius:14px}
+.price-card:hover,.info-card:hover,.guide-card:hover,
+.participant-card:hover,.city-landmark-grid article:hover,
+.distance-explainer-grid article:hover,.guide-checklist-grid article:hover,
+.results-stat:hover{
+  box-shadow:var(--card-shadow-hover);
+}
+@media(max-width:1100px){
+  .info-hub-grid,.city-landmark-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .distance-explainer-grid,.guide-checklist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gps-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .participant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .info-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .race-grid,.price-grid,.about-grid,.live-grid,.medal-grid,
+  .participant-grid,.info-hub-grid,.city-landmark-grid,
+  .distance-explainer-grid,.guide-checklist-grid,.guide-grid,
+  .info-card-grid,.gps-mode-grid,.faq-groups{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .race-grid,.price-grid,.participant-grid,.info-hub-grid,
+  .city-landmark-grid,.distance-explainer-grid,.guide-checklist-grid,
+  .guide-grid,.info-card-grid,.gps-mode-grid,.faq-groups{gap:14px}
+  .race-card{min-height:350px;padding:22px}
+  .price-card,.info-card,.guide-card,.participant-card,
+  .city-landmark-grid article,.distance-explainer-grid article,
+  .guide-checklist-grid article{padding:20px}
+  .info-card{min-height:0}
+  .info-hub-card{min-height:0;padding:21px}
+  .participant-card{height:auto}
+  .participant-card a{margin-top:10px}
+  .city-landmark-grid article{min-height:0}
+  .gps-mode-card{min-height:0;padding:22px}
+  .gps-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gps-flow-step{min-height:118px;padding:15px}
+  .results-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .results-stat{min-height:116px;padding:16px}
+  .faq-groups{gap:24px}
+  .faq-group h3{font-size:12px}
+  .info-subsection{margin:28px 0 18px;padding:20px 16px;border-radius:12px}
+  .info-subsection h2{font-size:clamp(27px,8vw,38px);line-height:1.02}
+  .distance-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .distance-option:last-child{grid-column:1/-1}
+  .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media(max-width:420px){
+  .gps-flow,.results-stat-grid,.steps-grid{grid-template-columns:minmax(0,1fr)}
+  .gps-flow-step{min-height:0}
+  .results-stat{min-height:0}
+  .race-card{min-height:320px;padding:19px}
+  .race-distance{font-size:clamp(86px,25vw,118px)}
+  .virtual-distances{font-size:clamp(46px,15vw,64px)}
+  .info-card h3,.guide-card h3,.participant-card h3{font-size:clamp(21px,7vw,28px)}
+  .faq-list summary{font-size:14px;line-height:1.5}
+  .distance-options{gap:8px}
+  .distance-option{min-height:120px;padding:13px}
+}
+@media(hover:none){
+  .race-card:hover,.price-card:hover,.info-hub-card:hover,
+  .participant-card:hover,.gps-mode-card:hover,.info-card:hover,
+  .guide-card:hover,.city-landmark-grid article:hover,
+  .distance-explainer-grid article:hover,.guide-checklist-grid article:hover,
+  .results-stat:hover{transform:none;box-shadow:var(--card-shadow)}
+}
+@media(prefers-reduced-motion:reduce){
+  .race-card,.price-card,.info-hub-card,.participant-card,.gps-mode-card,
+  .info-card,.guide-card,.city-landmark-grid article,.distance-option{transition:none}
+}
