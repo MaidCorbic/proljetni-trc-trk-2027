@@ -717,7 +717,7 @@ document.addEventListener("DOMContentLoaded", () => {
       start: "20270227",
       end: "20270308",
       description:
-        "Planirani virtualni period od 27. februara do 7. marta 2027. Konačni uslovi još nisu potvrđeni."
+        "Planirani virtualni period od 5. marta do 25. aprila 2027. Konačni uslovi još nisu potvrđeni."
     });
 
     showFeedback(
