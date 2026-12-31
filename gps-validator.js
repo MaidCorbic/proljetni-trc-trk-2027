@@ -7,6 +7,7 @@
   const result=document.getElementById("result");
   const distanceSelect=document.getElementById("distanceSelect");
   const thresholds={5:4.90,10:9.80,15:14.70,21:20.58,42:41.16};
+  const MAX_FILE_BYTES=25*1024*1024;
   let lastDistance=null;
   const fmt=n=>Number(n).toLocaleString("bs-BA",{minimumFractionDigits:2,maximumFractionDigits:2});
   const haversine=(a,b)=>{
@@ -144,7 +145,7 @@
     box.textContent=ok?"Zapis prelazi predloženi prag od 98%. Ovo nije potvrda službenog rezultata.":"Zapis je ispod predloženog praga od 98%. Ovo nije automatska odluka o odbijanju.";
   };
   fileInput.addEventListener("change",()=>{
-    const f=fileInput.files?.[0];analyzeBtn.disabled=!f;result.classList.add("validator-hidden");
+    const f=fileInput.files?.[0];analyzeBtn.disabled=!f;result.classList.add("validator-hidden");lastDistance=null;
     fileInfo.textContent=f?f.name+" · "+(f.size/1024).toFixed(1)+" KB":"Nijedna datoteka nije odabrana.";
   });
   distanceSelect.addEventListener("change",updateThreshold);
@@ -152,7 +153,10 @@
     const f=fileInput.files?.[0];if(!f)return;
     analyzeBtn.disabled=true;fileInfo.textContent="Analiza je u toku…";
     try{
-      const ext=f.name.split(".").pop().toLowerCase();let parsed,format;
+      if(f.size>MAX_FILE_BYTES)throw new Error("Datoteka je veća od dozvoljenih 25 MB.");
+      const ext=f.name.split(".").pop().toLowerCase();
+      if(!["gpx","fit","tcx"].includes(ext))throw new Error("Nepodržana ekstenzija. Odaberi GPX, FIT ili TCX.");
+      let parsed,format;
       if(ext==="gpx"||ext==="tcx"){format=ext.toUpperCase();parsed=parseXml(await f.text(),format);}
       else if(ext==="fit"){format="FIT";parsed=fitParse(await f.arrayBuffer());}
       else throw new Error("Nepodržana ekstenzija. Odaberi GPX, FIT ili TCX.");
