@@ -14090,3 +14090,35 @@ body:not(.homepage) main small {
     font-size:13px;
   }
 }
+
+
+/* FINAL CTA + FOOTER — mobile contrast and seamless transition. */
+.homepage-main > .final-cta .home-registration-note {
+  color:#34494b !important;
+  background:#edf3e8 !important;
+}
+.homepage-main > .final-cta .home-registration-note strong {
+  color:#174b49 !important;
+}
+.homepage-main > .final-cta .home-registration-note,
+.homepage-main > .final-cta .home-registration-note * {
+  text-shadow:none !important;
+}
+.homepage-main > .final-cta {
+  margin-bottom:0 !important;
+}
+.homepage .footer {
+  margin-top:0 !important;
+  border-top:0 !important;
+}
+@media (max-width:700px) {
+  .homepage-main > .final-cta {
+    margin-bottom:0 !important;
+    padding-bottom:42px !important;
+  }
+  .homepage .footer {
+    margin-top:0 !important;
+    padding-top:24px !important;
+    background:#19152b !important;
+  }
+}
