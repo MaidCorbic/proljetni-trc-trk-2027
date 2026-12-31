@@ -10066,3 +10066,9 @@ body { overflow-x: clip; }
 @media (max-width: 390px) {
   .homepage .hero-buttons { grid-template-columns: 1fr; }
 }
+
+
+/* Pace estimator refinements and keyboard accessibility. */
+.pace-tool :where(input,select,button,a):focus-visible { outline:3px solid var(--coral);outline-offset:3px; }
+@media (max-width:760px) { .pace-tool { width:calc(100% - 40px); } }
+@media (max-width:390px) { .pace-tool { width:calc(100% - 32px); } }
