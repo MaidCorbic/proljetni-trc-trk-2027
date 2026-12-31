@@ -7,7 +7,7 @@
   <title>Rezultati i verifikacija | Proljetni Trč-Trk Tuzla 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=results-redesign-20261231b">
+  <link rel="stylesheet" href="./styles.css?v=results-help-20261231">
 </head>
 <body class="inner-page">
 <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
@@ -46,6 +46,59 @@
     <div class="results-stat"><span>LIVE TUZLA</span><strong id="results-live-total">—</strong><small>Potvrđeni finišeri</small></div>
     <div class="results-stat"><span>VIRTUAL</span><strong id="results-virtual-total">—</strong><small>Potvrđeni finišeri</small></div>
   </div>
+  <section class="pace-tool" aria-labelledby="pace-tool-title">
+    <div class="pace-tool-head">
+      <div>
+        <span class="results-kicker">KORISTAN ALAT / TEMPO I PROCJENA</span>
+        <h2 id="pace-tool-title">IZRAČUNAJ<br><em>TEMPO I VRIJEME.</em></h2>
+        <p>Unesi trajanje jedne završene aktivnosti i njenu distancu. Alat računa prosječni tempo po kilometru i informativne procjene za ostale distance.</p>
+      </div>
+      <span class="pace-tool-tag">RAČUNANJE U PREGLEDNIKU</span>
+    </div>
+    <div class="pace-tool-grid">
+      <div class="pace-input-panel">
+        <h3>Podaci aktivnosti</h3>
+        <div class="pace-fields">
+          <label for="pace-hours">Sati<input id="pace-hours" type="number" min="0" max="99" value="0" inputmode="numeric"></label>
+          <label for="pace-minutes">Minute<input id="pace-minutes" type="number" min="0" max="59" value="30" inputmode="numeric"></label>
+          <label for="pace-seconds">Sekunde<input id="pace-seconds" type="number" min="0" max="59" value="0" inputmode="numeric"></label>
+        </div>
+        <div class="pace-fields" style="grid-template-columns:minmax(0,1fr);margin-top:12px">
+          <label for="pace-distance">Distanca aktivnosti
+            <select id="pace-distance">
+              <option value="5">5 km</option><option value="10" selected>10 km</option><option value="15">15 km</option><option value="21">21 km</option><option value="42">42 km</option>
+            </select>
+          </label>
+        </div>
+        <p class="pace-help">Unesi ukupno proteklo vrijeme i odaberi distancu koja odgovara tom vremenu.</p>
+        <p class="pace-error" id="pace-error" role="status" aria-live="polite"></p>
+      </div>
+      <div class="pace-output-panel" aria-live="polite">
+        <h3>Izračun i predikcije</h3>
+        <div class="pace-primary-result">
+          <div class="pace-result-tile"><span>PROSJEČNI TEMPO</span><strong id="pace-average">—</strong></div>
+          <div class="pace-result-tile"><span>BRZINA</span><strong id="pace-speed">—</strong></div>
+        </div>
+        <div class="pace-predictions" id="pace-predictions">
+          <div class="pace-prediction"><span>5K</span><strong data-prediction="5">—</strong></div>
+          <div class="pace-prediction"><span>10K</span><strong data-prediction="10">—</strong></div>
+          <div class="pace-prediction"><span>15K</span><strong data-prediction="15">—</strong></div>
+          <div class="pace-prediction"><span>21K</span><strong data-prediction="21">—</strong></div>
+          <div class="pace-prediction"><span>42K</span><strong data-prediction="42">—</strong></div>
+        </div>
+        <div class="pace-splits">
+          <div class="pace-splits-head"><h4>Prolazna vremena po kilometru</h4><span id="pace-splits-caption">Ravnomjeran tempo / —</span></div>
+          <div class="pace-splits-scroll">
+            <table class="pace-splits-table">
+              <thead><tr><th scope="col">Kilometar</th><th scope="col">Dionica</th><th scope="col">Ukupno vrijeme</th></tr></thead>
+              <tbody id="pace-splits-body"><tr><td colspan="3">Unesi podatke aktivnosti za izračun.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="pace-tool-note">Procjene koriste matematički model Riegel (eksponent 1,06) i služe samo kao okvirna računica. Stvarni rezultat zavisi od mnogo faktora; procjena nije obećanje, cilj niti preporuka za tempo. Alat ne šalje niti pohranjuje unesene podatke.</p>
+  </section>
   <div class="results-toolbar">
     <label class="results-search"><span>PRETRAGA</span><input id="results-search" type="search" placeholder="Ime / alias ili grad…" autocomplete="off"></label>
     <label><span>FORMAT</span><select id="results-format"><option value="all">Svi formati</option><option value="live">LIVE Tuzla</option><option value="virtual">VIRTUAL BiH</option></select></label>
@@ -71,27 +124,27 @@
 </section>
 
 <section class="inner-content">
-<div class="inner-intro"><span class="section-label"><span>03</span> / GPS PRAVILNIK</span><h2>DOKAZ.<br><em>PROVJERA. REZULTAT.</em></h2><p>Tehnička pravila verzije 1.0 za VIRTUAL GPS evidenciju aktivnosti. Tehnička kompatibilnost formata i algoritam moraju proći testiranje prije aktiviranja predaje.</p></div>
-<div class="info-status-banner"><b>VERZIJA 1.0 · PROJEKTNI GPS STANDARD</b><p><strong>Projektna GPS pravila verzije 1.0 su odobrena.</strong> Prijave i predaja GPS zapisa nisu otvorene. Prije aktiviranja predaje potrebno je završiti testiranje GPX/FIT/TCX parsera, algoritma obračuna i kompatibilnosti uređaja.</p></div>
+<div class="inner-intro"><span class="section-label"><span>03</span> / GPS PRAVILNIK</span><h2>DOKAZ.<br><em>PROVJERA. REZULTAT.</em></h2><p>Konačna tehnička pravila za VIRTUAL GPS evidenciju aktivnosti. Pravila važe jednako za sve učesnike, a predaja zapisa biće omogućena kroz službeni kanal kada sistem bude aktiviran.</p></div>
+<div class="info-status-banner"><b>KONAČNI GPS PRAVILNIK · VERZIJA 1.0</b><p><strong>GPS pravila su usvojena i konačna.</strong> VIRTUAL rezultati potvrđuju završetak prijavljene distance, bez rangiranja prema vremenu. Prijave i predaja GPS zapisa trenutno nisu otvorene; službeni kanal biće dostupan tek nakon tehničke aktivacije sistema.</p></div>
 
 <div class="info-card-grid">
-<article class="info-card"><span>01 / OBUHVAT</span><h3>Na koga se odnosi</h3><p>Prvenstveno na planirani VIRTUAL format. Za LIVE format primjenjuju se posebna pravila službene trase i evidencije koja tek treba potvrditi.</p></article>
+<article class="info-card"><span>01 / OBUHVAT</span><h3>Na koga se odnosi</h3><p>Ovaj GPS pravilnik uređuje VIRTUAL format. LIVE učesnici koriste isključivo službenu, označenu trasu u Tuzli i podliježu evidenciji organizatora na licu mjesta.</p></article>
 <article class="info-card"><span>02 / PRINCIP</span><h3>Autentičan zapis</h3><p>Rezultat se razmatra na osnovu aktivnosti koju je učesnik lično izvršio i čiji se izvorni GPS podaci mogu provjeriti.</p></article>
 <article class="info-card"><span>03 / STATUS</span><h3>Nema predaje</h3><p>Ne postoji aktivan obrazac, upload, prijava, prijem datoteka niti službena lista rezultata.</p></article>
 <article class="info-card"><span>04 / ODLUKA</span><h3>Čovjek pregleda</h3><p>Automatski podaci mogu pomoći pregledu, ali konačni postupak i ovlaštenje za odluku moraju biti definisani unaprijed.</p></article>
 </div>
 
 <section class="info-subsection"><h2>MODEL VIRTUAL REZULTATA — ZAVRŠETAK DISTANCE</h2>
-<p><strong>Predloženi model:</strong> VIRTUAL učešće se vrednuje prema tome da li je učesnik uspješno završio prijavljenu distancu i dostavio GPS zapis koji zadovoljava konačne kriterije verifikacije. Ovo nije model takmičenja u brzini.</p>
+<p><strong>Konačno pravilo:</strong> VIRTUAL učešće se vrednuje prema uspješnom završetku prijavljene distance i valjanom GPS zapisu. VIRTUAL nije takmičenje u brzini.</p>
 <ul class="info-check-list">
 <li><strong>Osnovni ishod je završetak:</strong> rezultat se vodi kao „potvrđeno — završena distanca“ nakon uspješne provjere GPS dokaza.</li>
 <li><strong>Nema rangiranja po vremenu:</strong> učesnici se ne poredaju od najbržeg do najsporijeg i vrijeme ne određuje plasman, nagradu ili pravo na finišersku medalju.</li>
 <li><strong>Vrijeme nije sportski kriterij:</strong> trajanje i vremenske oznake mogu se pregledati samo u mjeri potrebnoj za provjeru autentičnosti, datuma aktivnosti i kontinuiteta zapisa.</li>
 <li><strong>Bez obaveze javne objave vremena:</strong> javni prikaz, ako bude uspostavljen, treba prikazivati potvrdu završetka odabrane distance, a ne tabelu brzina ili vremena.</li>
-<li><strong>LIVE je odvojen:</strong> ovaj prijedlog odnosi se na VIRTUAL format. Način mjerenja i eventualnog objavljivanja vremena za LIVE mora biti posebno definisan.</li>
+<li><strong>LIVE je odvojen:</strong> VIRTUAL evidencija ne određuje LIVE plasman. LIVE učesnici prate službenu trasu i važeće upute organizatora.</li>
 <li><strong>Jednaka pravila:</strong> svi učesnici iste distance prolaze isti postupak provjere, bez obzira na tempo ili trajanje aktivnosti.</li>
 </ul>
-<p class="info-disclaimer"><strong>Za potvrdu organizatora:</strong> da li se trajanje čuva samo za internu verifikaciju ili se prikazuje pojedinačnom učesniku; koji će se podaci naći u javnoj listi; te da li finišerska medalja zavisi isključivo od potvrđenog završetka distance.</p>
+<p class="info-disclaimer"><strong>Pravilo objave:</strong> javno se prikazuju samo podaci odobreni za objavu. GPS tragovi i izvorne datoteke nisu javni. VIRTUAL medalja pripada učesniku čiji je završetak prijavljene distance potvrđen.</p>
 </section>
 
 <section class="info-subsection"><h2>01. SVRHA I OSNOVNI POJMOVI</h2>
@@ -102,39 +155,39 @@
 <li><strong>Verifikacija</strong> je pregled dostavljenih podataka prema unaprijed objavljenim kriterijima. Sam screenshot ili prikaz rezultata u aplikaciji ne mora biti dovoljan dokaz.</li>
 <li>Cilj provjere je utvrditi da li zapis dovoljno pouzdano potvrđuje prijavljenu aktivnost, a ne rangirati učesnike prema brzini ili procjenjivati njihove fizičke sposobnosti.</li>
 </ul>
-<p class="info-disclaimer"><strong>Za potvrdu:</strong> službene definicije, obuhvat LIVE GPS evidencije i da li se rezultat mjeri kao završetak distance ili kao takmičarsko vrijeme.</p></section>
+<p class="info-disclaimer"><strong>Obavezno:</strong> GPS zapis mora predstavljati jednu stvarno izvršenu aktivnost i sadržavati podatke potrebne za provjeru datuma, kontinuiteta i distance.</p></section>
 
 <section class="info-subsection"><h2>02. FORMAT I USLOVI AKTIVNOSTI</h2>
 <ul class="info-check-list">
-<li>Planirani VIRTUAL period je 27. februar – 7. mart 2027. Aktivnost mora biti izvršena unutar konačno potvrđenog vremenskog prozora.</li>
-<li>Planirane distance su 5K, 10K, 15K, 21K i 42K. Konačan spisak distanci i njihova dostupnost po formatu moraju biti potvrđeni prije registracije.</li>
-<li>Plan VIRTUAL formata predviđa aktivnost na lokaciji po izboru učesnika unutar Bosne i Hercegovine. Konačni teritorijalni uslov mora biti jasno objavljen.</li>
-<li>Jedan GPS zapis treba predstavljati jednu prijavljenu aktivnost. Spajanje više odvojenih treninga u jedan rezultat ne treba prihvatati, osim ako organizator izričito ne usvoji drugačije pravilo.</li>
-<li>Učesnik treba izabrati jednu distancu prilikom registracije. Postupak promjene distance ili ponovnog pokušaja mora biti unaprijed definisan.</li>
+<li>VIRTUAL period traje od 27. februara 2027. u 00:00 do 7. marta 2027. u 23:59, po lokalnom vremenu u Bosni i Hercegovini.</li>
+<li>Službene distance su 5K, 10K, 15K, 21K i 42K.</li>
+<li>VIRTUAL aktivnost može se obaviti na lokaciji po izboru učesnika unutar Bosne i Hercegovine.</li>
+<li>Jedan GPS zapis mora predstavljati jednu prijavljenu aktivnost. Više odvojenih aktivnosti ne može se sabirati u jedan rezultat.</li>
+<li>Učesnik bira jednu distancu prilikom prijave. Za svaku distancu priznaje se jedan konačni zapis, uz najviše jedan zamjenski pokušaj samo zbog dokumentovanog tehničkog kvara.</li>
 <li>Učesnik ne treba biti obavezan trčati brže od svojih mogućnosti. Sigurnost, lokalni propisi i odgovarajući uslovi imaju prednost nad rezultatom.</li>
 </ul>
-<p class="info-disclaimer"><strong>Za potvrdu:</strong> vremenska zona i tačno vrijeme početka/završetka perioda, teritorijalni obuhvat, dozvoljeni pokušaji, mogućnost hodanja, pauze, promjena distance i minimalni/maksimalni vremenski okvir ako postoji.</p></section>
+<p class="info-disclaimer"><strong>Važi za sve:</strong> vremenska zona je lokalno vrijeme Bosne i Hercegovine. Pauze unutar jedne aktivnosti su dozvoljene; hodanje je dozvoljeno; odvojene aktivnosti se ne sabiraju.</p></section>
 
 <section class="info-subsection"><h2>03. UREĐAJI I APLIKACIJE</h2>
 <ul class="info-check-list">
-<li>Predloženi princip je prihvatiti zapis sa sportskog GPS sata ili mobilne aplikacije koja može izvesti izvorne podatke o aktivnosti.</li>
+<li>Prihvata se izvorni zapis sa GPS sata ili mobilne aplikacije ako sadrži provjerljive GPS lokacijske tačke i vremenske oznake.</li>
 <li>Uređaj ili aplikacija trebaju bilježiti lokacijske tačke i vrijeme tokom aktivnosti. Samo ručno unesena distanca ili ručno kreiran trening ne predstavlja pouzdan GPS dokaz.</li>
 <li>Organizator treba objaviti listu testiranih i prihvaćenih aplikacija i uređaja, kao i poznata ograničenja pojedinih izvora.</li>
 <li>Ne treba zahtijevati kupovinu određenog uređaja ako postoji razumna, testirana alternativa koja daje uporediv dokaz.</li>
 <li>Učesnik je odgovoran da prije aktivnosti provjeri postavke lokacije, bateriju, slobodan prostor i ispravnost snimanja, bez ugrožavanja sigurnosti radi tehničkog zapisa.</li>
 </ul>
-<p class="info-disclaimer"><strong>Prijedlog za testiranje, nije usvojeno:</strong> prihvatiti više uobičajenih GPS aplikacija i sportskih satova, a ne vezati pravilnik za jedan brend. Organizator mora provesti testove i objaviti tačnu listu prije prijava.</p></section>
+<p class="info-disclaimer"><strong>Pravilo kompatibilnosti:</strong> nije obavezna određena marka sata ili aplikacije. Prihvata se svaki uređaj koji može izvesti valjan originalni zapis u jednom od službenih formata navedenih u ovom pravilniku.</p></section>
 
 <section class="info-subsection"><h2>04. OBAVEZNI PODACI I FORMAT DOKAZA</h2>
 <ul class="info-check-list">
 <li>Za pregled bi trebali biti dostupni najmanje: datum i vrijeme aktivnosti, vremenski niz GPS lokacijskih tačaka i izračunata distanca.</li>
 <li>Poželjno je da zapis sadrži i vremenske oznake tačaka kako bi se mogao pregledati kontinuitet aktivnosti i uočiti očigledne nepravilnosti.</li>
-<li><strong>GPX, FIT i TCX</strong> su kandidati za izvorne formate koje organizator može testirati. Nijedan format još nije službeno prihvaćen.</li>
+<li>Službeni formati GPS dokaza su GPX 1.1, FIT i TCX. Datoteka mora sadržavati GPS lokacijske tačke i vremenske oznake.</li>
 <li>PDF, fotografija ekrana ili javni link na profil ne bi trebali automatski zamijeniti izvornu datoteku. Mogu se razmatrati samo kao dopunski dokaz ako organizator to izričito odobri.</li>
 <li>Datoteka ne smije biti naknadno obrađena na način koji mijenja lokaciju, vrijeme, distancu ili kontinuitet aktivnosti.</li>
 <li>Organizator treba definisati da li su potrebni dodatni podaci, kao što su naziv aplikacije, model uređaja ili identifikator aktivnosti, i zašto su nužni.</li>
 </ul>
-<p class="info-disclaimer"><strong>Za potvrdu:</strong> konačna lista formata, maksimalna veličina datoteke, obavezna polja, pravila za linkove/screenshotove i tehnički način provjere integriteta.</p></section>
+<p class="info-disclaimer"><strong>Ograničenje dokaza:</strong> screenshot, ručno unesena distanca, ručno nacrtana ruta, CSV, KML/KMZ ili javni link ne prihvataju se kao samostalni GPS dokaz. Predaje se originalni fajl bez izmjene.</p></section>
 
 <section class="info-subsection"><h2>05. SNIMANJE AKTIVNOSTI</h2>
 <ol class="info-step-list">
@@ -143,19 +196,19 @@
 <li><b>Na završetku</b><span>Učesnik zaustavlja snimanje nakon završetka prijavljene distance i čuva originalni zapis.</span></li>
 <li><b>Nakon aktivnosti</b><span>Učesnik provjerava da li se aktivnost sačuvala i da li je moguće izvesti izvorni fajl. Ne treba uređivati podatke prije predaje.</span></li>
 </ol>
-<p class="info-disclaimer"><strong>Za potvrdu:</strong> pravila pauziranja i nastavka snimanja, automatskog zaustavljanja, tolerancije distance, zaokruživanja i postupka kada GPS signal privremeno oslabi.</p></section>
+<p class="info-disclaimer"><strong>Pauze i prekidi:</strong> ručne pauze unutar iste aktivnosti su dozvoljene. Auto-pauzu je preporučeno isključiti; ako je uključena, zapis se ne odbija automatski. Kratki gubitak GPS signala nije automatski razlog odbijanja, a veće anomalije idu na ručni pregled.</p></section>
 
 <section class="info-subsection"><h2>06. MJERENJE I KRITERIJI PREGLEDA</h2>
 <ul class="info-check-list">
-<li>Organizator mora objaviti kako se računa distanca: prema podacima aplikacije, sirovim GPS tačkama ili drugoj jasno definisanoj metodi.</li>
-<li>Treba unaprijed utvrditi da li se traži dostizanje tačne nominalne distance ili postoji tehnička tolerancija. Tolerancija se ne smije naknadno izmišljati za pojedinačne učesnike.</li>
+<li>Minimalni prag za potvrdu VIRTUAL distance iznosi 98% prijavljene dužine: 4,90 km za 5K; 9,80 km za 10K; 14,70 km za 15K; 20,58 km za 21K; 41,16 km za 42K.</li>
+<li>Provjera se zasniva na jednom originalnom GPS zapisu u formatu GPX 1.1, FIT ili TCX, s koordinatama i vremenskim oznakama. Više odvojenih aktivnosti ne sabira se u jednu prijavljenu distancu.</li>
 <li>Pregled može obuhvatiti datum i vrijeme, trajanje, kontinuitet, geografski trag, prijavljenu distancu i očigledne anomalije. Ovi podaci služe provjeri valjanosti zapisa, a ne rangiranju učesnika.</li>
-<li>Za VIRTUAL format predloženi ishod je potvrđen završetak prijavljene distance. Vrijeme aktivnosti nije kriterij plasmana, nagrade ili medalje i ne koristi se za rangiranje.</li>
+<li>Za VIRTUAL format konačni ishod je potvrđen završetak prijavljene distance. Vrijeme aktivnosti nije kriterij plasmana, nagrade ili medalje i ne koristi se za rangiranje.</li>
 <li>Prosječna brzina ili tempo sami po sebi ne predstavljaju dokaz prevare niti razlog za odbijanje zapisa.</li>
 <li>GPS odstupanja, slab signal, tuneli, visoke zgrade, šum lokacije i razlike između uređaja mogu uticati na trag. Sumnjiv podatak treba pregledati u kontekstu, a ne automatski proglasiti nepravilnošću.</li>
 <li>Organizator treba voditi evidenciju razloga odluke i primjenjivati iste kriterije na sve učesnike iste discipline.</li>
 </ul>
-<p class="info-disclaimer"><strong>Za potvrdu:</strong> metod obračuna distance, dopuštena odstupanja, kriteriji kontinuiteta, obrada pauza, pragovi za ručni pregled, pravila za tehničke anomalije i obim prikaza trajanja učesniku.</p></section>
+<p class="info-disclaimer"><strong>Jedinstvena provjera:</strong> svi zapisi provjeravaju se istom metodom i istim kriterijima. Neuobičajeni podaci vode na ručni pregled, a ne na automatsko odbijanje bez obrazloženja.</p></section>
 
 <section class="info-subsection"><h2>07. NEPRIHVATLJIVI ZAPISI I INTEGRITET</h2>
 <ul class="info-check-list">
@@ -166,7 +219,7 @@
 <li>Odbijanje treba biti zasnovano na konkretnom kriteriju pravilnika i evidentiranom razlogu, a ne na proizvoljnoj procjeni.</li>
 <li>Posljedice namjerne manipulacije, uključujući eventualno poništavanje rezultata ili druge mjere, moraju biti unaprijed objavljene i pravno pregledane.</li>
 </ul>
-<p class="info-disclaimer"><strong>Za potvrdu:</strong> definicija duplikata, dokazni prag, postupak traženja dodatnih informacija i proporcionalne posljedice kršenja pravila.</p></section>
+<p class="info-disclaimer"><strong>Integritet:</strong> isti GPS zapis ne može se koristiti za više učesnika ili više prijava. Izmijenjeni, tuđi ili duplirani zapisi se odbijaju uz evidentiran razlog. Sumnjivi zapisi idu na ručni pregled prije odluke.</p></section>
 
 <section class="info-subsection"><h2>08. PREDAJA ZAPISA I ROKOVI</h2>
 <ul class="info-check-list">
@@ -176,7 +229,7 @@
 <li>Organizator mora objaviti da li je dozvoljena zamjena pogrešno poslane datoteke, koliko puta i do kojeg roka.</li>
 <li>Ne slati GPS zapise putem javnih komentara, javnih objava ili nezaštićenih kanala. Trenutno ne postoji odobren kanal predaje.</li>
 </ul>
-<p class="info-disclaimer"><strong>Za potvrdu:</strong> datum i sat roka, vremenska zona, kanal predaje, ograničenja datoteke, potvrda prijema, mogućnost ispravke i kontakt za tehničke probleme.</p></section>
+<p class="info-disclaimer"><strong>Predaja:</strong> rok je 8. mart 2027. u 23:59 po lokalnom vremenu BiH. Predaja se obavlja isključivo putem službenog kanala kada bude aktiviran; javni komentari i privatne poruke nisu kanal predaje.</p></section>
 
 <section class="info-subsection"><h2>09. VERIFIKACIJA I STATUSI</h2>
 <ol class="info-step-list">
@@ -186,7 +239,7 @@
 <li><b>Potvrđeno</b><span>Zapis zadovoljava kriterije i rezultat se može uključiti u službenu evidenciju.</span></li>
 <li><b>Odbijeno</b><span>Zapis ne zadovoljava određeni kriterij; učesnik dobija obrazloženje i informaciju o mogućem prigovoru.</span></li>
 </ol>
-<p class="info-disclaimer"><strong>Za potvrdu:</strong> ko ima pristup zapisima, broj pregledalaca, rok pregleda, način dvostruke provjere spornih slučajeva, obavještavanje i rok čuvanja evidencije odluka.</p></section>
+<p class="info-disclaimer"><strong>Verifikacija:</strong> zapise pregledaju ovlaštene osobe organizatora. Sporni ili neuobičajeni zapisi prolaze dodatni ručni pregled. Svaka odluka i razlog odbijanja evidentiraju se, a učesnik se obavještava putem službenog kontakta.</p></section>
 
 <section class="info-subsection"><h2>10. TEHNIČKI PROBLEMI I IZUZECI</h2>
 <ul class="info-check-list">
@@ -196,7 +249,7 @@
 <li>Ne treba tražiti od učesnika da ponavlja aktivnost dok se ne potvrdi da li su ponovni pokušaji dozvoljeni.</li>
 <li>Opravdani izuzeci moraju se rješavati jednako i dokumentovano, uz zaštitu privatnosti učesnika.</li>
 </ul>
-<p class="info-disclaimer"><strong>Za potvrdu:</strong> pravila ponavljanja, alternativni dokazi, tehnička podrška, izuzeci i krajnji rok za prijavu problema.</p></section>
+<p class="info-disclaimer"><strong>Tehnički problemi:</strong> najviše jedan zamjenski pokušaj po distanci dozvoljen je zbog dokumentovanog kvara koji je spriječio čuvanje ili čitanje originalnog zapisa. Zamjenski pokušaj mora biti završen do 7. marta 2027. u 23:59, a prijava problema i novi zapis dostavljeni do 8. marta 2027. u 23:59.</p></section>
 
 <section class="info-subsection"><h2>11. PRIGOVORI I ISPRAVKE</h2>
 <ul class="info-check-list">
@@ -205,7 +258,7 @@
 <li>Prigovor treba pregledati osoba koja nije jedina donosila prvobitnu odluku, ako organizacijske mogućnosti to dopuštaju.</li>
 <li>Odluka o prigovoru treba biti obrazložena i evidentirana.</li>
 </ul>
-<p class="info-disclaimer"><strong>Za potvrdu:</strong> rok za prigovor, kanal, nadležna osoba/komisija, rok odgovora i da li postoji dodatni nivo žalbe.</p></section>
+<p class="info-disclaimer"><strong>Prigovor:</strong> učesnik može zatražiti obrazloženje odluke i prijaviti grešku putem službenog kontakta organizatora. Prigovor ne podrazumijeva automatsko prihvatanje zapisa niti promjenu tehničkih kriterija.</p></section>
 
 <section class="info-subsection"><h2>12. PRIVATNOST GPS PODATAKA</h2>
 <ul class="info-check-list">
@@ -216,7 +269,7 @@
 <li>Za maloljetne učesnike potrebno je posebno jasno objašnjenje i odgovarajući postupak saglasnosti roditelja/staratelja prije bilo kakvog prikupljanja.</li>
 <li>Ne slati GPS datoteke kroz ovaj sajt dok službeni kanal, sigurnosne mjere i konačna politika privatnosti ne budu potvrđeni.</li>
 </ul>
-<p class="info-disclaimer"><strong>Za potvrdu i stručni pregled:</strong> pravni osnov, rukovalac/obrađivač, hosting i servisi, rokovi brisanja, sigurnosne mjere, prava učesnika i postupak za maloljetnike.</p></section>
+<p class="info-disclaimer"><strong>Zaštita podataka:</strong> originalni GPS zapisi i precizne lokacije nisu javni. Pristup imaju samo ovlaštene osobe kojima su podaci potrebni za verifikaciju. Predaja se neće aktivirati dok ne budu objavljeni službeni kanal i odgovarajuća obavijest o obradi podataka.</p></section>
 
 <section class="info-subsection"><h2>13. OBJAVA REZULTATA</h2>
 <ul class="info-check-list">
@@ -225,108 +278,35 @@
 <li>Javna lista ne treba sadržavati GPS datoteke, precizne koordinate, privatne adrese ili druge podatke koji nisu nužni za rezultat.</li>
 <li>Svaka naknadna ispravka treba imati evidentiran razlog i datum izmjene.</li>
 </ul>
-<p class="info-disclaimer"><strong>Za potvrdu:</strong> javni/ne-javni karakter rezultata, polja prikaza, redoslijed, eventualne kategorije i rok objave.</p></section>
+<p class="info-disclaimer"><strong>Javna evidencija:</strong> prikazuje se samo potvrđen rezultat i minimalni javni podaci koje je učesnik odobrio za objavu. Originalne datoteke, GPS tragovi, precizne koordinate i privatni kontakt podaci ne objavljuju se. VIRTUAL vrijeme nije dio rangiranja.</p></section>
 
-<section class="info-subsection"><h2>TEHNIČKI MODEL — VERZIJA 1.0</h2>
-<p>Sljedeći model je preporučena osnova za testiranje. Nije usvojen pravilnik i ne smije se predstavljati kao već potvrđen uslov za učesnike.</p>
+<section class="info-subsection" id="gps-standard"><h2>KONAČNI TEHNIČKI STANDARD — VIRTUAL</h2>
+<p>Ova pravila su konačna i primjenjuju se jednako na sve VIRTUAL učesnike.</p>
 <div class="info-card-grid">
-<article class="info-card"><span>PREPORUKA A / DOKAZ</span><h3>Izvorna datoteka</h3><p>Tražiti originalni izvoz aktivnosti iz aplikacije ili sata. Screenshot može služiti samo kao dopuna, ne kao jedini dokaz.</p></article>
-<article class="info-card"><span>PREPORUKA B / FORMAT</span><h3>GPX kao osnovni</h3><p>Testirati GPX kao osnovni format, a FIT i TCX kao dodatne formate ako provjera potvrdi da se mogu pouzdano obraditi.</p></article>
-<article class="info-card"><span>PREPORUKA C / AKTIVNOST</span><h3>Jedan zapis</h3><p>Jedna prijavljena distanca treba biti dokazana jednim izvornim zapisom. Ne spajati više odvojenih aktivnosti u jedan rezultat.</p></article>
-<article class="info-card"><span>PREPORUKA D / ODLUKA</span><h3>Bez automatske kazne</h3><p>GPS anomalije i neuobičajen tempo trebaju voditi dodatnom pregledu, a ne automatskom odbijanju bez provjere.</p></article>
+<article class="info-card"><span>01 / DISTANCA</span><h3>98% minimalno</h3><p>5K: 4,90 km · 10K: 9,80 km · 15K: 14,70 km · 21K: 20,58 km · 42K: 41,16 km.</p></article>
+<article class="info-card"><span>02 / FORMAT</span><h3>GPX · FIT · TCX</h3><p>Prihvataju se originalne datoteke s GPS koordinatama i vremenskim oznakama.</p></article>
+<article class="info-card"><span>03 / AKTIVNOST</span><h3>Jedan zapis</h3><p>Jedna prijavljena distanca dokazuje se jednom aktivnošću. Odvojene aktivnosti se ne sabiraju.</p></article>
+<article class="info-card"><span>04 / REZULTAT</span><h3>Završetak distance</h3><p>VIRTUAL nema rangiranje po brzini. Vrijeme ne određuje plasman, medalju ni nagradu.</p></article>
 </div>
 <ul class="info-check-list">
-<li><strong>Bez zaključavanja na jedan brend:</strong> prihvatiti uređaje i aplikacije prema kvalitetu izvoza i testiranju, a ne prema popularnosti proizvođača.</li>
-<li><strong>Bez javnih GPS tragova:</strong> javni rezultat ne treba otkrivati sirovu rutu, koordinate ili privatne lokacije.</li>
-<li><strong>Bez proizvoljne tolerancije:</strong> numeričko odstupanje distance ne treba objaviti dok se ne testiraju uređaji i ne odabere jedinstvena metoda obračuna.</li>
-<li><strong>Bez pretpostavljenog roka:</strong> datum i vrijeme predaje treba uskladiti s periodom aktivnosti i realnim kapacitetom verifikacije.</li>
+<li><strong>Pauze:</strong> ručne pauze unutar iste aktivnosti su dozvoljene. Auto-pauzu je preporučeno isključiti; ako je uključena, zapis se ne odbija automatski.</li>
+<li><strong>GPS prekidi:</strong> kratki gubitak signala nije automatski razlog odbijanja. Veće anomalije pregledaju se ručno.</li>
+<li><strong>Originalnost:</strong> datoteka se ne smije uređivati. Screenshot, ručno unesena distanca, ručno nacrtana ruta, CSV, KML/KMZ i javni link nisu samostalni dokaz.</li>
+<li><strong>Zamjenski pokušaj:</strong> dozvoljen je najviše jedan po distanci i samo zbog dokumentovanog tehničkog kvara zbog kojeg izvorni zapis nije sačuvan ili nije čitljiv. Čitljiv zapis ispod praga od 98% ne daje pravo na zamjenu.</li>
+<li><strong>Period aktivnosti:</strong> 27. februar 2027. u 00:00 – 7. mart 2027. u 23:59, po lokalnom vremenu BiH.</li>
+<li><strong>Rok predaje:</strong> 8. mart 2027. u 23:59, po lokalnom vremenu BiH. Zamjenska aktivnost mora biti završena do kraja perioda aktivnosti.</li>
+<li><strong>Verifikacija:</strong> svi zapisi se obrađuju istom metodom. Sumnjivi zapisi idu na ručni pregled; odbijanje mora imati konkretan razlog.</li>
+<li><strong>Privatnost:</strong> originalne GPS datoteke i precizne lokacije nisu javne. Javno se prikazuju samo odobreni podaci potvrđenog rezultata.</li>
 </ul>
-<p class="info-disclaimer"><strong>Definisani prijedlog za testiranje:</strong> minimalno 98% prijavljene distance, obračun iz izvorne datoteke istim alatom za sve učesnike, jedan zapis po distanci, dozvoljene pauze unutar iste aktivnosti i bez sabiranja odvojenih aktivnosti. Ovaj prag ostaje prijedlog do testiranja na različitim uređajima. Ostaje potvrditi prihvaćene aplikacije/formate, pravila pauze i automatskog zaustavljanja, zamjenski pokušaj i rok predaje. VIRTUAL rezultat nije rangiranje po vremenu.</p>
-</section>
-
-<section class="info-subsection"><h2>USVOJENO PRAVILO — DISTANCA I TOLERANCIJA</h2>
-<p>Za potrebe narednog testiranja predlaže se jedinstven prag: GPS zapis mora pokazati najmanje <strong>98% prijavljene distance</strong>. Preostalih 2% predstavlja tehničku toleranciju za moguća odstupanja uređaja i GPS signala. Ovo je operativni prijedlog, a ne konačno usvojeno pravilo.</p>
-<div class="info-card-grid">
-<article class="info-card"><span>5K</span><h3>Minimum 4,90 km</h3><p>98% od prijavljene distance.</p></article>
-<article class="info-card"><span>10K</span><h3>Minimum 9,80 km</h3><p>98% od prijavljene distance.</p></article>
-<article class="info-card"><span>15K</span><h3>Minimum 14,70 km</h3><p>98% od prijavljene distance.</p></article>
-<article class="info-card"><span>21K</span><h3>Minimum 20,58 km</h3><p>98% od prijavljene distance.</p></article>
-<article class="info-card"><span>42K</span><h3>Minimum 41,16 km</h3><p>98% od prijavljene distance.</p></article>
-</div>
-<ul class="info-check-list">
-<li><strong>Jedinstvena metoda:</strong> organizator mora koristiti isti softver i istu verziju metode za obračun svih dostavljenih datoteka. Prije početka prijava mora testirati GPX, FIT i TCX primjere iz različitih uređaja.</li>
-<li><strong>Izvor mjerenja:</strong> službena distanca za verifikaciju računa se iz izvorne datoteke u odabranom alatu organizatora. Prikaz distance u aplikaciji učesnika služi kao pomoćni podatak i može se razlikovati.</li>
-<li><strong>Raspon prihvatanja:</strong> zapis koji dostigne najmanje 98% prijavljene distance može proći kriterij distance, ali samo ako zadovolji i ostale kriterije autentičnosti, datuma i kontinuiteta.</li>
-<li><strong>Ispod praga:</strong> zapis ispod 98% ne potvrđuje završetak prijavljene distance. Učesnik ne dobija automatsko pravo na zaokruživanje na višu disciplinu.</li>
-<li><strong>Duži zapis:</strong> veća zabilježena distanca sama po sebi ne daje dodatne bodove niti bolji plasman. Ako je trag neuobičajen ili sadrži očigledne anomalije, ide na ručni pregled.</li>
-<li><strong>Bez sabiranja:</strong> više odvojenih aktivnosti ne može se sabirati radi dostizanja praga. Potreban je jedan izvorni zapis za jednu prijavljenu distancu.</li>
-</ul>
-<p class="info-disclaimer"><strong>Obavezno prije konačnog usvajanja:</strong> probno snimiti i obraditi aktivnosti na više modela telefona i satova, uporediti obračun istih datoteka i potvrditi da prag od 98% ne stvara sistematsku prednost ili štetu za pojedine uređaje. Ako testovi pokažu značajna odstupanja, prag se mora prilagoditi prije otvaranja prijava.</p>
-</section>
-
-<section class="info-subsection"><h2>PAUZIRANJE, AUTO-PAUZA I NASTAVAK SNIMANJA</h2>
-<p><strong>Predloženi model za testiranje:</strong> kratke pauze su dozvoljene, ali se cijela prijavljena distanca mora nalaziti u jednom izvornom zapisu jedne aktivnosti. Vrijeme nije kriterij plasmana.</p>
-<ul class="info-check-list">
-<li><strong>Ručno pauziranje:</strong> učesnik može napraviti pauzu tokom aktivnosti. Preporuka je da snimanje ostane aktivno kako bi vremenske oznake i GPS trag ostali sačuvani. Pauza sama po sebi ne poništava aktivnost.</li>
-<li><strong>Sigurnost ima prednost:</strong> učesnik smije zaustaviti aktivnost ili snimanje ako je to potrebno radi sigurnosti, zdravlja ili tehničkog problema. Ne treba nastavljati kretanje radi očuvanja GPS zapisa.</li>
-<li><strong>Auto-pauza:</strong> preporuka je isključiti automatsko pauziranje prije starta jer različite aplikacije koriste različite pragove. Ako je auto-pauza ipak uključena, zapis se ne odbija automatski; pregledavaju se sačuvane vremenske oznake i kontinuitet.</li>
-<li><strong>Nastavak iste aktivnosti:</strong> ako aplikacija podržava pauzu i nastavak unutar iste snimljene aktivnosti, zapis se može pregledati kao jedna aktivnost.</li>
-<li><strong>Zaustavljanje i novi start:</strong> ako učesnik završi snimanje i pokrene novu, odvojenu aktivnost, dvije datoteke se ne sabiraju. Za prijavljenu distancu koristi se jedan izvorni zapis.</li>
-<li><strong>GPS prekid:</strong> kratki gubitak signala ili praznina u tačkama nije automatski razlog za odbijanje. Veći prekid ili neuobičajeno preskakanje lokacije vodi na ručni pregled prema unaprijed objavljenim kriterijima.</li>
-<li><strong>Trajanje pauze:</strong> ne predlaže se maksimalno vrijeme pauze, jer VIRTUAL rezultat nije takmičenje u brzini. Ipak, početak i završetak aktivnosti moraju biti unutar službenog perioda, a zapis mora predstavljati jednu aktivnost.</li>
-<li><strong>Vrijeme aktivnosti:</strong> ukupno trajanje i pauze mogu se koristiti samo za tehničku provjeru datuma, kontinuiteta i autentičnosti. Ne koriste se za rangiranje.</li>
-</ul>
-<p class="info-disclaimer"><strong>Za potvrdu kroz testiranje:</strong> kako različite aplikacije zapisuju ručne pauze i auto-pauze, kako se u izvoznim datotekama označavaju vremenske praznine i koji prekidi zahtijevaju ručni pregled. Ne uvoditi univerzalni prag trajanja GPS prekida dok se ne provjeri na testnim zapisima.</p>
-</section>
-
-<section class="info-subsection"><h2>TEHNIČKI GPS STANDARD — PRIHVAĆENI FORMATI I USLOVI</h2>
-<p><strong>Predloženi tehnički standard za VIRTUAL format:</strong> izvorne datoteke GPX 1.1, FIT i TCX mogu se prihvatiti ako sadrže provjerljive GPS tačke i vremenske oznake. Prije otvaranja predaje, organizator mora testirati parser za sva tri formata i objaviti tačnu verziju alata za obračun.</p>
-<ul class="info-check-list">
-<li><strong>GPX 1.1:</strong> mora sadržavati track (trk) s trackpoint tačkama (trkpt), koordinatama i vremenskim oznakama. Samo route (rte), ručno nacrtana ruta ili fajl bez vremenskih oznaka nije dovoljan dokaz aktivnosti.</li>
-<li><strong>FIT:</strong> mora sadržavati GPS pozicije i vremenske oznake u zapisima aktivnosti. Originalni FIT fajl se predaje bez konverzije ili uređivanja.</li>
-<li><strong>TCX:</strong> mora sadržavati trackpoint zapise s GPS koordinatama i vremenskim oznakama. Fajl bez lokacijskih tačaka nije dovoljan GPS dokaz.</li>
-<li><strong>Originalna datoteka:</strong> predaje se izvoz direktno iz aplikacije ili uređaja. Ne preporučuje se ponovno snimanje kroz konvertere ili editore jer se mogu promijeniti metapodaci.</li>
-<li><strong>Nisu dovoljni kao jedini dokaz:</strong> screenshot, ručno unesena distanca, ručno nacrtana ruta, CSV, KML/KMZ ili link na javni profil. Mogu biti dopunske informacije, ali ne zamjenjuju originalni zapis u jednom od prihvaćenih formata.</li>
-<li><strong>Jedinstveni obračun:</strong> svi zapisi obrađuju se istim parserom i istom verzijom algoritma. Organizator mora dokumentovati kako se računaju GPS tačke, segmenti, prekidi i ukupna udaljenost.</li>
-<li><strong>Provjera podataka:</strong> pregledaju se vremenske oznake, kontinuitet tačaka, koordinatni podaci, ukupna udaljenost, period aktivnosti i mogući duplikati. Sumnjiva anomalija ide na ručni pregled, ne na automatsko odbijanje bez provjere.</li>
-<li><strong>Vremenska zona:</strong> vrijeme aktivnosti provjerava se prema vremenskim oznakama datoteke i službenom periodu događaja u Bosni i Hercegovini. Ne treba ručno mijenjati vrijeme u datoteci.</li>
-<li><strong>Privatnost:</strong> originalni fajlovi dostupni su samo ovlaštenim osobama za verifikaciju. Ne objavljuju se javno GPS tragovi, koordinate ni originalne datoteke.</li>
-</ul>
-<p class="info-disclaimer"><strong>Obavezno prije aktiviranja:</strong> testirati uzorke GPX, FIT i TCX datoteka s različitih uređaja i aplikacija; potvrditi vremenske oznake, izračun distance, pauze i duplikate; zabilježiti verziju parsera. Ako neki format ne prođe testiranje, ne smije se oglašavati kao prihvaćen dok se ne osposobi provjera.</p>
-</section>
-
-<section class="info-subsection"><h2>POKUŠAJI, ZAMJENSKI ZAPIS I KONAČNA PREDAJA</h2>
-<p><strong>Predloženo pravilo:</strong> za svaku odabranu VIRTUAL distancu priznaje se jedan konačni zapis. Učesnik ne treba ponavljati aktivnost radi popravljanja vremena ili postizanja boljeg rezultata.</p>
-<ul class="info-check-list">
-<li><strong>Jedna distanca — jedan konačni zapis:</strong> za svaku prijavljenu distancu dostavlja se jedan izvorni zapis jedne aktivnosti. Različite distance imaju odvojene zapise.</li>
-<li><strong>Tehnički neispravan zapis:</strong> ako se prva aktivnost nije pravilno sačuvala ili je datoteka oštećena/nečitljiva, predlaže se mogućnost jednog zamjenskog pokušaja unutar službenog perioda, samo ako sigurnost i okolnosti to dopuštaju.</li>
-<li><strong>Razlog zamjene:</strong> zamjena se traži uz kratko objašnjenje tehničkog problema. Organizator evidentira koji zapis je zamijenjen i zašto; neispravan zapis se ne koristi za rezultat.</li>
-<li><strong>Nema sabiranja:</strong> ne mogu se kombinovati dijelovi više aktivnosti, više dana ili više pokušaja da bi se dostigla potrebna distanca.</li>
-<li><strong>Nema izbora po vremenu:</strong> ako postoji više zapisa, ne bira se najbrži. Konačni zapis služi samo da potvrdi završetak distance i zadovoljenje tehničkih kriterija.</li>
-<li><strong>Rok:</strong> zamjenski pokušaj mora biti završen i predat unutar službenog perioda i roka predaje. Tačni rokovi još nisu potvrđeni.</li>
-<li><strong>Sigurnost:</strong> niko ne treba nastavljati ili ponavljati aktivnost zbog medalje, statusa ili GPS zapisa ako uslovi nisu sigurni.</li>
-</ul>
-<p class="info-disclaimer"><strong>Za potvrdu organizatora:</strong> predložena je najviše jedna zamjena po distanci i samo zbog dokumentovanog tehničkog problema. Potrebno je testirati proceduru i odrediti kako se tretira zapis koji je čitljiv, ali ne zadovoljava kriterij distance. Ovaj prijedlog nije aktivan uslov dok ne bude usvojen.</p>
-</section>
-
-<section class="info-subsection"><h2>ROK PREDAJE I ZAMJENSKI POKUŠAJ — PRIJEDLOG RASPOREDA</h2>
-<ul class="info-check-list">
-<li><strong>Period aktivnosti:</strong> od 27. februara 2027. u 00:00 do 7. marta 2027. u 23:59, po lokalnom vremenu u Bosni i Hercegovini.</li>
-<li><strong>Redovni rok predaje:</strong> do 8. marta 2027. u 23:59, po lokalnom vremenu u Bosni i Hercegovini.</li>
-<li><strong>Zahtjev za zamjenski pokušaj:</strong> ako je zapis tehnički neispravan, učesnik treba prijaviti problem najkasnije do 8. marta 2027. u 23:59, uz kratak opis problema.</li>
-<li><strong>Zamjenski pokušaj:</strong> mora biti obavljen najkasnije 7. marta 2027. u 23:59, dakle unutar službenog perioda aktivnosti. Zamjenski zapis predaje se najkasnije 8. marta 2027. u 23:59.</li>
-<li><strong>Jedinstveni vremenski standard:</strong> svi rokovi se računaju po lokalnom vremenu u Bosni i Hercegovini. Za izbjegavanje zabune, sistem predaje treba prikazati datum i vrijeme s vremenskom zonom.</li>
-<li><strong>Nakon isteka roka:</strong> novi zapisi se ne prihvataju, osim ako organizator unaprijed objavi opći produžetak zbog potvrđenog tehničkog prekida sistema koji je uticao na učesnike.</li>
-</ul>
-<p class="info-disclaimer"><strong>Napomena:</strong> ovo je predloženi raspored za planirani događaj. Prije objave kao obavezujućeg pravila treba potvrditi da će kanal predaje biti dostupan tokom cijelog roka i da postoji kapacitet za pregled.</p>
+<p class="info-disclaimer"><strong>Status:</strong> sportski i tehnički kriteriji su konačni. Službeni upload ostaje zatvoren dok se ne aktivira kanal predaje i objavi obavijest o obradi podataka.</p>
 </section>
 
 <section class="info-subsection"><h2>14. KONTROLNA LISTA PRIJE AKTIVIRANJA</h2>
 <ul class="info-check-list">
 <li>Odabrati i testirati podržane aplikacije i GPS uređaje.</li>
-<li>Usvojiti format(e) datoteka i provjeriti da li sadrže potrebne podatke.</li>
-<li>Definisati obračun distance, toleranciju, kontinuitet, ručne pauze, auto-pauzu, nastavak snimanja i ponovne pokušaje.</li>
-<li>Odrediti tačan period aktivnosti, rok predaje i vremensku zonu.</li>
+<li>Prihvatiti isključivo originalne GPX 1.1, FIT ili TCX datoteke s GPS koordinatama i vremenskim oznakama.</li>
+<li>Testirati prihvat i čitanje originalnih GPX 1.1, FIT i TCX datoteka na različitim uređajima; objavljeni prag, dozvoljene pauze i rokovi ostaju nepromijenjeni.</li>
+<li>Aktivirati siguran kanal predaje, potvrdu prijema i kontrolu pristupa prije otvaranja upload-a.</li>
 <li>Izraditi siguran kanal predaje, potvrdu prijema i kontrolu pristupa.</li>
 <li>Definisati kriterije pregleda, statusne oznake, odbijanje, izuzetke i prigovore.</li>
 <li>Potvrditi odgovorne pregledaoce, rokove i evidenciju odluka.</li>
@@ -335,7 +315,41 @@
 <li>Objaviti verziju pravilnika, datum stupanja na snagu i evidenciju izmjena.</li>
 </ul></section>
 
-<div class="info-disclaimer"><strong>Ključna napomena:</strong> ovo je projektni GPS standard verzije 1.0. Tehnička primjena još nije aktivna: kompatibilnost GPX/FIT/TCX formata, obračun distance i rad na različitim uređajima moraju proći testiranje. Prijave, naplata i GPS upload ostaju zatvoreni. Službena verifikacija može početi tek nakon potvrde odgovornog organizatora i objave konačnog postupka.</div>
+
+<section class="results-help" aria-labelledby="results-help-title">
+  <div class="results-help-heading">
+    <span class="results-kicker">PRAKTIČNE INFORMACIJE / ZA UČESNIKE</span>
+    <h2 id="results-help-title">KAKO ČITATI<br><em>REZULTATE.</em></h2>
+    <p>Kratak vodič kroz javnu evidenciju, statuse i konačni postupak GPS verifikacije.</p>
+  </div>
+  <div class="results-help-grid">
+    <article class="results-help-card"><span>01 / PRETRAGA</span><h3>Pronađi svoj zapis</h3><p>Pretraži javno odobreno ime ili alias, odnosno grad. Zatim suzi prikaz prema LIVE/VIRTUAL formatu i prijavljenoj distanci.</p></article>
+    <article class="results-help-card"><span>02 / STATUS</span><h3>Provjeri potvrdu</h3><p>U javnoj evidenciji prikazuju se samo zapisi koje je organizator pregledao, potvrdio i odobrio za objavu.</p></article>
+    <article class="results-help-card"><span>03 / PRIVATNOST</span><h3>Zaštiti svoje podatke</h3><p>Javna lista ne treba prikazivati adresu, kontaktne podatke, sirove GPS koordinate ni originalnu datoteku aktivnosti.</p></article>
+    <article class="results-help-card"><span>04 / ISPRAVKA</span><h3>Prijavi moguću grešku</h3><p>Ako primijetiš pogrešno prikazano ime, alias, grad ili status, obrati se organizatoru putem kontakt stranice. Ne šalji privatne GPS datoteke javno.</p></article>
+  </div>
+  <div class="results-status-legend" aria-label="Objašnjenje statusa verifikacije">
+    <h3>Šta znače statusi?</h3>
+    <dl>
+      <div><dt><span class="status-dot status-received"></span>Zaprimljeno</dt><dd>Dokaz je evidentiran; provjera još nije završena.</dd></div>
+      <div><dt><span class="status-dot status-review"></span>U provjeri</dt><dd>Ovlaštena osoba pregleda zapis prema objavljenim kriterijima.</dd></div>
+      <div><dt><span class="status-dot status-question"></span>Potrebno pojašnjenje</dt><dd>Od učesnika se može zatražiti dopuna ako je to predviđeno pravilima.</dd></div>
+      <div><dt><span class="status-dot status-confirmed"></span>Potvrđeno</dt><dd>Rezultat je prihvaćen i može biti javno prikazan uz odgovarajuću saglasnost.</dd></div>
+      <div><dt><span class="status-dot status-declined"></span>Odbijeno</dt><dd>Zapis nije prihvaćen; učesniku treba biti dostupan razlog i propisani način prigovora.</dd></div>
+    </dl>
+  </div>
+  <div class="results-faq">
+    <h3>Česta pitanja o rezultatima</h3>
+    <details><summary>Zašto još ne vidim svoj rezultat?</summary><p>Stranica je pripremljena za buduću evidenciju. Rezultat se neće pojaviti prije završetka događaja, provjere zapisa i odobrenja javne objave. Trenutno su prijave i predaja GPS dokaza zatvorene.</p></details>
+    <details><summary>Da li se VIRTUAL učesnici rangiraju prema vremenu?</summary><p>VIRTUAL format potvrđuje završetak prijavljene distance, a ne plasman prema brzini. Vrijeme se ne koristi za rangiranje niti dodjelu medalje.</p></details>
+    <details><summary>Šta ako aplikacija pokaže drugačiju distancu?</summary><p>Prikaz aplikacije može se razlikovati od obračuna iz izvorne datoteke. Organizator treba unaprijed objaviti jedinstvenu metodu obračuna i postupak za tehničke razlike. Nemoj uređivati originalni zapis.</p></details>
+    <details><summary>Mogu li tražiti ispravku ili uložiti prigovor?</summary><p>Da, kada postupak bude aktiviran, učesnik treba koristiti službeni kontakt kanal i navesti identifikaciju prijave te konkretan razlog. Rokovi, potrebni podaci i način odgovora moraju biti objavljeni u konačnom pravilniku.</p></details>
+    <details><summary>Da li će moj GPS trag biti javno dostupan?</summary><p>Ne treba biti. GPS datoteke i precizne lokacije služe samo ovlaštenim osobama za verifikaciju. Javna evidencija treba sadržavati samo minimalne podatke odobrene za objavu.</p></details>
+  </div>
+  <p class="results-help-note"><strong>Važno:</strong> statusi, rokovi, prihvaćeni formati i postupak prigovora postaju obavezujući tek kada ih organizator potvrdi i objavi kao konačna pravila.</p>
+</section>
+
+<div class="info-disclaimer"><strong>Status sistema:</strong> GPS pravilnik je konačan i važi za VIRTUAL format. Prijave, naplata i GPS upload ostaju zatvoreni dok organizator ne aktivira službeni sistem i ne objavi operativne informacije za predaju.</div>
 <div class="guide-next"><div><span class="inner-kicker">POVEZANI DOKUMENTI</span><h2>GPS pravila<br><em>i uslovi.</em></h2></div><div class="footer-info-links"><a href="./pravila.html">Opći pravilnik ↗</a><a href="./privatnost.html">Privatnost ↗</a><a href="./vodic.html">Vodič ↗</a><a href="./kontakt.html">Kontakt ↗</a></div></div>
 </section>
 </main><footer class="footer" aria-label="Podnožje stranice">
@@ -370,6 +384,7 @@
     <a href="./index.html#pocetna">NA VRH ↑</a>
   </div>
 </footer>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=development-notice-20261231"></script>
 <script type="module" src="./rezultati.js?v=results-data-20261231"></script>
+<script type="module" src="./results-calculator.js?v=pace-tool-20261231"></script>
 </body></html>

@@ -53,6 +53,58 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   /* =======================================================
+     DEVELOPMENT NOTICE
+     Public visitors see this notice. An authenticated organizer
+     preview (app_metadata.role === "organizer") does not.
+     Incognito visitors are anonymous and therefore see it.
+  ======================================================= */
+  function mountDevelopmentNotice() {
+    const header = $(".site-header");
+    if (!header || $("#developmentNotice")) return $("#developmentNotice");
+    const notice = document.createElement("aside");
+    notice.className = "development-notice";
+    notice.id = "developmentNotice";
+    notice.setAttribute("role", "status");
+    notice.setAttribute("aria-live", "polite");
+    const tag = document.createElement("span");
+    tag.className = "development-notice-tag";
+    tag.textContent = "STRANICA JE U RAZVOJU";
+    const message = document.createElement("p");
+    message.textContent = "Ovdje su prikazane planirane informacije. Trase, satnica i konačni uslovi još se potvrđuju; prijave su zatvorene.";
+    const link = document.createElement("a");
+    link.href = document.querySelector("#status") ? "#status" : "./index.html#status";
+    link.textContent = "PREGLEDAJ STATUS";
+    notice.append(tag, message, link);
+    header.insertAdjacentElement("afterend", notice);
+    return notice;
+  }
+
+  const developmentNotice = mountDevelopmentNotice();
+
+  async function syncOrganizerPreview() {
+    if (!developmentNotice) return;
+    try {
+      const config = await import("./supabase-config.js");
+      if (!config.supabaseUrl || !config.supabaseAnonKey) return;
+      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
+      const authClient = createClient(config.supabaseUrl, config.supabaseAnonKey);
+      const applySession = session => {
+        const isOrganizer = session?.user?.app_metadata?.role === "organizer";
+        developmentNotice.hidden = isOrganizer;
+        document.body.classList.toggle("organizer-preview", isOrganizer);
+      };
+      const { data, error } = await authClient.auth.getSession();
+      if (!error) applySession(data.session);
+      authClient.auth.onAuthStateChange((_event, session) => applySession(session));
+    } catch (error) {
+      // Fail open: if auth cannot be checked, keep the public notice visible.
+      console.warn("Development notice auth check unavailable; showing public notice.", error);
+    }
+  }
+
+  syncOrganizerPreview();
+
+  /* =======================================================
      SCROLL PROGRESS
      Lightweight, passive and responsive.
   ======================================================= */

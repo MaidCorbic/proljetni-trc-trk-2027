@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#211B3A">
   <title>Interni GPS validator | Proljetni Trč-Trk Tuzla 2027</title>
-  <link rel="stylesheet" href="./styles.css?v=readable-type-20261230">
+  <link rel="stylesheet" href="./styles.css?v=homepage-polish-20261231">
   <style>
     .validator-wrap{max-width:980px;margin:0 auto;padding:48px 22px 80px}
     .validator-panel{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px;margin:22px 0;box-shadow:var(--shadow)}
@@ -36,8 +36,8 @@
 <main class="validator-wrap">
   <p class="eyebrow">INTERNI ALAT · TESTIRANJE</p>
   <h1>GPS validator</h1>
-  <p>Provjera testnih GPX, FIT i TCX datoteka prema predloženom modelu GPS verifikacije.</p>
-  <div class="validator-status warn"><strong>TESTNI ALAT — NIJE SLUŽBENA VERIFIKACIJA.</strong><br>Rezultat je informativan. Prag od 98% i algoritam obračuna još zahtijevaju testiranje na različitim uređajima. Ovaj alat ne potvrđuje učešće, medalju ili službeni rezultat.</div>
+  <p>Provjera testnih GPX, FIT i TCX datoteka u odnosu na objavljeni GPS standard. Alat je interni i ne predstavlja službenu potvrdu rezultata.</p>
+  <div class="validator-status warn"><strong>TESTNI ALAT — NIJE SLUŽBENA VERIFIKACIJA.</strong><br>Rezultat je informativan i služi tehničkom testiranju parsiranja datoteka. Konačni prag za VIRTUAL učešće iznosi 98% prijavljene distance. Ovaj alat ne potvrđuje učešće, medalju ili službeni rezultat.</div>
   <section class="validator-panel">
     <h2>1. Učitaj GPS datoteku</h2>
     <div class="validator-drop">
@@ -58,7 +58,7 @@
         <div class="validator-stat"><small>Trajanje zapisa</small><strong id="durationOut">—</strong></div>
         <div class="validator-stat"><small>Format</small><strong id="formatOut">—</strong></div>
       </div>
-      <h3>Provjera predloženog praga od 98%</h3>
+      <h3>Provjera konačnog praga od 98%</h3>
       <label for="distanceSelect">Prijavljena distanca</label>
       <select id="distanceSelect">
         <option value="5">5K</option><option value="10">10K</option><option value="15">15K</option><option value="21">21K</option><option value="42">42K</option>
@@ -75,13 +75,13 @@
       <li>Postojanje i broj GPS tačaka s koordinatama i vremenskim oznakama.</li>
       <li>Izračun udaljenosti između uzastopnih GPS tačaka metodom Haversine.</li>
       <li>Početno i završno vrijeme te vremenski raspon zapisa.</li>
-      <li>Poređenje izračunate udaljenosti s predloženim pragom od 98%.</li>
+      <li>Poređenje izračunate udaljenosti s konačnim pragom od 98%.</li>
     </ul>
     <p class="validator-note">Ovaj prototip ne odlučuje o autentičnosti, ne uklanja GPS šum kao službeni parser, ne dokazuje identitet učesnika i ne obrađuje prijave. Automatski izračun može odstupati od aplikacije ili sata. FIT dekodiranje pokriva standardne FIT record poruke s GPS koordinatama; neuobičajene ili oštećene datoteke mogu zahtijevati drugi parser i ručni pregled.</p>
   </section>
   <p><a href="rezultati.html">← Povratak na GPS pravilnik</a></p>
 </main>
-<script src="./app.js"></script>
+<script src="./app.js?v=development-notice-20261231"></script>
 <script src="gps-validator.js"></script>
 </body>
 </html>

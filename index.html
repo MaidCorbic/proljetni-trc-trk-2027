@@ -10,14 +10,14 @@
   <meta property="og:description" content="Pet planiranih distanci. LIVE Tuzla i VIRTUAL BiH. Proljeće počinje korakom.">
   <meta property="og:url" content="https://maidcorbic.github.io/proljetni-trc-trk-2027/">
   <meta name="twitter:card" content="summary">
-  <meta name="description" content="Planirani Proljetni Trč-Trk Tuzla 2027: LIVE 1. marta i VIRTUAL od 27. februara do 7. marta. Pet predloženih distanci. Prijave su zatvorene.">
+  <meta name="description" content="Planirani Proljetni Trč-Trk Tuzla 2027: LIVE 1. marta i VIRTUAL od 27. februara do 7. marta. Pet utvrđenih distanci. Prijave su zatvorene.">
   <title>Proljetni Trč-Trk Tuzla 2027 | Proljeće počinje korakom</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=results-redesign-20261231">
+  <link rel="stylesheet" href="./styles.css?v=homepage-polish-20261231">
 </head>
-<body class="page-loading">
+<body class="page-loading homepage">
   <div class="site-skeleton" id="siteSkeleton" aria-hidden="true">
     <div class="skeleton-header">
       <span class="sk-logo"></span>
@@ -43,7 +43,7 @@
       <div class="sk-section-heading sk-heading-lower"><i></i><b></b><span></span></div>
       <div class="sk-card-row sk-card-row-wide"><i></i><i></i></div>
     </div>
-    <span class="sk-loading-label">PRIPREMAMO STRANICU</span>
+    <span class="sk-loading-label">SLUŽBENE INFORMACIJE</span>
   </div>
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
   <div class="scroll-progress" id="scrollProgress">
@@ -72,7 +72,12 @@
         <span class="scroll-distance-unit">/ 42 KM</span>
       </div>
   </header>
-<main id="glavni-sadrzaj">
+  <aside class="development-notice" id="developmentNotice" role="status" aria-live="polite">
+    <span class="development-notice-tag">STRANICA JE U RAZVOJU</span>
+    <p>Ovdje su prikazane planirane informacije. Trase, satnica i konačni uslovi još se potvrđuju; prijave su zatvorene.</p>
+    <a href="#status">PREGLEDAJ STATUS</a>
+  </aside>
+<main id="glavni-sadrzaj" class="homepage-main">
   <section class="hero" id="pocetna">
     <div class="hero-noise"></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
     <div class="hero-inner">
@@ -80,6 +85,16 @@
       <h1>PROLJEĆE<br>POČINJE <em>KORAKOM.</em></h1>
       <p class="hero-copy">Pet distanci. Dva načina učešća. Jedan proljetni sportski događaj koji povezuje Tuzlu i cijelu Bosnu i Hercegovinu.</p>
       <div class="hero-buttons"><a class="button button-lime" href="#utrke">PREGLEDAJ DISCIPLINE</a><a class="button button-outline" href="#dogadjaj">O DOGAĐAJU</a></div>
+      <div class="hero-countdown" aria-label="Odbrojavanje do planiranog LIVE datuma 1. marta 2027.">
+        <div class="hero-countdown-heading"><span>ODBROJAVANJE DO PLANIRANOG STARTA</span><strong>01. MART 2027.</strong></div>
+        <div class="countdown hero-countdown-grid is-loading">
+          <div><strong id="count-days">--</strong><span>DANA</span></div>
+          <div><strong id="count-hours">--</strong><span>SATI</span></div>
+          <div><strong id="count-minutes">--</strong><span>MIN</span></div>
+          <div><strong id="count-seconds">--</strong><span>SEK</span></div>
+        </div>
+        <p>Broji se do početka planiranog datuma. Tačno vrijeme starta još nije potvrđeno.</p>
+      </div>
       <div class="hero-facts">
         <div><small>PLANIRANI LIVE DATUM</small><b>01. MART 2027.</b></div>
         <div><small>LIVE DISTANCE</small><b>5 · 10 · 15 · 21 · 42K</b></div>
@@ -90,23 +105,23 @@
       <div class="hero-gallery" role="region" aria-label="Fotografije Tuzle. Za listanje koristi strelice lijevo i desno." aria-roledescription="carousel" tabindex="0">
         <div class="hero-gallery-top"><span>GRAD DOMAĆIN / TUZLA</span><span>URBAN TRACK · 2027</span></div>
         <figure class="hero-photo-slide is-active" aria-hidden="false">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Trg_slobode_on_9_Sep._2024_%283%29.jpg/1920px-Trg_slobode_on_9_Sep._2024_%283%29.jpg" alt="Trg Slobode u Tuzli, fontana i historijske gradske fasade" width="1920" height="1080" fetchpriority="high" decoding="async">
+          <img src="./assets/tuzla-trg-slobode.svg" alt="Trg Slobode u Tuzli, fontana i historijske gradske fasade" width="1920" height="1080" fetchpriority="high" decoding="async">
           <figcaption><span><b>TRG SLOBODE</b><small>Apokar · CC BY-SA 4.0</small></span><a href="https://commons.wikimedia.org/wiki/File:Trg_slobode_on_9_Sep._2024_(3).jpg" target="_blank" rel="noopener noreferrer">IZVOR I LICENCA ↗</a></figcaption>
         </figure>
         <figure class="hero-photo-slide" aria-hidden="true">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Tuzla_-_Centralni_park_1_%282019%29.jpg/1920px-Tuzla_-_Centralni_park_1_%282019%29.jpg" alt="Centralni park u Tuzli" width="1920" height="1436" loading="lazy" decoding="async">
+          <img src="./assets/tuzla-centralni-park.svg" alt="Centralni park u Tuzli" width="1920" height="1436" loading="lazy" decoding="async">
           <figcaption><span><b>CENTRALNI PARK</b><small>Sebleouf · CC BY-SA 4.0</small></span><a href="https://commons.wikimedia.org/wiki/File:Tuzla_-_Centralni_park_1_(2019).jpg" target="_blank" rel="noopener noreferrer">IZVOR I LICENCA ↗</a></figcaption>
         </figure>
         <figure class="hero-photo-slide" aria-hidden="true">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Tuzla_-_Ulica_Zlatarska_%282019%29.jpg/1920px-Tuzla_-_Ulica_Zlatarska_%282019%29.jpg" alt="Ulica Zlatarska u Tuzli" width="1440" height="1920" loading="lazy" decoding="async">
+          <img src="./assets/tuzla-zlatarska.svg" alt="Ulica Zlatarska u Tuzli" width="1440" height="1920" loading="lazy" decoding="async">
           <figcaption><span><b>ZLATARSKA ULICA</b><small>Sebleouf · CC BY-SA 4.0</small></span><a href="https://commons.wikimedia.org/wiki/File:Tuzla_-_Ulica_Zlatarska_(2019).jpg" target="_blank" rel="noopener noreferrer">IZVOR I LICENCA ↗</a></figcaption>
         </figure>
         <figure class="hero-photo-slide" aria-hidden="true">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Tuzla_-_slana_jezera.jpg/1920px-Tuzla_-_slana_jezera.jpg" alt="Slana jezera u Tuzli" width="1920" height="1080" loading="lazy" decoding="async">
+          <img src="./assets/tuzla-panonska-jezera.svg" alt="Slana jezera u Tuzli" width="1920" height="1080" loading="lazy" decoding="async">
           <figcaption><span><b>SLANA JEZERA</b><small>Szajci · CC BY-SA 4.0</small></span><a href="https://commons.wikimedia.org/wiki/File:Tuzla_-_slana_jezera.jpg" target="_blank" rel="noopener noreferrer">IZVOR I LICENCA ↗</a></figcaption>
         </figure>
         <figure class="hero-photo-slide" aria-hidden="true">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Tuzla_-_Spomenik_Kralju_Stjepanu_Tvrtku_I_Kotromani%C4%87u_%282019%29.jpg/1920px-Tuzla_-_Spomenik_Kralju_Stjepanu_Tvrtku_I_Kotromani%C4%87u_%282019%29.jpg" alt="Spomenik kralju Tvrtku I u Centralnom parku Tuzle" width="1440" height="1920" loading="lazy" decoding="async">
+          <img src="./assets/tuzla-spomenik-tvrtku.svg" alt="Spomenik kralju Tvrtku I u Centralnom parku Tuzle" width="1440" height="1920" loading="lazy" decoding="async">
           <figcaption><span><b>SPOMENIK TVRTKU I</b><small>Sebleouf · CC BY-SA 4.0</small></span><a href="https://commons.wikimedia.org/wiki/File:Tuzla_-_Spomenik_Kralju_Stjepanu_Tvrtku_I_Kotromani%C4%87u_(2019).jpg" target="_blank" rel="noopener noreferrer">IZVOR I LICENCA ↗</a></figcaption>
         </figure>
         <div class="hero-gallery-controls" aria-label="Kontrole fotografija">
@@ -133,7 +148,7 @@
     <section class="quick-access" aria-labelledby="quick-access-title">
     <div class="quick-access-head"><div><span class="quick-kicker">SVE NA JEDNOM MJESTU</span><h2 id="quick-access-title">BRZI <em>PRISTUP.</em></h2></div><p>Pet najvažnijih ulaza u informacije o planiranom događaju.</p></div>
     <div class="quick-grid quick-grid-compact">
-      <a class="quick-card" href="./discipline.html"><span class="quick-index">01 / DISCIPLINE</span><strong>LIVE i VIRTUAL</strong><small>Pet predloženih distanci</small><b aria-hidden="true">↗</b></a>
+      <a class="quick-card" href="./discipline.html"><span class="quick-index">01 / DISCIPLINE</span><strong>LIVE i VIRTUAL</strong><small>Pet utvrđenih distanci</small></a>
       <a class="quick-card" href="#live"><span class="quick-index">02 / TUZLA</span><strong>LIVE format</strong><small>Trasa i satnica u pripremi</small><b aria-hidden="true">↗</b></a>
       <a class="quick-card" href="#gps-model"><span class="quick-index">03 / GPS</span><strong>Kako funkcioniše</strong><small>Planirani tok učešća</small><b aria-hidden="true">↗</b></a>
       <a class="quick-card" href="#informacije"><span class="quick-index">04 / INFO CENTAR</span><strong>Pravila i podrška</strong><small>Privatnost, rezultati i kontakt</small><b aria-hidden="true">↗</b></a>
@@ -144,7 +159,7 @@
     <div class="section-label"><span>01</span> / UPOZNAJ DOGAĐAJ</div>
     <div class="about-grid">
       <div><h2>VIŠE OD<br>JOŠ JEDNE <em>TRKE.</em></h2></div>
-      <div class="about-copy"><p class="lead">Proljetni Trč-Trk je poziv da izađeš, pokreneš se i budeš dio sportske priče koja povezuje ljude.</p><p>Odaberi zajednički start u Tuzli ili istrči svoju virtualnu distancu u gradu u kojem živiš. Nije važno gdje počinje tvoja staza — važno je da napraviš svoj korak.</p><a class="under-link" href="#utrke">Pogledaj dostupne distance <b>↗</b></a></div>
+      <div class="about-copy"><p class="lead">Proljetni Trč-Trk je poziv da izađeš, pokreneš se i budeš dio sportske priče koja povezuje ljude.</p><p>Odaberi zajednički start u Tuzli ili istrči svoju virtualnu distancu u gradu u kojem živiš. Nije važno gdje počinje tvoja staza — važno je da napraviš svoj korak.</p><a class="under-link" href="#utrke">Pogledaj dostupne distance</a></div>
     </div>
     <div class="fact-strip">
       <div><b>01.03.</b><span>LIVE DATUM</span></div><div><b>5–42K</b><span>LIVE TUZLA</span></div><div><b>5–42K</b><span>VIRTUAL BiH</span></div><div><b>1</b><span>PLANIRANA MEDALJA</span></div>
@@ -160,53 +175,10 @@
     </div>
     <div class="why-poster-grid">
       <article class="why-poster why-poster-lime"><span class="why-number">01 / GRAD</span><strong>TUZLA<br>U POKRETU.</strong><p>U centru priče je grad domaćin, njegova energija i zajednički sportski događaj.</p><span class="why-stamp">TUZLA · 2027</span></article>
-      <article class="why-poster why-poster-coral"><span class="why-number">02 / IZBOR</span><strong>TVAJA<br>DISTANCA.</strong><p>Pet planiranih distanci i dva predložena formata — izbor koji prati tvoj cilj.</p><span class="why-stamp">5K — 42K</span></article>
+      <article class="why-poster why-poster-coral"><span class="why-number">02 / IZBOR</span><strong>TVOJA<br>DISTANCA.</strong><p>Pet utvrđenih distanci u LIVE i VIRTUAL formatu.</p><span class="why-stamp">5K — 42K</span></article>
       <article class="why-poster why-poster-violet"><span class="why-number">03 / ZAJEDNO</span><strong>JEDNA<br>PRIČA.</strong><p>Učešće iz Tuzle ili svog grada u BiH, uz isti proljetni motiv: napraviti svoj korak.</p><span class="why-stamp">LIVE + VIRTUAL</span></article>
     </div>
     <p class="why-footnote">Ovo je predstavljanje ideje i planiranog koncepta događaja. Konačni program zavisi od potvrde organizacionih i sigurnosnih uslova.</p>
-  </section>
-
-  <section class="event-status-section section" id="status">
-    <div class="section-label"><span>STATUS</span> / ŠTA JE POZNATO, A ŠTA SE JOŠ PRIPREMA</div>
-    <div class="status-intro">
-      <h2>JASNE INFORMACIJE.<br><em>BEZ NAGAĐANJA.</em></h2>
-      <p>Program je u pripremi. Planirani datumi i distance nisu konačna potvrda održavanja; trase, tehnički uslovi i organizacioni detalji čekaju službenu potvrdu.</p>
-    </div>
-    <div class="event-status-grid">
-      <article class="event-status-card"><span class="status-card-label">PLANIRANO</span><strong>Datumi događaja</strong><p>LIVE: 1. mart 2027. VIRTUAL: 27. februar – 7. mart 2027.</p></article>
-      <article class="event-status-card"><span class="status-card-label">PLANIRANO</span><strong>Pet distanci</strong><p>5K, 10K, 15K, 21K i 42K za oba predložena formata.</p></article>
-      <article class="event-status-card"><span class="status-card-label status-pending">U PRIPREMI</span><strong>Trase i tehnička pravila</strong><p>LIVE trasa i satnica još nisu potvrđene. GPS format i rokovi su definisani; tehnička kompatibilnost i kanal predaje čekaju testiranje.</p></article>
-      <article class="event-status-card"><span class="status-card-label status-closed">ZATVORENO</span><strong>Prijave i uplate</strong><p>Registracija nije otvorena. Nema rezervacije mjesta, naplate ni slanja rezultata.</p></article>
-    </div>
-  </section>
-
-  <section class="news-section section" id="novosti" aria-labelledby="news-title">
-    <div class="section-label"><span>OBAVJEŠTENJA</span> / VAŽNE INFORMACIJE O DOGAĐAJU</div>
-    <div class="news-intro">
-      <div><span class="news-kicker">PRATI PRIPREME</span><h2 id="news-title">NOVOSTI I<br><em>OBAVJEŠTENJA.</em></h2></div>
-      <p>Na ovom mjestu objavljivat ćemo važne informacije i potvrđene novosti o Proljetnom Trč-Trku. Dok se detalji pripremaju, izdvajamo trenutno stanje događaja.</p>
-    </div>
-    <div class="news-grid">
-      <article class="news-card news-card-featured">
-        <div class="news-card-top"><span>01 / PRIJAVE</span><b class="news-status news-status-closed">ZATVORENO</b></div>
-        <h3>Prijave još nisu otvorene</h3>
-        <p>Trenutno nije moguće prijaviti učešće, rezervisati mjesto niti izvršiti uplatu. Informacije o početku prijava bit će objavljene ovdje.</p>
-        <a href="#prijava">Status prijava <span aria-hidden="true">↗</span></a>
-      </article>
-      <article class="news-card">
-        <div class="news-card-top"><span>02 / LIVE TUZLA</span><b class="news-status news-status-pending">U PRIPREMI</b></div>
-        <h3>Trasa i satnica čekaju potvrdu</h3>
-        <p>Službena LIVE ruta, startna lokacija i vremena bit će objavljeni nakon provjere i potrebnih odobrenja.</p>
-        <a href="#live">Prati LIVE informacije <span aria-hidden="true">↗</span></a>
-      </article>
-      <article class="news-card">
-        <div class="news-card-top"><span>03 / VIRTUAL BiH</span><b class="news-status news-status-pending">U PRIPREMI</b></div>
-        <h3>GPS procedura bit će objavljena</h3>
-        <p>Način evidentiranja aktivnosti, prihvaćeni GPS zapisi, rokovi i kanal dostave još nisu konačno utvrđeni.</p>
-        <a href="#gps-model">Pogledaj planirani GPS model <span aria-hidden="true">↗</span></a>
-      </article>
-    </div>
-    <p class="news-note">Ovo su trenutna obavještenja o statusu priprema, a ne objave s datumom. Sve promjene bit će unesene na ovu stranicu nakon službene potvrde.</p>
   </section>
 
   <section class="races section" id="utrke">
@@ -224,7 +196,7 @@
       <div class="distance-panel-foot"><span>LOKACIJA: TUZLA</span><span>RUTE I DETALJI U PRIPREMI</span></div>
     </div>
     <div class="distance-panel virtual-panel" id="virtualni-format">
-      <div class="distance-panel-head"><div><span class="distance-kicker">02 / TRČI NA SVOJOJ LOKACIJI</span><h3>VIRTUAL BiH</h3><p>Učestvuj iz svog grada u Bosni i Hercegovini. Aktivnost se planira potvrđivati GPS zapisom prema pravilima koja će organizator objaviti.</p></div><span class="distance-tag">CIJELA BiH</span></div>
+      <div class="distance-panel-head"><div><span class="distance-kicker">02 / TRČI NA SVOJOJ LOKACIJI</span><h3>VIRTUAL BiH</h3><p>Učestvuj iz svog grada u Bosni i Hercegovini. VIRTUAL rezultat potvrđuje se jednim originalnim GPX 1.1, FIT ili TCX zapisom uz najmanje 98% prijavljene distance.</p></div><span class="distance-tag">CIJELA BiH</span></div>
       <div class="distance-options">
         <article class="distance-option" data-race-type="VIRTUAL" data-distance="5" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi VIRTUAL 5 kilometara"><span>01</span><strong>5<small>KM</small></strong><b>5K</b><em>VIRTUAL</em><span class="select-hint">ODABERI</span></article>
         <article class="distance-option" data-race-type="VIRTUAL" data-distance="10" role="button" tabindex="0" aria-pressed="false" aria-label="Odaberi VIRTUAL 10 kilometara"><span>02</span><strong>10<small>KM</small></strong><b>10K</b><em>VIRTUAL</em><span class="select-hint">ODABERI</span></article>
@@ -234,18 +206,12 @@
       </div>
       <div class="distance-panel-foot"><span>LOKACIJA: PO IZBORU U BiH</span><span>27. FEB – 07. MART 2027. · PLANIRANI TERMIN</span></div>
     </div>
-    <p class="distance-disclaimer">Sve navedene discipline predstavljaju planirani program. Konačna potvrda zavisi od organizacionih, sigurnosnih, tehničkih i potrebnih službenih uslova. Prijave još nisu otvorene.</p>
+    <p class="distance-disclaimer">Distance i VIRTUAL GPS kriteriji su konačno utvrđeni. LIVE trasa, satnica, sigurnosni plan i drugi organizacioni uslovi objavljuju se prije otvaranja prijava. Prijave su zatvorene.</p>
     <div class="race-tools" id="info">
       <div class="race-tool-copy">
         <span class="distance-kicker">PLANIRANI DATUM DOGAĐAJA</span>
-        <h3>Odbrojavanje do planiranog datuma.</h3>
-        <p>Datum LIVE događaja je planiran za 1. mart 2027. Tačno vrijeme starta još nije objavljeno.</p>
-        <div class="countdown is-loading" aria-label="Odbrojavanje do planiranog datuma">
-          <div><strong id="count-days">--</strong><span>DANA</span></div>
-          <div><strong id="count-hours">--</strong><span>SATI</span></div>
-          <div><strong id="count-minutes">--</strong><span>MIN</span></div>
-          <div><strong id="count-seconds">--</strong><span>SEK</span></div>
-        </div>
+        <h3>Sačuvaj planirani datum.</h3>
+        <p>LIVE događaj je planiran za 1. mart 2027. Dodaj datum u kalendar ili podijeli informacije s drugima. Tačno vrijeme starta još nije objavljeno.
       </div>
       <div class="race-tool-actions">
         <button class="tool-button tool-primary" id="share-event" type="button">PODIJELI DOGAĐAJ</button>
@@ -296,13 +262,13 @@
         <span class="gps-kicker">BEZ KLASIČNOG STARTNOG PAKETA</span>
         <h2>TRKA SE BILJEŽI.<br><em>REZULTAT SE POTVRĐUJE.</em></h2>
       </div>
-      <p>Koncept predviđa GPS evidenciju bez klasičnog preuzimanja startnog paketa. LIVE format je planiran na jednoj službeno potvrđenoj trasi u Tuzli; VIRTUAL format na lokaciji po izboru u Bosni i Hercegovini. Tehnička pravila su objavljena; testiranje sistema predaje je u toku.</p>
+      <p>VIRTUAL GPS pravila su konačno utvrđena i objavljena. LIVE format predviđen je na jednoj službeno označenoj trasi u Tuzli; tačna ruta, satnica i sigurnosni uslovi bit će objavljeni nakon potrebnih provjera i odobrenja. Službeni kanal za predaju GPS zapisa još nije aktiviran.</p>
     </div>
     <div class="gps-mode-grid">
       <article class="gps-mode-card gps-live-mode">
         <span class="gps-card-index">01 / LIVE TUZLA</span>
         <div class="gps-mode-heading"><strong>JEDNA OZNAČENA TRASA.</strong><span>GPS / LIVE</span></div>
-        <p>Planirano je trčanje na jednoj službeno potvrđenoj i označenoj ruti u Tuzli. Trasa još nije objavljena. GPS zapis bi bilježio aktivnost prema pravilima koja organizator tek treba potvrditi.</p>
+        <p>LIVE učešće održavat će se na jednoj službeno potvrđenoj i označenoj ruti u Tuzli. Učesnici neće birati alternativnu rutu. Tačna trasa i satnica bit će objavljene nakon terenske provjere i potrebnih odobrenja. Ovaj prikaz nije navigacijska uputa.</p>
         <div class="gps-route-art" aria-hidden="true">
           <svg viewBox="0 0 520 100">
             <path d="M12 76 C65 76 65 20 130 20 S195 80 258 54 S330 14 388 42 S455 78 508 15"/>
@@ -315,12 +281,12 @@
       <article class="gps-mode-card gps-virtual-mode">
         <span class="gps-card-index">02 / VIRTUAL BiH</span>
         <div class="gps-mode-heading"><strong>TVOJ GRAD. TVOJ RITAM.</strong><span>GPS / VIRTUAL</span></div>
-        <p>Trčiš na lokaciji po svom izboru u BiH. Aktivnost se planira evidentirati aplikacijom ili sportskim satom koji bilježi GPS, prema pravilima organizatora.</p>
+        <p>VIRTUAL aktivnost izvodi se na lokaciji po izboru unutar Bosne i Hercegovine. Za potvrdu distance potreban je jedan originalni GPX 1.1, FIT ili TCX zapis koji ispunjava konačni prag od najmanje 98% prijavljene distance.</p>
         <div class="gps-city-art" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span>
           <b>RUN ANYWHERE</b>
         </div>
-        <span class="gps-mode-foot">CIJELA BiH · GPS ZAPIS · PLANIRANI PERIOD</span>
+        <span class="gps-mode-foot">BiH · GPS ZAPIS · 27.02–07.03.2027.</span>
       </article>
     </div>
     <div class="gps-flow" aria-label="Planirani koraci GPS učešća">
@@ -347,7 +313,7 @@
       </article>
       <article class="participant-card participant-virtual">
         <span>02 / VIRTUAL BiH</span><h3>Prije GPS aktivnosti</h3>
-        <ul><li>Planirani period je 27. februar – 7. mart 2027. u okviru BiH.</li><li>Sačekaj objavu dozvoljenih načina evidentiranja aktivnosti.</li><li>Provjeri da uređaj ili aplikacija bilježi GPS zapis i čuva aktivnost.</li><li>Ne šalji zapis dok službeni kanal i rok ne budu objavljeni.</li></ul>
+        <ul><li>VIRTUAL period je 27. februar – 7. mart 2027. u okviru BiH.</li><li>Sačekaj objavu dozvoljenih načina evidentiranja aktivnosti.</li><li>Provjeri da uređaj ili aplikacija bilježi GPS zapis i čuva aktivnost.</li><li>Ne šalji zapis dok službeni kanal i rok ne budu objavljeni.</li></ul>
         <a href="#gps-model">Kako je zamišljen GPS model ↗</a>
       </article>
       <article class="participant-card participant-safety">
@@ -357,6 +323,49 @@
       </article>
     </div>
     <div class="participant-note"><strong>VAŽNO:</strong> prijave i kotizacije nisu otvorene; dobni uslovi i kanal za predaju GPS zapisa moraju biti objavljeni prije prijava. Ne šalji lične podatke, dokumente, rezultate ni uplate putem neslužbenih kanala.</div>
+  </section>
+
+  <section class="event-status-section section" id="status">
+    <div class="section-label"><span>STATUS</span> / ŠTA JE POZNATO, A ŠTA SE JOŠ PRIPREMA</div>
+    <div class="status-intro">
+      <h2>JASNE INFORMACIJE.<br><em>BEZ NAGAĐANJA.</em></h2>
+      <p>Sportske distance i VIRTUAL GPS pravila su konačno utvrđeni. Održavanje LIVE događaja i otvaranje prijava zavise od objave trase, satnice, sigurnosnih i ostalih organizacionih uslova.</p>
+    </div>
+    <div class="event-status-grid">
+      <article class="event-status-card"><span class="status-card-label">PLANIRANO</span><strong>Datumi događaja</strong><p>LIVE: 1. mart 2027. VIRTUAL: 27. februar – 7. mart 2027.</p></article>
+      <article class="event-status-card"><span class="status-card-label">PLANIRANO</span><strong>Pet distanci</strong><p>5K, 10K, 15K, 21K i 42K za oba predložena formata.</p></article>
+      <article class="event-status-card"><span class="status-card-label status-pending">U PRIPREMI</span><strong>Trase i tehnička pravila</strong><p>LIVE trasa i satnica još nisu potvrđene. VIRTUAL GPS standard je konačan: GPX 1.1, FIT ili TCX; najmanje 98% distance; jedan zapis po distanci. Kanal predaje još nije aktiviran.</p></article>
+      <article class="event-status-card"><span class="status-card-label status-closed">ZATVORENO</span><strong>Prijave i uplate</strong><p>Registracija nije otvorena. Nema rezervacije mjesta, naplate ni slanja rezultata.</p></article>
+    </div>
+  </section>
+
+  <section class="news-section section" id="novosti" aria-labelledby="news-title">
+    <div class="section-label"><span>OBAVJEŠTENJA</span> / VAŽNE INFORMACIJE O DOGAĐAJU</div>
+    <div class="news-intro">
+      <div><span class="news-kicker">PRATI PRIPREME</span><h2 id="news-title">NOVOSTI I<br><em>OBAVJEŠTENJA.</em></h2></div>
+      <p>Na ovom mjestu objavljivat ćemo važne informacije i potvrđene novosti o Proljetnom Trč-Trku. Dok se detalji pripremaju, izdvajamo trenutno stanje događaja.</p>
+    </div>
+    <div class="news-grid">
+      <article class="news-card news-card-featured">
+        <div class="news-card-top"><span>01 / PRIJAVE</span><b class="news-status news-status-closed">ZATVORENO</b></div>
+        <h3>Prijave još nisu otvorene</h3>
+        <p>Trenutno nije moguće prijaviti učešće, rezervisati mjesto niti izvršiti uplatu. Informacije o početku prijava bit će objavljene ovdje.</p>
+        <a href="#prijava">Status prijava</a>
+      </article>
+      <article class="news-card">
+        <div class="news-card-top"><span>02 / LIVE TUZLA</span><b class="news-status news-status-pending">U PRIPREMI</b></div>
+        <h3>Trasa i satnica čekaju potvrdu</h3>
+        <p>Službena LIVE ruta, startna lokacija i vremena bit će objavljeni nakon provjere i potrebnih odobrenja.</p>
+        <a href="#live">Prati LIVE informacije</a>
+      </article>
+      <article class="news-card">
+        <div class="news-card-top"><span>03 / VIRTUAL BiH</span><b class="news-status news-status-pending">U PRIPREMI</b></div>
+        <h3>GPS procedura bit će objavljena</h3>
+        <p>VIRTUAL GPS pravila su konačna: najmanje 98% distance, originalni GPX 1.1, FIT ili TCX zapis i jedan zapis po distanci. Rok i način predaje navedeni su u pravilniku; službeni upload još nije aktiviran.</p>
+        <a href="./rezultati.html#gps-standard">Pogledaj konačni GPS standard</a>
+      </article>
+    </div>
+    <p class="news-note">Ovo su trenutna obavještenja o statusu priprema, a ne objave s datumom. Sve promjene bit će unesene na ovu stranicu nakon službene potvrde.</p>
   </section>
 
   <section class="info-hub-section section" id="informacije">
@@ -388,7 +397,7 @@
         <section class="faq-group">
           <h3>01 / FORMAT I DATUMI</h3>
           <details><summary>Da li je događaj LIVE ili VIRTUAL?</summary><p>Planirana su oba formata. LIVE je predviđen u Tuzli na jednoj službeno označenoj trasi, dok bi VIRTUAL učesnici trčali na lokaciji po svom izboru u Bosni i Hercegovini.</p></details>
-          <details><summary>Koje distance su planirane?</summary><p>Za oba formata planirane su distance 5K, 10K, 15K, 21K i 42K. Konačna ponuda biće potvrđena prije otvaranja prijava.</p></details>
+          <details><summary>Koje distance su planirane?</summary><p>Utvrđene distance za LIVE i VIRTUAL format su 5K, 10K, 15K, 21K i 42K. Prijave ostaju zatvorene do objave svih organizacionih uslova.</p></details>
           <details><summary>Kada je planirana LIVE trka?</summary><p>Planirani datum je 1. mart 2027. Tačna satnica i lokacija starta još nisu potvrđene.</p></details>
           <details><summary>Koji je period za VIRTUAL BiH?</summary><p>Planirani period je od 27. februara do 7. marta 2027. Konačni uslovi i rokovi biće objavljeni prije prijava.</p></details>
         </section>
@@ -396,7 +405,7 @@
           <h3>02 / GPS I REZULTATI</h3>
           <details><summary>Kako funkcioniše LIVE GPS format?</summary><p>LIVE je planiran na jednoj službeno potvrđenoj i označenoj ruti u Tuzli. GPS zapis bi služio za evidentiranje aktivnosti; tačna trasa, pravila i način potvrde rezultata biće objavljeni naknadno.</p></details>
           <details><summary>Mogu li LIVE učesnici izabrati bilo koju rutu?</summary><p>Ne. LIVE format je planiran na jednoj označenoj trasi u Tuzli. Učesnici neće birati proizvoljnu alternativnu rutu. Konačna trasa biće objavljena nakon terenske provjere i potrebnih odobrenja.</p></details>
-          <details><summary>Kako se potvrđuje VIRTUAL rezultat?</summary><p>Planirano je dostavljanje GPS zapisa iz aplikacije za trčanje ili sportskog sata. Format datoteke, rok i službeni kanal za slanje još nisu potvrđeni.</p></details>
+          <details><summary>Kako se potvrđuje VIRTUAL rezultat?</summary><p>Jednim originalnim GPX 1.1, FIT ili TCX zapisom s GPS tačkama i vremenskim oznakama. Potrebno je ostvariti najmanje 98% prijavljene distance. Aktivnost mora biti izvedena u BiH od 27. februara do 7. marta 2027. Rok za predaju zapisa ili prijavu tehničkog problema je 8. mart 2027. do 23:59 po vremenu BiH. Službeni upload trenutno nije aktivan.</p></details>
           <details><summary>Da li moram dijeliti lokaciju uživo?</summary><p>Javno praćenje učesnika uživo nije dio trenutno planiranog koncepta. GPS zapis bi služio za provjeru rezultata prema pravilima koja će organizator objaviti.</p></details>
           <details><summary>Da li se preuzima startni paket ili broj?</summary><p>Ne planira se klasično preuzimanje startnog paketa. Učešće je zamišljeno kroz digitalne upute i GPS evidenciju. Pravila o eventualnim oznakama i ostalim detaljima biće objavljena naknadno.</p></details>
         </section>
@@ -450,6 +459,6 @@
     <a href="#pocetna">NA VRH ↑</a>
   </div>
 </footer>
-<script type="module" src="./app.js?v=skeleton-26s-20261230"></script>
+<script type="module" src="./app.js?v=development-notice-20261231"></script>
 </body>
 </html>
