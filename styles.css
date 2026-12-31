@@ -13577,3 +13577,7 @@ body:not(.homepage) main small {
     max-width:40px;
   }
 }
+
+
+/* Latin motto removed from mobile header. */
+.mobile-header-motto { display:none !important; }
