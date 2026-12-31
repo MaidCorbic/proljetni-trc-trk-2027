@@ -57,30 +57,59 @@ document.addEventListener("DOMContentLoaded", () => {
      Lightweight, passive and responsive.
   ======================================================= */
 
-  const progressBar = $("#scrollProgressBar");
-  const scrollDistanceValue = $("#scrollDistanceValue");
   const visualDistanceKm = 42;
+  let progressBar = $("#scrollProgressBar");
+  let scrollDistanceValue = $("#scrollDistanceValue");
   let scrollTicking = false;
 
+  // Inner pages share the same tracker even when their HTML has no
+  // dedicated progress markup. Keep the homepage's existing elements.
+  if (!$("#scrollProgress")) {
+    const progressTrack = document.createElement("div");
+    progressTrack.className = "scroll-progress";
+    progressTrack.id = "scrollProgress";
+    progressTrack.setAttribute("role", "progressbar");
+    progressTrack.setAttribute("aria-label", "Put kroz sajt");
+    progressTrack.setAttribute("aria-valuemin", "0");
+    progressTrack.setAttribute("aria-valuemax", "100");
+    progressBar = document.createElement("div");
+    progressBar.className = "scroll-progress-bar";
+    progressBar.id = "scrollProgressBar";
+    progressTrack.appendChild(progressBar);
+    document.body.prepend(progressTrack);
+  }
+
+  if (!scrollDistanceValue) {
+    const distanceLabel = document.createElement("div");
+    distanceLabel.className = "scroll-distance-label";
+    distanceLabel.setAttribute("aria-label", "Vizuelni napredak kroz stranicu");
+    distanceLabel.innerHTML =
+      '<span class="scroll-distance-caption">PUT KROZ SAJT</span>' +
+      '<strong id="scrollDistanceValue">0,0</strong>' +
+      '<span class="scroll-distance-unit">/ 42 KM</span>';
+    const header = $(".site-header");
+    (header || document.body).appendChild(distanceLabel);
+    scrollDistanceValue = $("#scrollDistanceValue");
+  }
+
+  // Measure the complete document, not an individual section. This keeps
+  // the scale correct after responsive reflow, image loading and orientation changes.
   function updateScrollProgress() {
-    if (!progressBar && !scrollDistanceValue) return;
-
-    const scrollableHeight =
-      document.documentElement.scrollHeight - window.innerHeight;
-
-    const progress = scrollableHeight > 0
-      ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
-      : 0;
+    const scroller = document.scrollingElement || document.documentElement;
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    const scrollableHeight = Math.max(0, scroller.scrollHeight - viewportHeight);
+    const scrollPosition = Math.max(0, Math.min(scroller.scrollTop || window.scrollY || 0, scrollableHeight));
+    const progress = scrollableHeight > 0 ? scrollPosition / scrollableHeight : 0;
+    const percent = progress * 100;
 
     if (progressBar) {
-      progressBar.style.width = (progress * 100) + "%";
+      progressBar.style.width = percent.toFixed(3) + "%";
+      progressBar.parentElement?.setAttribute("aria-valuenow", String(Math.round(percent)));
     }
 
-    // This is a visual metaphor for progress through the website,
-    // not a measurement of kilometres actually run by participants.
+    // Website-progress metaphor only; it is not participant race data.
     if (scrollDistanceValue) {
-      const displayedKm = (progress * visualDistanceKm).toFixed(1);
-      scrollDistanceValue.textContent = displayedKm.replace(".", ",");
+      scrollDistanceValue.textContent = (progress * visualDistanceKm).toFixed(1).replace(".", ",");
     }
 
     scrollTicking = false;
@@ -94,6 +123,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("scroll", onPageScroll, { passive: true });
   window.addEventListener("resize", onPageScroll, { passive: true });
+  window.addEventListener("orientationchange", onPageScroll, { passive: true });
+  window.visualViewport?.addEventListener("resize", onPageScroll, { passive: true });
+  window.visualViewport?.addEventListener("scroll", onPageScroll, { passive: true });
+  window.addEventListener("load", onPageScroll, { once: true });
+
+  if ("ResizeObserver" in window) {
+    const pageSizeObserver = new ResizeObserver(onPageScroll);
+    pageSizeObserver.observe(document.documentElement);
+    if (document.body) pageSizeObserver.observe(document.body);
+  }
+
   updateScrollProgress();
 
   /* =======================================================
