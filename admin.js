@@ -398,6 +398,7 @@ function renderTestLedger() {
       <div class="admin-toolbar">
         <label class="admin-filter">Format<select id="test-ledger-format"><option value="">Svi formati</option><option value="live">LIVE</option><option value="virtual">VIRTUAL</option></select></label>
         <label class="admin-filter">Distanca<select id="test-ledger-distance"><option value="">Sve distance</option><option value="5">5K</option><option value="10">10K</option><option value="15">15K</option><option value="21">21K</option><option value="42">42K</option></select></label>
+        <button type="button" class="admin-btn secondary" id="test-ledger-add">Dodaj sintetički test</button>
         <button type="button" class="admin-btn secondary" id="test-ledger-export">Izvezi testni CSV</button>
         <button type="button" class="admin-btn secondary" id="test-ledger-clear">Obriši testne zapise</button>
       </div>
@@ -407,6 +408,7 @@ function renderTestLedger() {
     panel.querySelector("#test-ledger-format").addEventListener("change", renderTestLedger);
     panel.querySelector("#test-ledger-distance").addEventListener("change", renderTestLedger);
     panel.querySelector("#test-ledger-export").addEventListener("click", exportTestLedger);
+    panel.querySelector("#test-ledger-add").addEventListener("click", addSyntheticTestRecord);
     panel.querySelector("#test-ledger-clear").addEventListener("click", () => {
       if (!window.confirm("Obrisati lokalne testne zapise iz ovog preglednika?")) return;
       localStorage.removeItem(TEST_LEDGER_KEY);
@@ -426,6 +428,23 @@ function renderTestLedger() {
     tbody.append(tr);
   });
   say(panel.querySelector("#test-ledger-count"), rows.length + " testnih zapisa prikazano · ukupno " + readTestLedger().length);
+}
+function addSyntheticTestRecord() {
+  const existing = readTestLedger();
+  const nextNumber = existing.length + 1;
+  const record = {
+    id: "TEST-" + Date.now().toString(36).toUpperCase(),
+    test_record: true,
+    city: "Tuzla (TEST)",
+    category: nextNumber % 2 ? "live" : "virtual",
+    distance_km: [5,10,15,21,42][(nextNumber - 1) % 5],
+    medal_status: "test_requested",
+    payment_status: "pending",
+    created_at: new Date().toISOString()
+  };
+  localStorage.setItem(TEST_LEDGER_KEY, JSON.stringify([...existing, record]));
+  renderTestLedger();
+  say(dashboardMessage, "Dodan je sintetički testni zapis. Nije poslan u Supabase i ne predstavlja stvarnu prijavu.");
 }
 function exportTestLedger() {
   const panel = document.querySelector("#local-test-ledger");
