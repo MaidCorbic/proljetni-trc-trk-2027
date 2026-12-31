@@ -13784,3 +13784,75 @@ body:not(.homepage) main small {
 @media (prefers-reduced-motion: reduce) {
   .homepage-main > .final-cta .homepage-email-submit { transition: none; }
 }
+
+/* MOBILE SKELETON + HERO — match the real first-screen layout. */
+@media (max-width: 700px) {
+  .site-skeleton { overflow:hidden; padding-bottom:18px; }
+  .site-skeleton .skeleton-header {
+    display:grid; grid-template-columns:minmax(0,1fr) 42px; align-items:center;
+    gap:12px; min-height:62px; padding:9px 14px;
+  }
+  .site-skeleton .sk-logo { width:min(42vw,142px); height:35px; }
+  .site-skeleton .sk-nav { display:none; }
+  .site-skeleton .sk-header-button { display:block; width:42px; height:42px; border-radius:10px; }
+  .site-skeleton .skeleton-hero {
+    display:flex; flex-direction:column; align-items:stretch; gap:18px;
+    min-height:0; padding:25px 16px 20px;
+  }
+  .site-skeleton .sk-hero-copy { display:flex; flex-direction:column; gap:12px; width:100%; }
+  .site-skeleton .sk-kicker { width:68%; height:23px; border-radius:999px; }
+  .site-skeleton .sk-title { width:94%; height:clamp(35px,10vw,48px); border-radius:7px; }
+  .site-skeleton .sk-title-short { width:76%; }
+  .site-skeleton .sk-copy { width:100%; height:12px; }
+  .site-skeleton .sk-copy-short { width:72%; }
+  .site-skeleton .sk-actions { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:5px; }
+  .site-skeleton .sk-actions i { height:48px; border-radius:9px; }
+  .site-skeleton .sk-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:4px; }
+  .site-skeleton .sk-facts i { height:44px; border-radius:8px; }
+  .site-skeleton .sk-hero-image { display:block; width:100%; height:clamp(170px,48vw,220px); border-radius:16px; }
+  .site-skeleton .skeleton-content { display:none; }
+  .site-skeleton .sk-loading-label { display:block; margin:10px 16px 0; text-align:center; font-size:8px; letter-spacing:.14em; }
+  body.homepage .hero {
+    display:grid !important; grid-template-columns:minmax(0,1fr) !important;
+    gap:17px !important; padding:25px 16px 20px !important;
+  }
+  body.homepage .hero-inner, body.homepage .hero-art {
+    width:100% !important; min-width:0 !important; max-width:100% !important;
+  }
+  body.homepage .hero h1 {
+    max-width:12ch; font-size:clamp(39px,10.7vw,49px) !important;
+    line-height:.95 !important; letter-spacing:-.06em !important;
+  }
+  body.homepage .hero-format-links {
+    display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:9px !important; width:100%;
+  }
+  body.homepage .hero-format-link {
+    min-width:0; min-height:132px !important; padding:12px 10px !important; overflow-wrap:anywhere;
+  }
+  body.homepage .hero-format-link > strong { font-size:clamp(23px,6.7vw,30px) !important; letter-spacing:-.045em; }
+  body.homepage .hero-format-link > small { font-size:10px !important; line-height:1.4 !important; }
+  body.homepage .hero-format-link > b { display:block !important; font-size:8px !important; line-height:1.4 !important; }
+  body.homepage .hero-buttons {
+    display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important;
+  }
+  body.homepage .hero-buttons .button {
+    min-width:0; min-height:48px !important; padding:9px 7px !important;
+    font-size:9px !important; line-height:1.25; text-align:center;
+  }
+  body.homepage .hero-countdown { width:100%; min-width:0; }
+  body.homepage .hero-countdown .countdown { grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+  body.homepage .hero-art { display:block !important; height:auto !important; margin:0 !important; }
+  body.homepage .hero-gallery { width:100%; min-height:0; aspect-ratio:16 / 10; border-radius:15px; }
+  body.homepage .hero-gallery img { width:100%; height:100%; object-fit:cover; }
+  body.homepage .hero-bottom { display:flex !important; flex-wrap:wrap; gap:7px 14px; font-size:8px; }
+}
+@media (max-width:380px) {
+  .site-skeleton .skeleton-hero { padding-inline:13px; }
+  body.homepage .hero { padding-inline:13px !important; }
+  body.homepage .hero-format-link { min-height:126px !important; padding-inline:8px !important; }
+  body.homepage .hero-buttons .button { font-size:8px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-skeleton * { animation:none !important; }
+}
