@@ -1,4 +1,4 @@
-import test from "node:test";
+import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
@@ -7,6 +7,10 @@ const server = spawn("python3", ["-m", "http.server", "4173", "--bind", "127.0.0
   stdio: "ignore",
 });
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+after(() => {
+  server.kill();
+});
 
 test("registration page stays closed and does not render data fields", async () => {
   await sleep(700);
