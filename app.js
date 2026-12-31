@@ -698,11 +698,11 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#calendar-live")?.addEventListener("click", () => {
     downloadCalendar({
       filename: "proljetni-trc-trk-live-tuzla-2027",
-      summary: "Proljetni Trč-Trk Tuzla 2027 — planirani LIVE datum",
+      summary: "Proljetni Trč-Trk Tuzla 2027 — LIVE period",
       start: "20270301",
-      end: "20270302",
+      end: "20270421",
       description:
-        "Planirani datum LIVE događaja. Tačno vrijeme, lokacija i detalji još nisu potvrđeni."
+        "LIVE period traje od 1. marta do 20. aprila 2027. Satnica, lokacija i detalji starta biće objavljeni."
     });
 
     showFeedback(
@@ -713,11 +713,11 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#calendar-virtual")?.addEventListener("click", () => {
     downloadCalendar({
       filename: "proljetni-trc-trk-virtual-bih-2027",
-      summary: "Proljetni Trč-Trk — planirani VIRTUAL period",
-      start: "20270227",
-      end: "20270308",
+      summary: "Proljetni Trč-Trk — VIRTUAL period",
+      start: "20270305",
+      end: "20270426",
       description:
-        "Planirani virtualni period od 5. marta do 25. aprila 2027. Konačni uslovi još nisu potvrđeni."
+        "VIRTUAL period traje od 5. marta do 25. aprila 2027. u Bosni i Hercegovini."
     });
 
     showFeedback(
