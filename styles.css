@@ -8038,3 +8038,100 @@ main p {
   .race-card,.price-card,.info-hub-card,.participant-card,.gps-mode-card,
   .info-card,.guide-card,.city-landmark-grid article,.distance-option{transition:none}
 }
+
+
+/* MOBILE HERO GALLERY — swipe + visible navigation */
+@media (max-width:700px) {
+  .hero {
+    min-height: 1010px;
+    padding-bottom: 350px;
+  }
+  .hero-art {
+    left: 6%;
+    right: 7%;
+    bottom: 76px;
+    height: 270px;
+  }
+  .hero-gallery {
+    overflow: hidden;
+    box-shadow: 5px 5px 0 var(--street-coral), 9px 9px 0 rgba(215,241,113,.72);
+  }
+  .hero-photo-slide {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transform: none;
+    transition: opacity .32s ease, visibility .32s ease;
+  }
+  .hero-photo-slide.is-active {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+  }
+  .hero-photo-slide:first-of-type:not(.is-active) {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .hero-photo-slide figcaption {
+    left: 16px;
+    right: 14px;
+    bottom: 58px;
+    gap: 8px;
+  }
+  .hero-photo-slide figcaption b { font-size: clamp(19px,6vw,25px); }
+  .hero-photo-slide figcaption small { font-size: 8px; }
+  .hero-photo-slide figcaption a {
+    max-width: 96px;
+    padding: 6px;
+    font-size: 7px;
+  }
+  .hero-gallery-controls {
+    display: flex;
+    left: 13px;
+    right: 13px;
+    bottom: 12px;
+    gap: 6px;
+  }
+  .hero-gallery-controls > button {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    font-size: 17px;
+  }
+  .hero-gallery-dots {
+    display: flex;
+    gap: 4px;
+    margin-right: auto;
+  }
+  .hero-gallery-dots button {
+    min-width: 25px;
+    width: 25px;
+    height: 27px;
+    padding: 0;
+    font-size: 9px;
+  }
+  .hero-gallery-count { font-size: 9px; white-space: nowrap; }
+  .hero-gallery-sticker {
+    display: block;
+    top: 17%;
+    right: -8px;
+    padding: 6px 9px;
+    font-size: 8px;
+  }
+  .hero-gallery-sticker b { font-size: 18px; }
+  .hero-gallery-note { display: none; }
+}
+@media (max-width:390px) {
+  .hero { min-height: 1000px; padding-bottom: 340px; }
+  .hero-art { height: 250px; bottom: 72px; }
+  .hero-gallery-top { font-size: 7px; }
+  .hero-gallery-dots { gap: 2px; }
+  .hero-gallery-dots button { min-width: 22px; width: 22px; height: 25px; font-size: 8px; }
+  .hero-gallery-controls { left: 10px; right: 10px; gap: 4px; }
+  .hero-gallery-controls > button { flex-basis: 30px; width: 30px; min-width: 30px; height: 30px; }
+  .hero-gallery-count { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-slide { transition: none !important; }
+}
