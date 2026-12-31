@@ -7889,3 +7889,5 @@ main p {
  .race-card,.price-card,.info-hub-card,.participant-card,.gps-mode-card,.footer-link-column a{transition:none}
  .race-card:hover,.price-card:hover,.info-hub-card:hover,.participant-card:hover,.gps-mode-card:hover{transform:none}
 }
+
+.footer-brand img{display:block;width:clamp(180px,19vw,250px);max-height:68px;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)}
