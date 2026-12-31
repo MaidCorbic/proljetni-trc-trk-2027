@@ -17,7 +17,7 @@ create table if not exists public.registrations (
   shipping_address text,
   rules_consent boolean not null default false check (rules_consent = true),
   privacy_consent boolean not null default false check (privacy_consent = true),
-  guardian_consent boolean not null default false check (guardian_consent = true),
+  guardian_consent boolean not null default false,
   payment_status text not null default 'pending' check (payment_status in ('pending','paid','refunded')),
   registration_status text not null default 'pending' check (registration_status in ('pending','confirmed','verified','rejected')),
   result_proof_url text,
@@ -29,6 +29,9 @@ alter table public.registrations
   add column if not exists public_results_opt_in boolean not null default false,
   add column if not exists public_display_name text,
   add column if not exists result_verified_at timestamptz;
+
+comment on column public.registrations.guardian_consent is
+  'True only when guardian consent is applicable and has been obtained; false otherwise.';
 
 alter table public.registrations enable row level security;
 revoke all on table public.registrations from anon, authenticated;
