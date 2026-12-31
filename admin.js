@@ -37,6 +37,7 @@ if (config.supabaseUrl && config.supabaseAnonKey && !config.supabaseUrl.includes
         await loadMaintenanceSetting();
         await loadRegistrationSetting();
         renderTestLedger();
+        await loadGpsEvidence();
       } else {
         await client.auth.signOut();
         say(loginMessage, "Sesija nema administratorsku ulogu. Prijavi se organizatorskim nalogom.");
@@ -86,6 +87,7 @@ loginForm?.addEventListener("submit", async event => {
   await loadMaintenanceSetting();
   await loadRegistrationSetting();
   renderTestLedger();
+  await loadGpsEvidence();
 });
 
 async function loadRows() {
@@ -96,7 +98,7 @@ async function loadRows() {
   let data, error;
   try {
     ({ data, error } = await client.from("registrations")
-      .select("id,full_name,email,city,category,distance_km,payment_status,medal_status,registration_status,public_display_name,public_results_opt_in,result_verified_at,created_at")
+      .select("id,full_name,email,city,category,distance_km,payment_status,medal_status,registration_status,public_display_name,public_results_opt_in,result_proof_url,result_verified_at,created_at")
       .order("created_at", {ascending:false}));
   } catch (requestError) {
     error = requestError;
@@ -306,10 +308,19 @@ function createRow(row) {
     option.value = value;
     option.textContent = statusLabels[value];
     option.selected = row.registration_status === value;
+    if (value === "verified" && !row.result_proof_url && row.registration_status !== "verified") {
+      option.disabled = true;
+      option.textContent = "Rezultat verifikovan (potreban GPS dokaz)";
+    }
     statusSelect.append(option);
   }
   statusSelect.addEventListener("change", async () => {
     const nextStatus = statusSelect.value;
+    if (nextStatus === "verified" && !row.result_proof_url) {
+      statusSelect.value = row.registration_status;
+      say(dashboardMessage, "Rezultat se ne može označiti verifikovanim bez evidentiranog GPS dokaza. GPS upload još nije aktivan.");
+      return;
+    }
     const update = {
       registration_status: nextStatus,
       result_verified_at: nextStatus === "verified" ? (row.result_verified_at || new Date().toISOString()) : null
@@ -521,4 +532,73 @@ function exportTestLedger() {
   const csv = "\uFEFF" + [columns.map(([label])=>esc(label)).join(","),...rows.map(row=>columns.map(([,key])=>esc(row[key])).join(","))].join("\r\n");
   const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
   const link = document.createElement("a"); link.href=url; link.download="trc-trk-test-prijave.csv"; document.body.append(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+}
+
+
+async function loadGpsEvidence() {
+  if (!client || !signedIn || !dashboard) return;
+  let panel = document.querySelector("#gps-review-panel");
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "gps-review-panel";
+    panel.className = "admin-card";
+    panel.innerHTML = `
+      <div class="section-kicker">PRIVATNI DOKAZI / GPS</div>
+      <h2>Pregled GPS dokaza</h2>
+      <p class="admin-help">Samo organizator može pregledati metapodatke i preuzeti privatnu datoteku. Prihvatanje GPS dokaza ne mijenja automatski status prijave ili javne rezultate.</p>
+      <div class="admin-results-line"><span id="gps-review-message" class="admin-status" role="status">Učitavanje GPS dokaza…</span><button type="button" class="admin-btn secondary" id="gps-review-refresh">Osvježi GPS dokaze</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Prijava</th><th>Format / distanca</th><th>Izračunato</th><th>Trajanje</th><th>Datoteka</th><th>Pregled</th></tr></thead><tbody id="gps-review-rows"><tr><td colspan="6" class="admin-empty">Učitavanje…</td></tr></tbody></table></div>`;
+    dashboard.append(panel);
+    panel.querySelector("#gps-review-refresh").addEventListener("click",loadGpsEvidence);
+  }
+  const tbody = panel.querySelector("#gps-review-rows");
+  const message = panel.querySelector("#gps-review-message");
+  tbody.replaceChildren();
+  let data,error;
+  try {
+    ({data,error}=await client.from("gps_evidence").select("id,registration_id,user_id,storage_path,file_format,file_size_bytes,calculated_distance_km,started_at,ended_at,review_status,created_at").order("created_at",{ascending:false}));
+  } catch (requestError) { error=requestError; }
+  if(error) {
+    say(message,"GPS evidencija nije dostupna. Provjeri primjenu migracije i administratorsku RLS politiku.");
+    const row=document.createElement("tr"),cell=document.createElement("td");cell.colSpan=6;cell.className="admin-empty";cell.textContent="Nije moguće učitati GPS dokaze.";row.append(cell);tbody.append(row);return;
+  }
+  say(message,(data?.length||0)+" GPS dokaza u evidenciji.");
+  if(!data?.length) {
+    const row=document.createElement("tr"),cell=document.createElement("td");cell.colSpan=6;cell.className="admin-empty";cell.textContent="Još nema predanih GPS dokaza.";row.append(cell);tbody.append(row);return;
+  }
+  for(const evidence of data) {
+    const row=document.createElement("tr");
+    const add=(value)=>{const cell=document.createElement("td");cell.textContent=String(value??"—");row.append(cell);return cell;};
+    add(evidence.registration_id);
+    add(evidence.file_format+" · "+(evidence.file_size_bytes/1024/1024).toFixed(2)+" MB");
+    add(Number(evidence.calculated_distance_km).toFixed(3)+" km");
+    add(new Date(evidence.started_at).toLocaleString("bs-BA")+" – "+new Date(evidence.ended_at).toLocaleString("bs-BA"));
+    const fileCell=add("");
+    const download=document.createElement("button");download.type="button";download.className="admin-btn secondary";download.textContent="Preuzmi privatni zapis";
+    download.addEventListener("click",async()=>{
+      download.disabled=true;
+      const {data:link,error:linkError}=await client.storage.from("gps-evidence").createSignedUrl(evidence.storage_path,60);
+      download.disabled=false;
+      if(linkError||!link?.signedUrl){say(message,"Privatna datoteka nije dostupna.");return;}
+      window.open(link.signedUrl,"_blank","noopener,noreferrer");
+    });
+    fileCell.append(download);
+    const reviewCell=add("");
+    const select=document.createElement("select");
+    [["pending","Čeka pregled"],["needs_review","Dodatna provjera"],["accepted","Prihvaćen dokaz"],["rejected","Odbijen dokaz"]].forEach(([value,label])=>{
+      const option=document.createElement("option");option.value=value;option.textContent=label;option.selected=evidence.review_status===value;select.append(option);
+    });
+    select.setAttribute("aria-label","Status GPS dokaza");
+    const save=document.createElement("button");save.type="button";save.className="admin-btn secondary";save.textContent="Sačuvaj pregled";
+    save.addEventListener("click",async()=>{
+      if(!signedIn||!window.confirm("Sačuvati status GPS pregleda? Ova radnja ne mijenja status prijave.")){select.value=evidence.review_status;return;}
+      save.disabled=true;
+      const {error:updateError}=await client.from("gps_evidence").update({review_status:select.value}).eq("id",evidence.id);
+      save.disabled=false;
+      if(updateError){say(message,"Status GPS pregleda nije sačuvan.");select.value=evidence.review_status;return;}
+      evidence.review_status=select.value;say(message,"Status GPS dokaza je sačuvan.");
+    });
+    reviewCell.append(select,save);
+    tbody.append(row);
+  }
 }

@@ -1,6 +1,6 @@
 /* Verified Supabase registration. Public intake is controlled by site_settings.registration_open (default false). */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
-import { supabaseUrl, supabaseAnonKey } from "./supabase-config.js";
+import { supabaseUrl, supabaseAnonKey, turnstileSiteKey } from "./supabase-config.js";
 
 const form = document.querySelector("#registration-form");
 const statusBox = document.querySelector("#registration-status");
@@ -94,8 +94,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
     const linkButton = form.querySelector("#reg-send-link");
     const authMessage = form.querySelector("#reg-auth-message");
     const details = form.querySelector("#reg-details");
-    const submitButton = form.querySelector("#reg-submit");
-
+ 
     const syncSession = session => {
       currentSession = session;
       const user = session?.user;
@@ -113,6 +112,11 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
     };
 
     syncSession(currentSession);
+    if (currentSession?.user && (currentSession.user.email_confirmed_at || currentSession.user.confirmed_at)) {
+      client.from("registrations").select("id,category,distance_km").eq("user_id",currentSession.user.id).then(({data,error}) => {
+        if (!error) (data || []).forEach(row => renderGpsUpload(row.id));
+      });
+    }
     linkButton.addEventListener("click", async () => {
       const address = email.value.trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
@@ -137,19 +141,26 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
       }
     });
 
-    form.addEventListener("submit", async event => {
+    // renderForm() may run again after an Auth state change. Bind the submit
+    // handler only once so a confirmed magic-link session cannot create
+    // duplicate INSERT requests from stacked listeners.
+    if (form.dataset.submitBound !== "true") {
+      form.dataset.submitBound = "true";
+      form.addEventListener("submit", async event => {
       event.preventDefault();
+      const activeSubmitButton = form.querySelector("#reg-submit");
+      const activeAuthMessage = form.querySelector("#reg-auth-message");
       if (!currentSession?.user) {
-        authMessage.textContent = "Prvo potvrdi e-mail adresu.";
+        activeAuthMessage.textContent = "Prvo potvrdi e-mail adresu.";
         return;
       }
       const user = currentSession.user;
       if (!(user.email_confirmed_at || user.confirmed_at)) {
-        authMessage.textContent = "E-mail još nije potvrđen. Otvori link iz poruke.";
+        activeAuthMessage.textContent = "E-mail još nije potvrđen. Otvori link iz poruke.";
         return;
       }
       if (!form.reportValidity()) return;
-      submitButton.disabled = true;
+      activeSubmitButton.disabled = true;
       say(form.querySelector("#reg-result"), "Slanje prijave…");
       const category = form.querySelector('input[name="category"]:checked')?.value;
       const payload = {
@@ -179,7 +190,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
       } catch {
         error = { message: "Provjeri internet vezu i pokušaj ponovo." };
       }
-      submitButton.disabled = false;
+      activeSubmitButton.disabled = false;
       const result = form.querySelector("#reg-result");
       if (error) {
         if (error.code === "23505") {
@@ -192,8 +203,10 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
         return;
       }
       say(result, "Prijava je zaprimljena. Referenca: " + data.id + ". Status: zaprimljeno. Plaćanje nije izvršeno.");
-      submitButton.disabled = true;
-    });
+      activeSubmitButton.disabled = true;
+      renderGpsUpload(data.id);
+      });
+    }
   };
 
   try {
@@ -219,6 +232,81 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
     form.replaceChildren();
     setStatus("Nije moguće provjeriti status prijava. Iz sigurnosnih razloga slanje je onemogućeno. " + error.message, true);
   }
+
+  async function renderGpsUpload(registrationId) {
+    let holder = form.querySelector("#gps-upload-panels");
+    if (!holder) {
+      holder = document.createElement("div");
+      holder.id = "gps-upload-panels";
+      form.querySelector("#reg-result")?.after(holder);
+    }
+    if (holder.querySelector('[data-registration-id="' + registrationId + '"]')) return;
+    const panel = document.createElement("section");
+    panel.dataset.registrationId = registrationId;
+    panel.className = "reg-payment";
+    panel.style.marginTop = "22px";
+    holder.append(panel);
+    const heading = document.createElement("h3");
+    heading.textContent = "GPS DOKAZ";
+    const note = document.createElement("p");
+    note.className = "reg-help";
+    note.textContent = "Pošalji GPX ili TCX zapis za ovu prijavu. Datoteka ostaje privatna i čeka ručni pregled organizatora. FIT trenutno nije podržan.";
+    panel.append(heading,note);
+    if (!turnstileSiteKey) {
+      const missing = document.createElement("p");
+      missing.className = "reg-help";
+      missing.textContent = "GPS slanje još nije aktivirano: organizator treba podesiti javni CAPTCHA ključ.";
+      panel.append(missing);
+      return;
+    }
+    const file = document.createElement("input");
+    file.type = "file"; file.accept = ".gpx,.tcx,application/gpx+xml,application/xml,text/xml";
+    file.required = true; file.setAttribute("aria-label","GPS datoteka GPX ili TCX");
+    const captcha = document.createElement("div");
+    captcha.className = "cf-turnstile";
+    captcha.dataset.sitekey = turnstileSiteKey;
+    const button = document.createElement("button");
+    button.type = "button"; button.className = "reg-btn primary"; button.textContent = "POŠALJI GPS DOKAZ";
+    const message = document.createElement("p");
+    message.className = "reg-help"; message.setAttribute("role","status"); message.setAttribute("aria-live","polite");
+    panel.append(file,captcha,button,message);
+    if (!window.turnstile) {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true; script.defer = true;
+      document.head.append(script);
+      await new Promise(resolve => { script.addEventListener("load",resolve,{once:true}); script.addEventListener("error",resolve,{once:true}); });
+    }
+    if (!window.turnstile) { message.textContent = "CAPTCHA se nije učitao. Pokušaj ponovo kasnije."; return; }
+    const widgetId = window.turnstile.render(captcha,{sitekey:turnstileSiteKey});
+    button.addEventListener("click",async () => {
+      if (!file.files?.[0]) { message.textContent = "Odaberi GPX ili TCX datoteku."; return; }
+      const session = (await client.auth.getSession()).data.session;
+      if (!session?.access_token) { message.textContent = "Prijavi se ponovo prije slanja."; return; }
+      const token = window.turnstile.getResponse(widgetId);
+      if (!token) { message.textContent = "Prvo završi CAPTCHA provjeru."; return; }
+      const payload = new FormData();
+      payload.append("registrationId",registrationId);
+      payload.append("turnstileToken",token);
+      payload.append("file",file.files[0]);
+      button.disabled = true; message.textContent = "Provjera i slanje GPS zapisa…";
+      try {
+        const response = await fetch(supabaseUrl + "/functions/v1/gps-evidence-upload",{
+          method:"POST",headers:{Authorization:"Bearer "+session.access_token,apikey:supabaseAnonKey},body:payload
+        });
+        const result = await response.json().catch(()=>({}));
+        message.textContent = response.ok
+          ? "GPS dokaz je zaprimljen i čeka ručni pregled. Izračunata udaljenost: " + result.calculatedDistanceKm + " km."
+          : "GPS dokaz nije poslan (" + (result.code || response.status) + ").";
+        if (response.ok) { file.disabled = true; button.disabled = true; }
+        else { window.turnstile.reset(widgetId); button.disabled = false; }
+      } catch {
+        message.textContent = "Mrežna greška. Pokušaj ponovo.";
+        window.turnstile.reset(widgetId); button.disabled = false;
+      }
+    });
+  }
+
 } else if (form) {
   form.replaceChildren();
   if (statusBox) statusBox.textContent = "Supabase nije konfigurisan. Slanje prijava nije dostupno.";

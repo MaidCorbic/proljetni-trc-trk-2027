@@ -1,0 +1,31 @@
+name: GPS evidence retention
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  retention:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 2 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce 30-day post-event GPS retention
+        env:
+          RETENTION_SECRET: ${{ secrets.GPS_RETENTION_CRON_SECRET }}
+          SUPABASE_FUNCTION_URL: https://lkbdzdmihxkkxtdckbwv.supabase.co/functions/v1/gps-evidence-retention
+        run: |
+          set -euo pipefail
+          if [ -z "${RETENTION_SECRET}" ]; then
+            echo "Missing repository secret GPS_RETENTION_CRON_SECRET"
+            exit 1
+          fi
+          status=$(curl --silent --show-error --output response.json --write-out "%{http_code}" \
+            --request POST "${SUPABASE_FUNCTION_URL}" \
+            --header "Authorization: Bearer ${RETENTION_SECRET}" \
+            --header "Content-Type: application/json")
+          cat response.json
+          test "${status}" = "200"
