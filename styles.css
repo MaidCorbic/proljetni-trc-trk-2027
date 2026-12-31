@@ -11185,3 +11185,90 @@ html.site-maintenance body { visibility:visible; min-height:100vh; margin:0; bac
 .maintenance-card p { max-width:420px; margin:0 auto; color:rgba(255,255,255,.78); font-size:15px; line-height:1.7; }
 .maintenance-rule { display:block; width:54px; height:4px; margin:34px auto 18px; border-radius:4px; background:#d5f36b; }
 .maintenance-card small { color:rgba(255,255,255,.56); font-size:9px; font-weight:800; letter-spacing:.12em; }
+
+
+/* Mobile distance cards: balanced two-column layout */
+@media (max-width: 700px) {
+  .races .distance-panel {
+    padding: 22px 18px;
+    margin-top: 18px;
+    border-radius: 18px;
+  }
+
+  .races .distance-panel-head {
+    display: block;
+  }
+
+  .races .distance-panel-head > .distance-tag {
+    display: inline-flex;
+    margin-top: 16px;
+    padding: 9px 12px;
+  }
+
+  .races .distance-panel-head h3 {
+    margin-top: 10px;
+    font-size: clamp(32px, 9vw, 42px);
+  }
+
+  .races .distance-panel-head p {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .races .distance-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0 18px;
+  }
+
+  .races .distance-option {
+    min-width: 0;
+    min-height: 164px;
+    padding: 16px 14px;
+    border-radius: 15px;
+    border-width: 1.5px;
+    box-shadow: 0 4px 0 rgba(25, 22, 42, .08);
+  }
+
+  .races .distance-option:last-child {
+    grid-column: auto;
+  }
+
+  .races .distance-option strong {
+    margin-top: 20px;
+    font-size: clamp(42px, 11vw, 54px);
+  }
+
+  .races .distance-option > b {
+    font-size: 10px;
+    letter-spacing: .8px;
+  }
+
+  .races .distance-option em {
+    margin-top: 7px;
+    font-size: 8px;
+  }
+
+  .races .distance-panel-foot {
+    flex-direction: column;
+    gap: 9px;
+    font-size: 8px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 380px) {
+  .races .distance-panel {
+    padding-inline: 14px;
+  }
+
+  .races .distance-options {
+    gap: 9px;
+  }
+
+  .races .distance-option {
+    min-height: 150px;
+    padding: 14px 11px;
+  }
+}
