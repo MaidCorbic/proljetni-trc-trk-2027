@@ -24,6 +24,7 @@ create table if not exists public.gps_evidence (
   created_at timestamptz not null default now(),
   constraint gps_evidence_time_order check (ended_at > started_at)
 );
+create unique index if not exists gps_evidence_one_submission_per_registration on public.gps_evidence(registration_id);
 alter table public.gps_evidence enable row level security;
 revoke all on public.gps_evidence from public, anon, authenticated;
 
