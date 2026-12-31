@@ -149,6 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
     nav.classList.remove("open");
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "Otvori navigaciju");
+    $(".mobile-bottom-more")?.setAttribute("aria-expanded", "false");
   }
 
   function toggleMenu() {
@@ -161,6 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "aria-label",
       isOpen ? "Zatvori navigaciju" : "Otvori navigaciju"
     );
+    $(".mobile-bottom-more")?.setAttribute("aria-expanded", String(isOpen));
     if (isOpen) nav.querySelector("a")?.focus({ preventScroll: true });
   }
 
@@ -180,15 +182,18 @@ document.addEventListener("DOMContentLoaded", () => {
       !nav.contains(event.target) &&
       !menuButton?.contains(event.target)
     ) {
-      /* MOBILE BOTTOM NAV — section highlighting and existing menu access. */
+      closeMenu();
+    }
+  });
+
+  /* MOBILE BOTTOM NAV — section highlighting and existing menu access. */
   const bottomNav = $(".mobile-bottom-nav");
-  const bottomNavLinks = bottomNav ? $("a.mobile-bottom-link[href^='#']", bottomNav) : [];
+  const bottomNavLinks = bottomNav ? $$("a.mobile-bottom-link[href^='#']", bottomNav) : [];
   const bottomMore = $(".mobile-bottom-more", bottomNav || document);
-  const mainMenuToggle = $(".menu-toggle");
 
   bottomMore?.addEventListener("click", () => {
-    mainMenuToggle?.click();
-    const expanded = mainMenuToggle?.getAttribute("aria-expanded") === "true";
+    menuButton?.click();
+    const expanded = menuButton?.getAttribute("aria-expanded") === "true";
     bottomMore.setAttribute("aria-expanded", String(expanded));
   });
 
@@ -204,16 +209,12 @@ document.addEventListener("DOMContentLoaded", () => {
           else link.removeAttribute("aria-current");
         });
       });
-    }, { rootMargin:"-25% 0px -65% 0px", threshold:0 });
+    }, { rootMargin: "-25% 0px -65% 0px", threshold: 0 });
     bottomNavLinks.forEach(link => {
       const section = $(link.getAttribute("href"));
       if (section) bottomActiveObserver.observe(section);
     });
   }
-
-  closeMenu();
-    }
-  });
 
   window.addEventListener("resize", () => {
     if (window.innerWidth > 1650) closeMenu();
