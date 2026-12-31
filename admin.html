@@ -59,6 +59,94 @@
     .backlink:hover{color:var(--green)}
     @media(max-width:760px){.admin-page{padding:26px 15px 48px}.admin-head{align-items:flex-start;flex-direction:column}.admin-head-actions{width:100%}.admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-toolbar{grid-template-columns:1fr}.admin-results-line{align-items:flex-start;flex-direction:column}.admin-card{border-radius:13px}}
     @media(max-width:390px){.admin-summary{gap:8px}.admin-stat{padding:13px}.admin-stat strong{font-size:29px}}
+
+    /* STREET-ART TABLE — bold hierarchy, clean data, responsive cards */
+    .table-wrap{
+      position:relative;overflow:auto;isolation:isolate;
+      border:2px solid var(--deep);border-radius:4px;
+      background:#fff;box-shadow:7px 7px 0 rgba(81,65,125,.22);
+      scrollbar-color:var(--green) #eeeaf3;scrollbar-width:thin;
+    }
+    .table-wrap:before{
+      content:"START / LISTA UČESNIKA";display:block;
+      padding:10px 14px;background:var(--deep);color:var(--lime);
+      border-bottom:3px solid var(--coral);
+      font:900 10px/1 "DM Sans",sans-serif;letter-spacing:.16em;
+    }
+    .table-wrap table{min-width:1040px;width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
+    .table-wrap th{
+      padding:15px 13px;background:#e9e5ef;color:var(--deep);
+      border-bottom:2px solid var(--deep);font-size:9px;font-weight:900;
+      letter-spacing:.12em;white-space:nowrap;
+    }
+    .table-wrap th:first-child{border-left:5px solid var(--coral)}
+    .table-wrap td{
+      padding:15px 13px;border-bottom:1px solid #e8e4ed;
+      color:#39344a;vertical-align:middle;line-height:1.5;
+      background:#fff;transition:background .16s ease;
+    }
+    .table-wrap tbody tr:nth-child(even) td{background:#f8f6fa}
+    .table-wrap tbody tr:hover td{background:#f0f5d9}
+    .table-wrap tbody tr:hover td:first-child{box-shadow:inset 5px 0 var(--coral)}
+    .table-wrap td:first-child{
+      color:var(--deep);font-size:13px;font-weight:800;
+      border-left:5px solid transparent;
+    }
+    .table-wrap tbody tr:hover td:first-child{border-left-color:var(--coral)}
+    .table-wrap td:nth-child(4){font:900 21px/.95 "Barlow Condensed",sans-serif;color:var(--deep);white-space:nowrap}
+    .table-wrap td:nth-child(4)::first-letter{color:var(--green)}
+    .table-wrap td:nth-child(5){font-weight:800}
+    .table-wrap select,.table-wrap input[type=text]{
+      min-height:38px;border:1px solid #d8d2e2;border-radius:4px;
+      background:#fff;font-size:11px;
+    }
+    .table-wrap .admin-btn{border-radius:3px;box-shadow:3px 3px 0 rgba(33,27,58,.16)}
+    .admin-table-status{font-size:10px;font-weight:900;letter-spacing:.02em}
+    .admin-empty{padding:34px!important;font-size:13px!important}
+    @media(max-width:760px){
+      .table-wrap{overflow:visible;box-shadow:5px 5px 0 rgba(81,65,125,.2)}
+      .table-wrap:before{padding:11px 13px}
+      .table-wrap table{display:block;min-width:0;width:100%;font-size:12px}
+      .table-wrap thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+      .table-wrap tbody{display:grid;gap:12px;padding:12px;background:#f4f1f7}
+      .table-wrap tbody tr{
+        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:0;overflow:hidden;border:1px solid rgba(33,27,58,.2);
+        border-radius:4px;background:#fff;box-shadow:4px 4px 0 rgba(81,65,125,.16);
+      }
+      .table-wrap tbody td{
+        display:flex;flex-direction:column;justify-content:center;gap:5px;
+        min-width:0;padding:12px 11px;border:0;border-bottom:1px solid #eeeaf3;
+        background:#fff!important;overflow-wrap:anywhere;
+      }
+      .table-wrap tbody td:before{
+        display:block;color:#777087;font:900 8px/1.3 "DM Sans",sans-serif;
+        letter-spacing:.1em;text-transform:uppercase;
+      }
+      .table-wrap tbody td:nth-child(1){grid-column:1/-1;padding:15px 13px 12px;border-left:5px solid var(--coral);font-size:15px}
+      .table-wrap tbody td:nth-child(1):before{content:"UČESNIK"}
+      .table-wrap tbody td:nth-child(2):before{content:"GRAD"}
+      .table-wrap tbody td:nth-child(3):before{content:"FORMAT"}
+      .table-wrap tbody td:nth-child(4):before{content:"DISTANCA"}
+      .table-wrap tbody td:nth-child(5):before{content:"UPLATA"}
+      .table-wrap tbody td:nth-child(6){grid-column:1/-1}
+      .table-wrap tbody td:nth-child(6):before{content:"STATUS PRIJAVE"}
+      .table-wrap tbody td:nth-child(7){grid-column:1/-1}
+      .table-wrap tbody td:nth-child(7):before{content:"JAVNA EVIDENCIJA"}
+      .table-wrap tbody td:nth-child(8){grid-column:1/-1;border-bottom:0}
+      .table-wrap tbody td:nth-child(8):before{content:"VIDLJIVOST"}
+      .table-wrap tbody tr:hover td{background:#fff!important}
+      .table-wrap tbody tr:hover td:first-child{background:#f4f8df!important}
+      .table-wrap td:nth-child(4){font-size:25px}
+      .table-wrap .admin-public-controls{min-width:0;width:100%}
+      .table-wrap .admin-public-controls input[type=text]{width:100%}
+      .table-wrap .admin-public-controls .admin-btn{min-height:38px}
+      .table-wrap .admin-empty{grid-column:1/-1;display:block;text-align:center;padding:25px!important}
+    }
+    @media(max-width:390px){
+      .table-wrap tbody{padding:9px;gap:10px}
+      .table-wrap tbody td{padding:11px 9px}
+    }
   </style>
 </head>
 <body>
