@@ -1,100 +1,215 @@
-/* Polished registration preview. Public submissions and payment intentionally remain disabled. */
-(() => {
-  const form = document.querySelector("#registration-form");
-  if (!form) return;
+/* Verified Supabase registration. Public intake is controlled by site_settings.registration_open (default false). */
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { supabaseUrl, supabaseAnonKey } from "./supabase-config.js";
 
-  form.innerHTML = `
-    <section class="reg-official-preview">
-      <div class="reg-progress" aria-label="Pregled prijave: informativni korak">
-        <span class="active"></span><span></span><span></span>
-      </div>
-      <p class="reg-step-label">KORAK 01 / IZBOR FORMATA</p>
-      <h2>Odaberi svoj start.</h2>
-      <p class="reg-intro">Odaberi format i distancu da pregledaš planirane detalje. Ovaj pregled ne prikuplja lične podatke i ne šalje prijavu.</p>
+const form = document.querySelector("#registration-form");
+const statusBox = document.querySelector("#registration-status");
+const say = (element, message) => { if (element) element.textContent = message; };
 
-      <div class="reg-choice-grid" role="radiogroup" aria-label="Format učešća">
-        <label class="reg-choice">
-          <input type="radio" name="official-format" value="live" checked>
-          <span><strong>LIVE · TUZLA</strong><small>Planirana startna i ciljna zona kod Panonskih jezera</small></span>
-        </label>
-        <label class="reg-choice">
-          <input type="radio" name="official-format" value="virtual">
-          <span><strong>VIRTUAL · BILO GDJE</strong><small>Učešće s lokacije po izboru, u BiH ili inostranstvu</small></span>
-        </label>
-      </div>
+if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
+  const client = createClient(supabaseUrl, supabaseAnonKey);
+  let registrationOpen = false;
+  let currentSession = null;
 
-      <div class="reg-grid" style="margin-top:22px">
-        <div class="reg-field full">
-          <label for="official-distance">ODABERI DISTANCU</label>
-          <select id="official-distance">
-            <option value="5">5K · 5 kilometara</option>
-            <option value="10">10K · 10 kilometara</option>
-            <option value="15">15K · 15 kilometara</option>
-            <option value="21">21K · Polumaraton</option>
-            <option value="42">42K · Maraton</option>
-          </select>
-          <span class="reg-help">Planirane distance događaja: 5K, 10K, 15K, 21K i 42K.</span>
-        </div>
-      </div>
-
-      <div class="reg-summary" aria-live="polite" style="margin-top:22px">
-        <div><small>FORMAT</small><strong id="official-summary-format">LIVE · TUZLA</strong></div>
-        <div><small>DISTANCA</small><strong id="official-summary-distance">5K</strong></div>
-        <div><small>PLANIRANA KOTIZACIJA</small><strong id="official-summary-price">25 KM*</strong></div>
-        <div><small>MEDALJA</small><strong>Planirana</strong></div>
-        <div><small>PLANIRANI PERIOD</small><strong id="official-summary-period">1. mart – 20. april 2027.</strong></div>
-        <div><small>STATUS</small><strong>Prijave nisu aktivne</strong></div>
-      </div>
-
-      <div class="reg-payment">
-        <strong id="official-route-heading">LIVE · TUZLA</strong>
-        <p id="official-route-copy">LIVE koncept predviđa startnu i ciljnu zonu kod Panonskih jezera. Tačna trasa, način starta i sigurnosni uslovi još nisu potvrđeni.</p>
-      </div>
-      <div class="reg-payment">
-        <strong>ŠTA JE PLANIRANO</strong>
-        <p id="official-package-copy">Planirana kotizacija je 25 KM. Plaćanje je planirano bankovnim transferom na račun organizatora; broj računa i instrukcije bit će objavljeni prije otvaranja prijava. Medalja je planirana, a način uručenja i eventualna poštarina bit će potvrđeni prije prijava.</p>
-      </div>
-
-      <div class="reg-age">
-        <span class="reg-age-mark" aria-hidden="true">18+</span>
-        <div><strong>USLOV UČEŠĆA</strong>Prijava i učešće namijenjeni su isključivo osobama koje imaju najmanje 18 godina na dan početka odabranog formata.</div>
-      </div>
-
-      <div class="reg-closed reg-submit-locked" role="status" style="margin-top:20px">
-        <div><strong>JAVNA REGISTRACIJA JOŠ NIJE OTVORENA</strong>Slanje prijave i plaćanje su isključeni. Organizator je Maid Čorbić, a pravila događaja su definisana. Prije aktivacije potrebno je dovršiti i provjeriti konačnu obavijest o privatnosti, potvrditi podatke koji se prikupljaju, unijeti broj računa i objaviti tačne instrukcije za bankovnu uplatu.</div>
-      </div>
-      <div class="reg-actions">
-        <span class="reg-help">Informativni pregled · bez slanja podataka</span>
-        <button class="reg-btn primary" type="button" disabled aria-disabled="true">REGISTRACIJA ZATVORENA</button>
-      </div>
-    </section>`;
-
-  const formatInputs = [...form.querySelectorAll('input[name="official-format"]')];
-  const distance = form.querySelector("#official-distance");
-
-  const refresh = () => {
-    const live = formatInputs.find(input => input.checked)?.value === "live";
-    const formatName = live ? "LIVE · TUZLA" : "VIRTUAL · BILO GDJE";
-    form.querySelector("#official-summary-format").textContent = formatName;
-    form.querySelector("#official-summary-distance").textContent = distance.value + "K";
-    form.querySelector("#official-summary-price").textContent = live ? "25 KM*" : "20 KM*";
-    form.querySelector("#official-summary-period").textContent = live
-      ? "1. mart – 20. april 2027."
-      : "5. mart – 25. april 2027.";
-    form.querySelector("#official-route-heading").textContent = live
-      ? "LIVE · TUZLA"
-      : "VIRTUAL · UČEŠĆE BILO GDJE";
-    form.querySelector("#official-route-copy").textContent = live
-      ? "LIVE koncept predviđa startnu i ciljnu zonu kod Panonskih jezera. Tačna trasa, način starta i sigurnosni uslovi još nisu potvrđeni. Planirani period: 1. mart – 20. april 2027."
-      : "VIRTUAL format je planiran za učešće s lokacije po izboru, u zemlji ili inostranstvu. Planirani period: 5. mart – 25. april 2027.";
-    form.querySelector("#official-package-copy").textContent = live
-      ? "Planirana kotizacija je 25 KM. Plaćanje će biti bankovnim transferom na račun organizatora; broj računa i instrukcije bit će objavljeni prije otvaranja prijava. Medalja je planirana, a način uručenja i eventualna poštarina bit će potvrđeni prije prijava."
-      : "Planirana kotizacija je 20 KM. Plaćanje će biti bankovnim transferom na račun organizatora; broj računa i instrukcije bit će objavljeni prije otvaranja prijava. Medalja je planirana, a način uručenja i eventualna poštarina bit će potvrđeni prije prijava.";
+  const setStatus = (message, isError = false) => {
+    if (!statusBox) return;
+    statusBox.hidden = false;
+    statusBox.classList.toggle("reg-error", isError);
+    const strong = statusBox.querySelector("strong");
+    if (strong) strong.textContent = isError ? "INFORMACIJA O PRIJAVI" : "STATUS PRIJAVA";
+    const content = statusBox.querySelector("div");
+    if (content) {
+      const detail = content.querySelector("[data-status-detail]") || document.createElement("span");
+      detail.dataset.statusDetail = "true";
+      detail.textContent = message;
+      if (!detail.parentElement) content.append(detail);
+    }
   };
 
+  const renderForm = () => {
+    if (!registrationOpen) {
+      form.replaceChildren();
+      setStatus("Javne prijave su zatvorene. Organizator ih može otvoriti iz administratorskog panela. Ne prikupljaju se podaci.", false);
+      return;
+    }
 
-  // Public preview only: no simulation of consent or registration is exposed.
-  formatInputs.forEach(input => input.addEventListener("change", refresh));
-  distance.addEventListener("change", refresh);
-  refresh();
-})();
+    form.innerHTML = `
+      <section class="reg-official-preview">
+        <p class="reg-step-label">PRIJAVA / PROLJETNI TRČ-TRK 2027</p>
+        <h2>Prijavi svoje učešće.</h2>
+        <p class="reg-intro">Prvo potvrdi e-mail adresu. Nakon potvrde popuni prijavu. Nema online naplate.</p>
+
+        <div class="reg-payment" style="margin-bottom:18px">
+          <strong>IZABERI FORMAT</strong>
+          <div class="reg-choice-grid" role="radiogroup" aria-label="Format učešća">
+            <label class="reg-choice"><input type="radio" name="category" value="live" checked><span><strong>LIVE · TUZLA</strong><small>Trčanje na označenoj ruti u Tuzli koju organizator objavi prije početka. Ne bira se druga ruta.</small></span></label>
+            <label class="reg-choice"><input type="radio" name="category" value="virtual"><span><strong>VIRTUAL · BILO GDJE</strong><small>Trčanje s lokacije po vlastitom izboru, uz GPS dokaz prema pravilima.</small></span></label>
+          </div>
+        </div>
+
+        <div class="reg-grid">
+          <div class="reg-field full">
+            <label for="reg-email">E-MAIL ADRESA</label>
+            <input id="reg-email" type="email" maxlength="160" autocomplete="email" required placeholder="ime@email.com">
+            <button id="reg-send-link" class="reg-btn primary" type="button" style="margin-top:10px">POŠALJI LINK ZA POTVRDU E-MAILA</button>
+            <span class="reg-help" id="reg-auth-message" role="status">Zaštita prijave: potvrđen e-mail i jedna prijava po formatu.</span>
+          </div>
+        </div>
+
+        <fieldset id="reg-details" disabled style="border:0;padding:0;margin:22px 0 0">
+          <div class="reg-grid">
+            <div class="reg-field"><label for="reg-name">IME I PREZIME</label><input id="reg-name" type="text" minlength="2" maxlength="100" autocomplete="name" required></div>
+            <div class="reg-field"><label for="reg-city">GRAD</label><input id="reg-city" type="text" minlength="2" maxlength="80" autocomplete="address-level2" required></div>
+            <div class="reg-field full">
+              <label for="reg-distance">DISTANCA</label>
+              <select id="reg-distance" required>
+                <option value="5">5K · 5 kilometara</option>
+                <option value="10">10K · 10 kilometara</option>
+                <option value="15">15K · 15 kilometara</option>
+                <option value="21">21K · Polumaraton</option>
+                <option value="42">42K · Maraton</option>
+              </select>
+            </div>
+          </div>
+          <div class="reg-age" style="margin-top:18px">
+            <span class="reg-age-mark" aria-hidden="true">18+</span>
+            <label style="display:flex;gap:10px;align-items:flex-start"><input id="reg-adult" type="checkbox" required style="margin-top:4px"><span><strong>POTVRDA PUNOLJETNOSTI</strong>Potvrđujem da imam najmanje 18 godina na dan početka odabranog formata.</span></label>
+          </div>
+          <div class="reg-age" style="margin-top:12px">
+            <label style="display:flex;gap:10px;align-items:flex-start"><input id="reg-rules" type="checkbox" required style="margin-top:4px"><span>Pročitao/la sam i prihvatam <a href="./pravila.html" target="_blank" rel="noopener">pravila događaja</a>.</span></label>
+          </div>
+          <div class="reg-age" style="margin-top:12px">
+            <label style="display:flex;gap:10px;align-items:flex-start"><input id="reg-privacy" type="checkbox" required style="margin-top:4px"><span>Pročitao/la sam obavijest o <a href="./privatnost.html" target="_blank" rel="noopener">privatnosti</a> i razumijem obradu podataka potrebnu za prijavu.</span></label>
+          </div>
+          <p class="reg-help" style="margin-top:12px">U ovoj fazi ne tražimo adresu za dostavu medalje. Organizator će naknadno objaviti način preuzimanja ili dostave.</p>
+          <div class="reg-actions">
+            <span class="reg-help">Uplata nije uključena. Status uplate ostaje „na čekanju”.</span>
+            <button class="reg-btn primary" id="reg-submit" type="submit">POŠALJI PRIJAVU</button>
+          </div>
+        </fieldset>
+        <p class="reg-help" id="reg-result" role="status" aria-live="polite"></p>
+      </section>`;
+
+    const email = form.querySelector("#reg-email");
+    const linkButton = form.querySelector("#reg-send-link");
+    const authMessage = form.querySelector("#reg-auth-message");
+    const details = form.querySelector("#reg-details");
+    const submitButton = form.querySelector("#reg-submit");
+
+    const syncSession = session => {
+      currentSession = session;
+      const user = session?.user;
+      const verified = Boolean(user?.email_confirmed_at || user?.confirmed_at);
+      if (verified && user.email) {
+        email.value = user.email;
+        email.readOnly = true;
+        linkButton.hidden = true;
+        details.disabled = false;
+        authMessage.textContent = "E-mail je potvrđen. Možeš popuniti prijavu.";
+      } else {
+        details.disabled = true;
+        authMessage.textContent = "Prvo pošalji link za potvrdu e-maila i otvori ga iz istog preglednika.";
+      }
+    };
+
+    syncSession(currentSession);
+    linkButton.addEventListener("click", async () => {
+      const address = email.value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+        authMessage.textContent = "Unesi ispravnu e-mail adresu.";
+        return;
+      }
+      linkButton.disabled = true;
+      authMessage.textContent = "Slanje linka za potvrdu…";
+      const redirectTo = new URL("./registration.html", window.location.href).toString();
+      const { error } = await client.auth.signInWithOtp({
+        email: address,
+        options: { shouldCreateUser: true, emailRedirectTo: redirectTo }
+      });
+      linkButton.disabled = false;
+      authMessage.textContent = error
+        ? "Link nije poslan: " + error.message + ". Provjeri Auth podešavanja i dozvoljeni Redirect URL u Supabaseu."
+        : "Link za potvrdu je poslan. Otvori ga iz ovog preglednika, zatim popuni prijavu.";
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!currentSession?.user) {
+        authMessage.textContent = "Prvo potvrdi e-mail adresu.";
+        return;
+      }
+      const user = currentSession.user;
+      if (!(user.email_confirmed_at || user.confirmed_at)) {
+        authMessage.textContent = "E-mail još nije potvrđen. Otvori link iz poruke.";
+        return;
+      }
+      if (!details.reportValidity()) return;
+      submitButton.disabled = true;
+      say(form.querySelector("#reg-result"), "Slanje prijave…");
+      const category = form.querySelector('input[name="category"]:checked')?.value;
+      const payload = {
+        user_id: user.id,
+        full_name: form.querySelector("#reg-name").value.trim(),
+        email: user.email.toLowerCase(),
+        city: form.querySelector("#reg-city").value.trim(),
+        birth_year: null,
+        category,
+        distance_km: Number(form.querySelector("#reg-distance").value),
+        adult_confirmation: form.querySelector("#reg-adult").checked,
+        rules_consent: form.querySelector("#reg-rules").checked,
+        privacy_consent: form.querySelector("#reg-privacy").checked,
+        guardian_consent: false,
+        payment_status: "pending",
+        registration_status: "pending",
+        medal_status: "not_ready",
+        public_results_opt_in: false,
+        public_display_name: null
+      };
+      const { data, error } = await client.from("registrations")
+        .insert(payload)
+        .select("id,category,distance_km,registration_status,created_at")
+        .single();
+      submitButton.disabled = false;
+      const result = form.querySelector("#reg-result");
+      if (error) {
+        if (error.code === "23505") {
+          say(result, "Za ovaj format već postoji prijava s ove e-mail adrese. Za drugi format izaberi LIVE ili VIRTUAL.");
+        } else if (error.code === "42501" || error.code === "PGRST301") {
+          say(result, "Prijava nije prihvaćena. Provjeri da li je registracija još otvorena i da li je e-mail potvrđen.");
+        } else {
+          say(result, "Prijava nije poslana: " + error.message);
+        }
+        return;
+      }
+      say(result, "Prijava je zaprimljena. Referenca: " + data.id + ". Status: zaprimljeno. Plaćanje nije izvršeno.");
+      submitButton.disabled = true;
+    });
+  };
+
+  try {
+    const [{ data: settings, error: settingsError }, { data: authData, error: authError }] = await Promise.all([
+      client.from("site_settings").select("registration_open").eq("setting_key", "public_site").single(),
+      client.auth.getSession()
+    ]);
+    if (settingsError) throw settingsError;
+    if (authError) throw authError;
+    registrationOpen = Boolean(settings?.registration_open);
+    currentSession = authData.session;
+    renderForm();
+    if (registrationOpen) {
+      client.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
+          currentSession = session;
+          renderForm();
+        }
+      });
+      setStatus("Prijave su otvorene. Potrebna je potvrda e-mail adrese prije slanja.", false);
+    }
+  } catch (error) {
+    form.replaceChildren();
+    setStatus("Nije moguće provjeriti status prijava. Iz sigurnosnih razloga slanje je onemogućeno. " + error.message, true);
+  }
+} else if (form) {
+  form.replaceChildren();
+  if (statusBox) statusBox.textContent = "Supabase nije konfigurisan. Slanje prijava nije dostupno.";
+}
