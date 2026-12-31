@@ -13,7 +13,8 @@
     step = next;
     steps.forEach(section => section.classList.toggle("reg-hidden", Number(section.dataset.step) !== step));
     bars.forEach(bar => bar.classList.toggle("active", Number(bar.dataset.progress) <= step));
-    window.scrollTo({top:0,behavior:"smooth"});
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    window.scrollTo({top:0,behavior:reduceMotion?"auto":"smooth"});
   }
   function validate(section) {
     const fields = [...section.querySelectorAll("input,select")].filter(el => el.required && !el.disabled);
@@ -31,10 +32,10 @@
       distance.append(option);
     });
   }
-  format.addEventListener("change", updateDistances);
-  document.querySelector("#next-step").addEventListener("click", () => {
+  format?.addEventListener("change", updateDistances);
+  document.querySelector("#next-step")?.addEventListener("click", () => {
     if (!validate(steps[0])) return;
-    if (medal.checked) {
+    if (medal?.checked) {
       show(2);
       const deliveryCity = document.querySelector("#delivery-city");
       if (!deliveryCity.value) deliveryCity.value = document.querySelector("#city").value;
@@ -43,13 +44,13 @@
       show(3);
     }
   });
-  document.querySelector("#back-step").addEventListener("click", () => show(1));
-  document.querySelector("#review-step").addEventListener("click", () => {
+  document.querySelector("#back-step")?.addEventListener("click", () => show(1));
+  document.querySelector("#review-step")?.addEventListener("click", () => {
     if (!validate(steps[1])) return;
     renderSummary();
     show(3);
   });
-  document.querySelector("#edit-step").addEventListener("click", () => show(medal.checked ? 2 : 1));
+  document.querySelector("#edit-step")?.addEventListener("click", () => show(medal?.checked ? 2 : 1));
   function renderSummary() {
     const data = new FormData(form);
     const values = [
@@ -73,7 +74,7 @@
       const small = document.createElement("small");
       const strong = document.createElement("strong");
       small.textContent = label;
-      strong.textContent = value || "—";
+      strong.textContent = value == null || value === "" ? "—" : String(value);
       item.append(small,strong);
       summary.append(item);
     });
