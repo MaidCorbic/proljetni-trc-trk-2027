@@ -14045,3 +14045,48 @@ body:not(.homepage) main small {
 @media (prefers-reduced-motion:reduce) {
   body.homepage .hero *, .homepage-main .quick-card { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
 }
+
+
+/* PACE SPLIT TABLE — prevent mobile intrinsic sizing from shrinking the table. */
+.homepage-main .pace-splits,
+.homepage-main .pace-splits-scroll {
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+.homepage-main .pace-splits-scroll {
+  display:block;
+  overflow-x:hidden;
+}
+.homepage-main .pace-splits-table {
+  display:table !important;
+  width:100% !important;
+  min-width:100% !important;
+  max-width:100% !important;
+  table-layout:fixed !important;
+  border-collapse:collapse;
+}
+.homepage-main .pace-splits-table thead,
+.homepage-main .pace-splits-table tbody {
+  width:100%;
+}
+.homepage-main .pace-splits-table tr {
+  width:100%;
+}
+.homepage-main .pace-splits-table th,
+.homepage-main .pace-splits-table td {
+  width:50%;
+  box-sizing:border-box;
+}
+@media (max-width:700px) {
+  .homepage-main .pace-splits-scroll {
+    max-height:320px;
+    overflow-y:auto;
+    overflow-x:hidden;
+  }
+  .homepage-main .pace-splits-table th,
+  .homepage-main .pace-splits-table td {
+    padding:12px 11px;
+    font-size:13px;
+  }
+}
