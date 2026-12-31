@@ -849,6 +849,52 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =======================================================
+     FAQ SEARCH
+     Filters question and answer text without changing the
+     native accessible details/summary interaction.
+  ======================================================= */
+
+  const faqSearch = $("#faq-search-input");
+  const faqClear = $("#faq-search-clear");
+  const faqStatus = $("#faq-search-status");
+  const faqItems = $(".faq-list details");
+  const faqGroups = $(".faq-list .faq-group");
+
+  if (faqSearch && faqItems.length) {
+    const filterFaq = () => {
+      const query = faqSearch.value.trim().toLocaleLowerCase("bs");
+      let visible = 0;
+
+      faqItems.forEach(item => {
+        const matches = !query || item.textContent.toLocaleLowerCase("bs").includes(query);
+        item.hidden = !matches;
+        if (matches) visible += 1;
+      });
+
+      faqGroups.forEach(group => {
+        group.hidden = !group.querySelector("details:not([hidden])");
+      });
+
+      if (faqStatus) {
+        faqStatus.textContent = query
+          ? (visible
+              ? "Pronađeno " + visible + (visible === 1 ? " pitanje." : " pitanja.")
+              : "Nema pitanja koja odgovaraju pretrazi.")
+          : "Prikazano svih " + faqItems.length + " pitanja.";
+      }
+
+      if (faqClear) faqClear.disabled = !query;
+    };
+
+    faqSearch.addEventListener("input", filterFaq);
+    faqClear?.addEventListener("click", () => {
+      faqSearch.value = "";
+      filterFaq();
+      faqSearch.focus();
+    });
+  }
+
+  /* =======================================================
      REGISTRATION SAFETY GUARD
      Public registration remains CLOSED.
   ======================================================= */
