@@ -11578,3 +11578,97 @@ html.site-maintenance body { visibility:visible; min-height:100vh; margin:0; bac
   .homepage .hero-gallery-sticker,
   .homepage .hero-gallery-note { display: none !important; }
 }
+
+
+/* MOBILE READABILITY — larger paragraph and supporting text across homepage */
+@media (max-width: 700px) {
+  .homepage-main p,
+  .homepage-main li,
+  .homepage-main blockquote {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    overflow-wrap: anywhere;
+  }
+  .homepage-main .hero-copy,
+  .homepage-main .section-title-row > p,
+  .homepage-main .about-copy p,
+  .homepage-main .why-heading > p,
+  .homepage-main .participant-card li,
+  .homepage-main .participant-note,
+  .homepage-main .gps-disclaimer,
+  .homepage-main .city-disclaimer,
+  .homepage-main .distance-panel-head p,
+  .homepage-main .pace-tool p,
+  .homepage-main .faq-list details p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+  }
+  .homepage-main p small,
+  .homepage-main small,
+  .homepage-main .section-label,
+  .homepage-main .city-kicker,
+  .homepage-main .distance-kicker,
+  .homepage-main .hero-facts small {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+  .homepage-main .hero-countdown {
+    display: block !important;
+    width: 100%;
+    padding: 14px !important;
+    margin-top: 22px !important;
+    border: 1px solid rgba(255,255,255,.35) !important;
+    border-radius: 12px !important;
+    background: rgba(12,10,28,.72) !important;
+    color: #fff !important;
+  }
+  .homepage-main .hero-countdown-heading {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px 12px;
+    color: #fff !important;
+  }
+  .homepage-main .hero-countdown-heading span,
+  .homepage-main .hero-countdown-heading strong,
+  .homepage-main .hero-countdown > p { color: #fff !important; opacity: 1 !important; }
+  .homepage-main .hero-countdown-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+    gap: 7px !important;
+    margin-top: 12px !important;
+  }
+  .homepage-main .hero-countdown-grid > div {
+    display: flex !important;
+    min-width: 0;
+    min-height: 66px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 3px;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 8px;
+    background: rgba(255,255,255,.10);
+  }
+  .homepage-main .hero-countdown-grid strong {
+    display: block !important;
+    color: #d7f171 !important;
+    font-size: clamp(23px,7vw,32px) !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .homepage-main .hero-countdown-grid span {
+    display: block !important;
+    margin-top: 5px;
+    color: #fff !important;
+    font-size: 10px !important;
+    font-weight: 800;
+  }
+  .homepage-main .hero-countdown > p {
+    margin: 10px 0 0 !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+}
