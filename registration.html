@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=spring-bg-20261231-1">
   <style>
-    .reg-page{min-height:100vh;padding:44px 6% 80px;background:radial-gradient(circle at 90% 3%,rgba(215,241,113,.2),transparent 25rem),var(--paper)}
+    .reg-page{min-height:100vh;padding:44px 6% 80px;background:radial-gradient(circle at 90% 3%,rgba(215,241,113,.25),transparent 25rem),radial-gradient(circle at 4% 40%,rgba(81,65,125,.09),transparent 28rem),var(--paper)}
     .reg-shell{max-width:980px;margin:0 auto}
     .reg-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:34px}
     .reg-back{font-size:11px;font-weight:800;color:var(--deep)}
@@ -20,9 +20,10 @@
     .reg-heading h1{margin:8px 0 0;font:900 clamp(48px,8vw,86px)/.82 "Barlow Condensed",sans-serif;letter-spacing:-.025em;color:var(--deep)}
     .reg-heading h1 em{color:var(--green);font-style:normal}
     .reg-heading p{max-width:300px;color:var(--muted);font-size:13px;line-height:1.75}
-    .reg-closed{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;margin-bottom:22px;background:#fff4ed;border:1px solid rgba(255,130,110,.5);border-left:5px solid var(--coral);color:#5b3a36;font-size:12px;line-height:1.7}
+    .reg-closed{display:flex;gap:12px;align-items:flex-start;padding:17px 20px;margin-bottom:22px;background:#fff4ed;border:1px solid rgba(255,130,110,.5);border-left:5px solid var(--coral);border-radius:12px;color:#5b3a36;font-size:12px;line-height:1.7}
     .reg-closed strong{display:block;color:#8d392d;font-size:10px;letter-spacing:.1em}
-    .reg-card{padding:clamp(20px,4vw,38px);background:#fff;border:2px solid var(--deep);border-radius:5px;box-shadow:8px 8px 0 rgba(81,65,125,.2)}
+    .reg-card{position:relative;overflow:hidden;padding:clamp(22px,4.5vw,44px);background:linear-gradient(145deg,#fff 0%,#fff 72%,#f5f2fa 100%);border:1px solid rgba(33,27,58,.16);border-radius:18px;box-shadow:0 22px 70px rgba(33,27,58,.11)}
+    .reg-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--lime),var(--green),var(--street-purple,var(--deep)))}
     .reg-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:28px}
     .reg-progress span{height:6px;background:#e8e4ed}
     .reg-progress span.active{background:var(--green)}
@@ -48,17 +49,27 @@
     .reg-medal small{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.6}
     .reg-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid #e9e5ef}
     .reg-btn{min-height:46px;padding:12px 18px;border:0;border-radius:3px;background:var(--deep);color:#fff;font:900 10px "DM Sans",sans-serif;letter-spacing:.1em;cursor:pointer}
-    .reg-btn.primary{background:var(--lime);color:var(--deep);box-shadow:4px 4px 0 var(--deep)}
+    .reg-btn.primary{background:var(--lime);color:var(--deep);box-shadow:0 5px 0 var(--deep);border-radius:9px}
     .reg-btn:disabled{opacity:.5;cursor:not-allowed}
     .reg-hidden{display:none!important}
     .reg-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .reg-summary div{padding:13px;background:#f7f5fa;border-left:3px solid var(--lime);min-width:0}
+    .reg-summary div{padding:16px;background:linear-gradient(145deg,#f8f7fb,#f2eff7);border:1px solid #e8e3ee;border-left:4px solid var(--lime);border-radius:10px;min-width:0}
     .reg-summary small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.08em}
     .reg-summary strong{display:block;margin-top:5px;color:var(--deep);font-size:13px;overflow-wrap:anywhere}
-    .reg-payment{margin-top:18px;padding:18px;background:#f3f0f7;border:1px solid #ded8e9}
+    .reg-payment{margin-top:18px;padding:20px;background:linear-gradient(135deg,#f4f1f8,#fbfafc);border:1px solid #e5dfed;border-radius:12px}
     .reg-payment strong{color:var(--deep);font-size:12px}
     .reg-payment p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
     .reg-legal{margin-top:20px;color:var(--muted);font-size:10px;line-height:1.7}
+    .reg-age{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding:16px 18px;border:1px solid #d8e7bf;border-radius:12px;background:#f4f8e9;color:#304b37;font-size:11px;line-height:1.65}
+    .reg-age-mark{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--lime);color:var(--deep);font:900 14px "DM Sans",sans-serif}
+    .reg-age strong{display:block;margin-bottom:3px;color:#203c2d;font-size:11px;letter-spacing:.04em}
+    .reg-choice-grid{gap:14px}
+    .reg-choice{border-radius:12px;transition:border-color .18s,transform .18s,background .18s}
+    .reg-choice:has(input:checked){border-color:var(--green);background:#f3f8e5;box-shadow:0 5px 0 rgba(215,241,113,.9)}
+    .reg-field select{border-radius:10px;background-color:#fff}
+    .reg-heading{margin-bottom:30px}
+    .reg-kicker{display:inline-flex;align-items:center;gap:8px}
+    .reg-kicker::before{content:"";width:22px;height:3px;background:var(--coral);border-radius:3px}
     @media(max-width:700px){.reg-page{padding:24px 15px 50px}.reg-heading{align-items:flex-start;flex-direction:column;gap:5px}.reg-heading p{margin:8px 0 0}.reg-grid,.reg-choice-grid,.reg-summary{grid-template-columns:1fr}.reg-field.full{grid-column:auto}.reg-actions{align-items:stretch;flex-direction:column-reverse}.reg-btn{width:100%}.reg-top{margin-bottom:26px}}
   </style>
 
@@ -67,13 +78,13 @@
 <main class="reg-page">
   <div class="reg-shell">
     <header class="site-header"><a class="brand brand-logo" href="./index.html"><img src="./logo.svg" alt="Proljetni Trč-Trk Tuzla 2027"></a><button class="menu-toggle" type="button" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button><nav class="nav" id="main-navigation" aria-label="Glavna navigacija"><a href="./index.html">Početna</a><a href="./discipline.html">Discipline</a><a href="./vodic.html">Vodič</a><a href="./rezultati.html">Rezultati</a><a href="./pravila.html">Pravila</a><a href="./kontakt.html">Kontakt</a></nav></header>
-    <div class="reg-heading"><div><span class="reg-kicker">PROLJETNI TRČ-TRK / TUZLA 2027</span><h1>PRIJAVA<br><em>UČESNIKA.</em></h1></div><p>Pregled planiranih formata i distanci. Učešće je dozvoljeno isključivo punoljetnim osobama (18+). Zvanične prijave biće aktivirane nakon potvrde organizatora.</p></div>
-    <div class="reg-closed" role="status"><div><strong>PRIJAVE JOŠ NISU OTVORENE</strong>Ovdje možeš pregledati planirane opcije. Slanje prijave i plaćanje trenutno nisu aktivni.</div></div>
+    <div class="reg-heading"><div><span class="reg-kicker">PROLJETNI TRČ-TRK / TUZLA 2027</span><h1>PRIJAVA<br><em>UČESNIKA.</em></h1></div><p>Izaberi format i distancu, pregledaj planirane uslove i pripremi se za start. Učešće je namijenjeno isključivo punoljetnim osobama.</p></div>
+    <div class="reg-closed" role="status"><div><strong>REGISTRACIJA JOŠ NIJE AKTIVNA</strong>Forma je vizuelno pripremljena, ali slanje podataka i naplata ostaju isključeni dok organizator ne potvrdi obavezne informacije.</div></div>
     <section class="reg-card" aria-label="Informativni pregled prijave">
       
       <form id="registration-form" aria-label="Informativni pregled prijave"></form>
       <noscript><p class="reg-closed"><strong>PRIJAVE JOŠ NISU OTVORENE</strong> Za prikaz informativnih opcija uključi JavaScript. Prijave i plaćanje nisu aktivni.</p></noscript>
-      <p class="reg-legal">Kotizacije i detalji su planirani, a ne konačno potvrđeni. Zvanične prijave i plaćanje ostaju zaključani do potvrde organizatora, uslova događaja i politike privatnosti.</p>
+      <p class="reg-legal">Prikazane cijene i termini su planirani. Prijava, prikupljanje ličnih podataka i plaćanje neće biti aktivirani dok ne budu potvrđeni odgovorni organizator, konačni uslovi, obavijest o obradi podataka i način naplate.</p>
     </section>
   </div>
 </main>
