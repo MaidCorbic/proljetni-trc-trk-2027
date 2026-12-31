@@ -11754,3 +11754,71 @@ html.site-maintenance body { visibility:visible; min-height:100vh; margin:0; bac
   .homepage-main .live-section .live-grid .lead { font-size:17px !important; line-height:1.65 !important; }
   .homepage-main .live-section .live-grid > div > p:not(.lead) { font-size:16px !important; line-height:1.75 !important; }
 }
+
+
+/* LIVE TUZLA STATUS — improve reading size on desktop and mobile. */
+.live-status-board {
+  padding: clamp(26px, 2.4vw, 34px);
+}
+.live-status-board-head {
+  font-size: clamp(12px, .95vw, 14px);
+  letter-spacing: 1.25px;
+}
+.live-status-board-head b {
+  font-size: 10px;
+  padding: 8px 11px;
+}
+.live-status-row {
+  gap: 8px 18px;
+  padding: 19px 0;
+}
+.live-status-row span {
+  font-size: 10px;
+  letter-spacing: 1.05px;
+}
+.live-status-row strong {
+  font-size: clamp(16px, 1.2vw, 18px);
+}
+.live-status-row small {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.live-status-foot {
+  font-size: 11px;
+  line-height: 1.7;
+}
+@media (max-width: 700px) {
+  .live-status-board {
+    padding: 20px 18px;
+  }
+  .live-status-board-head {
+    align-items: flex-start;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+  }
+  .live-status-board-head b {
+    flex: 0 0 auto;
+    font-size: 10px;
+  }
+  .live-status-row {
+    padding: 18px 0;
+    gap: 8px 10px;
+  }
+  .live-status-row span {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .live-status-row strong {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .live-status-row small {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .live-status-foot {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+}
