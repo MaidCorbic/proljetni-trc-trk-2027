@@ -13,7 +13,7 @@ function constantTimeEqual(a: string, b: string): boolean {
 Deno.serve(async (request: Request) => {
   if (request.method !== "POST") return json(405, { ok: false, code: "METHOD_NOT_ALLOWED" });
   const secret = Deno.env.get("GPS_RETENTION_CRON_SECRET");
-  const supplied = (request.headers.get("Authorization") || "").replace(/^Bearer\\s+/i, "");
+  const supplied = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   if (!secret || !supplied || !constantTimeEqual(secret, supplied)) return json(401, { ok: false, code: "UNAUTHORIZED" });
 
   const url = Deno.env.get("SUPABASE_URL");
