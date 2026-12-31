@@ -5379,8 +5379,10 @@ p {
 }
 .about-grid > div:first-child h2::after {
   content: "SPRING / 2027";
-  display: inline-block;
-  margin-top: 18px;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 16px;
   padding: 8px 11px;
   border: 1px solid var(--street-ink);
   background: var(--street-lime);
@@ -13875,11 +13877,23 @@ body:not(.homepage) main small {
   }
   body.homepage .site-header > .menu-toggle {
     position:relative !important; inset:auto !important;
-    display:grid !important; place-items:center;
+    display:flex !important; flex-direction:column !important;
+    align-items:center !important; justify-content:center !important;
+    gap:5px !important;
     width:42px !important; min-width:42px !important; height:42px !important;
-    padding:10px !important; border-radius:9px;
-    background:var(--deep,#174b49); z-index:1002;
+    padding:10px !important; border:1px solid rgba(213,243,107,.55) !important;
+    border-radius:9px; background:var(--deep,#174b49) !important;
+    color:var(--lime,#d5f36b) !important;
+    box-shadow:3px 3px 0 var(--coral,#ff765f); z-index:1002;
   }
+  body.homepage .site-header > .menu-toggle span {
+    display:block !important; width:19px !important; height:2px !important;
+    flex:0 0 2px !important; margin:0 !important; border-radius:2px;
+    background:currentColor !important; opacity:1; transform:none;
+  }
+  body.homepage .site-header > .menu-toggle[aria-expanded="true"] span:first-child { transform:translateY(7px) rotate(45deg); }
+  body.homepage .site-header > .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+  body.homepage .site-header > .menu-toggle[aria-expanded="true"] span:last-child { transform:translateY(-7px) rotate(-45deg); }
   body.homepage .site-header > .nav {
     position:absolute !important; top:calc(100% + 1px) !important;
     left:0 !important; right:0 !important; bottom:auto !important;
@@ -13990,7 +14004,7 @@ body:not(.homepage) main small {
   .homepage-main .quick-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important; }
   .homepage-main .quick-card { min-width:0; min-height:132px; padding:14px 12px; overflow-wrap:anywhere; }
   .homepage-main :is(.about,.why-section,.races,.live-section,.city-section,.gps-section,.participant-section,.pricing-section,.pace-tool,.event-status-section,.event-roadmap,.news-section,.info-hub-section,.medal-section,.faq) {
-    scroll-margin-top:76px;
+    scroll-margin-top:96px;
   }
   .homepage-main .section { padding-left:18px !important; padding-right:18px !important; }
   .homepage-main .section-title-row { gap:13px; }
