@@ -110,6 +110,27 @@ jobs:
               sys.exit(1)
           print("Public registration and GPS intake remain closed.")
           PY
+      - name: Guard Supabase registration intake remains closed
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, sys
+          source = Path("supabase/functions/registration-intake/index.ts").read_text(encoding="utf-8")
+          errors = []
+          if not re.search(r"const\\s+REGISTRATION_ENABLED\\s*=\\s*false\\s*;", source):
+              errors.append("Supabase registration intake must remain explicitly disabled")
+          if 'code: "REGISTRATION_CLOSED"' not in source:
+              errors.append("Closed intake must return the REGISTRATION_CLOSED response")
+          if re.search(r"request\\.(?:json|text|formData|arrayBuffer|blob)\\s*\\(", source):
+              errors.append("Closed intake must not read submitted request bodies")
+          if re.search(r"\\.from\\([\\"']registrations[\\"']\\)\\s*\\.\\s*insert\\s*\\(", source):
+              errors.append("Closed intake must not insert registration rows")
+          if errors:
+              print("\\n".join(errors))
+              sys.exit(1)
+          print("Supabase registration intake remains closed and does not read or store submissions.")
+          PY
       - name: Guard public Supabase configuration
         shell: bash
         run: |
