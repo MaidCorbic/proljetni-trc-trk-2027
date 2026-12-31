@@ -23,3 +23,7 @@ with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'organizer');
 
 -- RLS policies require table privileges; the policies above still restrict rows to organizers.
 grant select, update on public.gps_evidence to authenticated;
+
+-- The public RPC is invoker-rights; the private implementation owns the rate-limit table.
+grant usage on schema private to authenticated;
+alter function public.trctrk_claim_gps_upload() security invoker;
