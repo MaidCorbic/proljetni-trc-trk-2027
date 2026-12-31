@@ -34,8 +34,8 @@
 <main class="validator-wrap">
   <p class="eyebrow">INTERNI ALAT · TESTIRANJE</p>
   <h1>GPS validator</h1>
-  <p>Provjera testnih GPX, FIT i TCX datoteka u odnosu na objavljeni GPS standard. Alat je interni i ne predstavlja službenu potvrdu rezultata.</p>
-  <div class="validator-status warn"><strong>TESTNI ALAT — NIJE SLUŽBENA VERIFIKACIJA.</strong><br>Rezultat je informativan i služi tehničkom testiranju parsiranja datoteka. Konačni prag za VIRTUAL učešće iznosi 98% prijavljene distance. Ovaj alat ne potvrđuje učešće, medalju ili službeni rezultat.</div>
+  <p>Provjera testnih GPX, FIT i TCX datoteka u odnosu na privremene projektne GPS kriterije. Alat je interni i ne predstavlja službenu potvrdu rezultata.</p>
+  <div class="validator-status warn"><strong>TESTNI ALAT — NIJE SLUŽBENA VERIFIKACIJA.</strong><br>Rezultat je informativan i služi tehničkom testiranju parsiranja datoteka. Privremeni testni prag iznosi 98% prijavljene distance i nije konačno usvojen. Ovaj alat ne potvrđuje učešće, medalju ili službeni rezultat.</div>
   <section class="validator-panel">
     <h2>1. Učitaj GPS datoteku</h2>
     <div class="validator-drop">
@@ -56,7 +56,7 @@
         <div class="validator-stat"><small>Trajanje zapisa</small><strong id="durationOut">—</strong></div>
         <div class="validator-stat"><small>Format</small><strong id="formatOut">—</strong></div>
       </div>
-      <h3>Provjera konačnog praga od 98%</h3>
+      <h3>Provjera privremenog testnog praga od 98%</h3>
       <label for="distanceSelect">Prijavljena distanca</label>
       <select id="distanceSelect">
         <option value="5">5K</option><option value="10">10K</option><option value="15">15K</option><option value="21">21K</option><option value="42">42K</option>
