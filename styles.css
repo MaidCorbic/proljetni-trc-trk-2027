@@ -13337,3 +13337,14 @@ body:not(.homepage) main small {
   .reg-page {padding-left:10px !important;padding-right:10px !important;}
   .reg-card {padding:14px 11px !important;}
 }
+
+
+/* Medal option and conditional delivery address. */
+.reg-medal-choice {padding:16px;border:1px solid var(--line);border-radius:12px;background:rgba(245,247,239,.72)}
+.reg-medal-choice>strong {display:block;margin-bottom:10px;letter-spacing:.08em;font-size:11px}
+.reg-medal-choice .reg-choice {display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.reg-medal-choice .reg-choice input {width:20px;height:20px;flex:0 0 20px;margin-top:2px;accent-color:var(--green)}
+.reg-medal-choice .reg-choice span {display:grid;gap:4px}
+.reg-medal-choice .reg-choice small {font-size:12px;line-height:1.55;color:var(--muted)}
+.reg-medal-choice [hidden] {display:none !important}
+@media(max-width:700px){.reg-medal-choice{padding:12px}.reg-medal-choice .reg-choice{padding:12px}}
