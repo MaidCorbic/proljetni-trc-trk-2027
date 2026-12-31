@@ -94,8 +94,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
     const linkButton = form.querySelector("#reg-send-link");
     const authMessage = form.querySelector("#reg-auth-message");
     const details = form.querySelector("#reg-details");
-    const submitButton = form.querySelector("#reg-submit");
-
+ 
     const syncSession = session => {
       currentSession = session;
       const user = session?.user;
@@ -145,13 +144,14 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
       form.addEventListener("submit", async event => {
       event.preventDefault();
       const activeSubmitButton = form.querySelector("#reg-submit");
+      const activeAuthMessage = form.querySelector("#reg-auth-message");
       if (!currentSession?.user) {
-        authMessage.textContent = "Prvo potvrdi e-mail adresu.";
+        activeAuthMessage.textContent = "Prvo potvrdi e-mail adresu.";
         return;
       }
       const user = currentSession.user;
       if (!(user.email_confirmed_at || user.confirmed_at)) {
-        authMessage.textContent = "E-mail još nije potvrđen. Otvori link iz poruke.";
+        activeAuthMessage.textContent = "E-mail još nije potvrđen. Otvori link iz poruke.";
         return;
       }
       if (!form.reportValidity()) return;
