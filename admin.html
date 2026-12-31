@@ -147,6 +147,12 @@
       .table-wrap tbody{padding:9px;gap:10px}
       .table-wrap tbody td{padding:11px 9px}
     }
+
+    .admin-summary-wide{grid-template-columns:repeat(4,minmax(0,1fr));}
+    .admin-toolbar-stats{grid-template-columns:repeat(5,minmax(0,1fr));}
+    .admin-toolbar-stats .admin-stat{margin:0;}
+    .admin-export-note{margin:14px 0;}
+    @media(max-width:760px){.admin-toolbar-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}
   </style>
 </head>
 <body>
@@ -172,6 +178,7 @@
         <div id="dashboard" class="admin-hidden">
           <div class="admin-actions">
             <button id="refresh" class="admin-btn" type="button">↻ Osvježi podatke</button>
+            <button id="export-csv" class="admin-btn secondary" type="button">↓ Izvezi CSV</button>
             <button id="logout" class="admin-btn secondary" type="button">Odjava</button>
           </div>
           <section class="admin-card admin-maintenance-card" aria-labelledby="maintenance-admin-title" style="margin-top:20px;border-color:rgba(47,128,105,.35);background:linear-gradient(135deg,#fff,#f3f7ee)">
@@ -192,12 +199,31 @@
             <div class="admin-stat"><span>Verifikovane</span><strong id="stat-verified">0</strong></div>
             <div class="admin-stat"><span>Javno objavljene</span><strong id="stat-public">0</strong></div>
           </div>
+          <section class="admin-card" aria-labelledby="overview-title" style="margin-top:20px">
+            <div class="section-kicker">OPERATIVNI PREGLED</div>
+            <h2 id="overview-title">Statistika događaja</h2>
+            <div class="admin-summary admin-summary-wide">
+              <div class="admin-stat"><span>LIVE prijave</span><strong id="stat-live">0</strong></div>
+              <div class="admin-stat"><span>VIRTUAL prijave</span><strong id="stat-virtual">0</strong></div>
+              <div class="admin-stat"><span>Čeka obradu</span><strong id="stat-pending">0</strong></div>
+              <div class="admin-stat"><span>Odbijene</span><strong id="stat-rejected">0</strong></div>
+            </div>
+            <div class="admin-toolbar admin-toolbar-stats">
+              <div class="admin-stat"><span>5K prijave</span><strong id="stat-distance-5">0</strong></div>
+              <div class="admin-stat"><span>10K prijave</span><strong id="stat-distance-10">0</strong></div>
+              <div class="admin-stat"><span>15K prijave</span><strong id="stat-distance-15">0</strong></div>
+              <div class="admin-stat"><span>21K prijave</span><strong id="stat-distance-21">0</strong></div>
+              <div class="admin-stat"><span>42K prijave</span><strong id="stat-distance-42">0</strong></div>
+            </div>
+            <p class="admin-help" id="payment-overview">Pregled uplata će se prikazati nakon učitavanja podataka.</p>
+          </section>
           <div class="admin-toolbar" aria-label="Filteri prijava">
             <label class="admin-filter">Pretraga učesnika<input id="admin-search" type="search" placeholder="Ime, grad ili email…" autocomplete="off"></label>
             <label class="admin-filter">Format<select id="admin-category"><option value="">Svi formati</option><option value="live">LIVE Tuzla</option><option value="virtual">VIRTUAL</option></select></label>
             <label class="admin-filter">Status<select id="admin-status-filter"><option value="">Svi statusi</option><option value="pending">Zaprimljeno</option><option value="confirmed">Prijava potvrđena</option><option value="verified">Rezultat verifikovan</option><option value="rejected">Odbijeno</option></select></label>
           </div>
           <div class="admin-results-line"><span id="dashboard-message" class="admin-status" role="status">Učitavanje…</span><span id="admin-visible-count">0 prikazanih</span></div>
+          <div class="admin-note admin-export-note"><strong>IZVOZ</strong><span>CSV izvoz preuzima trenutno filtriranu listu. Sadrži lične podatke i namijenjen je samo ovlaštenom organizatoru — čuvaj ga privatno.</span></div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Učesnik</th><th>Grad</th><th>Format</th><th>Distanca</th><th>Uplata</th><th>Status</th><th>Javna evidencija</th><th>Vidljivost</th></tr></thead>
