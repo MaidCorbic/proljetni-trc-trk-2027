@@ -8958,3 +8958,90 @@ body { font-size:16px; }
   .pace-splits-table { font-size:14px; }
   .pace-splits-table th,.pace-splits-table td { padding:11px 12px; }
 }
+
+
+/* RESULTS PAGE — practical participant guidance, status legend and FAQ */
+.results-help {
+  width:min(1240px,84%);
+  margin:0 auto 76px;
+  padding:clamp(22px,3.2vw,40px);
+  border:1px solid var(--card-border);
+  border-radius:16px;
+  background:#fff;
+  box-shadow:var(--card-shadow);
+}
+.results-help-heading { max-width:720px;margin-bottom:24px; }
+.results-help-heading h2 {
+  margin:10px 0 12px;color:var(--deep);
+  font:800 clamp(32px,4.2vw,48px)/1 var(--display);
+  letter-spacing:-.055em;
+}
+.results-help-heading h2 em { color:var(--green);font-style:normal; }
+.results-help-heading p { margin:0;color:var(--muted); }
+.results-help-grid {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+}
+.results-help-card {
+  min-width:0;padding:19px 17px;border:1px solid var(--line);
+  border-radius:10px;background:#faf9fc;
+}
+.results-help-card > span {
+  color:var(--green);font-size:10px;font-weight:900;letter-spacing:.09em;
+}
+.results-help-card h3 {
+  margin:11px 0 8px;color:var(--deep);
+  font:800 18px/1.2 var(--display);
+}
+.results-help-card p { margin:0;color:#5d586b;font-size:13px;line-height:1.7; }
+.results-status-legend {
+  margin-top:24px;padding:22px;border-radius:11px;background:#f3f1f7;
+}
+.results-status-legend h3,.results-faq > h3 {
+  margin:0 0 15px;color:var(--deep);font:800 21px/1.2 var(--display);
+}
+.results-status-legend dl { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:0; }
+.results-status-legend dl > div { min-width:0; }
+.results-status-legend dt { display:flex;align-items:center;gap:9px;color:var(--deep);font-weight:800; }
+.results-status-legend dd { margin:4px 0 0 20px;color:var(--muted);font-size:13px;line-height:1.6; }
+.status-dot { width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#8c8798; }
+.status-received { background:#7a8796; }
+.status-review { background:#d69b37; }
+.status-question { background:#6686bd; }
+.status-confirmed { background:#36876c; }
+.status-declined { background:#bd625c; }
+.results-faq { margin-top:27px; }
+.results-faq details {
+  border-top:1px solid var(--line);
+  padding:0;
+}
+.results-faq details:last-child { border-bottom:1px solid var(--line); }
+.results-faq summary {
+  position:relative;cursor:pointer;list-style:none;
+  padding:16px 34px 16px 0;color:var(--deep);font-weight:800;
+}
+.results-faq summary::-webkit-details-marker { display:none; }
+.results-faq summary::after {
+  content:"+";position:absolute;right:4px;top:12px;
+  color:var(--green);font:800 23px/1 var(--display);
+}
+.results-faq details[open] summary::after { content:"−"; }
+.results-faq details p {
+  max-width:80ch;margin:0;padding:0 24px 17px 0;
+  color:#5d586b;font-size:14px;line-height:1.7;
+}
+.results-help-note {
+  margin:22px 0 0;padding:14px 16px;
+  border-left:4px solid var(--coral);background:#f8f5fa;
+  color:#514a60;font-size:13px !important;
+}
+@media(max-width:900px) {
+  .results-help-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:760px) {
+  .results-help { width:88%;margin-bottom:54px;padding:20px 16px; }
+  .results-help-grid { grid-template-columns:1fr; }
+  .results-help-card { padding:17px 15px; }
+  .results-status-legend { padding:17px 14px; }
+  .results-status-legend dl { grid-template-columns:1fr;gap:13px; }
+  .results-faq summary { padding-right:30px; }
+}
