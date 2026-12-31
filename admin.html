@@ -174,17 +174,17 @@
             <button id="refresh" class="admin-btn" type="button">↻ Osvježi podatke</button>
             <button id="logout" class="admin-btn secondary" type="button">Odjava</button>
           </div>
-          <section class="admin-card" aria-labelledby="development-title" style="margin-top:20px;border-color:rgba(47,128,105,.35);background:linear-gradient(135deg,#fff,#f3f7ee)">
-            <div class="section-kicker">PRIVATNO / SAMO ORGANIZATOR</div>
-            <h2 id="development-title">Razvoj sajta</h2>
-            <p class="admin-help">Ovaj prostor je dostupan samo nakon prijave administratorskim nalogom. Javni posjetioci ne vide razvojne napomene ni interni status.</p>
+          <section class="admin-card admin-maintenance-card" aria-labelledby="maintenance-admin-title" style="margin-top:20px;border-color:rgba(47,128,105,.35);background:linear-gradient(135deg,#fff,#f3f7ee)">
+            <div class="section-kicker">JAVNI PRIKAZ / KONTROLA PRISTUPA</div>
+            <h2 id="maintenance-admin-title">Režim održavanja</h2>
+            <p class="admin-help">Javni posjetioci trenutno vide obavještenje o ažuriranju umjesto sadržaja sajta. Prijavljeni organizator s potvrđenom ulogom <strong>organizer</strong> nastavlja koristiti puni sajt i ovaj admin panel.</p>
             <div class="admin-summary" style="margin-bottom:0">
-              <div class="admin-stat"><span>Javna registracija</span><strong style="font-size:22px">ZATVORENA</strong></div>
-              <div class="admin-stat"><span>Javni prikaz</span><strong style="font-size:22px">BEZ OZNAKE</strong></div>
-              <div class="admin-stat"><span>Mobilna navigacija</span><strong style="font-size:22px">DODANA</strong></div>
-              <div class="admin-stat"><span>Izmjene</span><strong style="font-size:22px">PR #7</strong></div>
+              <div class="admin-stat"><span>Javni posjetioci</span><strong style="font-size:22px">ODRŽAVANJE</strong></div>
+              <div class="admin-stat"><span>Organizator</span><strong style="font-size:22px">PUN PRISTUP</strong></div>
+              <div class="admin-stat"><span>Registracije</span><strong style="font-size:22px">ZATVORENE</strong></div>
+              <div class="admin-stat"><span>Promjena režima</span><strong style="font-size:22px">RUČNA</strong></div>
             </div>
-            <p class="admin-help" style="margin-top:16px">Interna napomena: konačne trase, satnica i organizacioni uslovi još se potvrđuju. Ne objavljivati registraciju dok organizator to izričito ne odobri.</p>
+            <p class="admin-help" style="margin-top:16px">Režim održavanja je trenutno podešen u javnom kodu sajta. Ovaj panel prikazuje status; ne uključuje prekidač za njegovo gašenje. Registracije ostaju zatvorene.</p>
           </section>
           <div class="admin-summary" aria-label="Sažetak prijava">
             <div class="admin-stat"><span>Ukupno prijava</span><strong id="stat-total">0</strong></div>
