@@ -11499,3 +11499,82 @@ html.site-maintenance body { visibility:visible; min-height:100vh; margin:0; bac
   color: #211b3a !important;
 }
 .participant-card ul { font-size: 13px; line-height: 1.8; }
+
+
+/* Final responsive hero visibility and desktop photo panel */
+.homepage .hero-art,
+.homepage .hero-gallery,
+.homepage .hero-photo-slide.is-active,
+.homepage .hero-photo-slide.is-active img {
+  visibility: visible !important;
+}
+.homepage .hero-photo-slide.is-active img {
+  opacity: 1 !important;
+}
+@media (min-width: 701px) {
+  .homepage .hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, .9fr) !important;
+    gap: clamp(24px, 4vw, 56px) !important;
+    align-items: center !important;
+  }
+  .homepage .hero-inner { width: 100% !important; max-width: 760px; }
+  .homepage .hero-art {
+    position: relative !important;
+    top: auto !important; right: auto !important;
+    width: 100% !important; height: 540px !important;
+    min-height: 440px !important; display: block !important;
+  }
+  .homepage .hero-gallery { position: absolute !important; inset: 0 !important; }
+  .homepage .hero-photo-slide { position: absolute !important; inset: 0 !important; }
+}
+@media (max-width: 700px) {
+  .homepage .hero {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 34px 16px 28px !important;
+  }
+  .homepage .hero-inner {
+    width: 100% !important;
+    max-width: none !important;
+    display: block !important;
+  }
+  .homepage .hero-art {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 24px 0 10px !important;
+  }
+  .homepage .hero-gallery {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .homepage .hero-photo-slide { position: relative !important; inset: auto !important; }
+  .homepage .hero-photo-slide:not(.is-active) { display: none !important; }
+  .homepage .hero-photo-slide.is-active { display: block !important; }
+  .homepage .hero-photo-slide.is-active img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    object-fit: cover !important;
+  }
+  .homepage .hero-gallery-top,
+  .homepage .hero-photo-slide figcaption,
+  .homepage .hero-gallery-controls {
+    position: relative !important;
+    inset: auto !important;
+  }
+  .homepage .hero-gallery-sticker,
+  .homepage .hero-gallery-note { display: none !important; }
+}
