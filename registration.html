@@ -74,7 +74,7 @@
       <div class="reg-progress" aria-hidden="true"><span class="active" data-progress="1"></span><span data-progress="2"></span><span data-progress="3"></span></div>
       <form id="registration-form" novalidate>
         <section data-step="1">
-          <p class="reg-step-label">KORAK 01 / OSNOVNI PODACI</p><h2>Ko trči?</h2><p class="reg-intro">Unesi kontakt i osnovne informacije. Godine su informativne; konačni starosni uslovi događaja još moraju biti potvrđeni.</p>
+          <p class="reg-step-label">KORAK 01 / OSNOVNI PODACI</p><h2>Ko trči?</h2><p class="reg-intro">Planirana kotizacija: LIVE 25 KM ili VIRTUAL 20 KM, bez razlike po distanci. Medalja je uključena; dostava za VIRTUAL učesnike obračunava se posebno. Ovo je zatvoren testni prikaz — ne unosi stvarne podatke.</p>
           <div class="reg-grid">
             <div class="reg-field"><label for="full-name">IME I PREZIME *</label><input id="full-name" name="full_name" autocomplete="name" required maxlength="100" placeholder="Ime i prezime"></div>
             <div class="reg-field"><label for="email">EMAIL ADRESA *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="ime@email.com"></div>
@@ -83,7 +83,7 @@
             <div class="reg-field full"><label for="club">KLUB / TIM (OPCIONALNO)</label><input id="club" name="club" maxlength="120" placeholder="Naziv kluba ili tima"></div>
             <div class="reg-field"><label for="format">FORMAT *</label><select id="format" name="category" required><option value="">Odaberi format</option><option value="live">LIVE · Tuzla</option><option value="virtual">VIRTUAL · BiH</option></select></div>
             <div class="reg-field"><label for="distance">DISTANCA *</label><select id="distance" name="distance_km" required><option value="">Prvo odaberi format</option><option value="5">5K</option><option value="10">10K</option><option value="15">15K</option><option value="21">21K</option><option value="42">42K</option></select></div>
-            <div class="reg-field full"><label class="reg-medal"><input type="checkbox" id="medal" name="medal"><span><strong>Želim medalju i dostavu</strong><small>Odabirom ove opcije u sljedećem koraku tražit će se adresa za dostavu. Cijena medalje i dostave još nije potvrđena.</small></span></label></div>
+            <div class="reg-field full"><label class="reg-medal"><input type="checkbox" id="medal" name="medal"><span><strong>Želim medalju i dostavu</strong><small>Odabirom ove opcije u sljedećem koraku tražit će se adresa za dostavu. Medalja je uključena u kotizaciju. Za VIRTUAL učesnike trošak dostave obračunava se posebno.</small></span></label></div>
           </div>
           <div class="reg-actions"><span class="reg-help">* Obavezna polja</span><button class="reg-btn primary" type="button" id="next-step">NASTAVI →</button></div>
         </section>
@@ -99,13 +99,13 @@
           <div class="reg-actions"><button class="reg-btn" type="button" id="back-step">← NAZAD</button><button class="reg-btn primary" type="button" id="review-step">PREGLEDAJ PRIJAVU →</button></div>
         </section>
         <section data-step="3" class="reg-hidden">
-          <p class="reg-step-label">KORAK 03 / PREGLED I PLAĆANJE</p><h2>Provjeri podatke.</h2><p class="reg-intro">Ovo je samo pregled. Konačna prijava, uslovi i iznos moraju biti potvrđeni prije aktivacije.</p>
+          <p class="reg-step-label">KORAK 03 / PREGLED I PLAĆANJE</p><h2>Provjeri podatke.</h2><p class="reg-intro">Ovo je samo pregled. Prikazani iznos: LIVE 25 KM ili VIRTUAL 20 KM. Dostava VIRTUAL medalje je dodatna. Ova testna forma ne šalje prijavu niti naplatu.</p>
           <div class="reg-summary" id="registration-summary"></div>
           <div class="reg-payment"><strong>PLAĆANJE PREKO MONRIJA</strong><p>Planirano je sigurno preusmjeravanje na Monri checkout nakon potvrde narudžbe. Ova testna forma nema merchant konfiguraciju, ne kreira transakciju i ne traži podatke kartice.</p></div>
           <div class="reg-actions"><button class="reg-btn" type="button" id="edit-step">← UREDI PODATKE</button><button class="reg-btn primary" type="button" disabled aria-disabled="true">PRIJAVE ZATVORENE</button></div>
         </section>
       </form>
-      <p class="reg-legal">Prije otvaranja prijava potrebno je objaviti konačnu politiku privatnosti, odrediti rukovaoca podacima, rokove čuvanja, cijene, starosne uslove i postupak za maloljetne učesnike. Ne unosi stvarne lične podatke u ovaj testni prikaz.</p>
+      <p class="reg-legal">Prije otvaranja prijava potrebno je objaviti konačnu politiku privatnosti, odrediti rukovaoca podacima, rokove čuvanja, potvrditi starosne uslove i postupak za maloljetne učesnike. Ne unosi stvarne lične podatke u ovaj testni prikaz.</p>
     </section>
   </div>
 </main>
