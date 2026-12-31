@@ -12970,3 +12970,314 @@ body:not(.homepage) main small {
   .homepage .hero-format-link { min-height: 148px; padding-inline: 8px; }
   .homepage .hero-buttons .button { font-size: 8px; }
 }
+
+
+/* FULL HOMEPAGE MOBILE QUALITY PASS — spacing, type scale and subsection rhythm. */
+@media (max-width: 700px) {
+  .homepage-main > section:not(.hero):not(.ticker) {
+    padding-left: 18px;
+    padding-right: 18px;
+    scroll-margin-top: 82px;
+  }
+  .homepage-main > .section,
+  .homepage-main > .why-section,
+  .homepage-main > .races,
+  .homepage-main > .live-section,
+  .homepage-main > .city-section,
+  .homepage-main > .gps-section,
+  .homepage-main > .participant-section,
+  .homepage-main > .pricing-section,
+  .homepage-main > .event-status-section,
+  .homepage-main > .event-roadmap,
+  .homepage-main > .news-section,
+  .homepage-main > .info-hub-section,
+  .homepage-main > .medal-section,
+  .homepage-main > .faq-section {
+    padding-top: 48px;
+    padding-bottom: 50px;
+  }
+
+  .homepage-main .section-label,
+  .homepage-main .quick-kicker,
+  .homepage-main .city-kicker,
+  .homepage-main .gps-kicker,
+  .homepage-main .news-kicker,
+  .homepage-main .distance-kicker {
+    font-size: 10px;
+    line-height: 1.55;
+    letter-spacing: .095em;
+  }
+  .homepage-main h2,
+  .homepage-main .section-title-row h2,
+  .homepage-main .why-heading h2,
+  .homepage-main .city-intro h2,
+  .homepage-main .gps-intro h2,
+  .homepage-main .news-intro h2,
+  .homepage-main .info-hub-intro h2,
+  .homepage-main .faq-heading h2,
+  .homepage-main .medal-grid h2 {
+    margin-top: 12px;
+    margin-bottom: 15px;
+    font-size: clamp(35px, 9.5vw, 43px);
+    line-height: .99;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+  }
+  .homepage-main p,
+  .homepage-main .about-copy p,
+  .homepage-main .why-heading > p,
+  .homepage-main .section-title-row > p,
+  .homepage-main .city-intro > p,
+  .homepage-main .gps-intro > p,
+  .homepage-main .news-intro > p,
+  .homepage-main .info-hub-intro > p,
+  .homepage-main .medal-grid > div > p {
+    font-size: 15px !important;
+    line-height: 1.68 !important;
+    letter-spacing: 0;
+  }
+  .homepage-main .lead {
+    font-size: 16px !important;
+    line-height: 1.65 !important;
+  }
+  .homepage-main :is(.about-grid,.why-heading,.section-title-row,.live-grid,.city-intro,.gps-intro,.pricing-heading,.news-intro,.info-hub-intro,.medal-grid,.faq-grid) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .homepage-main :is(.quick-access,.about,.why-section,.races,.live-section,.city-section,.gps-section,.participant-section,.pricing-section,.pace-tool,.event-status-section,.event-roadmap,.news-section,.info-hub-section,.medal-section,.faq-section) {
+    min-width: 0;
+  }
+  .homepage-main :is(.quick-grid,.why-poster-grid,.city-landmark-grid,.gps-mode-grid,.news-grid,.info-hub-grid,.pricing-cards,.discipline-price-grid,.roadmap-stats) {
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+  }
+  .homepage-main :is(.quick-card,.why-poster,.city-landmark-grid article,.gps-mode-card,.news-card,.info-hub-card,.pricing-card,.roadmap-stats article) {
+    min-width: 0;
+    padding: 18px 16px;
+    border-radius: 12px;
+  }
+  .homepage-main :is(.quick-card strong,.city-landmark-grid h3,.news-card h3,.info-hub-card strong,.roadmap-item h3) {
+    font-size: 19px;
+    line-height: 1.2;
+  }
+  .homepage-main :is(.quick-card small,.why-poster p,.city-landmark-grid article p,.gps-mode-card p,.news-card p,.info-hub-card p,.roadmap-item p) {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+  .homepage-main .quick-access {
+    padding-top: 38px;
+    padding-bottom: 42px;
+  }
+  .homepage-main .quick-access-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .homepage-main .fact-strip {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .homepage-main .fact-strip > div {
+    min-width: 0;
+    padding: 13px 10px;
+  }
+  .homepage-main .fact-strip b { font-size: 22px; }
+  .homepage-main .fact-strip span { font-size: 9px; line-height: 1.4; }
+
+  .homepage-main .distance-panel {
+    margin-top: 18px;
+    padding: 18px 13px;
+    border-radius: 13px;
+  }
+  .homepage-main .distance-panel-head {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+  }
+  .homepage-main .distance-panel-head h3 {
+    font-size: 29px;
+    line-height: 1.05;
+  }
+  .homepage-main .distance-panel-head p {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+  .homepage-main .distance-tag {
+    justify-self: start;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .homepage-main .distance-options {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .homepage-main .distance-option {
+    min-width: 0;
+    min-height: 130px;
+    padding: 12px 9px;
+  }
+  .homepage-main .distance-option strong { font-size: 36px; }
+  .homepage-main .distance-option b { font-size: 11px; }
+  .homepage-main .distance-option .select-hint { font-size: 8px; }
+  .homepage-main .distance-panel-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    margin-top: 14px;
+    font-size: 9px;
+    line-height: 1.5;
+  }
+  .homepage-main .distance-disclaimer {
+    margin-top: 16px;
+    padding: 13px 14px;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+  }
+
+  .homepage-main .live-status-board {
+    padding: 17px 14px;
+    border-radius: 12px;
+  }
+  .homepage-main .live-status-board-head {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 9px;
+  }
+  .homepage-main .live-status-row {
+    padding: 14px 0;
+    gap: 5px;
+  }
+  .homepage-main .live-status-row > span { font-size: 9px; }
+  .homepage-main .live-status-row > strong { font-size: 15px; }
+  .homepage-main .live-status-row > small {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .homepage-main .city-landmark-grid article {
+    padding: 18px 16px;
+  }
+  .homepage-main .city-map-panel {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+    margin-top: 22px;
+    padding: 17px;
+  }
+  .homepage-main .city-map-frame {
+    min-height: 245px;
+    height: 245px;
+    border-radius: 10px;
+  }
+
+  .homepage-main .gps-mode-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .homepage-main .gps-mode-heading strong { font-size: 23px; }
+  .homepage-main .gps-mode-heading span { font-size: 9px; }
+  .homepage-main .gps-route-art { margin: 12px 0; }
+
+  .homepage-main .roadmap-stats {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .homepage-main .roadmap-stats article {
+    padding: 15px 12px;
+  }
+  .homepage-main .roadmap-stats strong { font-size: 27px; }
+  .homepage-main .roadmap-item {
+    display: grid;
+    grid-template-columns: 34px minmax(0,1fr);
+    gap: 10px;
+    padding: 16px 0;
+  }
+  .homepage-main .roadmap-item > b {
+    grid-column: 2;
+    justify-self: start;
+    font-size: 9px;
+    line-height: 1.4;
+  }
+
+  .homepage-main .faq-grid { gap: 20px; }
+  .homepage-main .faq-heading { min-width: 0; }
+  .homepage-main .faq-search {
+    margin-top: 18px;
+    padding: 14px;
+  }
+  .homepage-main .faq-search label { font-size: 12px; }
+  .homepage-main .faq-search input,
+  .homepage-main .faq-search button {
+    min-height: 46px;
+    font-size: 14px;
+  }
+  .homepage-main .faq-group {
+    margin: 0 0 14px;
+    padding: 15px 13px;
+    border-radius: 11px;
+  }
+  .homepage-main .faq-group h3 {
+    margin-bottom: 10px;
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: .07em;
+  }
+  .homepage-main .faq-group details {
+    padding: 13px 0;
+  }
+  .homepage-main .faq-group summary {
+    padding-right: 22px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .homepage-main .faq-group details p {
+    margin-top: 9px;
+    font-size: 13px !important;
+    line-height: 1.62 !important;
+  }
+
+  .homepage .final-cta {
+    padding: 48px 18px 46px;
+  }
+  .homepage .final-cta > p {
+    max-width: 46ch;
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+  }
+  .homepage .home-registration-entry {
+    margin-top: 20px;
+  }
+  .homepage .footer-main {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 22px 16px;
+  }
+  .homepage .footer-brand-block { grid-column: 1 / -1; }
+  .homepage .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+}
+@media (max-width: 390px) {
+  .homepage-main > section:not(.hero):not(.ticker) {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .homepage-main :is(.section,.why-section,.races,.live-section,.city-section,.gps-section,.participant-section,.pricing-section,.event-status-section,.event-roadmap,.news-section,.info-hub-section,.medal-section,.faq-section) {
+    padding-top: 42px;
+    padding-bottom: 44px;
+  }
+  .homepage-main .distance-options { gap: 7px; }
+  .homepage-main .distance-option { min-height: 122px; }
+  .homepage .final-cta { padding-left: 14px; padding-right: 14px; }
+}
