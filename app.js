@@ -561,7 +561,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Remove the skeleton after the first real countdown values are rendered.
-    const countdown = $(".countdown");
+    const countdown = $(".hero-countdown .countdown");
     countdown?.classList.remove("is-loading");
   }
 
