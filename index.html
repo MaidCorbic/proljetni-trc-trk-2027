@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=responsive-footer-20270101-31">
+  <link rel="stylesheet" href="./styles.css?v=responsive-footer-20270101-32">
 
 
   <style>
@@ -991,6 +991,25 @@ body.homepage #podrska #support-title em{color:#fff!important;font-style:normal!
   </div>
 </section>
 </main>
+<style id="footer-responsive-hotfix">
+footer.footer{display:block!important;width:100%!important;box-sizing:border-box!important;background:#211b3a!important;color:#fff!important;padding:38px clamp(22px,4vw,64px) 24px!important;overflow:hidden!important}
+footer.footer,footer.footer *{box-sizing:border-box}
+footer.footer .footer-topline{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:14px!important;flex-wrap:wrap!important;padding:0 0 18px!important;margin:0 0 30px!important;border-bottom:1px solid rgba(255,255,255,.18)!important;color:#d7f171!important;font-size:11px!important;font-weight:800!important;letter-spacing:.12em!important}
+footer.footer .footer-main{display:grid!important;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr))!important;gap:clamp(16px,2.4vw,34px)!important;align-items:start!important;width:100%!important;margin:0!important;padding:0!important}
+footer.footer .footer-brand-block,footer.footer .footer-main>nav.footer-link-column{display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-width:0!important;width:100%!important;margin:0!important;padding:0!important}
+footer.footer .footer-brand{display:inline-flex!important;max-width:190px!important;width:100%!important}
+footer.footer .footer-brand img{display:block!important;width:100%!important;height:auto!important}
+footer.footer .footer-tagline{max-width:250px!important;color:rgba(255,255,255,.76)!important;font-size:12px!important;line-height:1.7!important;margin:16px 0!important}
+footer.footer .footer-location,footer.footer .footer-column-title{color:#d7f171!important}
+footer.footer .footer-column-title{display:block!important;width:100%!important;margin:3px 0 13px!important;font-size:10px!important;font-weight:900!important;letter-spacing:.1em!important}
+footer.footer .footer-link-column{gap:9px!important}
+footer.footer .footer-link-column a{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;color:rgba(255,255,255,.84)!important;font-size:11px!important;line-height:1.55!important;overflow-wrap:anywhere!important}
+footer.footer .footer-extra-grid{display:contents!important}
+footer.footer .footer-bottom{display:flex!important;justify-content:space-between!important;align-items:center!important;flex-wrap:wrap!important;gap:12px!important;width:100%!important;margin:32px 0 0!important;padding:17px 0 0!important;border-top:1px solid rgba(255,255,255,.18)!important;color:rgba(255,255,255,.7)!important;font-size:10px!important}
+@media(max-width:1050px){footer.footer .footer-main{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px 22px!important}footer.footer .footer-brand-block{grid-column:1/-1!important}footer.footer .footer-tagline{max-width:520px!important}}
+@media(max-width:700px){footer.footer{padding:29px 20px calc(98px + env(safe-area-inset-bottom))!important}footer.footer .footer-topline{align-items:flex-start!important;flex-direction:column!important;gap:5px!important;margin-bottom:24px!important;font-size:9px!important}footer.footer .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 18px!important}footer.footer .footer-brand-block{grid-column:1/-1!important}footer.footer .footer-brand{max-width:165px!important}footer.footer .footer-tagline{max-width:100%!important;margin:13px 0!important;font-size:13px!important;line-height:1.65!important}footer.footer .footer-column-title{margin:0 0 9px!important;font-size:9px!important}footer.footer .footer-link-column a{font-size:11px!important;line-height:1.55!important}footer.footer .footer-bottom{align-items:flex-start!important;flex-direction:column!important;gap:7px!important;margin-top:26px!important}}
+@media(max-width:380px){footer.footer{padding-left:15px!important;padding-right:15px!important}footer.footer .footer-main{column-gap:12px!important;row-gap:23px!important}footer.footer .footer-link-column a{font-size:10px!important}}
+</style>
 <footer class="footer" aria-label="Podnožje stranice">
   <div class="footer-topline">
     <span>PROLJETNI TRČ-TRK / TUZLA 2027</span>
