@@ -15669,3 +15669,54 @@ body.homepage .quick-grid .quick-index{color:#d5f36b!important}
   body.homepage .hero-inner>.hero-format-links{grid-template-columns:1fr!important}
   body.homepage .hero-inner .hero-format-link{min-height:125px!important}
 }
+
+
+/* PRICING CARDS REFRESH 63 — clearer mobile hierarchy and visible distance choices. */
+body.homepage .pricing-section{background:#f5f3ed!important}
+body.homepage .pricing-heading{align-items:end!important}
+body.homepage .pricing-heading .city-kicker{display:inline-flex!important;max-width:100%!important;white-space:normal!important}
+body.homepage .pricing-cards{align-items:stretch!important}
+body.homepage .pricing-card{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ min-width:0!important;overflow:hidden!important;padding:clamp(22px,3vw,32px)!important;
+ border:1px solid rgba(33,27,58,.16)!important;border-radius:5px 20px 5px 20px!important;
+ box-shadow:0 13px 30px rgba(33,27,58,.09),6px 6px 0 rgba(102,81,127,.12)!important;
+}
+body.homepage .pricing-card-live{border-top:7px solid #66517f!important;background:#fff!important}
+body.homepage .pricing-card-virtual{border-top:7px solid #ff765f!important;background:#211b3a!important}
+body.homepage .pricing-card-kicker{font-size:10px!important;letter-spacing:.13em!important}
+body.homepage .pricing-card h3{margin:22px 0 8px!important;font-size:clamp(30px,3.4vw,42px)!important}
+body.homepage .pricing-amount{margin:0 0 12px!important;font-size:clamp(70px,8vw,94px)!important}
+body.homepage .pricing-distances{
+ display:flex!important;flex-wrap:wrap!important;gap:7px!important;
+ margin:0 0 20px!important;padding:12px 0 16px!important;
+ border-bottom:1px solid rgba(33,27,58,.15)!important;
+}
+body.homepage .pricing-card-virtual .pricing-distances{border-color:rgba(255,255,255,.2)!important}
+body.homepage .pricing-distances span{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:43px!important;min-height:30px!important;padding:5px 9px!important;
+ border:1px solid #66517f!important;border-radius:3px!important;
+ background:#eee9f4!important;color:#44345f!important;
+ font:900 11px/1 "DM Sans",sans-serif!important;letter-spacing:.03em!important;
+}
+body.homepage .pricing-card-virtual .pricing-distances span{
+ border-color:rgba(213,243,107,.5)!important;background:rgba(213,243,107,.12)!important;color:#d5f36b!important;
+}
+body.homepage .pricing-card>p{font-size:14px!important;line-height:1.72!important}
+body.homepage .pricing-card ul{margin-top:8px!important;padding-top:17px!important}
+@media(max-width:700px){
+ body.homepage .pricing-section{padding:42px 18px 46px!important}
+ body.homepage .pricing-heading{gap:17px!important;margin:22px 0 23px!important}
+ body.homepage .pricing-heading h2{font-size:clamp(48px,13vw,66px)!important;line-height:.86!important}
+ body.homepage .pricing-heading>p{margin:0!important;padding:14px 14px 14px 17px!important}
+ body.homepage .pricing-cards{gap:13px!important}
+ body.homepage .pricing-card{padding:20px 17px 21px!important;border-radius:4px 15px 4px 15px!important}
+ body.homepage .pricing-card-kicker{font-size:9px!important}
+ body.homepage .pricing-card h3{margin:17px 0 7px!important;font-size:31px!important}
+ body.homepage .pricing-amount{font-size:69px!important;margin-bottom:10px!important}
+ body.homepage .pricing-distances{gap:6px!important;margin-bottom:16px!important;padding:10px 0 14px!important}
+ body.homepage .pricing-distances span{min-width:42px!important;min-height:29px!important;font-size:10px!important}
+ body.homepage .pricing-card>p{margin-bottom:13px!important;font-size:13px!important;line-height:1.65!important}
+ body.homepage .pricing-card ul{gap:8px!important;padding-top:14px!important;font-size:13px!important}
+}
