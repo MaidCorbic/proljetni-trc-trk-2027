@@ -14504,3 +14504,8 @@ body.homepage .homepage-main :is(.quick-card small,.distance-option small,
     font-size:7.5px!important;
   }
 }
+
+
+/* Homepage: remove decorative card arrows; keep links fully functional. */
+.homepage .info-hub-card::after { content:none!important;display:none!important; }
+.homepage .quick-card > b[aria-hidden="true"] { display:none!important; }
