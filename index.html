@@ -1184,6 +1184,40 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
 @keyframes header-meter-shine{0%,12%{left:-58%;opacity:0}20%{opacity:1}58%{left:132%;opacity:.9}72%,100%{left:132%;opacity:0}}
 @media(prefers-reduced-motion:reduce){.site-header>.scroll-distance-label:after{animation:none!important;display:none!important}}
 </style>
+
+<style id="header-a11y-menu-final-alignment">
+@media(max-width:700px){
+  html body.homepage .site-header>.mobile-a11y-toggle,
+  html body.homepage .site-header>.menu-toggle{
+    position:absolute!important;
+    top:50%!important;bottom:auto!important;
+    transform:translateY(-50%)!important;
+    width:42px!important;min-width:42px!important;
+    height:42px!important;min-height:42px!important;
+    box-sizing:border-box!important;margin:0!important;
+  }
+  html body.homepage .site-header>.mobile-a11y-toggle{
+    right:58px!important;left:auto!important;
+    padding:4px!important;gap:2px!important;
+  }
+  html body.homepage .site-header>.mobile-a11y-toggle svg{
+    width:19px!important;height:19px!important;flex:0 0 19px!important;
+  }
+  html body.homepage .site-header>.menu-toggle{
+    right:10px!important;left:auto!important;
+  }
+}
+@media(max-width:380px){
+  html body.homepage .site-header>.mobile-a11y-toggle,
+  html body.homepage .site-header>.menu-toggle{
+    width:38px!important;min-width:38px!important;
+    height:38px!important;min-height:38px!important;
+  }
+  html body.homepage .site-header>.mobile-a11y-toggle{right:50px!important}
+  html body.homepage .site-header>.menu-toggle{right:8px!important}
+}
+</style>
+
 </head>
 <body class="homepage">
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
