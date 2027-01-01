@@ -1037,6 +1037,21 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
     <a href="./vodic.html">Vodič</a>
     <a href="#informacije">Info centar</a>
     <a href="#pitanja">FAQ</a>
+    <div class="header-radio" id="headerRadio">
+      <button class="header-radio-trigger" id="radioToggle" type="button" aria-expanded="false" aria-controls="radioPanel">
+        <span class="radio-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="radio-brand">COOL <b>FM</b></span>
+        <span class="radio-live"><i></i> LIVE</span>
+      </button>
+      <div class="header-radio-panel" id="radioPanel" hidden>
+        <div class="radio-panel-top"><span class="radio-panel-kicker">STREET SOUND / TUZLA</span><span class="radio-onair"><i></i> ON AIR</span></div>
+        <strong>COOL FM</strong>
+        <span class="radio-panel-subtitle">Today's hits · Uživo</span>
+        <button class="radio-play-button" id="radioPlay" type="button"><span aria-hidden="true">▶</span> PUSTI RADIO</button>
+        <p class="radio-status" id="radioStatus" aria-live="polite">Spremno za slušanje</p>
+        <audio id="coolFmAudio" preload="none" src="https://live.coolradio.rs/cool128"></audio>
+      </div>
+    </div>
     <a class="nav-cta" href="#prijava" aria-label="Prijave su trenutno zatvorene">Prijave zatvorene <span>↗</span></a>
   </nav>
 </header>
@@ -1757,6 +1772,49 @@ footer.footer .footer-bottom>a{
   </div>
 </footer>
 
+
+<script>
+(() => {
+  const toggle = document.getElementById("radioToggle");
+  const panel = document.getElementById("radioPanel");
+  const play = document.getElementById("radioPlay");
+  const audio = document.getElementById("coolFmAudio");
+  const status = document.getElementById("radioStatus");
+  if (!toggle || !panel || !play || !audio || !status) return;
+  toggle.addEventListener("click", () => {
+    const open = panel.hidden;
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  play.addEventListener("click", async () => {
+    if (audio.paused) {
+      status.textContent = "Povezivanje…";
+      try {
+        await audio.play();
+        play.innerHTML = '<span aria-hidden="true">Ⅱ</span> PAUZIRAJ';
+        status.textContent = "Sada svira COOL FM";
+      } catch (error) {
+        status.textContent = "Stream trenutno nije dostupan. Pokušaj ponovo.";
+      }
+    } else {
+      audio.pause();
+      play.innerHTML = '<span aria-hidden="true">▶</span> PUSTI RADIO';
+      status.textContent = "Radio je pauziran";
+    }
+  });
+  audio.addEventListener("playing", () => {
+    play.innerHTML = '<span aria-hidden="true">Ⅱ</span> PAUZIRAJ';
+    status.textContent = "Sada svira COOL FM";
+  });
+  audio.addEventListener("pause", () => {
+    play.innerHTML = '<span aria-hidden="true">▶</span> PUSTI RADIO';
+    if (audio.currentTime > 0) status.textContent = "Radio je pauziran";
+  });
+  audio.addEventListener("error", () => {
+    status.textContent = "Stream trenutno nije dostupan. Pokušaj ponovo.";
+  });
+})();
+</script>
 
 <script type="module" src="./app.js?v=countdown-four-units-20270101-137"></script>
 <script type="module" src="./results-calculator.js?v=site-unified-20270101-109" defer></script>
