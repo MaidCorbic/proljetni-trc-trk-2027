@@ -14509,3 +14509,71 @@ body.homepage .homepage-main :is(.quick-card small,.distance-option small,
 /* Homepage: remove decorative card arrows; keep links fully functional. */
 .homepage .info-hub-card::after { content:none!important;display:none!important; }
 .homepage .quick-card > b[aria-hidden="true"] { display:none!important; }
+
+/* SAFETY STRIPE TICKER — black/yellow caution-tape treatment. */
+.homepage .ticker {
+  position:relative!important;
+  overflow:hidden!important;
+  padding:13px 0!important;
+  border-top:2px solid #171717!important;
+  border-bottom:2px solid #171717!important;
+  background-color:#F5D400!important;
+  background-image:repeating-linear-gradient(
+    135deg,
+    #171717 0,
+    #171717 13px,
+    #F5D400 13px,
+    #F5D400 27px
+  )!important;
+  color:#171717!important;
+}
+.homepage .ticker-track {
+  animation-duration:52s!important;
+}
+.homepage .ticker-group {
+  align-items:center!important;
+  gap:clamp(18px,2.5vw,36px)!important;
+  padding:7px 24px!important;
+  margin-inline:8px!important;
+  border:2px solid #171717!important;
+  background:#F5D400!important;
+  color:#171717!important;
+  box-shadow:3px 3px 0 rgba(0,0,0,.28)!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  letter-spacing:.8px!important;
+}
+.homepage .ticker-group span b { color:#171717!important; }
+.homepage .ticker-group i { color:#171717!important;font-size:14px!important; }
+@media (max-width:700px) {
+  .homepage .ticker {
+    padding:8px 0!important;
+    background-size:auto!important;
+  }
+  .homepage .ticker-track {
+    width:100%!important;
+    justify-content:center!important;
+    animation:none!important;
+    transform:none!important;
+  }
+  .homepage .ticker-group {
+    display:flex!important;
+    width:calc(100% - 22px)!important;
+    max-width:520px!important;
+    margin:0 auto!important;
+    padding:9px 10px!important;
+    flex-wrap:wrap!important;
+    justify-content:center!important;
+    gap:7px 12px!important;
+    text-align:center!important;
+    font-size:9px!important;
+    line-height:1.35!important;
+    box-shadow:2px 2px 0 rgba(0,0,0,.28)!important;
+  }
+  .homepage .ticker-group[aria-hidden="true"] { display:none!important; }
+  .homepage .ticker-group i { display:none!important; }
+  .homepage .ticker-group span { justify-content:center!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .homepage .ticker-track { animation:none!important; }
+}
