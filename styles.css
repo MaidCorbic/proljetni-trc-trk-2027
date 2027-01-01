@@ -16748,3 +16748,25 @@ body:has(.validator-wrap) .validator-panel{
     border-radius:12px!important;
   }
 }
+
+
+/* FOOTER COLUMN HEADINGS — align every group title to the same left edge as its links. */
+html body footer.footer .footer-main > nav.footer-link-column{
+  align-items:flex-start!important;
+  text-align:left!important;
+}
+html body footer.footer .footer-main > nav.footer-link-column > .footer-column-title{
+  display:block!important;
+  width:100%!important;
+  align-self:flex-start!important;
+  margin-inline:0!important;
+  padding-inline:0!important;
+  text-align:left!important;
+  text-indent:0!important;
+  direction:ltr!important;
+}
+html body footer.footer .footer-main > nav.footer-link-column > a{
+  align-self:flex-start!important;
+  margin-inline:0!important;
+  text-align:left!important;
+}
