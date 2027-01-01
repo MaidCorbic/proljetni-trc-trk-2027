@@ -19238,3 +19238,97 @@ body.homepage .hero-details .hero-countdown-grid{grid-template-columns:repeat(4,
     transition: none !important;
   }
 }
+
+/* RESTORED PRIOR COMMIT bee8391 — exact side-tag and centered player layout */
+/* FINAL COOL FM DOCK ALIGNMENT — restore centered player with left/right street tags */
+.radio-dock{
+  position:relative!important;
+  top:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  min-height:78px!important;
+  padding:12px clamp(16px,5vw,70px)!important;
+  box-sizing:border-box!important;
+}
+.radio-dock .header-radio{
+  position:absolute!important;
+  left:50%!important;
+  right:auto!important;
+  top:50%!important;
+  width:max-content!important;
+  max-width:calc(100% - 260px)!important;
+  margin:0!important;
+  transform:translate(-50%,-50%)!important;
+  justify-self:auto!important;
+  z-index:3!important;
+}
+.radio-dock .header-radio-trigger{
+  margin:0 auto!important;
+  transform:rotate(-1deg)!important;
+}
+.radio-dock > span[aria-hidden="true"]{
+  position:absolute!important;
+  display:inline-block!important;
+  top:50%!important;
+  transform:translateY(-50%) rotate(-2deg)!important;
+  z-index:1!important;
+  white-space:nowrap!important;
+}
+.radio-dock > span[aria-hidden="true"]:first-child{
+  left:clamp(12px,5vw,70px)!important;
+  right:auto!important;
+}
+.radio-dock > span[aria-hidden="true"]:last-child{
+  right:clamp(12px,5vw,70px)!important;
+  left:auto!important;
+  transform:translateY(-50%) rotate(2deg)!important;
+}
+@media(max-width:760px){
+  .radio-dock{
+    display:flex!important;
+    justify-content:center!important;
+    min-height:70px!important;
+    padding:10px 12px!important;
+  }
+  .radio-dock .header-radio{
+    left:50%!important;
+    top:50%!important;
+    width:190px!important;
+    max-width:190px!important;
+    transform:translate(-50%,-50%)!important;
+  }
+  .radio-dock .header-radio-trigger{
+    width:190px!important;
+    min-width:190px!important;
+    height:46px!important;
+    transform:rotate(-1deg)!important;
+  }
+  .radio-dock > span[aria-hidden="true"]:first-child{
+    left:12px!important;
+    font-size:7px!important;
+    letter-spacing:.7px!important;
+    padding:5px 6px!important;
+  }
+  .radio-dock > span[aria-hidden="true"]:last-child{
+    right:12px!important;
+    font-size:7px!important;
+    padding:5px 6px!important;
+  }
+}
+@media(max-width:520px){
+  .radio-dock > span[aria-hidden="true"]:first-child{
+    left:8px!important;
+    font-size:6px!important;
+    letter-spacing:.35px!important;
+    padding:4px!important;
+  }
+  .radio-dock > span[aria-hidden="true"]:last-child{
+    right:8px!important;
+    font-size:6px!important;
+    padding:4px!important;
+  }
+}
+@media(max-width:390px){
+  .radio-dock > span[aria-hidden="true"]{display:none!important}
+}
