@@ -1001,3 +1001,63 @@ const prefersReducedMotion = window.matchMedia(
     window.requestAnimationFrame(updateRadioDock);
   },{passive:true});
 })();
+
+
+/* COOL FM PLAYER — reliable click and playback handlers */
+(function(){
+  function initCoolFm(){
+    const toggle=document.getElementById('radioToggle');
+    const panel=document.getElementById('radioPanel');
+    const play=document.getElementById('radioPlay');
+    const audio=document.getElementById('coolFmAudio');
+    const status=document.getElementById('radioStatus');
+    if(!toggle||!panel||!play||!audio||toggle.dataset.radioReady==='1') return;
+    toggle.dataset.radioReady='1';
+
+    const setPanel=(open)=>{
+      panel.hidden=!open;
+      toggle.setAttribute('aria-expanded',String(open));
+    };
+    const setStatus=(message)=>{ if(status) status.textContent=message; };
+    const setPlaying=(playing)=>{
+      play.innerHTML=playing
+        ? '<span aria-hidden="true">Ⅱ</span> PAUZIRAJ RADIO'
+        : '<span aria-hidden="true">▶</span> PUSTI RADIO';
+      setStatus(playing?'Sada svira COOL FM':'Radio je pauziran');
+    };
+
+    toggle.addEventListener('click',()=>{
+      setPanel(panel.hidden);
+    });
+    play.addEventListener('click',async()=>{
+      if(!audio.paused){
+        audio.pause();
+        setPlaying(false);
+        return;
+      }
+      setStatus('Povezivanje sa COOL FM…');
+      try{
+        await audio.play();
+        setPlaying(true);
+      }catch(error){
+        setStatus('Stream trenutno nije dostupan. Pokušaj ponovo.');
+        play.innerHTML='<span aria-hidden="true">▶</span> POKUŠAJ PONOVO';
+      }
+    });
+    audio.addEventListener('playing',()=>setPlaying(true));
+    audio.addEventListener('pause',()=>setPlaying(false));
+    audio.addEventListener('waiting',()=>setStatus('Učitavanje audio streama…'));
+    audio.addEventListener('error',()=>{
+      setStatus('Greška streama. Provjeri vezu ili pokušaj kasnije.');
+      setPlaying(false);
+    });
+    document.addEventListener('click',(event)=>{
+      if(!panel.hidden&&!panel.contains(event.target)&&!toggle.contains(event.target)) setPanel(false);
+    });
+    document.addEventListener('keydown',(event)=>{
+      if(event.key==='Escape'&&!panel.hidden){setPanel(false);toggle.focus();}
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initCoolFm,{once:true});
+  else initCoolFm();
+})();
