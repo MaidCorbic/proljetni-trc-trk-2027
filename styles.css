@@ -16805,3 +16805,48 @@ html body footer.footer .footer-main > nav.footer-link-column > a{
     align-self:stretch!important;
   }
 }
+
+
+/* MOBILE ACCESSIBILITY BUTTON — street-art sticker and quick settings panel. */
+html body .site-header .mobile-a11y-toggle{display:none}
+@media(max-width:700px){
+  html body .site-header .mobile-a11y-toggle{
+    grid-column:3!important;grid-row:1!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    flex-direction:column!important;gap:1px!important;
+    width:42px!important;min-width:42px!important;height:42px!important;
+    padding:4px 2px!important;margin:0!important;
+    border:2px solid #142c35!important;border-radius:3px!important;
+    background:#d5f36b!important;color:#142c35!important;
+    box-shadow:3px 3px 0 #ff765f!important;
+    transform:rotate(-3deg)!important;cursor:pointer!important;
+    font:900 7px/1 "Manrope",sans-serif!important;letter-spacing:.04em!important;
+    z-index:8!important;
+  }
+  html body .site-header .mobile-a11y-toggle svg{width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  html body .site-header .mobile-a11y-toggle:active{transform:translate(2px,2px) rotate(-1deg)!important;box-shadow:1px 1px 0 #ff765f!important}
+  html body .site-header .menu-toggle{grid-column:4!important;grid-row:1!important}
+  html body .site-header{grid-template-columns:minmax(0,1fr) auto 42px 42px!important;column-gap:7px!important}
+  html body .site-header .mobile-a11y-panel{
+    position:fixed!important;top:calc(100% + 9px)!important;right:10px!important;
+    z-index:2147483647!important;width:min(340px,calc(100vw - 20px))!important;
+    padding:16px!important;border:2px solid #142c35!important;border-radius:5px!important;
+    background:#211b3a!important;color:#fff!important;
+    box-shadow:6px 6px 0 #ff765f,0 18px 44px rgba(0,0,0,.3)!important;
+    transform:rotate(-.5deg)!important;
+  }
+  html body .site-header .mobile-a11y-panel[hidden]{display:none!important}
+  html body .site-header .mobile-a11y-panel-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;color:#d5f36b!important;font:900 9px/1.4 "Manrope",sans-serif!important;letter-spacing:.1em!important}
+  html body .site-header .mobile-a11y-close{width:30px!important;height:30px!important;border:1px solid rgba(255,255,255,.35)!important;background:transparent!important;color:#fff!important;font-size:22px!important;line-height:1!important}
+  html body .site-header .mobile-a11y-panel>p{margin:8px 0 13px!important;color:rgba(255,255,255,.78)!important;font:500 11px/1.5 "DM Sans",sans-serif!important}
+  html body .site-header .mobile-a11y-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  html body .site-header .mobile-a11y-actions button{display:flex!important;align-items:center!important;gap:9px!important;min-height:43px!important;padding:8px 10px!important;border:1px solid rgba(213,243,107,.5)!important;border-radius:3px!important;background:#30244d!important;color:#d5f36b!important;text-align:left!important;font:900 16px/1 "Barlow Condensed",sans-serif!important}
+  html body .site-header .mobile-a11y-actions button span{color:#fff!important;font:700 10px/1.3 "DM Sans",sans-serif!important}
+  html body .site-header .mobile-a11y-actions button[aria-pressed="true"]{background:#d5f36b!important;color:#142c35!important;border-color:#fff!important}
+  html body .site-header .mobile-a11y-actions button[aria-pressed="true"] span{color:#142c35!important}
+}
+html.a11y-larger body{font-size:1.12em!important}
+html.a11y-larger body :where(p,li,a,button,label,input,textarea,summary){font-size:1.08em!important}
+html.a11y-contrast body{filter:contrast(1.18)!important}
+html.a11y-links body a{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important}
+html.a11y-motion *,html.a11y-motion *:before,html.a11y-motion *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
