@@ -16123,3 +16123,76 @@ body.homepage #medal-viewer{
     transform:rotateY(0deg)!important;
   }
 }
+
+
+/* DESKTOP + MOBILE MEDAL FINAL OVERRIDE — remove inherited 410px stage cap */
+.homepage-main .medal-section{
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+.homepage-main .medal-section .medal-grid{
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  align-items:center!important;
+}
+.homepage-main .medal-section .medal-stage,
+.homepage-main #medal-viewer{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+.homepage-main #medal-viewer .medal-viewer-scene{
+  display:grid!important;
+  width:min(100%,460px)!important;
+  height:560px!important;
+  min-height:560px!important;
+  max-height:none!important;
+  overflow:visible!important;
+  perspective:1800px!important;
+}
+.homepage-main #medal-viewer .medal-3d{
+  display:block!important;
+  width:min(390px,90vw)!important;
+  height:auto!important;
+  aspect-ratio:3 / 4!important;
+  transform-style:preserve-3d!important;
+  animation:medal-front-back-loop 10s linear infinite!important;
+  -webkit-animation:medal-front-back-loop 10s linear infinite!important;
+}
+.homepage-main #medal-viewer .medal-face{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  backface-visibility:hidden!important;
+  -webkit-backface-visibility:hidden!important;
+}
+.homepage-main #medal-viewer .medal-face-front{transform:rotateY(0deg) translateZ(10px)!important}
+.homepage-main #medal-viewer .medal-face-back{transform:rotateY(180deg) translateZ(10px)!important}
+.homepage-main #medal-viewer .medal-photo{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+}
+@keyframes medal-front-back-loop{
+  0%{transform:rotateY(0deg)}
+  48%{transform:rotateY(180deg)}
+  52%{transform:rotateY(180deg)}
+  100%{transform:rotateY(360deg)}
+}
+@-webkit-keyframes medal-front-back-loop{
+  0%{-webkit-transform:rotateY(0deg)}
+  48%{-webkit-transform:rotateY(180deg)}
+  52%{-webkit-transform:rotateY(180deg)}
+  100%{-webkit-transform:rotateY(360deg)}
+}
+@media(max-width:700px){
+  .homepage-main .medal-section .medal-grid{grid-template-columns:minmax(0,1fr)!important}
+  .homepage-main #medal-viewer .medal-viewer-scene{
+    width:100%!important;
+    height:clamp(540px,145vw,680px)!important;
+    min-height:540px!important;
+  }
+}
