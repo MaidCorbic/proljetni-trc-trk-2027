@@ -1074,28 +1074,9 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
           <div><strong id="count-days">--</strong><span>DANA</span></div>
           <div><strong id="count-hours">--</strong><span>SATI</span></div>
           <div><strong id="count-minutes">--</strong><span>MIN</span></div>
-          <div><strong id="count-seconds">--</strong><span>SEK</span></div>
         </div>
       </div>
-      <script>
-      (() => {
-        const updateCountdown = () => {
-          const nodes = ["count-days", "count-hours", "count-minutes", "count-seconds"].map(id => document.getElementById(id));
-          if (nodes.some(node => !node)) return;
-          const target = new Date(2027, 2, 1, 0, 0, 0).getTime();
-          const remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
-          const values = [Math.floor(remaining / 86400), Math.floor((remaining % 86400) / 3600), Math.floor((remaining % 3600) / 60), remaining % 60];
-          nodes.forEach((node, index) => {
-            const nextValue = index === 0 ? String(values[index]) : String(values[index]).padStart(2, "0");
-            if (node.textContent !== nextValue) node.textContent = nextValue;
-          });
-          document.querySelector(".hero-countdown-grid")?.classList.remove("is-loading");
-        };
-        updateCountdown();
-        // Minute-level precision avoids waking the phone every second.
-        window.setInterval(updateCountdown, 60000);
-      })();
-      </script>
+
           <div class="hero-facts">
         <div><small>LIVE PERIOD</small><b>01.03. – 20.04.2027.</b></div>
         <div><small>LIVE DISTANCE</small><b>5K · 10K · 15K · 21K · 42K</b></div>
