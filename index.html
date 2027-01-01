@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=completion-cards-20270101-12">
+  <link rel="stylesheet" href="./styles.css?v=participation-steps-fix-20270101-13">
 
 
   <style>
@@ -221,6 +221,69 @@ body.homepage .hero-details .hero-facts b{
 }
 </style>
 
+<style id="participation-steps-visibility-fix">
+/* Strong, page-scoped fallback so the four steps remain visible as cards on mobile. */
+body.homepage #priprema .participation-steps{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px!important;
+  width:100%!important;
+  margin:24px 0 28px!important;
+}
+body.homepage #priprema .participation-steps>article{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  min-width:0!important;
+  padding:18px 16px!important;
+  border:1px solid #dce5dc!important;
+  border-top:4px solid #2f8069!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:0 7px 20px rgba(20,44,53,.07)!important;
+}
+body.homepage #priprema .participation-steps>article>span{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 32px!important;
+  width:32px!important;
+  height:32px!important;
+  border-radius:50%!important;
+  background:#d5f36b!important;
+  color:#142c35!important;
+  font-size:11px!important;
+  font-weight:900!important;
+}
+body.homepage #priprema .participation-steps>article b{
+  display:block!important;
+  color:#142c35!important;
+  font-size:14px!important;
+  line-height:1.35!important;
+}
+body.homepage #priprema .participation-steps>article p{
+  margin:7px 0 0!important;
+  color:#647579!important;
+  font-size:12px!important;
+  line-height:1.6!important;
+}
+@media(max-width:700px){
+  body.homepage #priprema .participation-steps{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+    margin:20px 0 24px!important;
+  }
+  body.homepage #priprema .participation-steps>article{
+    gap:10px!important;
+    padding:15px 12px!important;
+  }
+  body.homepage #priprema .participation-steps>article b{font-size:12px!important}
+  body.homepage #priprema .participation-steps>article p{font-size:11px!important}
+}
+@media(max-width:360px){
+  body.homepage #priprema .participation-steps{grid-template-columns:1fr!important}
+}
+</style>
 </head>
 <body class="page-loading homepage">
   <div class="site-skeleton" id="siteSkeleton" aria-hidden="true">
