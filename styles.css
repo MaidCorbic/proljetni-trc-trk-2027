@@ -16286,3 +16286,24 @@ body.homepage #novosti.news-section .news-note{
     padding-top:clamp(42px,10vw,58px)!important;
   }
 }
+
+/* MOBILE HERO TITLE — definitive clearance below the fixed header.
+   The previous .84 heading line-height clipped the top of the display font. */
+@media screen and (max-width:700px){
+  html body.homepage .hero{
+    padding-top:clamp(148px,34vw,168px)!important;
+    overflow:visible!important;
+  }
+  html body.homepage .hero .hero-inner{
+    position:relative!important;
+    z-index:5!important;
+    padding-top:8px!important;
+    overflow:visible!important;
+  }
+  html body.homepage .hero .hero-inner>h1{
+    line-height:.98!important;
+    margin-top:12px!important;
+    padding-top:3px!important;
+    overflow:visible!important;
+  }
+}
