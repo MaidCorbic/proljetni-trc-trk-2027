@@ -14836,3 +14836,68 @@ body.homepage .hero-inner .hero-format-link>b{
   body.homepage .hero-inner .hero-format-link>small{font-size:10.5px!important}
   body.homepage .hero-inner .hero-format-link>b{font-size:9.5px!important}
 }
+
+
+/* HERO BOTTOM — istaknute oznake proljetne trke i GPS formata. */
+body.homepage .hero > .hero-bottom{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  z-index:8!important;
+  padding:12px clamp(18px,5vw,76px)!important;
+  background:linear-gradient(90deg,rgba(10,20,28,.94),rgba(20,37,43,.88))!important;
+  border-top:1px solid rgba(215,241,113,.62)!important;
+  color:#fff!important;
+}
+body.homepage .hero-bottom .hero-bottom-highlight{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  padding:9px 13px!important;
+  border:1px solid rgba(215,241,113,.7)!important;
+  border-radius:6px!important;
+  background:rgba(20,44,53,.92)!important;
+  color:#fff!important;
+  font-size:clamp(10px,1vw,13px)!important;
+  font-weight:900!important;
+  letter-spacing:.09em!important;
+  line-height:1.25!important;
+  text-align:left!important;
+  max-width:none!important;
+}
+body.homepage .hero-bottom .hero-bottom-highlight>b{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:27px!important;height:27px!important;
+  margin:0!important;
+  border-radius:4px!important;
+  background:#d7f171!important;
+  color:#142c35!important;
+  font-size:13px!important;
+  font-weight:950!important;
+}
+body.homepage .hero-bottom .hero-bottom-gps{
+  background:linear-gradient(110deg,#294e4a,#1d3b40)!important;
+  border-color:rgba(168,228,200,.8)!important;
+}
+body.homepage .hero-bottom .hero-bottom-gps em{
+  color:#d7f171!important;
+  font-style:normal!important;
+}
+@media(max-width:600px){
+  body.homepage .hero > .hero-bottom{
+    justify-content:center!important;
+    flex-wrap:wrap!important;
+    padding:10px 12px!important;
+    gap:7px!important;
+  }
+  body.homepage .hero-bottom .hero-bottom-highlight{
+    flex:1 1 100%!important;
+    justify-content:center!important;
+    padding:8px 9px!important;
+    font-size:10px!important;
+    letter-spacing:.06em!important;
+  }
+}
