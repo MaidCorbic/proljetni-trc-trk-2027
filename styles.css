@@ -14719,3 +14719,106 @@ body.homepage section.ticker .ticker-group i { color:#F5D400!important; }
   body.homepage #dogadjaj .about-copy .lead { font-size:15px!important; }
   body.homepage #dogadjaj .about-copy p:not(.lead) { font-size:13px!important; }
 }
+
+
+/* =====================================================
+   MOBILE FOOTER — dedicated compact editorial layout
+   Desktop styles intentionally remain unchanged.
+===================================================== */
+@media (max-width: 700px) {
+  .footer {
+    display: block;
+    width: 100%;
+    padding: 0 20px calc(92px + env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  .footer-topline {
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px; min-height:48px; margin:0 -20px 28px; padding:0 20px;
+    border-bottom:1px solid rgba(255,255,255,.13);
+    color:rgba(255,255,255,.62); font-size:8px; font-weight:800;
+    letter-spacing:1.05px;
+  }
+  .footer-topline span { min-width:0; text-align:left; }
+  .footer-topline span:last-child {
+    color:var(--street-lime, var(--lime)); text-align:right;
+  }
+  .footer-main {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:28px 18px; align-items:start; padding:0 0 26px;
+  }
+  .footer-brand-block {
+    grid-column:1 / -1; display:grid; justify-items:start; gap:13px;
+    max-width:440px; padding:0 0 23px;
+    border-bottom:1px solid rgba(255,255,255,.13);
+  }
+  .footer-brand {
+    display:inline-flex; align-items:center;
+    width:min(190px,60vw); min-height:44px;
+  }
+  .footer-brand img {
+    display:block; width:100%; max-width:190px; max-height:52px;
+    object-fit:contain; object-position:left center;
+  }
+  .footer-tagline {
+    max-width:330px; margin:0; color:rgba(255,255,255,.74);
+    font-size:13px; line-height:1.65;
+  }
+  .footer-location {
+    display:inline-flex; align-items:center; min-height:28px;
+    padding:0 10px; border:1px solid rgba(215,241,113,.28);
+    color:var(--street-lime, var(--lime)); font-size:9px;
+    font-weight:900; letter-spacing:1px;
+  }
+  .footer-link-column {
+    display:flex; min-width:0; flex-direction:column;
+    align-items:flex-start; gap:12px;
+  }
+  .footer-column-title {
+    display:block; margin:0 0 3px;
+    color:var(--street-lime, var(--lime)); font-size:10px;
+    font-weight:900; letter-spacing:1.4px;
+  }
+  .footer-link-column a {
+    display:inline-flex; align-items:center; min-height:30px;
+    color:rgba(255,255,255,.78); font-size:12px;
+    font-weight:650; line-height:1.4; text-decoration:none;
+    overflow-wrap:anywhere;
+  }
+  .footer-bottom {
+    display:grid; grid-template-columns:minmax(0,1fr) auto;
+    gap:10px 14px; align-items:center; margin:0 -20px;
+    padding:17px 20px 0;
+    border-top:1px solid rgba(255,255,255,.16);
+  }
+  .footer-bottom span {
+    color:rgba(255,255,255,.56); font-size:9px;
+    line-height:1.5; text-align:left;
+  }
+  .footer-bottom span:nth-child(2) {
+    grid-column:1; color:rgba(255,255,255,.43);
+  }
+  .footer-bottom a {
+    grid-column:2; grid-row:1 / span 2;
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:38px; padding:0 13px;
+    border:1px solid rgba(215,241,113,.4);
+    color:var(--street-lime, var(--lime)); font-size:9px;
+    font-weight:900; letter-spacing:.9px; white-space:nowrap;
+  }
+  .mobile-bottom-nav { z-index:10020; }
+}
+@media (max-width: 390px) {
+  .footer { padding-right:16px; padding-left:16px; }
+  .footer-topline {
+    margin-right:-16px; margin-left:-16px;
+    padding-right:16px; padding-left:16px;
+    font-size:7px; letter-spacing:.75px;
+  }
+  .footer-main { column-gap:12px; }
+  .footer-link-column a { font-size:11px; }
+  .footer-bottom {
+    margin-right:-16px; margin-left:-16px;
+    padding-right:16px; padding-left:16px;
+  }
+}
