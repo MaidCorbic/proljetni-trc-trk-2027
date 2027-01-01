@@ -15070,3 +15070,133 @@ footer.footer .footer-extra-grid{min-width:0}
   footer.footer .footer-extra-grid{gap:11px!important}
   footer.footer .footer-extra-grid a{font-size:10.5px!important}
 }
+
+
+/* CANONICAL FOOTER LAYOUT — final override for desktop and mobile. */
+footer.footer .footer-main{
+  display:grid!important;
+  grid-template-columns:minmax(170px,1.25fr) repeat(4,minmax(0,1fr))!important;
+  align-items:start!important;
+  gap:28px!important;
+}
+footer.footer .footer-main>.footer-brand-block,
+footer.footer .footer-main>nav.footer-link-column,
+footer.footer .footer-main>.footer-extra-grid{
+  min-width:0!important;
+  width:auto!important;
+  margin:0!important;
+}
+footer.footer .footer-extra-grid{
+  display:contents!important;
+}
+footer.footer .footer-main>nav[aria-label="Istraži"],
+footer.footer .footer-main>nav[aria-label="Informacije"],
+footer.footer .footer-extra-grid>nav{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:10px!important;
+}
+footer.footer .footer-link-split{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:7px!important;
+  width:100%!important;
+  margin-top:4px!important;
+}
+footer.footer .footer-link-split>div{
+  display:contents!important;
+}
+footer.footer .footer-column-title{
+  display:block!important;
+  width:100%!important;
+  margin:0 0 8px!important;
+}
+footer.footer .footer-main a{
+  max-width:100%!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+}
+@media(min-width:701px) and (max-width:1050px){
+  footer.footer .footer-main{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:26px 22px!important;
+  }
+  footer.footer .footer-brand-block{grid-column:1/-1!important}
+  footer.footer .footer-extra-grid{display:contents!important}
+}
+@media(max-width:700px){
+  footer.footer .footer-main{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:25px 18px!important;
+    align-items:start!important;
+  }
+  footer.footer .footer-brand-block{grid-column:1/-1!important}
+  footer.footer .footer-main>nav[aria-label="Istraži"],
+  footer.footer .footer-main>nav[aria-label="Informacije"]{
+    grid-column:1/-1!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:8px!important;
+  }
+  footer.footer .footer-link-split{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:14px!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  footer.footer .footer-link-split>div{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    gap:8px!important;
+    min-width:0!important;
+  }
+  footer.footer .footer-link-split a{
+    display:block!important;
+    width:100%!important;
+    min-height:28px!important;
+    font-size:12px!important;
+    line-height:1.45!important;
+  }
+  footer.footer .footer-extra-grid{
+    grid-column:1/-1!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:18px!important;
+    width:100%!important;
+    align-items:start!important;
+  }
+  footer.footer .footer-extra-grid>nav{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    gap:9px!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  footer.footer .footer-extra-grid .footer-column-title{
+    min-height:32px!important;
+    margin:0 0 3px!important;
+    font-size:9px!important;
+    line-height:1.45!important;
+  }
+  footer.footer .footer-extra-grid a{
+    display:block!important;
+    width:100%!important;
+    min-height:28px!important;
+    font-size:11px!important;
+    line-height:1.45!important;
+  }
+  footer.footer .footer-bottom{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    gap:12px!important;
+    margin-top:28px!important;
+  }
+}
