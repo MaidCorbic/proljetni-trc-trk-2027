@@ -28,7 +28,6 @@
  #siteSkeleton{display:none!important}
  body.homepage .hero{min-height:clamp(620px,calc(100svh - 64px),820px)}
  body.homepage .hero-inner{min-height:inherit}
- body.homepage .hero-background-video{display:none!important}
  @media(max-width:700px){
   body.homepage .hero{min-height:0}
   body.homepage .hero-inner{min-height:0;padding-top:32px;padding-bottom:28px}
@@ -1045,7 +1044,10 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
 <main id="glavni-sadrzaj" class="homepage-main">
   <section class="hero" id="pocetna">
     <div class="hero-video-layer" aria-hidden="true">
-      <!-- Static hero artwork; avoid decoding a looping background video. -->
+      <video class="hero-background-video" autoplay muted loop playsinline preload="none" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Trg_slobode_on_9_Sep._2024_%283%29.jpg/1920px-Trg_slobode_on_9_Sep._2024_%283%29.jpg" aria-hidden="true">
+        <source src="./assets/tuzla-hero-mobile.mp4?v=ticker-box-unify-20270101-60" type="video/mp4" media="(max-width: 767px)">
+        <source src="./assets/tuzla-hero-fullhd.mp4?v=ticker-box-unify-20270101-60" type="video/mp4" media="(min-width: 768px)">
+      </video>
     </div>
     <div class="hero-noise"></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
     <div class="hero-inner">
