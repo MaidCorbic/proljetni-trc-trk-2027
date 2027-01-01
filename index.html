@@ -741,6 +741,41 @@ body.homepage #utrke .distance-option:focus-visible{outline:3px solid #ff765f!im
 
 
 </style>
+
+<style id="restore-normal-mobile-layout-56">
+/* Restore natural mobile alignment. Prevent horizontal overflow without JS scroll forcing. */
+html, body {
+  width:100% !important;
+  max-width:100% !important;
+  overflow-x:hidden !important;
+}
+body.homepage {
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+}
+body.homepage .homepage-main {
+  width:100% !important;
+  max-width:100% !important;
+  overflow-x:hidden !important;
+}
+@media (max-width:700px) {
+  body.homepage .hero,
+  body.homepage .hero-inner,
+  body.homepage .site-header {
+    box-sizing:border-box !important;
+    width:100% !important;
+    max-width:100% !important;
+  }
+  body.homepage .hero-inner > .hero-copy {
+    margin-left:0 !important;
+    width:100% !important;
+    max-width:100% !important;
+  }
+}
+</style>
 </head>
 <body class="page-loading homepage">
   <div class="site-skeleton" id="siteSkeleton" aria-hidden="true">
@@ -1597,17 +1632,5 @@ footer.footer .footer-bottom>a{
 
 <script type="module" src="./registration.js?v=participation-guide-20270101-11"></script>
 
-<script id="mobile-horizontal-reset-55">
-(function(){
-  function resetHorizontalOffset(){
-    if (window.matchMedia && window.matchMedia('(max-width: 700px)').matches && window.scrollX !== 0) {
-      window.scrollTo({ left: 0, top: window.scrollY, behavior: 'instant' });
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', resetHorizontalOffset, { once: true });
-  else resetHorizontalOffset();
-  window.addEventListener('pageshow', resetHorizontalOffset);
-})();
-</script>
 </body>
 </html>
