@@ -473,18 +473,17 @@ const prefersReducedMotion = window.matchMedia(
 
   /* =======================================================
      COUNTDOWN
-     Planned date: 1 March 2027.
-     No start time is implied.
+     LIVE starts 1 March 2027 at 00:00 Europe/Sarajevo time.
+     Minute precision keeps mobile updates light.
   ======================================================= */
 
   const countdownNodes = {
     days: $("#count-days"),
     hours: $("#count-hours"),
-    minutes: $("#count-minutes"),
-    
+    minutes: $("#count-minutes")
   };
 
-  // Local calendar date, without inventing an event start time.
+  // Explicit Bosnia and Herzegovina time zone (CET, UTC+1).
   const countdownTarget = Date.parse("2027-03-01T00:00:00+01:00");
 
   let countdownInterval = null;
@@ -512,8 +511,7 @@ const prefersReducedMotion = window.matchMedia(
     const values = {
       days: Math.floor(totalMinutes / 1440),
       hours: Math.floor((totalMinutes % 1440) / 60),
-      minutes: totalMinutes % 60,
-      
+      minutes: totalMinutes % 60
     };
 
     Object.entries(values).forEach(([key, value]) => {
