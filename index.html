@@ -739,39 +739,7 @@ body.homepage #utrke .distance-option:focus-visible{outline:3px solid #ff765f!im
  body.homepage #utrke .race-tool-copy h3{font-size:42px!important}
 }
 
-/* MOBILE FIX v2: hard-stop horizontal document scrolling and reset any saved sideways offset. */
-@media (max-width: 700px) {
-  html {
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow-x: hidden !important;
-    overscroll-behavior-x: none !important;
-  }
-  body.homepage {
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow-x: hidden !important;
-    position: relative !important;
-    left: 0 !important;
-    margin-left: 0 !important;
-    touch-action: pan-y pinch-zoom !important;
-    overscroll-behavior-x: none !important;
-  }
-  body.homepage #siteSkeleton,
-  body.homepage main,
-  body.homepage .site-header,
-  body.homepage .hero,
-  body.homepage .section,
-  body.homepage .quick-access,
-  body.homepage .ticker,
-  body.homepage .footer {
-    max-width: 100% !important;
-  }
-  body.homepage #utrke .race-tools:before,
-  body.homepage #utrke .race-tools:after {
-    pointer-events: none !important;
-  }
-}
+
 </style>
 </head>
 <body class="page-loading homepage">
@@ -1628,5 +1596,18 @@ footer.footer .footer-bottom>a{
 </script>
 
 <script type="module" src="./registration.js?v=participation-guide-20270101-11"></script>
+
+<script id="mobile-horizontal-reset-55">
+(function(){
+  function resetHorizontalOffset(){
+    if (window.matchMedia && window.matchMedia('(max-width: 700px)').matches && window.scrollX !== 0) {
+      window.scrollTo({ left: 0, top: window.scrollY, behavior: 'instant' });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', resetHorizontalOffset, { once: true });
+  else resetHorizontalOffset();
+  window.addEventListener('pageshow', resetHorizontalOffset);
+})();
+</script>
 </body>
 </html>
