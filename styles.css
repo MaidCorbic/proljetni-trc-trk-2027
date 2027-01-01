@@ -1,3 +1,48 @@
+/* =====================================================
+   FOOTER BACK-TO-TOP — TOP-LEVEL OVERRIDE
+   Keep "NA VRH" visible at the right edge on all screens.
+===================================================== */
+footer.footer .footer-bottom{
+  display:flex!important;
+  width:100%!important;
+}
+footer.footer .footer-bottom > a,
+footer.footer .footer-bottom a[href*="#pocetna"]{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  align-self:flex-end!important;
+  margin-left:auto!important;
+  float:none!important;
+  clear:both!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+  color:#d7f171!important;
+  font-family:"Manrope",sans-serif!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1.5!important;
+  text-decoration:none!important;
+  padding:8px 0 8px 16px!important;
+  position:relative!important;
+  z-index:2!important;
+}
+footer.footer .footer-bottom > a:hover{
+  color:#fff!important;
+  opacity:1!important;
+}
+@media(max-width:700px){
+  footer.footer .footer-bottom{
+    align-items:stretch!important;
+  }
+  footer.footer .footer-bottom > a,
+  footer.footer .footer-bottom a[href*="#pocetna"]{
+    align-self:flex-end!important;
+    margin-left:auto!important;
+    margin-right:0!important;
+  }
+}
+
 
 /* =====================================================
    PROLJETNI TRČ-TRK TUZLA 2027
