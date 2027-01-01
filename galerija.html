@@ -251,6 +251,33 @@ body.inner-page main#glavni-sadrzaj .gallery-status{
     <a class="nav-cta" href="./index.html#prijava">Prijave zatvorene <span>↗</span></a>
   </nav>
 </header>
+
+<section class="inner-countdown-wrap" aria-label="Odbrojavanje do početka LIVE perioda">
+  <div class="inner-countdown">
+    <div class="inner-countdown-copy"><span>ODBROJAVANJE DO LIVE POČETKA</span><strong>01. MART 2027.</strong><p>Isti vremenski cilj kao na početnoj stranici.</p></div>
+    <div class="inner-countdown-grid" aria-live="off">
+      <div><strong data-live-days>--</strong><span>DANA</span></div>
+      <div><strong data-live-hours>--</strong><span>SATI</span></div>
+      <div><strong data-live-minutes>--</strong><span>MIN</span></div>
+      <div><strong data-live-seconds>--</strong><span>SEK</span></div>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  if (!root || !root.classList.contains("inner-countdown-wrap")) return;
+  const nodes = ["days","hours","minutes","seconds"].map(key => root.querySelector("[data-live-" + key + "]"));
+  const target = new Date(2027, 2, 1, 0, 0, 0).getTime();
+  const update = () => {
+    const remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    const values = [Math.floor(remaining / 86400), Math.floor((remaining % 86400) / 3600), Math.floor((remaining % 3600) / 60), remaining % 60];
+    nodes.forEach((node, i) => { if (node) node.textContent = i === 0 ? String(values[i]) : String(values[i]).padStart(2, "0"); });
+  };
+  update();
+  window.setInterval(update, 1000);
+})();
+</script>
 <main id="glavni-sadrzaj">
   <section class="inner-hero discipline-hero">
     <div class="inner-hero-content">
