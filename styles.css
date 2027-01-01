@@ -14751,3 +14751,23 @@ footer.footer .footer-bottom a {
  .completion-card h3{font-size:18px}
  .completion-card p{font-size:12px}
 }
+
+
+/* VIRTUAL card index — dark rectangular label for clear contrast. */
+.participant-card.participant-virtual>span{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  max-width:100%;
+  min-height:34px;
+  margin:0 0 4px;
+  padding:8px 13px;
+  background:#171421;
+  color:#d7f171;
+  border:1px solid rgba(23,20,33,.9);
+  border-radius:2px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1.1px;
+  line-height:1.25;
+}
