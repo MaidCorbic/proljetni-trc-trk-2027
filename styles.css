@@ -17346,3 +17346,88 @@ body.homepage #pitanja .faq-group summary{
 @media(prefers-reduced-motion:reduce){
   body.homepage #utrke .distance-option{transition:none!important;}
 }
+
+
+/* INFO HUB TEXT RHYTHM — readable note and separated support actions on mobile/desktop. */
+body.homepage .info-hub-section .info-hub-note{
+  display:block!important;
+  max-width:900px!important;
+  margin:clamp(22px,3vw,34px) 0 0!important;
+  padding:16px 18px!important;
+  border:1px solid rgba(112,90,155,.18)!important;
+  border-left:4px solid #ff765f!important;
+  border-radius:10px!important;
+  background:rgba(255,255,255,.72)!important;
+  color:#5e596b!important;
+  font:500 14px/1.75 "DM Sans",sans-serif!important;
+  overflow-wrap:anywhere!important;
+}
+body.homepage .info-hub-section .info-hub-support-links{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+  margin:18px 0 0!important;
+  padding:18px 0 0!important;
+  border-top:1px solid rgba(33,27,58,.16)!important;
+}
+body.homepage .info-hub-section .info-hub-support-links>span{
+  flex:0 0 100%!important;
+  margin:0 0 2px!important;
+  color:#705a9b!important;
+  font:900 10px/1.4 "Space Grotesk",sans-serif!important;
+  letter-spacing:.12em!important;
+}
+body.homepage .info-hub-section .info-hub-support-links>a{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:42px!important;
+  padding:10px 15px!important;
+  border:1px solid #d9d3e4!important;
+  border-radius:7px!important;
+  background:#fffdf8!important;
+  color:#211b3a!important;
+  font:800 10px/1.35 "Space Grotesk",sans-serif!important;
+  letter-spacing:.055em!important;
+  text-decoration:none!important;
+  white-space:normal!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+  box-shadow:0 3px 0 rgba(33,27,58,.08)!important;
+}
+body.homepage .info-hub-section .info-hub-support-links>a:hover,
+body.homepage .info-hub-section .info-hub-support-links>a:focus-visible{
+  border-color:#705a9b!important;
+  background:#211b3a!important;
+  color:#fff!important;
+  outline:2px solid #d5f36b!important;
+  outline-offset:2px!important;
+}
+@media(max-width:700px){
+  body.homepage .info-hub-section .info-hub-note{
+    margin-top:20px!important;
+    padding:14px 14px!important;
+    font-size:13px!important;
+    line-height:1.7!important;
+  }
+  body.homepage .info-hub-section .info-hub-support-links{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;
+    margin-top:16px!important;
+    padding-top:15px!important;
+  }
+  body.homepage .info-hub-section .info-hub-support-links>span{
+    margin-bottom:1px!important;
+  }
+  body.homepage .info-hub-section .info-hub-support-links>a{
+    width:100%!important;
+    min-height:44px!important;
+    justify-content:flex-start!important;
+    padding:12px 14px!important;
+    font-size:11px!important;
+    text-align:left!important;
+  }
+}
