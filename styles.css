@@ -16580,3 +16580,44 @@ body.homepage section.ticker .ticker-group span b {
     letter-spacing:.045em!important;
   }
 }
+
+
+/* TICKER — remove the compressed inner badge and keep one full-height strip. */
+body.homepage section.ticker{
+  min-height:68px!important;
+  height:68px!important;
+  display:flex!important;
+  align-items:center!important;
+  overflow:hidden!important;
+}
+body.homepage section.ticker .ticker-track{
+  display:flex!important;
+  align-items:stretch!important;
+  height:100%!important;
+  min-height:100%!important;
+}
+body.homepage section.ticker .ticker-group{
+  display:flex!important;
+  align-items:center!important;
+  align-self:stretch!important;
+  height:100%!important;
+  min-height:100%!important;
+  box-sizing:border-box!important;
+  padding:0 22px!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  white-space:nowrap!important;
+}
+body.homepage section.ticker .ticker-group span,
+body.homepage section.ticker .ticker-group i{
+  display:inline-flex!important;
+  align-items:center!important;
+  line-height:1.2!important;
+}
+@media(max-width:700px){
+  body.homepage section.ticker{height:62px!important;min-height:62px!important}
+  body.homepage section.ticker .ticker-group{padding-inline:16px!important}
+}
