@@ -953,11 +953,13 @@ const prefersReducedMotion = window.matchMedia(
   if (a11yToggle && a11yPanel) {
     const closeA11y = () => {
       a11yPanel.hidden = true;
+      a11yPanel.classList.remove("is-open");
       a11yToggle.setAttribute("aria-expanded", "false");
     };
     a11yToggle.addEventListener("click", () => {
       const opening = a11yPanel.hidden;
       a11yPanel.hidden = !opening;
+      a11yPanel.classList.toggle("is-open", opening);
       a11yToggle.setAttribute("aria-expanded", String(opening));
       if (opening) a11yClose?.focus();
     });
