@@ -67,7 +67,7 @@ Za tehničku integraciju Monri traži testni merchant račun i pristupne API pos
 
 
 ### LIVE trasa — radni model
-- Predložena zajednička kružna ruta povezuje Panonska jezera, Slanu Banju i centralni gradski park.
-- Javno opisan trkački krug na Slanoj Banji, s povezivanjem Panonskih jezera i Gradskog parka, iznosi oko 3 km; riječ je o približnoj dužini, ne o službenom mjerenju za ovaj događaj.
-- Radni obračun: 5K = 1 krug + oko 2 km; 10K = 3 kruga + oko 1 km; 15K = 5 krugova; 21K = 7 krugova; 42K = 14 krugova.
-- Prije objave konačne trase potrebno je GPS-om izmjeriti krug i završne dionice te potvrditi pristup, dozvole i sigurnost.
+- Osnova LIVE rute: postojeća crvena Staza 3 projekta „Panonika – Zdravo srce Tuzle“, javno navedene dužine 2,1 km; obuhvata Panonska jezera, Slane slapove i Centralni gradski park.
+- Orijentacioni obračun: 5K = 2 kruga + oko 0,8 km; 10K = 4 kruga + oko 1,6 km; 15K = 7 krugova + oko 0,3 km; 21K = 10 krugova; 42K = 20 krugova.
+- Izvor: Turistička zajednica grada Tuzle, https://tztz.ba/ba/setajte-trcite-stazama-oko-panonskih-jezera/. Objavljena dužina je referenca postojeće rekreativne staze, ne novo GPS mjerenje događaja.
+- Prije konačne objave potrebno je potvrditi GPS trag, dozvole, pristup i sigurnost te označiti završne dionice za 5K, 10K i 15K.
