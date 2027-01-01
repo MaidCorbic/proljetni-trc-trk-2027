@@ -64,3 +64,10 @@ Za tehničku integraciju Monri traži testni merchant račun i pristupne API pos
 - Jedna prijava po Auth nalogu i formatu (LIVE i/ili VIRTUAL).
 - U Supabase Auth URL Configuration dodati dozvoljeni Redirect URL: `https://maidcorbic.github.io/proljetni-trc-trk-2027/registration.html`. Potvrda e-maila mora biti uključena.
 - Prije otvaranja javnih prijava odgovorna punoljetna osoba treba provjeriti konačnu obavijest o privatnosti, ovlaštenje za obradu podataka, pravila događaja i podešavanja e-mail potvrde. Ne koristiti service_role ključ u browseru.
+
+
+### LIVE trasa — radni model
+- Predložena zajednička kružna ruta povezuje Panonska jezera, Slanu Banju i centralni gradski park.
+- Javno opisan trkački krug na Slanoj Banji, s povezivanjem Panonskih jezera i Gradskog parka, iznosi oko 3 km; riječ je o približnoj dužini, ne o službenom mjerenju za ovaj događaj.
+- Radni obračun: 5K = 1 krug + oko 2 km; 10K = 3 kruga + oko 1 km; 15K = 5 krugova; 21K = 7 krugova; 42K = 14 krugova.
+- Prije objave konačne trase potrebno je GPS-om izmjeriti krug i završne dionice te potvrditi pristup, dozvole i sigurnost.
