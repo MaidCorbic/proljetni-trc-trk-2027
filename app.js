@@ -903,22 +903,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =======================================================
-     MEDAL — automatic front/back rotation on page arrival
-  ======================================================= */
-  const medalViewer = document.querySelector("#medal-viewer");
-  const medalObject = document.querySelector("#medal-3d");
-
-  if (medalViewer && medalObject) {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!reducedMotion.matches) {
-      // Start after the page has appeared; no controls or user interaction required.
-      window.requestAnimationFrame(() => {
-        window.setTimeout(() => medalViewer.classList.add("is-auto-rotating"), 450);
-      });
-    }
-  }
-
-  /* =======================================================
      INITIAL STATE
   ======================================================= */
 
