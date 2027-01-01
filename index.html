@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=cache-boost-20270101-49">
+  <link rel="stylesheet" href="./styles.css?v=hero-stack-20270101-50">
 
 
   <style>
@@ -433,6 +433,33 @@ body.homepage .hero-format-links .hero-format-virtual>b{
 }
 body.homepage .hero-format-links .hero-format-virtual:hover{
   background:linear-gradient(145deg,#35665d 0%,#254b50 58%,#30415c 100%)!important;
+}
+</style>
+
+<style id="hero-actions-mobile-final-50">
+/* Keep the two hero actions in a vertical stack on phones; inline placement avoids stale stylesheet overrides. */
+@media (max-width:700px){
+ body.homepage .hero .hero-inner .hero-buttons,
+ body.homepage .hero-inner>.hero-buttons{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:10px!important;width:100%!important;
+  max-width:100%!important;margin:12px 0 8px!important;
+ }
+ body.homepage .hero .hero-inner .hero-buttons>a,
+ body.homepage .hero-inner>.hero-buttons>a{
+  display:flex!important;box-sizing:border-box!important;width:100%!important;
+  min-height:54px!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;float:none!important;position:relative!important;
+  opacity:1!important;visibility:visible!important;
+ }
+ body.homepage .hero .hero-inner .hero-buttons>a.button-outline,
+ body.homepage .hero-inner>.hero-buttons>a.button-outline{
+  order:2!important;background:#173b40!important;color:#fff!important;
+  border:2px solid #a8e4c8!important;border-radius:7px!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.38)!important;
+ }
+ body.homepage .hero .hero-inner .hero-buttons>a.button-lime,
+ body.homepage .hero-inner>.hero-buttons>a.button-lime{order:1!important}
 }
 </style>
 </head>
