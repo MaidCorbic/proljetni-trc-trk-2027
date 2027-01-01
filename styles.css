@@ -16013,3 +16013,71 @@ body.homepage #medal-viewer{
   #medal-viewer .medal-viewer-scene{height:390px}
   #medal-viewer .medal-3d{width:276px;height:368px}
 }
+
+
+/* TRUE MEDAL OBJECT — original artwork, isolated silhouette */
+#medal-viewer .medal-viewer-scene{
+  width:min(100%,390px);
+  height:460px;
+  perspective:1400px;
+  perspective-origin:50% 48%;
+  display:grid;
+  place-items:center;
+  cursor:grab;
+}
+#medal-viewer .medal-3d{
+  width:330px;
+  height:440px;
+  position:relative;
+  transform-style:preserve-3d;
+  transform:rotateY(0deg);
+}
+#medal-viewer .medal-face{
+  position:absolute;
+  inset:0;
+  display:block;
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+#medal-viewer .medal-face-front{transform:rotateY(0deg) translateZ(7px)}
+#medal-viewer .medal-face-back{transform:rotateY(180deg) translateZ(7px)}
+#medal-viewer .medal-photo{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+  /* One continuous silhouette: ribbon above the round medal. */
+  clip-path:polygon(
+    31.7% 0,68.1% 0,66.8% 8%,64.5% 17%,62.1% 25%,60.8% 32.5%,
+    64% 34%,69% 37%,73% 41%,77% 46%,80% 52%,82% 59%,82.5% 66%,
+    81.5% 73%,78.5% 80%,74% 86%,68% 91%,61% 95%,54% 97.5%,
+    47% 97.5%,40% 95%,33% 91%,28% 86%,23.5% 80%,20.5% 73%,
+    19.5% 66%,20% 59%,22% 52%,25% 46%,29% 41%,34% 37%,
+    37.5% 34%,36.5% 27%,34.5% 19%,33% 10%
+  );
+  filter:drop-shadow(0 20px 18px rgba(0,0,0,.38));
+}
+#medal-viewer .medal-edge{
+  position:absolute;
+  inset:12% 17% 2%;
+  border-radius:50%;
+  transform:translateZ(-7px);
+  background:linear-gradient(90deg,#626b6d,#e0e3df 18%,#8d9695 50%,#e8e9e4 82%,#5d6668);
+  box-shadow:0 22px 34px rgba(0,0,0,.42);
+}
+#medal-viewer .medal-illustration-note{
+  color:#d5f36b;
+  font:800 10px/1.4 var(--display);
+  letter-spacing:.1em;
+}
+@media(max-width:700px){
+  #medal-viewer .medal-viewer-scene{height:410px}
+  #medal-viewer .medal-3d{width:294px;height:392px}
+}
