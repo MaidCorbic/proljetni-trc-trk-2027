@@ -17835,3 +17835,62 @@ html body .guide-next>div>p>a{
     white-space:normal!important;
   }
 }
+
+
+/* TUZLA PHOTO HEROES — real city photography from the repository's credited assets. */
+body.inner-page .inner-hero.hero-photo-lakes{
+  background:
+    linear-gradient(90deg,rgba(23,20,33,.94) 0%,rgba(33,27,58,.82) 48%,rgba(33,27,58,.42) 100%),
+    linear-gradient(0deg,rgba(23,20,33,.38),rgba(23,20,33,.12)),
+    url("./assets/tuzla-panonska-jezera.svg?v=hero-tuzla-20270101-128") center 48%/cover no-repeat!important;
+}
+body.inner-page .inner-hero.hero-photo-park{
+  background:
+    linear-gradient(90deg,rgba(23,20,33,.94) 0%,rgba(33,27,58,.82) 48%,rgba(33,27,58,.42) 100%),
+    linear-gradient(0deg,rgba(23,20,33,.38),rgba(23,20,33,.12)),
+    url("./assets/tuzla-centralni-park.svg?v=hero-tuzla-20270101-128") center 48%/cover no-repeat!important;
+}
+body.inner-page .inner-hero.hero-photo-square{
+  background:
+    linear-gradient(90deg,rgba(23,20,33,.94) 0%,rgba(33,27,58,.82) 48%,rgba(33,27,58,.42) 100%),
+    linear-gradient(0deg,rgba(23,20,33,.38),rgba(23,20,33,.12)),
+    url("./assets/tuzla-trg-slobode.svg?v=hero-tuzla-20270101-128") center 48%/cover no-repeat!important;
+}
+body.inner-page .inner-hero .inner-hero-credit{
+  position:absolute!important;
+  z-index:3!important;
+  right:clamp(14px,3vw,30px)!important;
+  bottom:12px!important;
+  max-width:calc(100% - 28px)!important;
+  padding:5px 9px!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:5px!important;
+  background:rgba(18,16,29,.66)!important;
+  color:rgba(255,255,255,.82)!important;
+  font:600 9px/1.4 "DM Sans",sans-serif!important;
+  letter-spacing:.015em!important;
+  text-align:right!important;
+  backdrop-filter:blur(6px)!important;
+}
+body.inner-page .inner-hero .inner-hero-credit a{
+  color:inherit!important;
+  text-decoration:none!important;
+}
+body.inner-page .inner-hero .inner-hero-credit a:hover,
+body.inner-page .inner-hero .inner-hero-credit a:focus-visible{
+  color:#fff!important;
+  text-decoration:underline!important;
+  text-underline-offset:2px!important;
+}
+@media(max-width:700px){
+  body.inner-page .inner-hero.hero-photo-lakes,
+  body.inner-page .inner-hero.hero-photo-park,
+  body.inner-page .inner-hero.hero-photo-square{
+    background-position:center center!important;
+    background-size:cover!important;
+  }
+  body.inner-page .inner-hero .inner-hero-credit{
+    right:12px!important;bottom:8px!important;
+    font-size:8px!important;padding:4px 7px!important;
+  }
+}
