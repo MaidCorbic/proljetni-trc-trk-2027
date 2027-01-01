@@ -17672,3 +17672,27 @@ body.inner-page details.live-route-details>summary:focus-visible{
   }
   body.inner-page details.live-route-details>summary:after{right:16px!important}
 }
+
+
+/* GLOBAL HEADING ACCENT — first word coral, remaining emphasized words white. */
+:root { --heading-coral:#ff826e; }
+body h1 em,
+body h2 em,
+body h3 em,
+body h4 em {
+  color:#fff!important;
+  font-style:normal!important;
+}
+body h1 em .heading-coral-word,
+body h2 em .heading-coral-word,
+body h3 em .heading-coral-word,
+body h4 em .heading-coral-word {
+  color:var(--heading-coral)!important;
+  -webkit-text-fill-color:var(--heading-coral)!important;
+}
+body h1 em,
+body h2 em,
+body h3 em,
+body h4 em {
+  -webkit-text-fill-color:#fff;
+}
