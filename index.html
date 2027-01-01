@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=participation-steps-fix-20270101-13">
+  <link rel="stylesheet" href="./styles.css?v=completion-layout-fix-20270101-14">
 
 
   <style>
@@ -283,6 +283,26 @@ body.homepage #priprema .participation-steps>article p{
 @media(max-width:360px){
   body.homepage #priprema .participation-steps{grid-template-columns:1fr!important}
 }
+</style>
+<style id="completion-cards-mobile-hard-fix">
+body.homepage #dopunske-informacije{display:block!important;position:relative!important;width:100%!important;padding:42px 22px 46px!important;background:#f5f7ef!important;box-sizing:border-box!important}
+body.homepage #dopunske-informacije .completion-intro{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin:0 0 22px!important}
+body.homepage #dopunske-informacije .completion-intro>div{min-width:0!important}
+body.homepage #dopunske-informacije .completion-intro h2{display:block!important;margin:10px 0 0!important;font-size:clamp(36px,10vw,48px)!important;line-height:.98!important}
+body.homepage #dopunske-informacije .completion-intro>p{display:block!important;margin:0!important;font-size:13px!important;line-height:1.7!important}
+body.homepage #dopunske-informacije .completion-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;width:100%!important}
+body.homepage #dopunske-informacije .completion-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important;width:100%!important;min-width:0!important;margin:0!important;padding:19px 17px!important;border:1px solid #dce5dc!important;border-top:4px solid #2f8069!important;border-radius:10px!important;background:#fff!important;box-shadow:0 8px 22px rgba(20,44,53,.07)!important;box-sizing:border-box!important}
+body.homepage #dopunske-informacije .completion-card>span{display:block!important;margin:0!important;color:#2f8069!important;font-size:10px!important;font-weight:900!important;letter-spacing:.12em!important}
+body.homepage #dopunske-informacije .completion-card h3{display:block!important;margin:12px 0 9px!important;color:#142c35!important;font-size:19px!important;line-height:1.25!important}
+body.homepage #dopunske-informacije .completion-card p{display:block!important;flex:initial!important;margin:0!important;color:#647579!important;font-size:13px!important;line-height:1.7!important}
+body.homepage #dopunske-informacije .completion-card .completion-status{display:block!important;margin:15px 0 0!important;color:#806d24!important;font-size:9px!important;font-weight:900!important;line-height:1.5!important;letter-spacing:.05em!important}
+body.homepage #dopunske-informacije .completion-card a{display:inline-flex!important;align-items:center!important;min-height:38px!important;margin:10px 0 0!important;color:#2f8069!important;font-size:11px!important;font-weight:900!important;text-decoration:underline!important;text-underline-offset:3px!important}
+@media(min-width:701px){
+ body.homepage #dopunske-informacije{padding:68px clamp(24px,7vw,110px)!important}
+ body.homepage #dopunske-informacije .completion-intro{grid-template-columns:1fr 1fr!important;align-items:end!important;gap:30px!important}
+ body.homepage #dopunske-informacije .completion-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:701px) and (max-width:900px){body.homepage #dopunske-informacije .completion-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </head>
 <body class="page-loading homepage">
