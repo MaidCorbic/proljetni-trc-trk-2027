@@ -1036,68 +1036,13 @@ body.homepage #sigurnost .safety-note{
 
   <section class="ticker" style="background-color:#171717!important;background-image:repeating-linear-gradient(135deg,#171717 0,#171717 18px,#F5D400 18px,#F5D400 36px)!important;border-top:2px solid #171717!important;border-bottom:2px solid #171717!important;" aria-label="Informacije o planiranim trkama"><div class="ticker-track"><div class="ticker-group" style="background:#171717!important;color:#F5D400!important;border:3px solid #F5D400!important;box-shadow:4px 4px 0 rgba(0,0,0,.3)!important;"><span style="color:#F5D400!important;font-size:14px!important;">LIVE TUZLA <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">VIRTUAL BILO GDJE <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">01.03. – 20.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">05.03. – 25.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">PROLJEĆE POČINJE KORAKOM</span><i aria-hidden="true" style="color:#F5D400!important;">•</i></div><div class="ticker-group" aria-hidden="true" style="background:#171717!important;color:#F5D400!important;border:2px solid #F5D400!important;box-shadow:3px 3px 0 rgba(0,0,0,.3)!important;"><span style="color:#F5D400!important;">LIVE TUZLA <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">VIRTUAL BILO GDJE <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">01.03. – 20.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">05.03. – 25.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">PROLJEĆE POČINJE KORAKOM</span><i aria-hidden="true" style="color:#F5D400!important;">•</i></div></div></section>
 
-    <section class="quick-access" aria-labelledby="quick-access-title">
-    <div class="quick-access-head"><div><span class="quick-kicker">SVE NA JEDNOM MJESTU</span><h2 id="quick-access-title">BRZI <em>PRISTUP.</em></h2></div><p>Pet najvažnijih ulaza u informacije o planiranom događaju.</p></div>
-    <div class="quick-grid quick-grid-compact">
-      <a class="quick-card" href="./discipline.html"><span class="quick-index">01 / DISCIPLINE</span><strong>LIVE i VIRTUAL</strong><small>Pet planiranih distanci</small></a>
-      <a class="quick-card" href="#live"><span class="quick-index">02 / TUZLA</span><strong>LIVE format</strong><small>Individualni trening u Tuzli</small><b aria-hidden="true"></b></a>
-      <a class="quick-card" href="#gps-model"><span class="quick-index">03 / GPS</span><strong>Kako funkcioniše</strong><small>Planirani tok učešća</small><b aria-hidden="true"></b></a>
-      <a class="quick-card" href="#informacije"><span class="quick-index">04 / INFO CENTAR</span><strong>Pravila i podrška</strong><small>Privatnost, rezultati i kontakt</small><b aria-hidden="true"></b></a>
-        <a class="quick-card quick-card-results" href="./rezultati.html"><span class="quick-index">05 / FINIŠERI</span><strong>Rezultati</strong><small>Službena evidencija potvrđenih finišera</small><b aria-hidden="true"></b></a>
-    </div>
-  </section>
+    
 
-  <section class="hero-details" aria-label="Datumi i odbrojavanje">
-          <div class="hero-countdown" aria-label="Odbrojavanje do početka LIVE perioda 1. marta 2027.">
-        <div class="hero-countdown-heading"><span>ODBROJAVANJE DO LIVE POČETKA</span><strong>01. MART 2027.</strong></div>
-        <div class="countdown hero-countdown-grid">
-          <div><strong id="count-days">--</strong><span>DANA</span></div>
-          <div><strong id="count-hours">--</strong><span>SATI</span></div>
-          <div><strong id="count-minutes">--</strong><span>MIN</span></div>
-          <div><strong id="count-seconds">--</strong><span>SEK</span></div>
-        </div>
-        <p>Broji se do početka planiranog datuma. Tačno vrijeme starta još nije potvrđeno.</p>
-      </div>
-      <script>
-      (() => {
-        const updateCountdown = () => {
-          const nodes = ["count-days", "count-hours", "count-minutes", "count-seconds"].map(id => document.getElementById(id));
-          if (nodes.some(node => !node)) return;
-          const target = new Date(2027, 2, 1, 0, 0, 0).getTime();
-          const remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
-          const values = [Math.floor(remaining / 86400), Math.floor((remaining % 86400) / 3600), Math.floor((remaining % 3600) / 60), remaining % 60];
-          nodes.forEach((node, index) => { const nextValue = index === 0 ? String(values[index]) : String(values[index]).padStart(2, "0");
-            if (node.textContent !== nextValue) {
-              node.textContent = nextValue;
-              node.classList.remove("countdown-tick");
-              void node.offsetWidth;
-              node.classList.add("countdown-tick");
-            } });
-          document.querySelector(".hero-countdown-grid")?.classList.remove("is-loading");
-        };
-        updateCountdown();
-        window.setInterval(updateCountdown, 1000);
-      })();
-      </script>
-          <div class="hero-facts">
-        <div><small>LIVE PERIOD</small><b>01.03. – 20.04.2027.</b></div>
-        <div><small>LIVE DISTANCE</small><b>5K · 10K · 15K · 21K · 42K</b></div>
-        <div><small>VIRTUAL PERIOD</small><b>05. MAR – 25. APR 2027.</b></div>
-      </div>
-  </section>
+  
 
-  <section class="ticker" style="background-color:#171717!important;background-image:repeating-linear-gradient(135deg,#171717 0,#171717 18px,#F5D400 18px,#F5D400 36px)!important;border-top:2px solid #171717!important;border-bottom:2px solid #171717!important;" aria-label="Informacije o planiranim trkama"><div class="ticker-track"><div class="ticker-group" style="background:#171717!important;color:#F5D400!important;border:3px solid #F5D400!important;box-shadow:4px 4px 0 rgba(0,0,0,.3)!important;"><span style="color:#F5D400!important;font-size:14px!important;">LIVE TUZLA <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">VIRTUAL BILO GDJE <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">01.03. – 20.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">05.03. – 25.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">PROLJEĆE POČINJE KORAKOM</span><i aria-hidden="true" style="color:#F5D400!important;">•</i></div><div class="ticker-group" aria-hidden="true" style="background:#171717!important;color:#F5D400!important;border:2px solid #F5D400!important;box-shadow:3px 3px 0 rgba(0,0,0,.3)!important;"><span style="color:#F5D400!important;">LIVE TUZLA <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">VIRTUAL BILO GDJE <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">01.03. – 20.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">05.03. – 25.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">PROLJEĆE POČINJE KORAKOM</span><i aria-hidden="true" style="color:#F5D400!important;">•</i></div></div></section>
+  
 
-    <section class="quick-access" aria-labelledby="quick-access-title">
-    <div class="quick-access-head"><div><span class="quick-kicker">SVE NA JEDNOM MJESTU</span><h2 id="quick-access-title">BRZI <em>PRISTUP.</em></h2></div><p>Pet najvažnijih ulaza u informacije o planiranom događaju.</p></div>
-    <div class="quick-grid quick-grid-compact">
-      <a class="quick-card" href="./discipline.html"><span class="quick-index">01 / DISCIPLINE</span><strong>LIVE i VIRTUAL</strong><small>Pet planiranih distanci</small></a>
-      <a class="quick-card" href="#live"><span class="quick-index">02 / TUZLA</span><strong>LIVE format</strong><small>Individualni trening u Tuzli</small><b aria-hidden="true"></b></a>
-      <a class="quick-card" href="#gps-model"><span class="quick-index">03 / GPS</span><strong>Kako funkcioniše</strong><small>Planirani tok učešća</small><b aria-hidden="true"></b></a>
-      <a class="quick-card" href="#informacije"><span class="quick-index">04 / INFO CENTAR</span><strong>Pravila i podrška</strong><small>Privatnost, rezultati i kontakt</small><b aria-hidden="true"></b></a>
-        <a class="quick-card quick-card-results" href="./rezultati.html"><span class="quick-index">05 / FINIŠERI</span><strong>Rezultati</strong><small>Službena evidencija potvrđenih finišera</small><b aria-hidden="true"></b></a>
-    </div>
-  </section>
+    
 
 <section class="section about" id="dogadjaj">
     <div class="section-label"><span>01</span> / UPOZNAJ DOGAĐAJ</div>
@@ -1496,7 +1441,9 @@ body.homepage #sigurnost .safety-note{
     </div>
   </section>
 
-    <section class="quick-access" aria-labelledby="quick-access-title">
+    
+
+  <section class="quick-access" aria-labelledby="quick-access-title">
     <div class="quick-access-head"><div><span class="quick-kicker">SVE NA JEDNOM MJESTU</span><h2 id="quick-access-title">BRZI <em>PRISTUP.</em></h2></div><p>Pet najvažnijih ulaza u informacije o planiranom događaju.</p></div>
     <div class="quick-grid quick-grid-compact">
       <a class="quick-card" href="./discipline.html"><span class="quick-index">01 / DISCIPLINE</span><strong>LIVE i VIRTUAL</strong><small>Pet planiranih distanci</small></a>
@@ -1507,7 +1454,7 @@ body.homepage #sigurnost .safety-note{
     </div>
   </section>
 
-  <section class="section faq-section" id="pitanja">
+<section class="section faq-section" id="pitanja">
     <div class="section-label"><span>08</span> / DOBRO JE ZNATI</div>
     <div class="faq-grid">
       <div class="faq-heading">
