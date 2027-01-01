@@ -15002,3 +15002,71 @@ footer.footer .footer-link-split>div{min-width:0}
   footer.footer .footer-main>nav[aria-label="Dodatni detalji"] a,
   footer.footer .footer-main>nav[aria-label="Podrška i pristupačnost"] a{font-size:11px!important}
 }
+
+
+/* MOBILE FOOTER: one shared two-column block for the supplementary links. */
+footer.footer .footer-extra-grid{min-width:0}
+@media screen and (max-width:700px){
+  footer.footer .footer-main{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    column-gap:16px!important;
+    row-gap:20px!important;
+    align-items:start!important;
+  }
+  footer.footer .footer-brand-block,
+  footer.footer .footer-main>nav[aria-label="Istraži"],
+  footer.footer .footer-main>nav[aria-label="Informacije"]{
+    grid-column:1/-1!important;
+  }
+  footer.footer .footer-extra-grid{
+    grid-column:1/-1!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:start!important;
+    gap:16px!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  footer.footer .footer-extra-grid>nav{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    align-self:start!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+    gap:8px!important;
+  }
+  footer.footer .footer-extra-grid .footer-column-title{
+    display:block!important;
+    width:100%!important;
+    min-height:28px!important;
+    margin:0 0 3px!important;
+    font-size:9px!important;
+    line-height:1.4!important;
+    letter-spacing:.08em!important;
+  }
+  footer.footer .footer-extra-grid a{
+    display:block!important;
+    width:100%!important;
+    min-height:28px!important;
+    margin:0!important;
+    padding:2px 0!important;
+    font-size:11px!important;
+    line-height:1.4!important;
+    overflow-wrap:break-word!important;
+    word-break:normal!important;
+  }
+  footer.footer .footer-bottom{
+    margin-top:24px!important;
+  }
+}
+@media screen and (max-width:380px){
+  footer.footer .footer-extra-grid{gap:11px!important}
+  footer.footer .footer-extra-grid a{font-size:10.5px!important}
+}
