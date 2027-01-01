@@ -130,7 +130,7 @@
   overflow:visible!important;
 }
 .homepage-main #medal-viewer .medal-photo{
-  object-fit:fill!important;
+  object-fit:contain!important;
 }
 .homepage-main #medal-viewer .medal-edge{
   inset:2% 6% 1%!important;
