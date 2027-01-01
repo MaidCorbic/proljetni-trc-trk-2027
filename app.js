@@ -911,6 +911,62 @@ const prefersReducedMotion = window.matchMedia(
     });
   }
 
+
+  /* =======================================================
+     MOBILE ACCESSIBILITY QUICK PANEL
+  ======================================================= */
+  const a11yToggle = $(".mobile-a11y-toggle");
+  const a11yPanel = $("#mobile-a11y-panel");
+  const a11yClose = $(".mobile-a11y-close");
+  const a11yActions = $$(".mobile-a11y-actions [data-a11y-action]");
+  const a11yClasses = {
+    larger: "a11y-larger",
+    contrast: "a11y-contrast",
+    links: "a11y-links",
+    motion: "a11y-motion"
+  };
+
+  if (a11yToggle && a11yPanel) {
+    const closeA11y = () => {
+      a11yPanel.hidden = true;
+      a11yToggle.setAttribute("aria-expanded", "false");
+    };
+    a11yToggle.addEventListener("click", () => {
+      const opening = a11yPanel.hidden;
+      a11yPanel.hidden = !opening;
+      a11yToggle.setAttribute("aria-expanded", String(opening));
+      if (opening) a11yClose?.focus();
+    });
+    a11yClose?.addEventListener("click", () => {
+      closeA11y();
+      a11yToggle.focus();
+    });
+    a11yActions.forEach(control => {
+      control.setAttribute("aria-pressed", "false");
+      control.addEventListener("click", () => {
+        const action = control.dataset.a11yAction;
+        if (action === "reset") {
+          Object.values(a11yClasses).forEach(className => document.documentElement.classList.remove(className));
+          a11yActions.forEach(item => item.setAttribute("aria-pressed", "false"));
+          return;
+        }
+        const className = a11yClasses[action];
+        if (!className) return;
+        const active = document.documentElement.classList.toggle(className);
+        control.setAttribute("aria-pressed", String(active));
+      });
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !a11yPanel.hidden) {
+        closeA11y();
+        a11yToggle.focus();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (!a11yPanel.hidden && !a11yPanel.contains(event.target) && !a11yToggle.contains(event.target)) closeA11y();
+    });
+  }
+
   /* =======================================================
      INITIAL STATE
   ======================================================= */
