@@ -481,11 +481,11 @@ const prefersReducedMotion = window.matchMedia(
     days: $("#count-days"),
     hours: $("#count-hours"),
     minutes: $("#count-minutes"),
-    seconds: $("#count-seconds")
+    
   };
 
   // Local calendar date, without inventing an event start time.
-  const countdownTarget = new Date(2027, 2, 1, 0, 0, 0).getTime();
+  const countdownTarget = Date.parse("2027-03-01T00:00:00+01:00");
 
   let countdownInterval = null;
 
@@ -507,13 +507,13 @@ const prefersReducedMotion = window.matchMedia(
       return;
     }
 
-    const totalSeconds = Math.floor(remaining / 1000);
+    const totalMinutes = Math.ceil(remaining / 60000);
 
     const values = {
-      days: Math.floor(totalSeconds / 86400),
-      hours: Math.floor((totalSeconds % 86400) / 3600),
-      minutes: Math.floor((totalSeconds % 3600) / 60),
-      seconds: totalSeconds % 60
+      days: Math.floor(totalMinutes / 1440),
+      hours: Math.floor((totalMinutes % 1440) / 60),
+      minutes: totalMinutes % 60,
+      
     };
 
     Object.entries(values).forEach(([key, value]) => {
@@ -531,7 +531,7 @@ const prefersReducedMotion = window.matchMedia(
   updateCountdown();
 
   if (Object.values(countdownNodes).some(Boolean)) {
-    countdownInterval = setInterval(updateCountdown, 1000);
+    countdownInterval = setInterval(updateCountdown, 60000);
   }
 
   /* =======================================================
