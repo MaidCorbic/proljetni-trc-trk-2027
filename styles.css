@@ -15671,96 +15671,18 @@ body.homepage .quick-grid .quick-index{color:#d5f36b!important}
 }
 
 
-/* PRICING CARDS REFRESH 63 — clearer mobile hierarchy and visible distance choices. */
-body.homepage .pricing-section{background:#f5f3ed!important}
-body.homepage .pricing-heading{align-items:end!important}
-body.homepage .pricing-heading .city-kicker{display:inline-flex!important;max-width:100%!important;white-space:normal!important}
-body.homepage .pricing-cards{align-items:stretch!important}
-body.homepage .pricing-card{
- position:relative!important;display:flex!important;flex-direction:column!important;
- min-width:0!important;overflow:hidden!important;padding:clamp(22px,3vw,32px)!important;
- border:1px solid rgba(33,27,58,.16)!important;border-radius:5px 20px 5px 20px!important;
- box-shadow:0 13px 30px rgba(33,27,58,.09),6px 6px 0 rgba(102,81,127,.12)!important;
-}
-body.homepage .pricing-card-live{border-top:7px solid #66517f!important;background:#fff!important}
-body.homepage .pricing-card-virtual{border-top:7px solid #ff765f!important;background:#211b3a!important}
-body.homepage .pricing-card-kicker{font-size:10px!important;letter-spacing:.13em!important}
-body.homepage .pricing-card h3{margin:22px 0 8px!important;font-size:clamp(30px,3.4vw,42px)!important}
-body.homepage .pricing-amount{margin:0 0 12px!important;font-size:clamp(70px,8vw,94px)!important}
-body.homepage .pricing-distances{
- display:flex!important;flex-wrap:wrap!important;gap:7px!important;
- margin:0 0 20px!important;padding:12px 0 16px!important;
- border-bottom:1px solid rgba(33,27,58,.15)!important;
-}
-body.homepage .pricing-card-virtual .pricing-distances{border-color:rgba(255,255,255,.2)!important}
-body.homepage .pricing-distances span{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- min-width:43px!important;min-height:30px!important;padding:5px 9px!important;
- border:1px solid #66517f!important;border-radius:3px!important;
- background:#eee9f4!important;color:#44345f!important;
- font:900 11px/1 "DM Sans",sans-serif!important;letter-spacing:.03em!important;
-}
-body.homepage .pricing-card-virtual .pricing-distances span{
- border-color:rgba(213,243,107,.5)!important;background:rgba(213,243,107,.12)!important;color:#d5f36b!important;
-}
-body.homepage .pricing-card>p{font-size:14px!important;line-height:1.72!important}
-body.homepage .pricing-card ul{margin-top:8px!important;padding-top:17px!important}
-@media(max-width:700px){
- body.homepage .pricing-section{padding:42px 18px 46px!important}
- body.homepage .pricing-heading{gap:17px!important;margin:22px 0 23px!important}
- body.homepage .pricing-heading h2{font-size:clamp(48px,13vw,66px)!important;line-height:.86!important}
- body.homepage .pricing-heading>p{margin:0!important;padding:14px 14px 14px 17px!important}
- body.homepage .pricing-cards{gap:13px!important}
- body.homepage .pricing-card{padding:20px 17px 21px!important;border-radius:4px 15px 4px 15px!important}
- body.homepage .pricing-card-kicker{font-size:9px!important}
- body.homepage .pricing-card h3{margin:17px 0 7px!important;font-size:31px!important}
- body.homepage .pricing-amount{font-size:69px!important;margin-bottom:10px!important}
- body.homepage .pricing-distances{gap:6px!important;margin-bottom:16px!important;padding:10px 0 14px!important}
- body.homepage .pricing-distances span{min-width:42px!important;min-height:29px!important;font-size:10px!important}
- body.homepage .pricing-card>p{margin-bottom:13px!important;font-size:13px!important;line-height:1.65!important}
- body.homepage .pricing-card ul{gap:8px!important;padding-top:14px!important;font-size:13px!important}
-}
 
 
-/* DISTANCE CHIPS — unified LIVE and VIRTUAL treatment, refresh 66. */
-body.homepage .pricing-card .pricing-amount{display:block!important;width:100%!important;margin:0 0 14px!important;line-height:.95!important}
-body.homepage .pricing-card .pricing-distances{
- display:flex!important;align-items:center!important;justify-content:flex-start!important;
- flex-wrap:wrap!important;gap:8px!important;width:100%!important;clear:both!important;
- margin:0 0 20px!important;padding:0 0 17px!important;
- border-bottom:1px solid rgba(20,44,53,.12)!important;
-}
-body.homepage .pricing-card .pricing-distances span{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- box-sizing:border-box!important;min-width:48px!important;height:34px!important;
- padding:0 11px!important;margin:0!important;border:1px solid #b8d8c7!important;
- border-radius:7px!important;background:#eaf5ee!important;color:#174b49!important;
- box-shadow:0 2px 0 rgba(23,75,73,.08)!important;
- font-family:"DM Sans",sans-serif!important;font-size:11px!important;
- font-weight:900!important;line-height:1!important;letter-spacing:.02em!important;
-}
-body.homepage .pricing-card-virtual .pricing-distances{border-bottom-color:rgba(20,44,53,.12)!important}
-body.homepage .pricing-card-virtual .pricing-distances span{
- border-color:#b8d8c7!important;background:#eaf5ee!important;color:#174b49!important;
-}
-@media(max-width:700px){
- body.homepage .pricing-card .pricing-amount{margin-bottom:14px!important}
- body.homepage .pricing-card .pricing-distances{gap:7px!important;margin-bottom:18px!important;padding-bottom:15px!important}
- body.homepage .pricing-card .pricing-distances span{min-width:47px!important;height:33px!important;padding:0 9px!important}
-}
-
-
-/* STREET-ART PRICING POSTERS — LIVE + VIRTUAL */
+/* SINGLE SOURCE OF TRUTH — STREET-ART PRICING CARDS */
 body.homepage .pricing-cards{gap:clamp(16px,2.4vw,26px)!important}
 body.homepage .pricing-card{
  position:relative!important;isolation:isolate!important;overflow:hidden!important;
- min-height:440px!important;padding:clamp(24px,3vw,34px)!important;
+ min-width:0!important;min-height:0!important;padding:clamp(22px,3vw,32px)!important;
  border:2px solid #142c35!important;border-radius:4px 22px 4px 22px!important;
- box-shadow:8px 8px 0 #142c35,0 18px 34px rgba(20,44,53,.13)!important;
 }
 body.homepage .pricing-card:before{
  content:"";position:absolute;z-index:-1;top:-54px;right:-50px;width:190px;height:190px;
- border:22px solid rgba(255,255,255,.13);border-radius:50%;transform:rotate(-18deg);
+ border:22px solid rgba(255,255,255,.13);border-radius:50%;
 }
 body.homepage .pricing-card:after{
  content:"";position:absolute;z-index:-1;right:-30px;bottom:35px;width:190px;height:18px;
@@ -15768,72 +15690,39 @@ body.homepage .pricing-card:after{
  transform:rotate(-28deg);
 }
 body.homepage .pricing-card-live{
- color:#f5f7ef!important;background:#174b49!important;
- border-top:9px solid #d5f36b!important;
- box-shadow:8px 8px 0 #d5f36b,0 18px 34px rgba(20,44,53,.16)!important;
+ color:#f5f7ef!important;background:#174b49!important;border-top:9px solid #d5f36b!important;
+ box-shadow:7px 7px 0 #d5f36b,0 18px 34px rgba(20,44,53,.16)!important;
 }
 body.homepage .pricing-card-virtual{
- color:#211b3a!important;background:#fff1e9!important;
- border-top:9px solid #ff765f!important;
- box-shadow:8px 8px 0 #66517f,0 18px 34px rgba(20,44,53,.13)!important;
+ color:#342b43!important;background:#fff1e9!important;border-top:9px solid #ff765f!important;
+ box-shadow:7px 7px 0 #66517f,0 18px 34px rgba(20,44,53,.13)!important;
 }
 body.homepage .pricing-card-kicker{
  display:inline-flex!important;align-items:center!important;max-width:100%!important;
  padding:7px 10px!important;margin:0 0 18px!important;
- background:#d5f36b!important;color:#142c35!important;
- border:1px solid #142c35!important;transform:rotate(-1.5deg)!important;
- font-size:9px!important;font-weight:900!important;letter-spacing:.13em!important;
+ background:#d5f36b!important;color:#142c35!important;border:1px solid #142c35!important;
+ transform:rotate(-1.5deg)!important;font-size:9px!important;font-weight:900!important;letter-spacing:.13em!important;
 }
-body.homepage .pricing-card-virtual .pricing-card-kicker{
- background:#211b3a!important;color:#fff!important;border-color:#211b3a!important;
-}
-body.homepage .pricing-card h3{
- display:inline-block!important;margin:4px 0 4px!important;
- font-size:clamp(34px,4vw,48px)!important;font-weight:900!important;
- letter-spacing:-.06em!important;line-height:.95!important;
-}
+body.homepage .pricing-card-virtual .pricing-card-kicker{background:#211b3a!important;color:#fff!important;border-color:#211b3a!important}
+body.homepage .pricing-card h3{display:inline-block!important;margin:4px 0!important;font-size:clamp(34px,4vw,48px)!important;font-weight:900!important;letter-spacing:-.06em!important;line-height:.95!important}
 body.homepage .pricing-card-live h3{color:#d5f36b!important;text-shadow:3px 3px 0 #102d32!important}
 body.homepage .pricing-card-virtual h3{color:#66517f!important;text-shadow:2px 2px 0 rgba(255,118,95,.35)!important}
-body.homepage .pricing-card .pricing-amount{
- margin:5px 0 15px!important;font-size:clamp(76px,8vw,104px)!important;
- font-weight:900!important;letter-spacing:-.075em!important;line-height:.9!important;
-}
+body.homepage .pricing-card .pricing-amount{display:block!important;width:100%!important;margin:7px 0 14px!important;font-size:clamp(76px,8vw,104px)!important;font-weight:900!important;letter-spacing:-.075em!important;line-height:.9!important}
 body.homepage .pricing-card-live .pricing-amount{color:#fff!important;text-shadow:4px 4px 0 #102d32!important}
 body.homepage .pricing-card-virtual .pricing-amount{color:#66517f!important;text-shadow:4px 4px 0 rgba(255,118,95,.35)!important}
 body.homepage .pricing-card .pricing-amount small{font-size:14px!important;letter-spacing:0!important}
-body.homepage .pricing-card .pricing-distances{
- display:flex!important;flex-wrap:wrap!important;gap:8px!important;
- margin:0 0 19px!important;padding:0 0 17px!important;
- border-bottom:2px dashed rgba(255,255,255,.32)!important;
-}
+body.homepage .pricing-card .pricing-distances{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0 0 19px!important;padding:0 0 17px!important;border-bottom:2px dashed rgba(255,255,255,.32)!important}
 body.homepage .pricing-card-virtual .pricing-distances{border-bottom-color:rgba(33,27,58,.2)!important}
-body.homepage .pricing-card .pricing-distances span{
- min-width:48px!important;height:34px!important;padding:0 10px!important;
- border:2px solid #d5f36b!important;border-radius:3px!important;
- background:#102d32!important;color:#fff!important;
- box-shadow:3px 3px 0 rgba(0,0,0,.18)!important;
- font-size:11px!important;font-weight:900!important;
-}
-body.homepage .pricing-card-virtual .pricing-distances span{
- border-color:#66517f!important;background:#fff!important;color:#44345f!important;
- box-shadow:3px 3px 0 rgba(255,118,95,.35)!important;
-}
-body.homepage .pricing-card>p{
- margin:0 0 14px!important;font-size:14px!important;line-height:1.7!important;
-}
+body.homepage .pricing-card .pricing-distances span{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:48px!important;height:34px!important;padding:0 10px!important;margin:0!important;border:2px solid #d5f36b!important;border-radius:3px!important;background:#102d32!important;color:#fff!important;box-shadow:3px 3px 0 rgba(0,0,0,.18)!important;font:900 11px/1 "DM Sans",sans-serif!important}
+body.homepage .pricing-card-virtual .pricing-distances span{border-color:#66517f!important;background:#fff!important;color:#44345f!important;box-shadow:3px 3px 0 rgba(255,118,95,.35)!important}
+body.homepage .pricing-card>p{margin:0 0 14px!important;font-size:14px!important;line-height:1.7!important}
 body.homepage .pricing-card-live>p,body.homepage .pricing-card-live ul{color:#f5f7ef!important}
 body.homepage .pricing-card-virtual>p,body.homepage .pricing-card-virtual ul{color:#342b43!important}
-body.homepage .pricing-card ul{
- position:relative!important;z-index:1!important;margin:8px 0 0!important;
- padding:17px 0 0 20px!important;border-top:1px solid rgba(255,255,255,.25)!important;
- font-size:13px!important;line-height:1.8!important;
-}
+body.homepage .pricing-card ul{position:relative!important;z-index:1!important;margin:8px 0 0!important;padding:17px 0 0 20px!important;border-top:1px solid rgba(255,255,255,.25)!important;font-size:13px!important;line-height:1.8!important}
 body.homepage .pricing-card-virtual ul{border-top-color:rgba(33,27,58,.18)!important}
 @media(max-width:700px){
  body.homepage .pricing-cards{gap:19px!important}
- body.homepage .pricing-card{min-height:0!important;padding:22px 18px 24px!important;box-shadow:5px 5px 0 #142c35,0 13px 24px rgba(20,44,53,.12)!important}
- body.homepage .pricing-card-live{box-shadow:5px 5px 0 #d5f36b,0 13px 24px rgba(20,44,53,.14)!important}
- body.homepage .pricing-card-virtual{box-shadow:5px 5px 0 #66517f,0 13px 24px rgba(20,44,53,.12)!important}
+ body.homepage .pricing-card{padding:22px 18px 24px!important}
  body.homepage .pricing-card-kicker{margin-bottom:15px!important;font-size:8px!important}
  body.homepage .pricing-card h3{font-size:36px!important}
  body.homepage .pricing-card .pricing-amount{font-size:78px!important;margin:7px 0 14px!important}
