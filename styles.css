@@ -14675,3 +14675,87 @@ body.homepage .hero-details .hero-facts{position:relative!important;z-index:1!im
     gap:14px!important;
   }
 }
+
+
+/* STREET-ART SECTION — deliberately visible layered mural texture. */
+body.homepage .hero-details{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background-color:#211b3a!important;
+  background-image:
+    radial-gradient(ellipse at 14% 24%,rgba(215,241,113,.22) 0,transparent 23%),
+    radial-gradient(ellipse at 86% 68%,rgba(255,118,95,.23) 0,transparent 26%),
+    repeating-linear-gradient(132deg,transparent 0 19px,rgba(255,255,255,.075) 20px 22px,transparent 23px 42px),
+    repeating-linear-gradient(42deg,transparent 0 47px,rgba(215,241,113,.10) 48px 51px,transparent 52px 91px),
+    linear-gradient(115deg,#211b3a 0%,#30244d 48%,#211b3a 100%)!important;
+  border-top:4px solid #d7f171!important;
+}
+body.homepage .hero-details:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  opacity:.9!important;
+  pointer-events:none!important;
+  background-image:
+    radial-gradient(ellipse 90px 18px at 8% 18%,rgba(215,241,113,.42) 0 40%,transparent 75%),
+    radial-gradient(ellipse 120px 20px at 92% 22%,rgba(255,118,95,.42) 0 35%,transparent 75%),
+    radial-gradient(ellipse 105px 16px at 76% 88%,rgba(168,228,200,.32) 0 35%,transparent 75%),
+    repeating-linear-gradient(160deg,transparent 0 84px,rgba(255,255,255,.11) 85px 87px,transparent 88px 148px),
+    repeating-linear-gradient(18deg,transparent 0 122px,rgba(255,118,95,.16) 123px 127px,transparent 128px 196px);
+  mix-blend-mode:screen!important;
+}
+body.homepage .hero-details:after{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  pointer-events:none!important;
+  opacity:.65!important;
+  background:
+    radial-gradient(circle at 6% 64%,#d7f171 0 3px,transparent 4px),
+    radial-gradient(circle at 12% 70%,#ff765f 0 2px,transparent 3px),
+    radial-gradient(circle at 90% 42%,#d7f171 0 4px,transparent 5px),
+    radial-gradient(circle at 84% 49%,#a8e4c8 0 2px,transparent 3px),
+    linear-gradient(112deg,transparent 0 18%,rgba(255,118,95,.15) 18.2% 18.8%,transparent 19% 100%),
+    linear-gradient(72deg,transparent 0 76%,rgba(215,241,113,.16) 76.2% 76.7%,transparent 77% 100%);
+}
+body.homepage .hero-details>.hero-countdown,
+body.homepage .hero-details>.hero-facts{
+  position:relative!important;
+  z-index:2!important;
+}
+body.homepage .hero-details .hero-countdown{
+  border-color:rgba(215,241,113,.6)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.08)!important;
+}
+body.homepage .hero-video-layer:after{
+  background:
+    linear-gradient(90deg,rgba(7,10,22,.88) 0%,rgba(7,10,22,.72) 58%,rgba(7,10,22,.42) 100%),
+    linear-gradient(0deg,rgba(7,10,22,.58),transparent 52%)!important;
+}
+body.homepage .hero-inner>.hero-copy{
+  background:rgba(7,10,22,.78)!important;
+  border-left:4px solid #d7f171!important;
+  color:#fff!important;
+  text-shadow:0 2px 6px #000!important;
+}
+body.homepage .hero-inner .hero-format-link{
+  background:rgba(8,12,23,.9)!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+}
+@media(max-width:700px){
+  body.homepage .hero-details{
+    padding:36px 16px 44px!important;
+    background-image:
+      radial-gradient(ellipse at 8% 20%,rgba(215,241,113,.24),transparent 30%),
+      radial-gradient(ellipse at 92% 76%,rgba(255,118,95,.26),transparent 32%),
+      repeating-linear-gradient(132deg,transparent 0 15px,rgba(255,255,255,.09) 16px 18px,transparent 19px 34px),
+      repeating-linear-gradient(42deg,transparent 0 39px,rgba(215,241,113,.12) 40px 43px,transparent 44px 77px),
+      linear-gradient(115deg,#211b3a,#30244d 50%,#211b3a)!important;
+  }
+  body.homepage .hero-video-layer:after{
+    background:linear-gradient(180deg,rgba(7,10,22,.78),rgba(7,10,22,.69) 50%,rgba(7,10,22,.86))!important;
+  }
+}
