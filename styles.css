@@ -17838,30 +17838,34 @@ html body .guide-next>div>p>a{
 
 
 
-/* TUZLA PHOTO HEROES — display the actual city photograph, not an attribution label. */
+
+/* TUZLA PHOTO HEROES — verified Wikimedia thumbnail URLs. */
 body.inner-page .inner-hero.hero-photo-lakes{
+  background-color:#211b3a!important;
   background-image:
-    linear-gradient(90deg,rgba(23,20,33,.62) 0%,rgba(33,27,58,.38) 52%,rgba(33,27,58,.16) 100%),
-    linear-gradient(0deg,rgba(23,20,33,.22),rgba(23,20,33,.08)),
-    url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Tuzla_-_slana_jezera.jpg/1920px-Tuzla_-_slana_jezera.jpg")!important;
+    linear-gradient(90deg,rgba(23,20,33,.46) 0%,rgba(33,27,58,.24) 52%,rgba(33,27,58,.10) 100%),
+    linear-gradient(0deg,rgba(23,20,33,.16),rgba(23,20,33,.06)),
+    url("https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Tuzla_-_slana_jezera.jpg/1280px-Tuzla_-_slana_jezera.jpg")!important;
   background-position:center,center,center 48%!important;
   background-size:cover,cover,cover!important;
   background-repeat:no-repeat!important;
 }
 body.inner-page .inner-hero.hero-photo-park{
+  background-color:#211b3a!important;
   background-image:
-    linear-gradient(90deg,rgba(23,20,33,.62) 0%,rgba(33,27,58,.38) 52%,rgba(33,27,58,.16) 100%),
-    linear-gradient(0deg,rgba(23,20,33,.22),rgba(23,20,33,.08)),
-    url("https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Tuzla_-_Centralni_park_1_%282019%29.jpg/1920px-Tuzla_-_Centralni_park_1_%282019%29.jpg")!important;
+    linear-gradient(90deg,rgba(23,20,33,.46) 0%,rgba(33,27,58,.24) 52%,rgba(33,27,58,.10) 100%),
+    linear-gradient(0deg,rgba(23,20,33,.16),rgba(23,20,33,.06)),
+    url("https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Tuzla_-_Centralni_park_1_%282019%29.jpg/1280px-Tuzla_-_Centralni_park_1_%282019%29.jpg")!important;
   background-position:center,center,center 48%!important;
   background-size:cover,cover,cover!important;
   background-repeat:no-repeat!important;
 }
 body.inner-page .inner-hero.hero-photo-square{
+  background-color:#211b3a!important;
   background-image:
-    linear-gradient(90deg,rgba(23,20,33,.62) 0%,rgba(33,27,58,.38) 52%,rgba(33,27,58,.16) 100%),
-    linear-gradient(0deg,rgba(23,20,33,.22),rgba(23,20,33,.08)),
-    url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Trg_slobode_on_9_Sep._2024_%283%29.jpg/1920px-Trg_slobode_on_9_Sep._2024_%283%29.jpg")!important;
+    linear-gradient(90deg,rgba(23,20,33,.46) 0%,rgba(33,27,58,.24) 52%,rgba(33,27,58,.10) 100%),
+    linear-gradient(0deg,rgba(23,20,33,.16),rgba(23,20,33,.06)),
+    url("https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Trg_slobode_on_9_Sep._2024_%283%29.jpg/1280px-Trg_slobode_on_9_Sep._2024_%283%29.jpg")!important;
   background-position:center,center,center 48%!important;
   background-size:cover,cover,cover!important;
   background-repeat:no-repeat!important;
