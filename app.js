@@ -92,23 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollDistanceValue = $("#scrollDistanceValue");
   }
 
-  // Keep the mobile homepage header visible without covering page content.
-  // Sticky positioning preserves its place in document flow and avoids hero overlap.
-  const mobilePinnedHeader = document.querySelector("body.homepage .site-header");
-  function pinMobileHeader() {
-    if (!mobilePinnedHeader || !window.matchMedia("(max-width: 700px)").matches) return;
-    mobilePinnedHeader.style.setProperty("position", "sticky", "important");
-    mobilePinnedHeader.style.setProperty("top", "0px", "important");
-    mobilePinnedHeader.style.removeProperty("left");
-    mobilePinnedHeader.style.removeProperty("right");
-    mobilePinnedHeader.style.setProperty("transform", "none", "important");
-    mobilePinnedHeader.style.setProperty("translate", "none", "important");
-    mobilePinnedHeader.style.setProperty("opacity", "1", "important");
-    mobilePinnedHeader.style.setProperty("visibility", "visible", "important");
-    mobilePinnedHeader.style.setProperty("z-index", "2147483000", "important");
-  }
-  pinMobileHeader();
-  window.addEventListener("resize", pinMobileHeader, { passive: true });
+  // Header positioning is controlled centrally in styles.css for every page and viewport.
 
   // Measure the complete document, not an individual section. This keeps
   // the scale correct after responsive reflow, image loading and orientation changes.
