@@ -1,0 +1,116 @@
+/* Isolated medal viewer override. Loaded after styles.css to avoid legacy cascade conflicts. */
+.homepage-main .medal-section{
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+.homepage-main .medal-section .medal-grid{
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  align-items:center!important;
+}
+.homepage-main .medal-section .medal-stage,
+.homepage-main .medal-section #medal-viewer{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:0 0 16px!important;
+}
+.homepage-main #medal-viewer .medal-viewer-scene{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  width:min(100%,480px)!important;
+  height:620px!important;
+  min-height:620px!important;
+  max-height:none!important;
+  overflow:visible!important;
+  perspective:1800px!important;
+  perspective-origin:50% 50%!important;
+}
+.homepage-main #medal-viewer .medal-3d{
+  position:relative!important;
+  display:block!important;
+  width:min(390px,88vw)!important;
+  height:520px!important;
+  aspect-ratio:auto!important;
+  transform-style:preserve-3d!important;
+  transform-origin:50% 50%!important;
+  animation:medal-isolated-spin 9s linear infinite!important;
+  -webkit-animation:medal-isolated-spin 9s linear infinite!important;
+  will-change:transform;
+}
+.homepage-main #medal-viewer .medal-face{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  backface-visibility:hidden!important;
+  -webkit-backface-visibility:hidden!important;
+}
+.homepage-main #medal-viewer .medal-face-front{
+  transform:rotateY(0deg) translateZ(9px)!important;
+}
+.homepage-main #medal-viewer .medal-face-back{
+  transform:rotateY(180deg) translateZ(9px)!important;
+}
+.homepage-main #medal-viewer .medal-photo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  clip-path:none!important;
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.4));
+}
+.homepage-main #medal-viewer .medal-edge{
+  position:absolute!important;
+  inset:12% 17% 2%!important;
+  border-radius:50%!important;
+  transform:translateZ(-9px)!important;
+}
+.homepage-main #medal-viewer .medal-illustration-note{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:auto!important;
+  max-width:95%!important;
+  margin:8px auto 0!important;
+  transform:none!important;
+}
+@keyframes medal-isolated-spin{
+  0%{transform:rotateY(0deg)}
+  47%{transform:rotateY(180deg)}
+  53%{transform:rotateY(180deg)}
+  100%{transform:rotateY(360deg)}
+}
+@-webkit-keyframes medal-isolated-spin{
+  0%{-webkit-transform:rotateY(0deg)}
+  47%{-webkit-transform:rotateY(180deg)}
+  53%{-webkit-transform:rotateY(180deg)}
+  100%{-webkit-transform:rotateY(360deg)}
+}
+@media(max-width:700px){
+  .homepage-main .medal-section .medal-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:20px!important;
+  }
+  .homepage-main #medal-viewer .medal-viewer-scene{
+    width:100%!important;
+    height:clamp(560px,150vw,700px)!important;
+    min-height:560px!important;
+  }
+  .homepage-main #medal-viewer .medal-3d{
+    width:min(92vw,390px)!important;
+    height:auto!important;
+    aspect-ratio:3 / 4!important;
+  }
+}
