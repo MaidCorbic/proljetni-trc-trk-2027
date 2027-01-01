@@ -1042,7 +1042,7 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
     <a class="nav-cta" href="#prijava" aria-label="Prijave su trenutno zatvorene">Prijave zatvorene <span>↗</span></a>
   </nav>
 </header>
-<div class="radio-dock" aria-label="COOL FM radio" style="position:relative!important;z-index:120!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:76px!important;padding:12px 16px!important;box-sizing:border-box!important;overflow:visible!important;background:linear-gradient(115deg,#211b3a 0%,#34264f 55%,#152b35 100%)!important;border-top:3px solid #d5f36b!important;border-bottom:5px solid #ff765f!important;">
+<div class="radio-dock" aria-label="COOL FM radio" style="position:sticky!important;top:82px!important;z-index:99!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:68px!important;padding:9px 16px!important;box-sizing:border-box!important;overflow:visible!important;box-shadow:0 5px 18px rgba(15,10,30,.2)!important;background:linear-gradient(115deg,#211b3a 0%,#34264f 55%,#152b35 100%)!important;border-top:3px solid #d5f36b!important;border-bottom:5px solid #ff765f!important;">
   <span aria-hidden="true" style="position:absolute;left:clamp(12px,5vw,70px);top:50%;transform:translateY(-50%) rotate(-3deg);padding:7px 9px;border:1px solid rgba(213,243,107,.7);color:#d5f36b;font:900 9px/1 Manrope,sans-serif;letter-spacing:1.4px;">STREET SOUND / TUZLA</span>
   <div class="header-radio" id="headerRadio" style="position:relative!important;z-index:2!important;width:max-content!important;margin:0!important;">
     <button class="header-radio-trigger" id="radioToggle" type="button" aria-expanded="false" aria-controls="radioPanel" style="display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-width:190px!important;height:48px!important;padding:0 16px!important;border:2px solid #171329!important;border-radius:7px!important;background:#d5f36b!important;color:#211b3a!important;box-shadow:5px 5px 0 #ff765f!important;cursor:pointer!important;transform:rotate(-1deg)!important;">
@@ -1061,6 +1061,18 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
   </div>
   <span aria-hidden="true" style="position:absolute;right:clamp(12px,5vw,70px);top:50%;transform:translateY(-50%) rotate(3deg);padding:7px 9px;border:2px solid #171329;background:#ff765f;color:#211b3a;box-shadow:3px 3px 0 #d5f36b;font:900 9px/1 'Barlow Condensed',sans-serif;letter-spacing:1px;">TURN IT UP!</span>
 </div>
+
+<style id="cool-radio-sticky-responsive">
+@media (max-width:700px){
+  .radio-dock{top:70px!important;min-height:64px!important;padding:8px 10px!important;}
+  .radio-dock > span[aria-hidden="true"]{font-size:7px!important;letter-spacing:.7px!important;padding:5px 6px!important;}
+  .radio-dock .header-radio-trigger{min-width:174px!important;width:174px!important;height:42px!important;gap:7px!important;padding:0 9px!important;}
+  .radio-dock .radio-brand{font-size:18px!important;}
+}
+@media (max-width:390px){
+  .radio-dock > span[aria-hidden="true"]{display:none!important;}
+}
+</style>
 <main id="glavni-sadrzaj" class="homepage-main">
   <section class="hero" id="pocetna">
     <div class="hero-video-layer" aria-hidden="true">
