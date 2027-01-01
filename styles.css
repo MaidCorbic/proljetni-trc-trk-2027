@@ -14368,3 +14368,15 @@ footer.footer .footer-bottom{
   footer.footer .footer-main{column-gap:12px!important;row-gap:23px!important}
   footer.footer .footer-link-column a{font-size:10px;line-height:1.5}
 }
+
+
+/* FOOTER BOTTOM GAP FIX — remove excessive empty space after the last footer row. */
+@media(max-width:700px){
+  footer.footer{
+    padding-bottom:calc(18px + env(safe-area-inset-bottom))!important;
+  }
+  footer.footer .footer-bottom{
+    margin-bottom:0!important;
+    padding-bottom:0!important;
+  }
+}
