@@ -17942,3 +17942,58 @@ html body.inner-page .inner-hero>.inner-hero-credit a{
     object-position:center center!important;
   }
 }
+
+
+/* FULL-BLEED HERO PHOTO — cover the complete hero box on desktop and mobile. */
+html body.inner-page section.inner-hero{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  min-height:440px!important;
+}
+html body.inner-page section.inner-hero > img.inner-hero-photo{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+html body.inner-page section.inner-hero::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  background:linear-gradient(90deg,rgba(20,17,31,.66),rgba(31,25,54,.34) 58%,rgba(31,25,54,.18))!important;
+  pointer-events:none!important;
+}
+html body.inner-page section.inner-hero > .inner-hero-content,
+html body.inner-page section.inner-hero > .inner-hero-number,
+html body.inner-page section.inner-hero > .inner-hero-credit{
+  position:relative!important;
+  z-index:2!important;
+}
+html body.inner-page section.inner-hero > .inner-hero-credit{
+  position:absolute!important;
+  z-index:3!important;
+}
+@media(max-width:700px){
+  html body.inner-page section.inner-hero{
+    min-height:390px!important;
+    padding:58px 18px 48px!important;
+  }
+  html body.inner-page section.inner-hero > img.inner-hero-photo{
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center center!important;
+  }
+}
