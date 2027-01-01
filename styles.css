@@ -17696,3 +17696,26 @@ body h3 em,
 body h4 em {
   -webkit-text-fill-color:#fff;
 }
+
+
+/* FINAL HEADING CONTRAST — first word coral, all remaining words white. */
+html body h1,
+html body h2,
+html body h3,
+html body h4{
+  color:#fff!important;
+}
+html body h1 *,
+html body h2 *,
+html body h3 *,
+html body h4 *{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body h1 .heading-first-word,
+html body h2 .heading-first-word,
+html body h3 .heading-first-word,
+html body h4 .heading-first-word{
+  color:#ff826e!important;
+  -webkit-text-fill-color:#ff826e!important;
+}
