@@ -18151,3 +18151,7 @@ html body.homepage .hero-orbit{
   .mobile-bottom-nav{display:none!important;visibility:hidden!important;pointer-events:none!important}
   body{padding-bottom:0!important}
 }
+
+
+/* FINAL HERO COUNTDOWN — three units, matching minute-level updates. */
+body.homepage .hero-details .hero-countdown-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
