@@ -14977,3 +14977,28 @@ footer.footer .footer-link-split>div{min-width:0}
   footer.footer .footer-link-split{column-gap:12px!important}
   footer.footer .footer-link-split a{font-size:11px!important}
 }
+
+
+/* MOBILE: align the two supplementary footer columns as one compact row. */
+@media screen and (max-width:700px){
+  footer.footer .footer-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:16px!important;row-gap:22px!important}
+  footer.footer .footer-main>nav[aria-label="Dodatni detalji"],
+  footer.footer .footer-main>nav[aria-label="Podrška i pristupačnost"]{
+    grid-column:auto!important;align-self:start!important;justify-self:stretch!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:9px!important;
+  }
+  footer.footer .footer-main>nav[aria-label="Dodatni detalji"] .footer-column-title,
+  footer.footer .footer-main>nav[aria-label="Podrška i pristupačnost"] .footer-column-title{
+    display:block!important;width:100%!important;min-height:30px!important;margin:0 0 2px!important;font-size:9px!important;line-height:1.45!important;letter-spacing:.09em!important;
+  }
+  footer.footer .footer-main>nav[aria-label="Dodatni detalji"] a,
+  footer.footer .footer-main>nav[aria-label="Podrška i pristupačnost"] a{
+    display:block!important;width:100%!important;min-height:30px!important;margin:0!important;padding:2px 0!important;font-size:12px!important;line-height:1.45!important;overflow-wrap:break-word!important;word-break:normal!important;
+  }
+  footer.footer .footer-bottom{margin-top:24px!important}
+}
+@media screen and (max-width:380px){
+  footer.footer .footer-main{column-gap:12px!important;row-gap:19px!important}
+  footer.footer .footer-main>nav[aria-label="Dodatni detalji"] a,
+  footer.footer .footer-main>nav[aria-label="Podrška i pristupačnost"] a{font-size:11px!important}
+}
