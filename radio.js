@@ -52,7 +52,11 @@
     toggle.addEventListener('click',function(event){
       event.preventDefault();
       event.stopPropagation();
-      setPanel(panel.hidden);
+      const open=panel.hidden;
+      setPanel(open);
+      // Start playback directly from the user's tap on the main radio button.
+      // This preserves the browser's media-gesture permission on mobile.
+      if(open && (audio.paused || audio.ended)) void startStream();
     });
     play.addEventListener('click',async function(event){
       event.preventDefault();
