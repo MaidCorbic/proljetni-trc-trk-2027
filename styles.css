@@ -1586,7 +1586,7 @@ svg {
 ===================================================== */
 
 .medal-section {
-  overflow: hidden;
+  overflow:visible;
   background:
     radial-gradient(ellipse at 80% 50%,rgba(47,128,105,.25),transparent 35%),
     var(--deep);
@@ -1621,88 +1621,10 @@ svg {
   letter-spacing: 1.5px;
 }
 
-.medal-stage {
-  position: relative;
-  height: 410px;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle,rgba(213,243,107,.1),transparent 60%);
-}
-
-.medal-ribbon {
-  position: absolute;
-  top: 0;
-  width: 112px;
-  height: 205px;
-  background: linear-gradient(
-    90deg,
-    var(--coral) 0 33%,
-    #f5f4dc 33% 66%,
-    var(--mint) 66%
-  );
-  clip-path: polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
-}
-
-.medal-shape {
-  z-index: 1;
-  width: 235px;
-  height: 235px;
-  margin-top: 145px;
-  padding: 13px;
-  border-radius: 50%;
-  background: linear-gradient(
-    135deg,
-    #fff6c9,
-    #d7e99a 45%,
-    #8bbf9a 75%,
-    #f9e7ad
-  );
-  box-shadow: 0 25px 60px rgba(0,0,0,.35);
-  animation: medalFloat 5s ease-in-out infinite;
-}
-
 @keyframes medalFloat {
   50% {
     transform: translateY(-10px) rotate(2deg);
   }
-}
-
-.medal-shape > div {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #658c70;
-  outline: 1px solid #658c70;
-  outline-offset: -9px;
-  border-radius: 50%;
-  color: #163e3d;
-}
-
-.medal-shape small {
-  font-size: 8px;
-  letter-spacing: 2px;
-}
-
-.medal-shape b {
-  margin: 9px;
-  font: 700 44px/.78 var(--display);
-  letter-spacing: -3px;
-  text-align: center;
-}
-
-.medal-shape span,
-.medal-shape i {
-  font-size: 8px;
-  letter-spacing: 1.5px;
-}
-
-.medal-shape i {
-  margin-top: 12px;
-  font-style: normal;
-  font-weight: 800;
 }
 
 /* =====================================================
@@ -3929,12 +3851,6 @@ button {
   font-weight: 900;
 }
 
-.medal-shape {
-  box-shadow:
-    0 25px 60px rgba(0,0,0,.4),
-    0 0 0 10px rgba(215,241,113,.07);
-}
-
 /* ---------- 16. FAQ ---------- */
 
 .faq-section {
@@ -5156,10 +5072,6 @@ p {
     font-size: 14px;
     line-height: 1.85;
   }
-
-  .medal-stage {
-    padding-bottom: 30px;
-  }
 }
 
 @media (max-width: 360px) {
@@ -5174,31 +5086,6 @@ p {
   .hero h1 {
     font-size: 49px;
   }
-}
-
-/* Medal illustration is a concept, not a confirmed final product. */
-.medal-stage {
-  position: relative;
-}
-
-.medal-illustration-note {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  bottom: 8px;
-  width: max-content;
-  max-width: 92%;
-  padding: 9px 12px;
-  border: 2px solid var(--street-ink);
-  background: var(--street-lime);
-  color: var(--street-ink);
-  box-shadow: 4px 4px 0 var(--street-coral);
-  font-family: var(--display);
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: .8px;
-  text-align: center;
-  transform: translateX(-50%) rotate(-1deg);
 }
 
 /* Small finishing details */
@@ -7117,10 +7004,6 @@ main p {
 .button:hover,
 .nav-cta:hover {
   box-shadow: 6px 6px 0 rgba(23,20,33,.22);
-}
-.medal-shape {
-  outline: 2px dashed rgba(215,241,113,.45);
-  outline-offset: 8px;
 }
 .ticker {
   border-top: 2px solid var(--street-ink);
@@ -10616,9 +10499,6 @@ body { overflow-x: clip; }
 .roadmap-item p { color:var(--muted); font-size:12px; line-height:1.65; }
 .roadmap-item > b { display:inline-block; margin-top:10px; color:var(--deep2); font-size:10px; letter-spacing:.06em; }
 .roadmap-current { border-color:var(--green); }
-.medal-stage { perspective:1000px; }
-.medal-shape { transform-style:preserve-3d; transition:transform .65s cubic-bezier(.2,.7,.2,1); will-change:transform; }
-.medal-stage:hover .medal-shape,.medal-stage:focus-within .medal-shape { transform:rotateY(14deg) rotateX(-7deg) translateY(-5px); }
 @media (max-width:900px) {
   .roadmap-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .roadmap-list { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:18px; }
@@ -10633,7 +10513,6 @@ body { overflow-x: clip; }
   .roadmap-stats article { min-height:112px; padding:15px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .medal-shape { transition:none !important; }
 }
 
 
@@ -15905,167 +15784,9 @@ body.homepage .info-hub-support-links>a:hover{
  body.homepage .info-hub-support-links>span{flex:1 1 100%!important;margin-bottom:2px!important}
  body.homepage .info-hub-support-links>a{flex:1 1 100%!important;min-height:44px!important}
 }
-
-
-/* Interactive medal viewer: touch + mouse drag, two-sided 3D turn. */
-body.homepage #medal-viewer{
-  min-height:560px!important;height:auto!important;padding:12px 12px 54px!important;
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:center!important;gap:14px!important;touch-action:pan-y;
-}
-#medal-viewer .medal-viewer-scene{
-  width:min(100%,430px);height:440px;display:grid;place-items:center;
-  perspective:1200px;perspective-origin:50% 46%;cursor:grab;touch-action:pan-y;
-}
-#medal-viewer.is-dragging .medal-viewer-scene{cursor:grabbing}
-#medal-viewer .medal-3d{
-  position:relative;width:300px;height:400px;transform-style:preserve-3d;
-  transform:rotateY(0deg);will-change:transform;
-}
-#medal-viewer .medal-face{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;
-}
-#medal-viewer .medal-face-front{transform:rotateY(0deg) translateZ(9px)}
-#medal-viewer .medal-face-back{transform:rotateY(180deg) translateZ(9px)}
-#medal-viewer .medal-ribbon{
-  top:0;width:116px;height:205px;border-radius:8px 8px 12px 12px;
-  background:repeating-linear-gradient(115deg,#073b2e 0 22px,#0b5139 22px 42px,#d5f36b 42px 50px,#0b5139 50px 75px);
-  box-shadow:inset 7px 0 9px rgba(255,255,255,.12),inset -7px 0 9px rgba(0,0,0,.22);
-}
-#medal-viewer .medal-ribbon:after{
-  content:"PROLJETNI · TRČ-TRK · TUZLA 2027";position:absolute;left:8px;right:8px;top:72px;
-  color:#fff;font:900 10px/1.45 var(--display);text-align:center;letter-spacing:.04em;
-  text-shadow:0 2px 3px #102d32;transform:rotate(-5deg);
-}
-#medal-viewer .medal-ribbon-back:after{content:"TUZLA · 2027"}
-#medal-viewer .medal-shape{
-  position:absolute;top:150px;margin:0;width:250px;height:250px;padding:12px;
-  border:5px solid #aab0b2;border-radius:50%;
-  background:radial-gradient(circle at 35% 25%,#f5f5f0,#9da2a3 42%,#4d5355 78%,#d9ddda);
-  box-shadow:inset 0 0 0 4px #e5e6e2,inset 0 0 0 8px #606568,0 22px 35px rgba(0,0,0,.42);
-  animation:none!important;
-}
-#medal-viewer .medal-shape>div{
-  border-color:#e4e7e4!important;outline-color:#d6dad8!important;color:#1c2427!important;
-  background:radial-gradient(circle,#aeb4b4,#4e5558 85%);
-  box-shadow:inset 0 0 24px rgba(0,0,0,.35);
-}
-#medal-viewer .medal-shape small{font-size:9px;color:#f7f7f2}
-#medal-viewer .medal-shape b{font-size:35px;line-height:.9;color:#f5f5f0;text-shadow:0 2px 2px #24292b}
-#medal-viewer .medal-shape span,#medal-viewer .medal-shape i{color:#fff}
-#medal-viewer .medal-face-back .medal-shape b{font-size:28px;line-height:1.02}
-#medal-viewer .medal-edge{
-  position:absolute;inset:12px 24px 0;border-radius:48% 48% 50% 50%;
-  transform:translateZ(-8px);background:repeating-linear-gradient(90deg,#737a7c 0 3px,#d4d7d4 3px 5px);
-  box-shadow:0 20px 32px rgba(0,0,0,.35);
-}
-#medal-viewer .medal-viewer-hint{color:#d5f36b;font:800 10px/1.4 var(--display);letter-spacing:.12em}
-#medal-viewer .medal-viewer-hint span{font-size:19px;margin-right:7px}
-#medal-viewer .medal-viewer-controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
-#medal-viewer .medal-viewer-controls button{
-  min-height:42px;padding:10px 16px;border:1px solid #d5f36b;background:#d5f36b;
-  color:#211b3a;font:900 10px/1.2 var(--display);letter-spacing:.06em;cursor:pointer;
-}
-#medal-viewer .medal-viewer-controls .medal-side-button{background:transparent;color:#fff}
-#medal-viewer .medal-illustration-note{bottom:0}
 @media(max-width:700px){
- body.homepage #medal-viewer{min-height:0;padding:0 0 56px!important}
- #medal-viewer .medal-viewer-scene{height:390px;width:100%}
- #medal-viewer .medal-3d{transform:scale(.88) rotateY(0deg)}
- #medal-viewer .medal-illustration-note{font-size:9px;max-width:95%;white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){
- #medal-viewer .medal-3d{will-change:auto}
-}
-
-
-
-/* CLEAN MEDAL VIEWER — single source of truth */
-#medal-viewer{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  height:auto;
-  min-height:0;
-  overflow:visible;
-  padding:0 0 12px;
-}
-#medal-viewer .medal-viewer-scene{
-  position:relative;
-  display:grid;
-  place-items:center;
-  width:min(100%,460px);
-  height:500px;
-  overflow:visible;
-  perspective:1600px;
-  perspective-origin:50% 48%;
-  touch-action:pan-y;
-}
-#medal-viewer .medal-3d{
-  position:relative;
-  display:block;
-  width:min(390px,90vw);
-  height:auto;
-  aspect-ratio:3 / 4;
-  transform-style:preserve-3d;
-  transform-origin:50% 50%;
-  animation:medal-front-back-loop 12s linear infinite;
-  -webkit-animation:medal-front-back-loop 12s linear infinite;
-  will-change:transform;
-}
-#medal-viewer .medal-face{
-  position:absolute;
-  inset:0;
-  display:block;
-  overflow:visible;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  backface-visibility:hidden;
-  -webkit-backface-visibility:hidden;
-}
-#medal-viewer .medal-face-front{transform:rotateY(0deg) translateZ(8px)}
-#medal-viewer .medal-face-back{transform:rotateY(180deg) translateZ(8px)}
-#medal-viewer .medal-photo{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  clip-path:none;
-  border:0;
-  border-radius:0;
-  filter:drop-shadow(0 18px 22px rgba(0,0,0,.38));
-  pointer-events:none;
-  user-select:none;
-  -webkit-user-drag:none;
-}
-#medal-viewer .medal-edge{
-  position:absolute;
-  inset:12% 17% 2%;
-  border-radius:50%;
-  transform:translateZ(-8px);
-  background:linear-gradient(90deg,#626b6d,#e0e3df 18%,#8d9695 50%,#e8e9e4 82%,#5d6668);
-  box-shadow:0 22px 34px rgba(0,0,0,.42);
-}
-#medal-viewer .medal-illustration-note{
-  position:relative;
-  display:block;
-  inset:auto;
-  width:auto;
-  max-width:95%;
-  margin:8px auto 0;
-  padding:0;
-  border:0;
-  background:transparent;
-  box-shadow:none;
-  color:#d5f36b;
-  font:800 10px/1.4 var(--display);
-  letter-spacing:.1em;
-  text-align:center;
-  transform:none;
 }
 @keyframes medal-front-back-loop{
   0%{transform:rotateY(0deg)}
@@ -16096,32 +15817,8 @@ body.homepage #medal-viewer{
     min-height:0!important;
     overflow:visible!important;
   }
-  body.homepage #medal-viewer{
-    width:100%!important;
-    height:auto!important;
-    min-height:0!important;
-    max-height:none!important;
-    overflow:visible!important;
-  }
-  body.homepage #medal-viewer .medal-viewer-scene{
-    width:100%!important;
-    height:clamp(540px,145vw,680px)!important;
-    min-height:540px!important;
-    max-height:none!important;
-    flex:0 0 auto!important;
-  }
-  body.homepage #medal-viewer .medal-3d{
-    width:min(92vw,390px)!important;
-    height:auto!important;
-    aspect-ratio:3 / 4!important;
-  }
 }
 @media(prefers-reduced-motion:reduce){
-  #medal-viewer .medal-3d{
-    animation:none!important;
-    -webkit-animation:none!important;
-    transform:rotateY(0deg)!important;
-  }
 }
 
 
@@ -16137,45 +15834,6 @@ body.homepage #medal-viewer{
   overflow:visible!important;
   align-items:center!important;
 }
-.homepage-main .medal-section .medal-stage,
-.homepage-main #medal-viewer{
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  overflow:visible!important;
-}
-.homepage-main #medal-viewer .medal-viewer-scene{
-  display:grid!important;
-  width:min(100%,460px)!important;
-  height:560px!important;
-  min-height:560px!important;
-  max-height:none!important;
-  overflow:visible!important;
-  perspective:1800px!important;
-}
-.homepage-main #medal-viewer .medal-3d{
-  display:block!important;
-  width:min(390px,90vw)!important;
-  height:auto!important;
-  aspect-ratio:3 / 4!important;
-  transform-style:preserve-3d!important;
-  animation:medal-front-back-loop 10s linear infinite!important;
-  -webkit-animation:medal-front-back-loop 10s linear infinite!important;
-}
-.homepage-main #medal-viewer .medal-face{
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  backface-visibility:hidden!important;
-  -webkit-backface-visibility:hidden!important;
-}
-.homepage-main #medal-viewer .medal-face-front{transform:rotateY(0deg) translateZ(10px)!important}
-.homepage-main #medal-viewer .medal-face-back{transform:rotateY(180deg) translateZ(10px)!important}
-.homepage-main #medal-viewer .medal-photo{
-  width:100%!important;
-  height:100%!important;
-  object-fit:contain!important;
-}
 @keyframes medal-front-back-loop{
   0%{transform:rotateY(0deg)}
   48%{transform:rotateY(180deg)}
@@ -16190,9 +15848,4 @@ body.homepage #medal-viewer{
 }
 @media(max-width:700px){
   .homepage-main .medal-section .medal-grid{grid-template-columns:minmax(0,1fr)!important}
-  .homepage-main #medal-viewer .medal-viewer-scene{
-    width:100%!important;
-    height:clamp(540px,145vw,680px)!important;
-    min-height:540px!important;
-  }
 }
