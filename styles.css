@@ -15102,3 +15102,155 @@ body.homepage .hero-inner > .hero-buttons > a.button-lime{order:1!important;}
     min-height:54px!important;
   }
 }
+
+
+
+/* TUZLA CITY SECTION — replace the old plain landmark cards with an editorial street-poster layout. */
+body.homepage .city-section{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(213,243,107,.34),transparent 28%),
+    radial-gradient(ellipse at 8% 58%,rgba(255,118,95,.13),transparent 25%),
+    linear-gradient(145deg,#eee9f3 0%,#f7f3eb 55%,#e9e4f0 100%)!important;
+}
+body.homepage .city-section:before{
+  content:"TUZLA";position:absolute;z-index:-1;top:75px;right:-.05em;
+  color:rgba(33,27,58,.045);font:900 clamp(110px,25vw,330px)/.8 "Barlow Condensed",sans-serif;
+  letter-spacing:-.07em;pointer-events:none;
+}
+body.homepage .city-section>.section-label{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  padding:9px 12px!important;border:1px solid #211b3a!important;
+  background:#d5f36b!important;color:#211b3a!important;
+  box-shadow:4px 4px 0 #ff765f!important;
+}
+body.homepage .city-section>.section-label>span{color:#a94e42!important}
+body.homepage .city-intro{
+  display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr)!important;
+  align-items:end!important;gap:clamp(24px,5vw,68px)!important;margin:34px 0 42px!important;
+}
+body.homepage .city-intro>div{position:relative!important}
+body.homepage .city-kicker{
+  display:inline-flex!important;margin:0 0 18px!important;padding:8px 11px!important;
+  background:#211b3a!important;color:#d5f36b!important;border:0!important;
+  font-size:9px!important;letter-spacing:.16em!important;
+}
+body.homepage .city-intro h2{
+  max-width:9ch!important;margin:0!important;color:#211b3a!important;
+  font:900 clamp(54px,8vw,104px)/.82 "Barlow Condensed",sans-serif!important;
+  letter-spacing:-.055em!important;text-transform:uppercase!important;
+}
+body.homepage .city-intro h2 em{
+  color:#66517f!important;font-style:normal!important;
+  text-shadow:3px 3px 0 rgba(255,118,95,.38)!important;
+}
+body.homepage .city-intro>p{
+  position:relative!important;margin:0!important;padding:22px 22px 22px 25px!important;
+  border:1px solid rgba(33,27,58,.13)!important;border-left:5px solid #ff765f!important;
+  border-radius:4px 18px 4px 18px!important;background:rgba(255,255,255,.78)!important;
+  color:#393347!important;font-size:clamp(14px,1.25vw,17px)!important;line-height:1.8!important;
+  box-shadow:0 14px 34px rgba(33,27,58,.07)!important;
+}
+body.homepage .city-landmark-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:18px!important;align-items:stretch!important;
+}
+body.homepage .city-landmark-grid article{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  min-height:245px!important;overflow:hidden!important;padding:25px 25px 22px!important;
+  border:1px solid rgba(33,27,58,.18)!important;border-radius:5px 22px 5px 22px!important;
+  background:#fbf8f1!important;color:#211b3a!important;
+  box-shadow:7px 7px 0 rgba(81,65,125,.15)!important;
+  transform:none!important;transition:transform .22s ease,box-shadow .22s ease!important;
+}
+body.homepage .city-landmark-grid article:before{
+  content:attr(data-index);position:absolute;top:13px;right:17px;
+  color:rgba(33,27,58,.07);font:900 76px/.9 "Barlow Condensed",sans-serif;
+  pointer-events:none;
+}
+body.homepage .city-landmark-grid article:after{
+  content:"";position:absolute;top:0;left:0;width:7px;height:100%;
+  margin:0!important;padding:0!important;background:#d5f36b!important;
+}
+body.homepage .city-landmark-grid article:nth-child(2){
+  background:#d5f36b!important;box-shadow:7px 7px 0 rgba(255,118,95,.32)!important;
+}
+body.homepage .city-landmark-grid article:nth-child(2):after{background:#211b3a!important}
+body.homepage .city-landmark-grid article:nth-child(3){
+  background:#211b3a!important;color:#fff!important;box-shadow:7px 7px 0 rgba(255,118,95,.35)!important;
+}
+body.homepage .city-landmark-grid article:nth-child(3):after{background:#ff765f!important}
+body.homepage .city-landmark-grid article:nth-child(4){
+  background:#e8e1ef!important;box-shadow:7px 7px 0 rgba(33,27,58,.18)!important;
+}
+body.homepage .city-landmark-grid article>span{
+  position:relative!important;z-index:1!important;display:inline-flex!important;align-self:flex-start!important;
+  padding:7px 9px!important;border:1px solid currentColor!important;border-radius:2px!important;
+  color:#66517f!important;background:rgba(255,255,255,.48)!important;
+  font-size:9px!important;letter-spacing:.13em!important;
+}
+body.homepage .city-landmark-grid article:nth-child(2)>span{color:#211b3a!important;background:rgba(255,255,255,.38)!important}
+body.homepage .city-landmark-grid article:nth-child(3)>span{color:#d5f36b!important;background:rgba(255,255,255,.08)!important}
+body.homepage .city-landmark-grid h3{
+  position:relative!important;z-index:1!important;margin:34px 0 10px!important;
+  color:#211b3a!important;font:900 clamp(27px,3vw,39px)/.94 "Barlow Condensed",sans-serif!important;
+  letter-spacing:-.025em!important;text-transform:uppercase!important;
+}
+body.homepage .city-landmark-grid article:nth-child(3) h3{color:#fff!important}
+body.homepage .city-landmark-grid p{
+  position:relative!important;z-index:1!important;min-height:0!important;margin:0!important;
+  color:#4c465a!important;font-size:14px!important;line-height:1.7!important;
+}
+body.homepage .city-landmark-grid article:nth-child(3) p{color:#e8e3f0!important}
+body.homepage .city-landmark-grid a{
+  position:relative!important;z-index:1!important;align-self:flex-start!important;
+  display:inline-flex!important;align-items:center!important;gap:8px!important;
+  margin-top:auto!important;padding-top:22px!important;color:#574579!important;
+  font-size:10px!important;font-weight:900!important;letter-spacing:.06em!important;
+  text-decoration:none!important;
+}
+body.homepage .city-landmark-grid a:after{content:"↗";font-size:16px!important;color:#ff765f!important}
+body.homepage .city-landmark-grid article:nth-child(2) a{color:#211b3a!important}
+body.homepage .city-landmark-grid article:nth-child(3) a{color:#d5f36b!important}
+body.homepage .city-landmark-grid article:hover{
+  transform:translateY(-4px)!important;box-shadow:10px 12px 0 rgba(81,65,125,.2)!important;
+}
+body.homepage .city-disclaimer{
+  max-width:760px!important;margin:34px 0 0!important;padding:14px 17px!important;
+  border-left:3px solid #ff765f!important;background:rgba(255,255,255,.48)!important;
+  color:#514b60!important;font-size:12px!important;line-height:1.7!important;
+}
+body.homepage .city-map-panel{
+  margin-top:32px!important;border:2px solid #211b3a!important;border-radius:5px 22px 5px 22px!important;
+  background:#211b3a!important;color:#fff!important;box-shadow:8px 8px 0 #d5f36b!important;
+}
+body.homepage .city-map-copy h3{color:#fff!important;font:900 clamp(36px,5vw,58px)/.9 "Barlow Condensed",sans-serif!important}
+body.homepage .city-map-copy h3 em{color:#d5f36b!important}
+body.homepage .city-map-copy p{color:#e8e3f0!important}
+body.homepage .city-map-copy .map-status{color:#d5f36b!important}
+body.homepage .city-map-copy>a{
+  display:inline-flex!important;margin-top:18px!important;padding:12px 15px!important;
+  border:1px solid #d5f36b!important;background:#d5f36b!important;color:#211b3a!important;
+  font-size:10px!important;font-weight:900!important;letter-spacing:.08em!important;
+}
+body.homepage .city-map-frame{border:3px solid rgba(213,243,107,.65)!important;border-radius:5px 15px 5px 15px!important;overflow:hidden!important}
+@media(max-width:700px){
+  body.homepage .city-section:before{top:104px!important;right:-15px!important;font-size:145px!important}
+  body.homepage .city-intro{
+    grid-template-columns:minmax(0,1fr)!important;gap:22px!important;
+    margin:25px 0 28px!important;
+  }
+  body.homepage .city-intro h2{font-size:clamp(50px,14vw,76px)!important;line-height:.84!important}
+  body.homepage .city-intro>p{padding:17px 16px 17px 19px!important;font-size:14px!important;line-height:1.75!important}
+  body.homepage .city-landmark-grid{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+  body.homepage .city-landmark-grid article{
+    min-height:0!important;padding:20px 18px 18px 21px!important;
+    border-radius:4px 17px 4px 17px!important;
+  }
+  body.homepage .city-landmark-grid article:before{font-size:60px!important;top:12px!important;right:14px!important}
+  body.homepage .city-landmark-grid h3{margin:26px 0 8px!important;font-size:31px!important}
+  body.homepage .city-landmark-grid p{font-size:14px!important;line-height:1.65!important}
+  body.homepage .city-landmark-grid a{padding-top:17px!important;font-size:10px!important}
+  body.homepage .city-disclaimer{margin-top:25px!important;font-size:11px!important}
+  body.homepage .city-map-panel{margin-top:25px!important;padding:18px!important;gap:16px!important}
+}
