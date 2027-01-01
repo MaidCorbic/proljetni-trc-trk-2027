@@ -18042,3 +18042,81 @@ html body.inner-page section.inner-hero .inner-hero-credit{
     object-position:center center!important;
   }
 }
+
+
+/* FINAL VISUAL PASS — blurred full-bleed city photos, readable text panel, no orbit circles. */
+html body.inner-page section.inner-hero{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+}
+html body.inner-page section.inner-hero > img.inner-hero-photo{
+  position:absolute!important;
+  inset:-7px!important;
+  width:calc(100% + 14px)!important;
+  height:calc(100% + 14px)!important;
+  min-width:calc(100% + 14px)!important;
+  min-height:calc(100% + 14px)!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  filter:blur(4px)!important;
+  transform:scale(1.025)!important;
+  z-index:0!important;
+}
+html body.inner-page section.inner-hero::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  background:linear-gradient(90deg,rgba(15,13,25,.50),rgba(25,20,43,.28))!important;
+  pointer-events:none!important;
+}
+html body.inner-page section.inner-hero::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body.inner-page section.inner-hero > .inner-hero-content{
+  position:relative!important;
+  z-index:2!important;
+  width:min(100%,760px)!important;
+  max-width:760px!important;
+  margin:0!important;
+  padding:clamp(20px,3vw,32px)!important;
+  border:1px solid rgba(255,255,255,.20)!important;
+  border-left:4px solid #ff826e!important;
+  border-radius:4px!important;
+  background:rgba(19,16,34,.70)!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.22)!important;
+  -webkit-backdrop-filter:blur(12px)!important;
+  backdrop-filter:blur(12px)!important;
+}
+html body.inner-page section.inner-hero > .inner-hero-number{
+  position:relative!important;
+  z-index:2!important;
+}
+html body.homepage section.hero::after,
+html body.homepage section.hero::before,
+html body.homepage .hero-orbit{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+@media(max-width:700px){
+  html body.inner-page section.inner-hero > img.inner-hero-photo{
+    filter:blur(3.5px)!important;
+    transform:scale(1.035)!important;
+  }
+  html body.inner-page section.inner-hero > .inner-hero-content{
+    width:100%!important;
+    max-width:none!important;
+    padding:18px 16px!important;
+    border-left-width:4px!important;
+    background:rgba(19,16,34,.76)!important;
+    -webkit-backdrop-filter:blur(10px)!important;
+    backdrop-filter:blur(10px)!important;
+  }
+}
