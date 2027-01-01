@@ -16834,6 +16834,15 @@ html.a11y-links body a:not(.brand){text-decoration:underline!important;text-deco
 html.a11y-links body a:focus-visible{outline:3px solid #ff826e!important;outline-offset:3px!important}
 html.a11y-motion *,html.a11y-motion *::before,html.a11y-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.a11y-motion body video{animation:none!important}
+/* ACCESSIBILITY PANEL OPEN STATE — explicit class toggled by a11y.js. */
+.site-header .mobile-a11y-panel.is-open{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  z-index:100500!important;
+}
+.site-header .mobile-a11y-panel[hidden]:not(.is-open){display:none!important}
 /* ACCESSIBILITY + RESPONSIVE HEADER — base component styles. */
 .site-header{position:sticky;top:0;z-index:99999;isolation:isolate;overflow:visible;box-sizing:border-box}
 .site-header>.mobile-a11y-toggle{
