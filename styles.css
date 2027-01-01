@@ -2128,17 +2128,7 @@ button:disabled {
   .price-card {
     padding: 25px;
   }
-
-  .medal-stage {
-    height: 340px;
-  }
-
-  .medal-shape {
-    width: 205px;
-    height: 205px;
-  }
-
-  .faq-grid h2 {
+.faq-grid h2 {
     margin-bottom: 5px;
   }
 
@@ -4365,12 +4355,7 @@ summary:focus-visible {
   .price-card {
     padding: 25px 21px;
   }
-
-  .medal-stage {
-    height: 350px;
-  }
-
-  .faq-grid {
+.faq-grid {
     gap: 28px;
   }
 
@@ -15780,15 +15765,11 @@ body.homepage .info-hub-support-links>a:hover{
  body.homepage .info-hub-support-links>span{flex:1 1 100%!important;margin-bottom:2px!important}
  body.homepage .info-hub-support-links>a{flex:1 1 100%!important;min-height:44px!important}
 }
-@keyframes medal-front-back-loop{
-  0%{transform:rotateY(0deg)}
-  46%{transform:rotateY(180deg)}
+46%{transform:rotateY(180deg)}
   54%{transform:rotateY(180deg)}
   100%{transform:rotateY(360deg)}
 }
-@-webkit-keyframes medal-front-back-loop{
-  0%{-webkit-transform:rotateY(0deg)}
-  46%{-webkit-transform:rotateY(180deg)}
+46%{-webkit-transform:rotateY(180deg)}
   54%{-webkit-transform:rotateY(180deg)}
   100%{-webkit-transform:rotateY(360deg)}
 }
@@ -15822,15 +15803,11 @@ body.homepage .info-hub-support-links>a:hover{
   overflow:visible!important;
   align-items:center!important;
 }
-@keyframes medal-front-back-loop{
-  0%{transform:rotateY(0deg)}
-  48%{transform:rotateY(180deg)}
+48%{transform:rotateY(180deg)}
   52%{transform:rotateY(180deg)}
   100%{transform:rotateY(360deg)}
 }
-@-webkit-keyframes medal-front-back-loop{
-  0%{-webkit-transform:rotateY(0deg)}
-  48%{-webkit-transform:rotateY(180deg)}
+48%{-webkit-transform:rotateY(180deg)}
   52%{-webkit-transform:rotateY(180deg)}
   100%{-webkit-transform:rotateY(360deg)}
 }
