@@ -16307,3 +16307,36 @@ body.homepage #novosti.news-section .news-note{
     overflow:visible!important;
   }
 }
+
+/* MOBILE HEADER / HERO FINAL OVERRIDE — main branch
+   Reserve a full header-height buffer before the first hero text. */
+@media screen and (max-width:700px){
+  html body.homepage{
+    padding-top:calc(76px + env(safe-area-inset-top,0px))!important;
+  }
+  html body.homepage .site-header{
+    height:calc(68px + env(safe-area-inset-top,0px))!important;
+    min-height:calc(68px + env(safe-area-inset-top,0px))!important;
+    grid-template-rows:1fr!important;
+    align-content:center!important;
+    padding-top:env(safe-area-inset-top,0px)!important;
+    padding-bottom:7px!important;
+  }
+  html body.homepage .hero{
+    padding-top:clamp(168px,38vw,190px)!important;
+    scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))!important;
+  }
+  html body.homepage .hero .hero-inner>h1{
+    line-height:1.06!important;
+    margin-top:14px!important;
+    padding-top:5px!important;
+    overflow:visible!important;
+  }
+  html body.homepage .site-skeleton .skeleton-header{
+    display:none!important;
+    height:0!important;
+    min-height:0!important;
+    padding:0!important;
+    border:0!important;
+  }
+}
