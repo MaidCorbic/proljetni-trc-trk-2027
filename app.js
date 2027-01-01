@@ -66,7 +66,7 @@ const prefersReducedMotion = window.matchMedia(
     const distanceLabel = document.createElement("div");
     distanceLabel.className = "scroll-distance-label";
     distanceLabel.setAttribute("aria-label", "Vizuelni napredak kroz stranicu");
-    distanceLabel.setAttribute("style", "position:absolute!important;right:112px!important;top:50%!important;left:auto!important;bottom:auto!important;transform:translateY(-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;width:138px!important;min-width:138px!important;max-width:138px!important;height:48px!important;min-height:48px!important;padding:8px 10px!important;gap:6px!important;margin:0!important;border-radius:9px!important;background:#211b38!important;color:#d5f36b!important;box-shadow:0 4px 0 #ff765f!important;white-space:nowrap!important;");
+    distanceLabel.setAttribute("style", "position:absolute!important;right:112px!important;top:50%!important;left:auto!important;bottom:auto!important;transform:translateY(-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;width:138px!important;min-width:138px!important;max-width:138px!important;height:48px!important;min-height:48px!important;padding:8px 10px!important;gap:6px!important;margin:0!important;border-radius:9px!important;background:linear-gradient(112deg,#ff765f 0%,#f28a83 37%,#54b9e8 100%)!important;color:#fff!important;box-shadow:0 5px 0 #174b68,0 9px 20px rgba(37,117,159,.22),inset 0 1px 0 rgba(255,255,255,.65)!important;white-space:nowrap!important;");
     distanceLabel.innerHTML =
       '<span class="scroll-distance-caption">PUT KROZ SAJT</span>' +
       '<strong id="scrollDistanceValue">0,0</strong>' +
