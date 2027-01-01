@@ -14716,3 +14716,13 @@ footer.footer .footer-bottom a {
   footer.footer .footer-link-column a {font-size:10px}
   footer.footer .footer-bottom {margin-right:-15px;margin-left:-15px;padding-right:15px;padding-left:15px}
 }
+
+
+/* Participation steps — integrated into existing preparation section. */
+.participation-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 28px}
+.participation-steps article{display:flex;gap:12px;align-items:flex-start;min-width:0;padding:18px 15px;border:1px solid var(--line,#dce5dc);border-radius:10px;background:rgba(255,255,255,.72)}
+.participation-steps article>span{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--lime,#d5f36b);color:var(--ink,#142c35);font-size:10px;font-weight:900}
+.participation-steps b{display:block;color:var(--ink,#142c35);font-size:13px;line-height:1.35}
+.participation-steps p{margin:6px 0 0;color:var(--muted,#647579);font-size:11px;line-height:1.55}
+@media(max-width:700px){.participation-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0 22px}.participation-steps article{gap:9px;padding:13px 11px}.participation-steps article>span{flex-basis:26px;width:26px;height:26px}.participation-steps b{font-size:11px}.participation-steps p{font-size:10px}}
+@media(max-width:360px){.participation-steps{grid-template-columns:1fr}}
