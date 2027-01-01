@@ -37,8 +37,8 @@
 .homepage-main #medal-viewer .medal-3d{
   position:relative!important;
   display:block!important;
-  width:min(390px,88vw)!important;
-  height:520px!important;
+  width:min(350px,76vw)!important;
+  height:590px!important;
   aspect-ratio:auto!important;
   transform-style:preserve-3d!important;
   transform-origin:50% 50%!important;
@@ -73,9 +73,11 @@
 }
 .homepage-main #medal-viewer .medal-edge{
   position:absolute!important;
-  inset:12% 17% 2%!important;
-  border-radius:50%!important;
-  transform:translateZ(-9px)!important;
+  inset:3% 7% 1%!important;
+  border-radius:46% 46% 50% 50%!important;
+  transform:translateZ(-10px)!important;
+  background:linear-gradient(90deg,#737a7c,#e4e7e4 18%,#858d8f 48%,#e6e9e5 82%,#697174)!important;
+  box-shadow:0 20px 32px rgba(0,0,0,.42)!important;
 }
 .homepage-main #medal-viewer .medal-illustration-note{
   position:relative!important;
@@ -109,8 +111,36 @@
     min-height:560px!important;
   }
   .homepage-main #medal-viewer .medal-3d{
-    width:min(92vw,390px)!important;
-    height:auto!important;
-    aspect-ratio:3 / 4!important;
+    width:min(76vw,350px)!important;
+    height:590px!important;
+    aspect-ratio:auto!important;
+  }
+}
+
+/* Refined medal proportions and visible metal rim */
+.homepage-main #medal-viewer .medal-viewer-scene{
+  perspective:2200px!important;
+}
+.homepage-main #medal-viewer .medal-3d{
+  width:min(350px,76vw)!important;
+  height:590px!important;
+}
+.homepage-main #medal-viewer .medal-face-front,
+.homepage-main #medal-viewer .medal-face-back{
+  overflow:visible!important;
+}
+.homepage-main #medal-viewer .medal-photo{
+  object-fit:fill!important;
+}
+.homepage-main #medal-viewer .medal-edge{
+  inset:2% 6% 1%!important;
+  border:5px solid #aeb5b4!important;
+  background:linear-gradient(90deg,#6e7779,#e7e9e4 22%,#8b9394 50%,#e5e8e3 78%,#697174)!important;
+  box-shadow:0 22px 34px rgba(0,0,0,.45)!important;
+}
+@media(max-width:700px){
+  .homepage-main #medal-viewer .medal-3d{
+    width:min(76vw,350px)!important;
+    height:590px!important;
   }
 }
