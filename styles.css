@@ -16167,26 +16167,27 @@ body.homepage #novosti.news-section .news-note{
   }
 }
 
-
-/* MOBILE HEADER — consolidated final rules; legacy overrides removed. */
+/* MOBILE HEADER — single source of truth.
+   Fixed header stays visible; page content starts below it; skeleton header is hidden. */
 @media screen and (max-width:700px){
   html body.homepage{
-    padding-top:calc(76px + env(safe-area-inset-top,0px))!important;
+    padding-top:0!important;
   }
-  body.homepage .site-header{
+  html body.homepage .site-header{
     position:fixed!important;
     inset:0 0 auto 0!important;
     z-index:2147483000!important;
     display:grid!important;
     grid-template-columns:minmax(0,1fr) auto 42px!important;
-    grid-template-rows:68px auto!important;
-    width:100%!important;
-    min-height:68px!important;
-    height:auto!important;
-    margin:0!important;
-    padding:calc(7px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 7px calc(12px + env(safe-area-inset-left,0px))!important;
-    gap:0 8px!important;
+    grid-template-rows:68px!important;
     align-items:center!important;
+    width:100%!important;
+    height:calc(68px + env(safe-area-inset-top,0px))!important;
+    min-height:calc(68px + env(safe-area-inset-top,0px))!important;
+    box-sizing:border-box!important;
+    margin:0!important;
+    padding:env(safe-area-inset-top,0px) calc(12px + env(safe-area-inset-right,0px)) 0 calc(12px + env(safe-area-inset-left,0px))!important;
+    gap:0 8px!important;
     background:rgba(247,246,242,.99)!important;
     border-bottom:2px solid #211b3a!important;
     box-shadow:0 5px 18px rgba(20,16,42,.16)!important;
@@ -16195,42 +16196,49 @@ body.homepage #novosti.news-section .news-note{
     opacity:1!important;
     visibility:visible!important;
     pointer-events:auto!important;
+    transition-property:background-color,box-shadow,border-color!important;
     contain:initial!important;
     will-change:auto!important;
     backdrop-filter:blur(16px)!important;
     -webkit-backdrop-filter:blur(16px)!important;
   }
-  body.homepage .site-header>.brand{
+  html body.homepage .site-header>.brand{
     grid-column:1!important;grid-row:1!important;
-    display:flex!important;min-width:0!important;max-width:100%!important;
+    display:flex!important;align-items:center!important;
+    min-width:0!important;max-width:100%!important;
     overflow:hidden!important;opacity:1!important;visibility:visible!important;
   }
-  body.homepage .site-header>.brand-logo img{
-    display:block!important;width:clamp(100px,31vw,132px)!important;
+  html body.homepage .site-header>.brand-logo img{
+    display:block!important;
+    width:clamp(100px,31vw,132px)!important;
     max-width:100%!important;height:auto!important;max-height:40px!important;
     object-fit:contain!important;
   }
-  body.homepage .site-header>.scroll-distance-label{
-    grid-column:2!important;grid-row:1!important;position:static!important;
-    display:flex!important;align-items:center!important;justify-self:end!important;
+  html body.homepage .site-header>.scroll-distance-label{
+    grid-column:2!important;grid-row:1!important;
+    position:static!important;display:flex!important;
+    align-items:center!important;justify-self:end!important;
     min-width:0!important;max-width:118px!important;min-height:40px!important;
     margin:0!important;padding:7px 8px!important;gap:5px!important;
     opacity:1!important;visibility:visible!important;transform:none!important;
   }
-  body.homepage .site-header>.scroll-distance-label .scroll-distance-caption{display:none!important}
-  body.homepage .site-header>.menu-toggle{
-    grid-column:3!important;grid-row:1!important;position:relative!important;
-    inset:auto!important;display:flex!important;align-items:center!important;
-    justify-content:center!important;width:42px!important;min-width:42px!important;
-    max-width:42px!important;height:42px!important;min-height:42px!important;
+  html body.homepage .site-header>.scroll-distance-label .scroll-distance-caption{
+    display:none!important;
+  }
+  html body.homepage .site-header>.menu-toggle{
+    grid-column:3!important;grid-row:1!important;
+    position:relative!important;inset:auto!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:42px!important;min-width:42px!important;max-width:42px!important;
+    height:42px!important;min-height:42px!important;
     margin:0!important;opacity:1!important;visibility:visible!important;z-index:2!important;
   }
-  body.homepage .site-header>.nav{
-    grid-column:1/-1!important;grid-row:2!important;position:absolute!important;
-    top:100%!important;left:0!important;right:0!important;bottom:auto!important;
+  html body.homepage .site-header>.nav{
+    grid-column:1/-1!important;grid-row:1!important;
+    position:absolute!important;top:100%!important;left:0!important;right:0!important;bottom:auto!important;
     display:none!important;flex-direction:column!important;align-items:stretch!important;
     width:100%!important;max-width:none!important;
-    max-height:calc(100dvh - 76px - env(safe-area-inset-top,0px))!important;
+    max-height:calc(100dvh - 68px - env(safe-area-inset-top,0px))!important;
     overflow-y:auto!important;overscroll-behavior:contain!important;
     margin:0!important;padding:12px 15px 16px!important;
     background:#f5f7ef!important;border-top:1px solid #dce5dc!important;
@@ -16238,105 +16246,39 @@ body.homepage #novosti.news-section .news-note{
     opacity:1!important;visibility:visible!important;z-index:1!important;
     transform:none!important;
   }
-  body.homepage .site-header>.nav.open{display:flex!important}
-}
-@media screen and (max-width:380px){
-  body.homepage .site-header{
-    grid-template-columns:minmax(0,1fr) auto 40px!important;
-    padding-left:calc(8px + env(safe-area-inset-left,0px))!important;
-    padding-right:calc(8px + env(safe-area-inset-right,0px))!important;
-    column-gap:5px!important;
-  }
-  body.homepage .site-header>.menu-toggle{
-    width:40px!important;min-width:40px!important;max-width:40px!important;
-  }
-}
-
-
-/* FINAL MOBILE HEADER PIN — highest-priority mobile rule */
-@media (max-width:700px){
-  html body.homepage .site-header{
-    position:fixed!important;
-    top:0!important;left:0!important;right:0!important;
-    z-index:2147483000!important;
-    transform:translate3d(0,0,0)!important;
-    translate:none!important;
-    transition-property:background-color,box-shadow,border-color!important;
-    opacity:1!important;visibility:visible!important;
-  }
-}
-
-/* FINAL MOBILE HERO CLEARANCE + SKELETON HEADER REMOVAL
-   Keep the fixed live header and all menu/scroll behavior unchanged. */
-@media (max-width:700px){
+  html body.homepage .site-header>.nav.open{display:flex!important}
   html body.homepage .hero{
-    padding-top:clamp(112px,25vw,132px)!important;
-    scroll-margin-top:84px!important;
+    padding-top:calc(112px + env(safe-area-inset-top,0px))!important;
+    scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))!important;
+    overflow:visible!important;
+  }
+  html body.homepage .hero .hero-inner{
+    position:relative!important;z-index:5!important;
+    padding-top:8px!important;overflow:visible!important;
+  }
+  html body.homepage .hero .hero-inner>h1{
+    line-height:1.08!important;
+    margin-top:10px!important;padding-top:5px!important;
+    overflow:visible!important;
   }
   html body.homepage .site-skeleton .skeleton-header{
-    display:none!important;
-    visibility:hidden!important;
-    height:0!important;
-    min-height:0!important;
-    padding:0!important;
-    border:0!important;
+    display:none!important;visibility:hidden!important;
+    height:0!important;min-height:0!important;
+    margin:0!important;padding:0!important;border:0!important;
     overflow:hidden!important;
   }
   html body.homepage .site-skeleton .skeleton-hero{
     padding-top:clamp(42px,10vw,58px)!important;
   }
 }
-
-/* MOBILE HERO TITLE — definitive clearance below the fixed header.
-   The previous .84 heading line-height clipped the top of the display font. */
-@media screen and (max-width:700px){
-  html body.homepage .hero{
-    padding-top:clamp(148px,34vw,168px)!important;
-    overflow:visible!important;
-  }
-  html body.homepage .hero .hero-inner{
-    position:relative!important;
-    z-index:5!important;
-    padding-top:8px!important;
-    overflow:visible!important;
-  }
-  html body.homepage .hero .hero-inner>h1{
-    line-height:.98!important;
-    margin-top:12px!important;
-    padding-top:3px!important;
-    overflow:visible!important;
-  }
-}
-
-/* MOBILE HEADER / HERO FINAL OVERRIDE — main branch
-   Reserve a full header-height buffer before the first hero text. */
-@media screen and (max-width:700px){
-  html body.homepage{
-    padding-top:calc(76px + env(safe-area-inset-top,0px))!important;
-  }
+@media screen and (max-width:380px){
   html body.homepage .site-header{
-    height:calc(68px + env(safe-area-inset-top,0px))!important;
-    min-height:calc(68px + env(safe-area-inset-top,0px))!important;
-    grid-template-rows:1fr!important;
-    align-content:center!important;
-    padding-top:env(safe-area-inset-top,0px)!important;
-    padding-bottom:7px!important;
+    grid-template-columns:minmax(0,1fr) auto 40px!important;
+    padding-left:calc(8px + env(safe-area-inset-left,0px))!important;
+    padding-right:calc(8px + env(safe-area-inset-right,0px))!important;
+    column-gap:5px!important;
   }
-  html body.homepage .hero{
-    padding-top:clamp(168px,38vw,190px)!important;
-    scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))!important;
-  }
-  html body.homepage .hero .hero-inner>h1{
-    line-height:1.06!important;
-    margin-top:14px!important;
-    padding-top:5px!important;
-    overflow:visible!important;
-  }
-  html body.homepage .site-skeleton .skeleton-header{
-    display:none!important;
-    height:0!important;
-    min-height:0!important;
-    padding:0!important;
-    border:0!important;
+  html body.homepage .site-header>.menu-toggle{
+    width:40px!important;min-width:40px!important;max-width:40px!important;
   }
 }
