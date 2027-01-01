@@ -17184,3 +17184,106 @@ html body .site-header>.mobile-a11y-panel[hidden]{display:none!important;}
   }
 }
 
+/* REGISTRATION CLOSED STATE — clear, accessible and intentional on mobile/desktop. */
+body.homepage .final-cta .home-registration-entry{
+  width:min(760px,100%)!important;
+  margin:30px auto 0!important;
+  padding:clamp(18px,3.2vw,30px)!important;
+  border:1px solid rgba(213,243,107,.55)!important;
+  border-top:4px solid #d5f36b!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#fbfcf6 0%,#eef3e8 100%)!important;
+  color:#142c35!important;
+  box-shadow:0 22px 54px rgba(0,0,0,.25),0 4px 0 rgba(213,243,107,.35)!important;
+  text-align:left!important;
+}
+body.homepage .final-cta .home-registration-note{
+  display:block!important;
+  margin:0 0 18px!important;
+  padding:15px 17px!important;
+  border:1px solid #dce7d8!important;
+  border-left:4px solid #2f8069!important;
+  border-radius:8px!important;
+  background:#eaf1e7!important;
+  color:#34464a!important;
+  font:500 13px/1.65 "DM Sans",sans-serif!important;
+}
+body.homepage .final-cta .home-registration-note strong{
+  display:block!important;
+  margin:0 0 5px!important;
+  color:#174b49!important;
+  font:900 10px/1.4 "DM Sans",sans-serif!important;
+  letter-spacing:.12em!important;
+}
+body.homepage .homepage-registration-status{
+  display:grid!important;
+  grid-template-columns:44px minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:14px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:18px!important;
+  border:1px solid #e2c8c0!important;
+  border-radius:10px!important;
+  background:linear-gradient(110deg,#fff8f4,#fff)!important;
+  color:#142c35!important;
+}
+body.homepage .homepage-registration-status-mark{
+  display:grid!important;
+  place-items:center!important;
+  width:40px!important;height:40px!important;
+  border-radius:50%!important;
+  background:#ff765f!important;
+  color:#211b3a!important;
+  font:900 22px/1 "Manrope",sans-serif!important;
+}
+body.homepage .homepage-registration-status-copy{min-width:0!important;}
+body.homepage .homepage-registration-status-copy>strong{
+  display:block!important;
+  color:#8b3d32!important;
+  font:900 12px/1.4 "DM Sans",sans-serif!important;
+  letter-spacing:.055em!important;
+}
+body.homepage .homepage-registration-status-copy>p{
+  margin:6px 0 0!important;
+  color:#536267!important;
+  font:500 12px/1.6 "DM Sans",sans-serif!important;
+}
+body.homepage .homepage-registration-status-tag{
+  display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+  min-height:29px!important;padding:5px 9px!important;
+  border:1px solid #d8b6aa!important;border-radius:4px!important;
+  background:#fff0eb!important;color:#8b3d32!important;
+  font:900 9px/1 "DM Sans",sans-serif!important;letter-spacing:.1em!important;
+  white-space:nowrap!important;
+}
+body.homepage .homepage-registration-footnote{
+  margin:15px 0 0!important;
+  color:#536267!important;
+  font:500 11px/1.6 "DM Sans",sans-serif!important;
+  text-align:center!important;
+}
+@media(max-width:600px){
+  body.homepage .final-cta .home-registration-entry{
+    width:100%!important;margin-top:22px!important;
+    padding:15px 13px!important;border-radius:11px!important;
+  }
+  body.homepage .final-cta .home-registration-note{
+    padding:12px 13px!important;margin-bottom:13px!important;
+    font-size:12px!important;line-height:1.6!important;
+  }
+  body.homepage .homepage-registration-status{
+    grid-template-columns:38px minmax(0,1fr)!important;
+    gap:10px!important;padding:13px 11px!important;
+  }
+  body.homepage .homepage-registration-status-mark{width:34px!important;height:34px!important;font-size:19px!important;}
+  body.homepage .homepage-registration-status-copy>strong{font-size:11px!important;}
+  body.homepage .homepage-registration-status-copy>p{font-size:12px!important;line-height:1.55!important;}
+  body.homepage .homepage-registration-status-tag{grid-column:2!important;justify-self:start!important;margin-top:1px!important;}
+  body.homepage .homepage-registration-footnote{font-size:10px!important;line-height:1.55!important;text-align:left!important;padding-inline:2px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage .homepage-registration-status{scroll-behavior:auto!important;}
+}
+
