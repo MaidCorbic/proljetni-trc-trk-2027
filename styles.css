@@ -16770,3 +16770,38 @@ html body footer.footer .footer-main > nav.footer-link-column > a{
   margin-inline:0!important;
   text-align:left!important;
 }
+
+
+/* FOOTER MOBILE COLUMN TITLES — pin headings to the exact left edge of their links. */
+@media(max-width:700px){
+  html body footer.footer .footer-main>nav.footer-link-column{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    text-align:left!important;
+  }
+  html body footer.footer .footer-main>nav.footer-link-column>.footer-column-title{
+    display:block!important;
+    position:static!important;
+    float:none!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0 0 9px 0!important;
+    padding:0!important;
+    text-align:left!important;
+    text-align-last:left!important;
+    align-self:stretch!important;
+    justify-self:start!important;
+    transform:none!important;
+  }
+  html body footer.footer .footer-main>nav.footer-link-column>a{
+    display:block!important;
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    text-align:left!important;
+    align-self:stretch!important;
+  }
+}
