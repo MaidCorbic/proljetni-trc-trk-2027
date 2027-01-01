@@ -15720,3 +15720,31 @@ body.homepage .pricing-card ul{margin-top:8px!important;padding-top:17px!importa
  body.homepage .pricing-card>p{margin-bottom:13px!important;font-size:13px!important;line-height:1.65!important}
  body.homepage .pricing-card ul{gap:8px!important;padding-top:14px!important;font-size:13px!important}
 }
+
+
+/* DISTANCE CHIPS — unified LIVE and VIRTUAL treatment, refresh 66. */
+body.homepage .pricing-card .pricing-amount{display:block!important;width:100%!important;margin:0 0 14px!important;line-height:.95!important}
+body.homepage .pricing-card .pricing-distances{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ flex-wrap:wrap!important;gap:8px!important;width:100%!important;clear:both!important;
+ margin:0 0 20px!important;padding:0 0 17px!important;
+ border-bottom:1px solid rgba(20,44,53,.12)!important;
+}
+body.homepage .pricing-card .pricing-distances span{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;min-width:48px!important;height:34px!important;
+ padding:0 11px!important;margin:0!important;border:1px solid #b8d8c7!important;
+ border-radius:7px!important;background:#eaf5ee!important;color:#174b49!important;
+ box-shadow:0 2px 0 rgba(23,75,73,.08)!important;
+ font-family:"DM Sans",sans-serif!important;font-size:11px!important;
+ font-weight:900!important;line-height:1!important;letter-spacing:.02em!important;
+}
+body.homepage .pricing-card-virtual .pricing-distances{border-bottom-color:rgba(20,44,53,.12)!important}
+body.homepage .pricing-card-virtual .pricing-distances span{
+ border-color:#b8d8c7!important;background:#eaf5ee!important;color:#174b49!important;
+}
+@media(max-width:700px){
+ body.homepage .pricing-card .pricing-amount{margin-bottom:14px!important}
+ body.homepage .pricing-card .pricing-distances{gap:7px!important;margin-bottom:18px!important;padding-bottom:15px!important}
+ body.homepage .pricing-card .pricing-distances span{min-width:47px!important;height:33px!important;padding:0 9px!important}
+}
