@@ -1,4 +1,4 @@
-/* Dedicated COOL FM controller; independent from the rest of app.js */
+/* Single COOL FM controller — one click handler per control */
 (function(){
   function init(){
     const toggle=document.getElementById('radioToggle');
@@ -8,33 +8,91 @@
     const status=document.getElementById('radioStatus');
     if(!toggle||!panel||!play||!audio||toggle.dataset.radioBound==='yes') return;
     toggle.dataset.radioBound='yes';
+
+    const streams=[
+      'https://live.coolradio.rs/cool128',
+      'https://live.coolradio.rs/cool320',
+      'https://live.coolradio.rs/coolaac'
+    ];
+    let streamIndex=0;
+    let retrying=false;
+
     function setPanel(open){
       panel.hidden=!open;
-      toggle.setAttribute('aria-expanded',open?'true':'false');
+      toggle.setAttribute('aria-expanded',String(open));
     }
-    function statusText(message){if(status) status.textContent=message;}
-    function sync(){
-      const active=!audio.paused&&!audio.ended;
-      play.textContent=active?'Ⅱ  PAUZIRAJ RADIO':'▶  PUSTI RADIO';
-      if(active) statusText('Sada svira COOL FM');
+    function setStatus(message){if(status) status.textContent=message;}
+    function setPlaying(active){
+      play.innerHTML=active
+        ? '<span aria-hidden="true">Ⅱ</span> PAUZIRAJ RADIO'
+        : '<span aria-hidden="true">▶</span> PUSTI RADIO';
+      if(active) setStatus('Sada svira COOL FM');
     }
-    toggle.addEventListener('click',function(){setPanel(panel.hidden);});
-    play.addEventListener('click',async function(){
-      if(!audio.paused){audio.pause();sync();statusText('Radio je pauziran');return;}
-      statusText('Povezivanje sa COOL FM…');
-      try{await audio.play();sync();}
-      catch(e){statusText('Stream nije dostupan. Pokušaj ponovo.');play.textContent='▶  POKUŠAJ PONOVO';}
+    async function startStream(){
+      setStatus('Povezivanje sa COOL FM…');
+      for(streamIndex=0;streamIndex<streams.length;streamIndex++){
+        audio.src=streams[streamIndex];
+        audio.load();
+        try{
+          await audio.play();
+          setPlaying(true);
+          return true;
+        }catch(error){
+          if(error && error.name==='NotAllowedError'){
+            setStatus('Dodirni PUSTI RADIO za početak slušanja.');
+            return false;
+          }
+        }
+      }
+      setStatus('Stream trenutno nije dostupan. Pokušaj ponovo.');
+      setPlaying(false);
+      return false;
+    }
+
+    toggle.addEventListener('click',function(event){
+      event.preventDefault();
+      event.stopPropagation();
+      setPanel(panel.hidden);
     });
-    audio.addEventListener('playing',sync);
-    audio.addEventListener('pause',sync);
-    audio.addEventListener('error',function(){statusText('Greška streama. Pokušaj ponovo kasnije.');sync();});
-    document.addEventListener('click',function(e){
-      if(!panel.hidden&&!panel.contains(e.target)&&!toggle.contains(e.target)) setPanel(false);
+    play.addEventListener('click',async function(event){
+      event.preventDefault();
+      event.stopPropagation();
+      if(!audio.paused&&!audio.ended){
+        audio.pause();
+        setPlaying(false);
+        setStatus('Radio je pauziran');
+        return;
+      }
+      await startStream();
     });
-    document.addEventListener('keydown',function(e){
-      if(e.key==='Escape'&&!panel.hidden){setPanel(false);toggle.focus();}
+    audio.addEventListener('playing',function(){setPlaying(true);});
+    audio.addEventListener('pause',function(){
+      if(!audio.ended) setPlaying(false);
+    });
+    audio.addEventListener('waiting',function(){setStatus('Učitavanje COOL FM streama…');});
+    audio.addEventListener('error',async function(){
+      if(retrying||audio.paused) return;
+      retrying=true;
+      const next=streamIndex+1;
+      if(next<streams.length){
+        streamIndex=next;
+        audio.src=streams[streamIndex];
+        audio.load();
+        try{await audio.play();setPlaying(true);}
+        catch(e){setStatus('Stream nije dostupan. Pokušaj ponovo.');setPlaying(false);}
+      }else{
+        setStatus('Stream trenutno nije dostupan. Pokušaj ponovo.');
+        setPlaying(false);
+      }
+      retrying=false;
+    });
+    document.addEventListener('click',function(event){
+      if(!panel.hidden&&!panel.contains(event.target)&&!toggle.contains(event.target)) setPanel(false);
+    });
+    document.addEventListener('keydown',function(event){
+      if(event.key==='Escape'&&!panel.hidden){setPanel(false);toggle.focus();}
     });
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();
