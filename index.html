@@ -1046,6 +1046,59 @@ body.homepage #sigurnost .safety-note{
         <a class="quick-card quick-card-results" href="./rezultati.html"><span class="quick-index">05 / FINIŠERI</span><strong>Rezultati</strong><small>Službena evidencija potvrđenih finišera</small><b aria-hidden="true"></b></a>
     </div>
   </section>
+
+  <section class="hero-details" aria-label="Datumi i odbrojavanje">
+          <div class="hero-countdown" aria-label="Odbrojavanje do početka LIVE perioda 1. marta 2027.">
+        <div class="hero-countdown-heading"><span>ODBROJAVANJE DO LIVE POČETKA</span><strong>01. MART 2027.</strong></div>
+        <div class="countdown hero-countdown-grid">
+          <div><strong id="count-days">--</strong><span>DANA</span></div>
+          <div><strong id="count-hours">--</strong><span>SATI</span></div>
+          <div><strong id="count-minutes">--</strong><span>MIN</span></div>
+          <div><strong id="count-seconds">--</strong><span>SEK</span></div>
+        </div>
+        <p>Broji se do početka planiranog datuma. Tačno vrijeme starta još nije potvrđeno.</p>
+      </div>
+      <script>
+      (() => {
+        const updateCountdown = () => {
+          const nodes = ["count-days", "count-hours", "count-minutes", "count-seconds"].map(id => document.getElementById(id));
+          if (nodes.some(node => !node)) return;
+          const target = new Date(2027, 2, 1, 0, 0, 0).getTime();
+          const remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
+          const values = [Math.floor(remaining / 86400), Math.floor((remaining % 86400) / 3600), Math.floor((remaining % 3600) / 60), remaining % 60];
+          nodes.forEach((node, index) => { const nextValue = index === 0 ? String(values[index]) : String(values[index]).padStart(2, "0");
+            if (node.textContent !== nextValue) {
+              node.textContent = nextValue;
+              node.classList.remove("countdown-tick");
+              void node.offsetWidth;
+              node.classList.add("countdown-tick");
+            } });
+          document.querySelector(".hero-countdown-grid")?.classList.remove("is-loading");
+        };
+        updateCountdown();
+        window.setInterval(updateCountdown, 1000);
+      })();
+      </script>
+          <div class="hero-facts">
+        <div><small>LIVE PERIOD</small><b>01.03. – 20.04.2027.</b></div>
+        <div><small>LIVE DISTANCE</small><b>5K · 10K · 15K · 21K · 42K</b></div>
+        <div><small>VIRTUAL PERIOD</small><b>05. MAR – 25. APR 2027.</b></div>
+      </div>
+  </section>
+
+  <section class="ticker" style="background-color:#171717!important;background-image:repeating-linear-gradient(135deg,#171717 0,#171717 18px,#F5D400 18px,#F5D400 36px)!important;border-top:2px solid #171717!important;border-bottom:2px solid #171717!important;" aria-label="Informacije o planiranim trkama"><div class="ticker-track"><div class="ticker-group" style="background:#171717!important;color:#F5D400!important;border:3px solid #F5D400!important;box-shadow:4px 4px 0 rgba(0,0,0,.3)!important;"><span style="color:#F5D400!important;font-size:14px!important;">LIVE TUZLA <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">VIRTUAL BILO GDJE <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">01.03. – 20.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">05.03. – 25.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">PROLJEĆE POČINJE KORAKOM</span><i aria-hidden="true" style="color:#F5D400!important;">•</i></div><div class="ticker-group" aria-hidden="true" style="background:#171717!important;color:#F5D400!important;border:2px solid #F5D400!important;box-shadow:3px 3px 0 rgba(0,0,0,.3)!important;"><span style="color:#F5D400!important;">LIVE TUZLA <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">VIRTUAL BILO GDJE <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">01.03. – 20.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">05.03. – 25.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">PROLJEĆE POČINJE KORAKOM</span><i aria-hidden="true" style="color:#F5D400!important;">•</i></div></div></section>
+
+    <section class="quick-access" aria-labelledby="quick-access-title">
+    <div class="quick-access-head"><div><span class="quick-kicker">SVE NA JEDNOM MJESTU</span><h2 id="quick-access-title">BRZI <em>PRISTUP.</em></h2></div><p>Pet najvažnijih ulaza u informacije o planiranom događaju.</p></div>
+    <div class="quick-grid quick-grid-compact">
+      <a class="quick-card" href="./discipline.html"><span class="quick-index">01 / DISCIPLINE</span><strong>LIVE i VIRTUAL</strong><small>Pet planiranih distanci</small></a>
+      <a class="quick-card" href="#live"><span class="quick-index">02 / TUZLA</span><strong>LIVE format</strong><small>Individualni trening u Tuzli</small><b aria-hidden="true"></b></a>
+      <a class="quick-card" href="#gps-model"><span class="quick-index">03 / GPS</span><strong>Kako funkcioniše</strong><small>Planirani tok učešća</small><b aria-hidden="true"></b></a>
+      <a class="quick-card" href="#informacije"><span class="quick-index">04 / INFO CENTAR</span><strong>Pravila i podrška</strong><small>Privatnost, rezultati i kontakt</small><b aria-hidden="true"></b></a>
+        <a class="quick-card quick-card-results" href="./rezultati.html"><span class="quick-index">05 / FINIŠERI</span><strong>Rezultati</strong><small>Službena evidencija potvrđenih finišera</small><b aria-hidden="true"></b></a>
+    </div>
+  </section>
+
 <section class="section about" id="dogadjaj">
     <div class="section-label"><span>01</span> / UPOZNAJ DOGAĐAJ</div>
     <div class="about-grid">
@@ -1055,21 +1108,6 @@ body.homepage #sigurnost .safety-note{
     <div class="fact-strip">
       <div><b>01.03.</b><span>LIVE DATUM</span></div><div><b>5–42K</b><span>LIVE TUZLA</span></div><div><b>5–42K</b><span>VIRTUAL BILO GDJE</span></div><div><b>1</b><span>PLANIRANA MEDALJA</span></div>
     </div>
-  </section>
-
-  <section class="why-section section" id="zasto" aria-labelledby="why-title">
-    <div class="why-spray" aria-hidden="true">MOVE<br>TOGETHER</div>
-    <div class="section-label"><span>02</span> / ZAŠTO TRČ-TRK?</div>
-    <div class="why-heading">
-      <div><span class="city-kicker">VIŠE OD KILOMETARA</span><h2 id="why-title">POKRENI SE.<br><em>POVEŽI SE.</em></h2></div>
-      <p>Trč-Trk spaja gradski duh Tuzle i ideju da se kretanje može dijeliti — bilo da samostalno učestvuješ u LIVE izazovu u Tuzli ili u VIRTUAL formatu.</p>
-    </div>
-    <div class="why-poster-grid">
-      <article class="why-poster why-poster-lime"><span class="why-number">01 / GRAD</span><strong>TUZLA<br>U POKRETU.</strong><p>U centru priče je Tuzla, uz planiranu startnu i ciljnu zonu kod Panonskih jezera; detalji tek trebaju biti potvrđeni.</p><span class="why-stamp">TUZLA · 2027</span></article>
-      <article class="why-poster why-poster-coral"><span class="why-number">02 / IZBOR</span><strong>TVOJA<br>DISTANCA.</strong><p>Pet utvrđenih distanci u LIVE i VIRTUAL formatu.</p><span class="why-stamp">5K — 42K</span></article>
-      <article class="why-poster why-poster-violet"><span class="why-number">03 / ZAJEDNO</span><strong>JEDNA<br>PRIČA.</strong><p>Učešće iz Tuzle ili svog grada u BiH, uz isti proljetni motiv: napraviti svoj korak.</p><span class="why-stamp">LIVE + VIRTUAL</span></article>
-    </div>
-    <p class="why-footnote">Ovo je predstavljanje ideje i planiranog koncepta događaja. Konačni program zavisi od potvrde organizacionih i sigurnosnih uslova.</p>
   </section>
 
   <section class="races section" id="utrke">
@@ -1114,6 +1152,21 @@ body.homepage #sigurnost .safety-note{
         <span>IZBOR DISCIPLINE</span><strong>Nijedna disciplina nije odabrana.</strong><p>Odabir je informativan i ne predstavlja prijavu.</p>
       </div>
     </div>
+  </section>
+
+  <section class="why-section section" id="zasto" aria-labelledby="why-title">
+    <div class="why-spray" aria-hidden="true">MOVE<br>TOGETHER</div>
+    <div class="section-label"><span>02</span> / ZAŠTO TRČ-TRK?</div>
+    <div class="why-heading">
+      <div><span class="city-kicker">VIŠE OD KILOMETARA</span><h2 id="why-title">POKRENI SE.<br><em>POVEŽI SE.</em></h2></div>
+      <p>Trč-Trk spaja gradski duh Tuzle i ideju da se kretanje može dijeliti — bilo da samostalno učestvuješ u LIVE izazovu u Tuzli ili u VIRTUAL formatu.</p>
+    </div>
+    <div class="why-poster-grid">
+      <article class="why-poster why-poster-lime"><span class="why-number">01 / GRAD</span><strong>TUZLA<br>U POKRETU.</strong><p>U centru priče je Tuzla, uz planiranu startnu i ciljnu zonu kod Panonskih jezera; detalji tek trebaju biti potvrđeni.</p><span class="why-stamp">TUZLA · 2027</span></article>
+      <article class="why-poster why-poster-coral"><span class="why-number">02 / IZBOR</span><strong>TVOJA<br>DISTANCA.</strong><p>Pet utvrđenih distanci u LIVE i VIRTUAL formatu.</p><span class="why-stamp">5K — 42K</span></article>
+      <article class="why-poster why-poster-violet"><span class="why-number">03 / ZAJEDNO</span><strong>JEDNA<br>PRIČA.</strong><p>Učešće iz Tuzle ili svog grada u BiH, uz isti proljetni motiv: napraviti svoj korak.</p><span class="why-stamp">LIVE + VIRTUAL</span></article>
+    </div>
+    <p class="why-footnote">Ovo je predstavljanje ideje i planiranog koncepta događaja. Konačni program zavisi od potvrde organizacionih i sigurnosnih uslova.</p>
   </section>
 
   <section class="section live-section" id="live">
@@ -1226,7 +1279,30 @@ body.homepage #sigurnost .safety-note{
     <div class="participant-note"><strong>VAŽNO:</strong> Javne prijave su zatvorene. Uplate i predaja GPS zapisa nisu aktivirani. Ne šalji lične podatke, dokumente, rezultate ni uplate putem neslužbenih kanala.</div>
   </section>
 
-
+  <section class="medal-section section" id="paket">
+    <div class="section-label light-label"><span>07</span> / USPOMENA NA CILJ</div>
+    <div class="medal-grid">
+      <div>
+        <h2>TRČI SVOJU<br>PRIČU. PONESI<br><em>USPOMENU.</em></h2>
+        <p>Medalja je zamišljena kao uspomena na proljetni izazov — isti motiv prati LIVE i VIRTUAL učesnike. Konačni dizajn, uslovi dodjele i način preuzimanja bit će objavljeni nakon službene potvrde organizatora.</p>
+        <span class="medal-status">MEDALJA PLANIRANA</span>
+      </div>
+      <div class="medal-stage medal-viewer" id="medal-viewer" aria-label="Prednja i zadnja strana medalje Proljetni Trč-Trk Tuzla 2027 prikazuju se automatskim okretanjem.">
+        <div class="medal-viewer-scene">
+          <div class="medal-3d" id="medal-3d">
+            <div class="medal-face medal-face-front" aria-label="Prednja strana medalje">
+              <img class="medal-photo" src="./assets/1000087047.png" alt="Prednja strana medalje Proljetni Trč-Trk Tuzla 2027" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="medal-face medal-face-back" aria-label="Zadnja strana medalje">
+              <img class="medal-photo" src="./assets/1000087048.png" alt="Zadnja strana medalje Proljetni Trč-Trk Tuzla 2027" loading="eager" decoding="async" draggable="false">
+            </div>
+            <div class="medal-edge" aria-hidden="true"></div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
 
   <section class="pricing-section section" id="kotizacija" aria-labelledby="pricing-title">
     <div class="section-label"><span>07</span> / KOTIZACIJE</div>
@@ -1270,6 +1346,35 @@ body.homepage #sigurnost .safety-note{
     <p class="pace-tool-note">Ovo je matematička procjena na osnovu unesenog tempa, a ne prognoza rezultata. Stvarno vrijeme može biti drugačije zbog uslova, terena i individualnih okolnosti. Alat ne šalje niti pohranjuje unesene vrijednosti.</p>
   </section>
 
+  <section class="news-section section" id="novosti" aria-labelledby="news-title">
+    <div class="section-label"><span>OBAVJEŠTENJA</span> / VAŽNE INFORMACIJE O DOGAĐAJU</div>
+    <div class="news-intro">
+      <div><span class="news-kicker">PRATI PRIPREME</span><h2 id="news-title">NOVOSTI I<br><em>OBAVJEŠTENJA.</em></h2></div>
+      <p>Na ovom mjestu objavljivat ćemo važne informacije i potvrđene novosti o Proljetnom Trč-Trku. Dok se detalji pripremaju, izdvajamo trenutno stanje događaja.</p>
+    </div>
+    <div class="news-grid">
+      <article class="news-card news-card-featured">
+        <div class="news-card-top"><span>01 / PRIJAVE</span><b class="news-status news-status-pending">ZATVORENO</b></div>
+        <h3>Prijave su zatvorene</h3>
+        <p>Javni obrazac još nije aktivan. Prijave, uplate i predaja GPS zapisa ostaju zatvoreni do objave potvrđenih uslova.</p>
+        <a href="#prijava">Status prijava</a>
+      </article>
+      <article class="news-card">
+        <div class="news-card-top"><span>02 / LIVE TUZLA</span><b class="news-status news-status-pending">U PRIPREMI</b></div>
+        <h3>Smjernice za LIVE trening</h3>
+        <p>Biće objavljene smjernice za LIVE trasu, organizaciju na terenu, sigurnost i GPS evidenciju. Tačna ruta i način starta još nisu potvrđeni.</p>
+        <a href="#live">Prati LIVE informacije</a>
+      </article>
+      <article class="news-card">
+        <div class="news-card-top"><span>03 / VIRTUAL BILO GDJE</span><b class="news-status news-status-pending">U PRIPREMI</b></div>
+        <h3>GPS procedura bit će objavljena</h3>
+        <p>Planirani VIRTUAL GPS kriteriji uključuju prag od 98% distance i originalni GPX ili TCX zapis. Kriteriji, rok i način predaje čekaju konačnu potvrdu; službeni upload nije aktiviran.</p>
+        <a href="./rezultati.html#gps-standard">Pogledaj planirani GPS standard</a>
+      </article>
+    </div>
+    <p class="news-note">Ovo su trenutna obavještenja o statusu priprema, a ne objave s datumom. Sve promjene bit će unesene na ovu stranicu nakon službene potvrde.</p>
+  </section>
+
   <section class="event-status-section section" id="status">
     <div class="section-label"><span>STATUS</span> / ŠTA JE POZNATO, A ŠTA SE JOŠ PRIPREMA</div>
     <div class="status-intro">
@@ -1302,36 +1407,6 @@ body.homepage #sigurnost .safety-note{
     </ol>
   </section>
 
-  <section class="news-section section" id="novosti" aria-labelledby="news-title">
-    <div class="section-label"><span>OBAVJEŠTENJA</span> / VAŽNE INFORMACIJE O DOGAĐAJU</div>
-    <div class="news-intro">
-      <div><span class="news-kicker">PRATI PRIPREME</span><h2 id="news-title">NOVOSTI I<br><em>OBAVJEŠTENJA.</em></h2></div>
-      <p>Na ovom mjestu objavljivat ćemo važne informacije i potvrđene novosti o Proljetnom Trč-Trku. Dok se detalji pripremaju, izdvajamo trenutno stanje događaja.</p>
-    </div>
-    <div class="news-grid">
-      <article class="news-card news-card-featured">
-        <div class="news-card-top"><span>01 / PRIJAVE</span><b class="news-status news-status-pending">ZATVORENO</b></div>
-        <h3>Prijave su zatvorene</h3>
-        <p>Javni obrazac još nije aktivan. Prijave, uplate i predaja GPS zapisa ostaju zatvoreni do objave potvrđenih uslova.</p>
-        <a href="#prijava">Status prijava</a>
-      </article>
-      <article class="news-card">
-        <div class="news-card-top"><span>02 / LIVE TUZLA</span><b class="news-status news-status-pending">U PRIPREMI</b></div>
-        <h3>Smjernice za LIVE trening</h3>
-        <p>Biće objavljene smjernice za LIVE trasu, organizaciju na terenu, sigurnost i GPS evidenciju. Tačna ruta i način starta još nisu potvrđeni.</p>
-        <a href="#live">Prati LIVE informacije</a>
-      </article>
-      <article class="news-card">
-        <div class="news-card-top"><span>03 / VIRTUAL BILO GDJE</span><b class="news-status news-status-pending">U PRIPREMI</b></div>
-        <h3>GPS procedura bit će objavljena</h3>
-        <p>Planirani VIRTUAL GPS kriteriji uključuju prag od 98% distance i originalni GPX ili TCX zapis. Kriteriji, rok i način predaje čekaju konačnu potvrdu; službeni upload nije aktiviran.</p>
-        <a href="./rezultati.html#gps-standard">Pogledaj planirani GPS standard</a>
-      </article>
-    </div>
-    <p class="news-note">Ovo su trenutna obavještenja o statusu priprema, a ne objave s datumom. Sve promjene bit će unesene na ovu stranicu nakon službene potvrde.</p>
-  </section>
-
-
   <section class="participant-hub-section section" id="finiseri" aria-labelledby="finishers-title">
     <div class="section-label"><span>FINIŠ</span> / POTVRĐENI REZULTATI</div>
     <div class="participant-hub-intro">
@@ -1344,8 +1419,6 @@ body.homepage #sigurnost .safety-note{
     </div>
     <a class="participant-hub-link" href="./rezultati.html">Pogledaj pravila verifikacije rezultata</a>
   </section>
-
-
 
   <section class="participant-safety-section section" id="sigurnost" aria-labelledby="safety-title">
     <div class="section-label"><span>ODGOVORNO UČEŠĆE</span> / SIGURNOST</div>
@@ -1423,28 +1496,14 @@ body.homepage #sigurnost .safety-note{
     </div>
   </section>
 
-  <section class="medal-section section" id="paket">
-    <div class="section-label light-label"><span>07</span> / USPOMENA NA CILJ</div>
-    <div class="medal-grid">
-      <div>
-        <h2>TRČI SVOJU<br>PRIČU. PONESI<br><em>USPOMENU.</em></h2>
-        <p>Medalja je zamišljena kao uspomena na proljetni izazov — isti motiv prati LIVE i VIRTUAL učesnike. Konačni dizajn, uslovi dodjele i način preuzimanja bit će objavljeni nakon službene potvrde organizatora.</p>
-        <span class="medal-status">MEDALJA PLANIRANA</span>
-      </div>
-      <div class="medal-stage medal-viewer" id="medal-viewer" aria-label="Prednja i zadnja strana medalje Proljetni Trč-Trk Tuzla 2027 prikazuju se automatskim okretanjem.">
-        <div class="medal-viewer-scene">
-          <div class="medal-3d" id="medal-3d">
-            <div class="medal-face medal-face-front" aria-label="Prednja strana medalje">
-              <img class="medal-photo" src="./assets/1000087047.png" alt="Prednja strana medalje Proljetni Trč-Trk Tuzla 2027" loading="eager" decoding="async" draggable="false">
-            </div>
-            <div class="medal-face medal-face-back" aria-label="Zadnja strana medalje">
-              <img class="medal-photo" src="./assets/1000087048.png" alt="Zadnja strana medalje Proljetni Trč-Trk Tuzla 2027" loading="eager" decoding="async" draggable="false">
-            </div>
-            <div class="medal-edge" aria-hidden="true"></div>
-          </div>
-        </div>
-        
-      </div>
+    <section class="quick-access" aria-labelledby="quick-access-title">
+    <div class="quick-access-head"><div><span class="quick-kicker">SVE NA JEDNOM MJESTU</span><h2 id="quick-access-title">BRZI <em>PRISTUP.</em></h2></div><p>Pet najvažnijih ulaza u informacije o planiranom događaju.</p></div>
+    <div class="quick-grid quick-grid-compact">
+      <a class="quick-card" href="./discipline.html"><span class="quick-index">01 / DISCIPLINE</span><strong>LIVE i VIRTUAL</strong><small>Pet planiranih distanci</small></a>
+      <a class="quick-card" href="#live"><span class="quick-index">02 / TUZLA</span><strong>LIVE format</strong><small>Individualni trening u Tuzli</small><b aria-hidden="true"></b></a>
+      <a class="quick-card" href="#gps-model"><span class="quick-index">03 / GPS</span><strong>Kako funkcioniše</strong><small>Planirani tok učešća</small><b aria-hidden="true"></b></a>
+      <a class="quick-card" href="#informacije"><span class="quick-index">04 / INFO CENTAR</span><strong>Pravila i podrška</strong><small>Privatnost, rezultati i kontakt</small><b aria-hidden="true"></b></a>
+        <a class="quick-card quick-card-results" href="./rezultati.html"><span class="quick-index">05 / FINIŠERI</span><strong>Rezultati</strong><small>Službena evidencija potvrđenih finišera</small><b aria-hidden="true"></b></a>
     </div>
   </section>
 
