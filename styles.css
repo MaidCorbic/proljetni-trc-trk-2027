@@ -16826,6 +16826,41 @@ html body footer.footer .footer-main > nav.footer-link-column > a{
 }
 
 
+/* ACCESSIBILITY ACTIONS — functional visual effects controlled by app.js. */
+html.a11y-larger body,
+html.a11y-larger body :where(p,li,a,button,label,input,textarea,summary,small,strong,span){
+  font-size:1.12em!important;
+}
+html.a11y-larger body :where(h1,h2,h3,h4){
+  font-size:1.12em!important;
+}
+html.a11y-contrast body{
+  filter:contrast(1.28) saturate(1.08)!important;
+}
+html.a11y-contrast body :where(p,li,a,button,label,input,textarea,summary){
+  text-shadow:0 0 .01px currentColor!important;
+}
+html.a11y-links body a:not(.brand){
+  text-decoration:underline!important;
+  text-decoration-thickness:2px!important;
+  text-underline-offset:3px!important;
+}
+html.a11y-links body a:focus-visible{
+  outline:3px solid #ff765f!important;
+  outline-offset:3px!important;
+}
+html.a11y-motion *,
+html.a11y-motion *::before,
+html.a11y-motion *::after{
+  scroll-behavior:auto!important;
+  animation:none!important;
+  transition:none!important;
+}
+html.a11y-motion body video,
+html.a11y-motion body .hero-background-video{
+  animation:none!important;
+}
+
 /* ACCESSIBILITY + RESPONSIVE HEADER — base component styles. */
 .site-header{position:sticky;top:0;z-index:99999;isolation:isolate;overflow:visible;box-sizing:border-box}
 .site-header>.mobile-a11y-toggle{
