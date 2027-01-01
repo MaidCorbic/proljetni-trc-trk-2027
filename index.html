@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=homepage-mobile-facts-20270101-2">
+  <link rel="stylesheet" href="./styles.css?v=homepage-force-refresh-20270101-5">
 
 
   <style>
@@ -64,6 +64,26 @@
  .home-registration-note{font-size:12px}
  .home-registration-card .reg-test-panel h2{font-size:36px}
 }
+</style>
+<style id="homepage-final-mobile-overrides">
+/* Critical homepage styles: intentionally inline to avoid stale external CSS on mobile */
+body.homepage .hero-details{display:grid!important;grid-template-columns:1fr!important;gap:14px!important;width:min(1180px,calc(100% - 32px))!important;margin:18px auto 30px!important}
+body.homepage .hero-details .hero-countdown{background:#11191d!important;border:2px solid #27343a!important;border-radius:16px!important;padding:16px!important;color:#f4f7ee!important;box-shadow:0 14px 30px rgba(9,20,24,.2)!important}
+body.homepage .hero-details .hero-countdown-heading{display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;margin-bottom:12px!important}
+body.homepage .hero-details .hero-countdown-heading span{color:#c8d2ce!important;font-size:9px!important;font-weight:800!important;letter-spacing:.12em!important}
+body.homepage .hero-details .hero-countdown-heading strong{color:#d5f36b!important;font-size:10px!important}
+body.homepage .hero-details .hero-countdown-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding:8px!important;background:#080e11!important;border:1px solid rgba(213,243,107,.22)!important;border-radius:10px!important}
+body.homepage .hero-details .hero-countdown-grid>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:72px!important;padding:8px 2px!important;background:linear-gradient(180deg,#202a2e,#131b1f)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:8px!important}
+body.homepage .hero-details .hero-countdown-grid strong{color:#d5f36b!important;font-family:"Courier New",monospace!important;font-size:clamp(25px,7vw,36px)!important;font-weight:900!important;line-height:1!important;font-variant-numeric:tabular-nums!important;text-shadow:0 0 10px rgba(213,243,107,.45)!important}
+body.homepage .hero-details .hero-countdown-grid span{color:#aebbb8!important;font-size:8px!important;font-weight:800!important;letter-spacing:.12em!important;margin-top:7px!important}
+body.homepage .hero-details .hero-countdown>p{color:#aebbb8!important;font-size:11px!important;line-height:1.45!important;margin:10px 0 0!important}
+body.homepage .hero-details .hero-facts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:10px!important;background:#102d32!important;border:1px solid rgba(16,45,50,.14)!important;border-radius:14px!important;box-shadow:0 12px 28px rgba(16,45,50,.12)!important}
+body.homepage .hero-details .hero-facts>div{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:7px!important;min-width:0!important;min-height:86px!important;padding:9px 7px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important;border-left:2px solid #d5f36b!important;border-radius:9px!important;color:#fff!important}
+body.homepage .hero-details .hero-facts>div:last-child{grid-column:auto!important}
+body.homepage .hero-details .hero-facts small{display:block!important;color:#d5f36b!important;font-size:8px!important;font-weight:800!important;letter-spacing:.04em!important;line-height:1.25!important}
+body.homepage .hero-details .hero-facts b{display:block!important;color:#fff!important;font-size:9px!important;font-weight:800!important;line-height:1.4!important;overflow-wrap:anywhere!important}
+@media(min-width:701px){body.homepage .hero-details{grid-template-columns:minmax(0,1fr) minmax(300px,1.1fr)!important;width:min(1180px,calc(100% - 48px))!important}}
+@media(max-width:360px){body.homepage .hero-details .hero-facts{gap:4px!important;padding:7px!important}body.homepage .hero-details .hero-facts>div{padding:7px 4px!important}body.homepage .hero-details .hero-facts small{font-size:7px!important}body.homepage .hero-details .hero-facts b{font-size:8px!important}}
 </style>
 </head>
 <body class="page-loading homepage">
