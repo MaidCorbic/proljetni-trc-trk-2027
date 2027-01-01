@@ -1054,6 +1054,47 @@ footer.footer .footer-bottom>a{
     padding-bottom:0!important;
   }
 }
+
+/* FINAL FOOTER ALIGNMENT + MOBILE EDGE SEAM FIX */
+footer.footer .footer-bottom{
+  position:relative!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+}
+footer.footer .footer-bottom>span{
+  display:block!important;
+  width:100%!important;
+  text-align:center!important;
+}
+footer.footer .footer-bottom>a{
+  position:absolute!important;
+  right:0!important;
+  top:17px!important;
+  margin:0!important;
+}
+@media(max-width:700px){
+  footer.footer{
+    margin-bottom:0!important;
+    padding-bottom:calc(10px + env(safe-area-inset-bottom))!important;
+  }
+  footer.footer .footer-bottom{
+    min-height:42px!important;
+    margin-top:22px!important;
+    padding-top:13px!important;
+    align-items:center!important;
+  }
+  footer.footer .footer-bottom>a{
+    top:13px!important;
+  }
+  body.homepage .mobile-bottom-nav{
+    bottom:0!important;
+    margin:0!important;
+  }
+  body.homepage{
+    background:#211b3a!important;
+  }
+}
 </style>
 <footer class="footer" aria-label="Podnožje stranice">
   <div class="footer-topline">
