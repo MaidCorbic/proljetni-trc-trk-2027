@@ -15018,3 +15018,87 @@ body.homepage .hero-bottom .hero-bottom-gps em{
     font-size:10px!important;
   }
 }
+
+
+/* HARD FIX: dedicated, full-width O DOGAĐAJU hero action. */
+body.homepage .hero-inner > .hero-buttons{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  width:100%!important;
+  max-width:560px!important;
+  margin:14px 0 8px!important;
+  padding:0!important;
+  position:relative!important;
+  z-index:30!important;
+  overflow:visible!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+body.homepage .hero-inner > .hero-buttons > a.button{
+  position:relative!important;
+  z-index:31!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:52px!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:13px 16px!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+  clip:auto!important;
+  color:#fff!important;
+  font-size:12px!important;
+  font-weight:900!important;
+  line-height:1.3!important;
+  letter-spacing:.045em!important;
+  text-align:center!important;
+  white-space:normal!important;
+  text-indent:0!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  filter:none!important;
+}
+body.homepage .hero-inner > .hero-buttons > a.button-outline{
+  order:2!important;
+  min-height:56px!important;
+  background:#173b40!important;
+  border:2px solid #a8e4c8!important;
+  border-radius:7px!important;
+  color:#fff!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.38)!important;
+}
+body.homepage .hero-inner > .hero-buttons > a.button-outline::before,
+body.homepage .hero-inner > .hero-buttons > a.button-outline::after{
+  display:none!important;
+  content:none!important;
+}
+body.homepage .hero-inner > .hero-buttons > a.button-outline:hover,
+body.homepage .hero-inner > .hero-buttons > a.button-outline:focus-visible{
+  background:#a8e4c8!important;
+  border-color:#a8e4c8!important;
+  color:#142c35!important;
+}
+body.homepage .hero-inner > .hero-buttons > a.button-lime{order:1!important;}
+@media(max-width:700px){
+  body.homepage .hero-inner > .hero-buttons{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:9px!important;
+    margin:12px 0 8px!important;
+  }
+  body.homepage .hero-inner > .hero-buttons > a.button{
+    min-height:50px!important;
+    font-size:11px!important;
+    padding:12px 14px!important;
+  }
+  body.homepage .hero-inner > .hero-buttons > a.button-outline{
+    min-height:54px!important;
+  }
+}
