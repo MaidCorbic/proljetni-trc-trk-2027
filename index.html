@@ -738,6 +738,29 @@ body.homepage #utrke .distance-option:focus-visible{outline:3px solid #ff765f!im
  body.homepage #utrke .distance-option:last-child{grid-column:1/-1!important}
  body.homepage #utrke .race-tool-copy h3{font-size:42px!important}
 }
+
+/* MOBILE FIX: prevent sideways page movement; preserve normal vertical scrolling. */
+@media (max-width: 700px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip !important;
+    overscroll-behavior-x: none !important;
+  }
+  body.homepage {
+    position: relative;
+    touch-action: pan-y pinch-zoom;
+  }
+  body.homepage #utrke,
+  body.homepage #utrke .distance-panel,
+  body.homepage #utrke .race-tools {
+    max-width: 100%;
+  }
+  body.homepage #utrke .race-tools:before,
+  body.homepage #utrke .race-tools:after {
+    pointer-events: none;
+  }
+}
 </style>
 </head>
 <body class="page-loading homepage">
