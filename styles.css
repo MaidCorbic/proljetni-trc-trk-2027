@@ -16204,3 +16204,55 @@ body.homepage #medal-viewer{
     white-space:normal!important;
   }
 }
+
+
+/* FINAL MOBILE MEDAL FIX — override the original fixed-height stage and section clipping */
+@media screen and (max-width:700px){
+  body.homepage .homepage-main .medal-section{
+    overflow:visible!important;
+    height:auto!important;
+    min-height:0!important;
+    padding-bottom:90px!important;
+  }
+  body.homepage .homepage-main .medal-section .medal-grid{
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:20px!important;
+  }
+  body.homepage .homepage-main .medal-section .medal-stage,
+  body.homepage #medal-viewer{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+  }
+  body.homepage #medal-viewer .medal-viewer-scene{
+    height:clamp(560px,145vw,680px)!important;
+    min-height:560px!important;
+    max-height:none!important;
+    overflow:visible!important;
+    flex:0 0 auto!important;
+  }
+  body.homepage #medal-viewer .medal-3d{
+    width:min(92vw,390px)!important;
+    height:auto!important;
+    aspect-ratio:3 / 4!important;
+    flex:0 0 auto!important;
+  }
+  body.homepage #medal-viewer .medal-photo{
+    object-fit:contain!important;
+    clip-path:none!important;
+  }
+  body.homepage #medal-viewer .medal-illustration-note{
+    position:relative!important;
+    inset:auto!important;
+    transform:none!important;
+    margin:10px auto 0!important;
+  }
+}
