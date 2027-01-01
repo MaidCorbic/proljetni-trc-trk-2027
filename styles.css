@@ -14454,3 +14454,53 @@ body.homepage .homepage-main :is(.quick-card small,.distance-option small,
 @media (max-width:350px) {
   body.homepage .hero-inner>h1 em { display:block!important; }
 }
+
+/* HERO REGISTRATION STATUS — compact label, not a second CTA button. */
+.homepage .hero-inner > .hero-registration-link {
+  display:inline-flex!important;
+  align-self:flex-start!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:7px!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:5px 9px!important;
+  border:1px solid rgba(213,243,107,.55)!important;
+  border-radius:6px!important;
+  background:rgba(13,18,34,.58)!important;
+  font-size:9px!important;
+  line-height:1.2!important;
+  letter-spacing:.045em!important;
+  box-shadow:none!important;
+}
+.homepage .hero-inner > .hero-registration-link strong {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:22px!important;
+  padding:3px 6px!important;
+  border-radius:4px!important;
+  font-size:8px!important;
+  line-height:1.15!important;
+  letter-spacing:.025em!important;
+  white-space:nowrap!important;
+}
+.homepage .hero-inner > .hero-registration-link span { display:none!important; }
+@media (max-width:700px) {
+  body.homepage .hero-inner > .hero-registration-link {
+    align-self:flex-start!important;
+    width:auto!important;
+    min-height:32px!important;
+    padding:4px 8px!important;
+    gap:6px!important;
+    font-size:8px!important;
+  }
+  body.homepage .hero-inner > .hero-registration-link strong {
+    min-height:21px!important;
+    padding:3px 6px!important;
+    font-size:7.5px!important;
+  }
+}
