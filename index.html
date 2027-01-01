@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=a11y-panel-viewport-20270101-101">
+  <link rel="stylesheet" href="./styles.css?v=a11y-inline-hardfix-102">
   <link rel="stylesheet" href="./medal-fix.css?v=ticker-box-unify-20270101-60">
 
 
@@ -904,6 +904,32 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
 @media(max-width:1050px){html body footer.footer .footer-main{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px 18px!important}html body footer.footer .footer-brand-block{grid-column:1/-1!important}}
 @media(max-width:700px){html body footer.footer{padding:28px 18px 105px!important}html body footer.footer .footer-topline{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;margin-bottom:22px!important}html body footer.footer .footer-main{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 16px!important}html body footer.footer .footer-brand-block{grid-column:1/-1!important}html body footer.footer .footer-brand{max-width:145px!important}html body footer.footer .footer-tagline{max-width:100%!important;font-size:13px!important}html body footer.footer .footer-column-title{font-size:9px!important}html body footer.footer .footer-link-column a{font-size:11px!important;line-height:1.55!important}html body footer.footer .footer-bottom{flex-direction:row!important;align-items:center!important}}
 </style>
+
+<style id="a11y-emergency-inline">
+.site-header > .mobile-a11y-toggle{
+  display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;
+  gap:2px!important;width:54px!important;min-width:54px!important;height:54px!important;min-height:54px!important;
+  padding:5px!important;border:2px solid #142c35!important;border-radius:10px!important;
+  background:#d5f36b!important;color:#142c35!important;box-shadow:4px 4px 0 #ff765f!important;
+  font:900 10px/1 Manrope,sans-serif!important;
+}
+.site-header > .mobile-a11y-toggle svg{width:23px!important;height:23px!important;stroke:#142c35!important}
+.site-header > .mobile-a11y-panel{
+  position:fixed!important;top:150px!important;right:12px!important;left:auto!important;z-index:2147483000!important;
+  width:min(390px,calc(100vw - 24px))!important;max-height:calc(100dvh - 180px)!important;overflow:auto!important;
+  box-sizing:border-box!important;padding:20px!important;border:2px solid #d5f36b!important;border-radius:16px!important;
+  background:#211b38!important;color:#fff!important;box-shadow:0 18px 55px #0008,6px 6px 0 #ff765f!important;
+}
+.site-header > .mobile-a11y-panel[hidden]{display:none!important}
+.site-header > .mobile-a11y-panel.is-open{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.site-header .mobile-a11y-panel-head{display:flex!important;justify-content:space-between!important;align-items:center!important;color:#d5f36b!important;font-size:12px!important;font-weight:900!important}
+.site-header .mobile-a11y-panel>p{color:#fff!important;font-size:14px!important}
+.site-header .mobile-a11y-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.site-header .mobile-a11y-actions button{min-height:56px!important;padding:12px!important;border:1px solid #d5f36b!important;border-radius:10px!important;background:#302747!important;color:#d5f36b!important;font-size:16px!important;font-weight:900!important}
+.site-header .mobile-a11y-actions button span{color:#fff!important;font-size:12px!important}
+@media(max-width:520px){.site-header > .mobile-a11y-panel{top:205px!important;right:10px!important;width:calc(100vw - 20px)!important;max-height:calc(100dvh - 230px)!important}.site-header .mobile-a11y-actions{grid-template-columns:1fr!important}}
+</style>
+
 </head>
 <body class="page-loading homepage">
   <div class="site-skeleton" id="siteSkeleton" aria-hidden="true">
@@ -1777,6 +1803,6 @@ footer.footer .footer-bottom>a{
 
 <script type="module" src="./registration.js?v=ticker-box-unify-20270101-60"></script>
 
-<script src="./a11y.js?v=a11y-click-fix-20270101-2" defer></script>
+<script src="./a11y.js?v=a11y-inline-hardfix-102" defer></script>
 </body>
 </html>
