@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=radio-cache-refresh-20270102-07">
+  <link rel="stylesheet" href="./styles.css?v=radio-one-tap-20270102-08">
   <link rel="stylesheet" href="./medal-fix.css?v=mobile-static-medal-20270101-61">
 
 
@@ -1807,48 +1807,7 @@ footer.footer .footer-bottom>a{
 </footer>
 
 
-<script>
-(() => {
-  const toggle = document.getElementById("radioToggle");
-  const panel = document.getElementById("radioPanel");
-  const play = document.getElementById("radioPlay");
-  const audio = document.getElementById("coolFmAudio");
-  const status = document.getElementById("radioStatus");
-  if (!toggle || !panel || !play || !audio || !status) return;
-  toggle.addEventListener("click", () => {
-    const open = panel.hidden;
-    panel.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(open));
-  });
-  play.addEventListener("click", async () => {
-    if (audio.paused) {
-      status.textContent = "Povezivanje…";
-      try {
-        await audio.play();
-        play.innerHTML = '<span aria-hidden="true">Ⅱ</span> PAUZIRAJ';
-        status.textContent = "Sada svira COOL FM";
-      } catch (error) {
-        status.textContent = "Stream trenutno nije dostupan. Pokušaj ponovo.";
-      }
-    } else {
-      audio.pause();
-      play.innerHTML = '<span aria-hidden="true">▶</span> PUSTI RADIO';
-      status.textContent = "Radio je pauziran";
-    }
-  });
-  audio.addEventListener("playing", () => {
-    play.innerHTML = '<span aria-hidden="true">Ⅱ</span> PAUZIRAJ';
-    status.textContent = "Sada svira COOL FM";
-  });
-  audio.addEventListener("pause", () => {
-    play.innerHTML = '<span aria-hidden="true">▶</span> PUSTI RADIO';
-    if (audio.currentTime > 0) status.textContent = "Radio je pauziran";
-  });
-  audio.addEventListener("error", () => {
-    status.textContent = "Stream trenutno nije dostupan. Pokušaj ponovo.";
-  });
-})();
-</script>
+
 
 <script type="module" src="./app.js?v=radio-single-controller-no-clip-20270102-03"></script>
 <script type="module" src="./results-calculator.js?v=site-unified-20270101-109" defer></script>
