@@ -18484,3 +18484,93 @@ body.homepage .hero-details .hero-countdown-grid{grid-template-columns:repeat(4,
 @media (prefers-reduced-motion: reduce) {
   .header-radio-trigger, .radio-equalizer i { animation: none !important; transition: none !important; }
 }
+
+
+/* COOL FM — always-visible street radio dock */
+.radio-dock {
+  position: relative !important;
+  z-index: 90 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: 100% !important;
+  min-height: 66px !important;
+  padding: 9px clamp(18px, 7%, 110px) 11px !important;
+  box-sizing: border-box !important;
+  background:
+    radial-gradient(circle at 14% 20%,rgba(213,243,107,.10),transparent 22%),
+    linear-gradient(100deg,#211b3a 0%,#30264f 55%,#211b3a 100%) !important;
+  border-top: 2px solid #d5f36b !important;
+  border-bottom: 4px solid #ff765f !important;
+}
+.radio-dock::before {
+  content: "STREET SOUND / TUZLA";
+  position: absolute;
+  left: clamp(18px, 7%, 110px);
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,.65);
+  font: 800 9px/1 Manrope,sans-serif;
+  letter-spacing: 2px;
+}
+.radio-dock .header-radio {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  width: max-content !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+.radio-dock .header-radio-trigger {
+  min-width: 178px !important;
+  height: 44px !important;
+  border: 2px solid #d5f36b !important;
+  border-radius: 6px !important;
+  background: #d5f36b !important;
+  color: #211b3a !important;
+  box-shadow: 4px 4px 0 #ff765f !important;
+  transform: rotate(-1deg) !important;
+}
+.radio-dock .header-radio-trigger:hover {
+  background: #fff !important;
+  transform: translateY(-2px) rotate(0) !important;
+}
+.radio-dock .radio-brand {
+  color: #211b3a !important;
+  font-size: 18px !important;
+}
+.radio-dock .radio-brand b { color: #ff765f !important; }
+.radio-dock .radio-live {
+  color: #211b3a !important;
+  border-color: rgba(33,27,58,.25) !important;
+  background: rgba(33,27,58,.06) !important;
+}
+.radio-dock .radio-equalizer i { background: #ff765f !important; }
+.radio-dock .header-radio-panel {
+  top: calc(100% + 13px) !important;
+  right: 0 !important;
+  left: auto !important;
+  transform: none !important;
+  width: 252px !important;
+}
+@media (max-width: 700px) {
+  .radio-dock {
+    justify-content: center !important;
+    min-height: 62px !important;
+    padding: 9px 14px 11px !important;
+  }
+  .radio-dock::before { display: none !important; }
+  .radio-dock .header-radio-trigger {
+    width: 184px !important;
+    min-width: 184px !important;
+    height: 42px !important;
+    transform: none !important;
+  }
+  .radio-dock .header-radio-panel {
+    left: 50% !important;
+    right: auto !important;
+    width: min(270px, calc(100vw - 32px)) !important;
+    transform: translateX(-50%) !important;
+  }
+}
