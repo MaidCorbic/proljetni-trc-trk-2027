@@ -14954,3 +14954,26 @@ footer.footer .footer-link-split>div{min-width:0}
    overflow-wrap:anywhere!important;
  }
 }
+
+
+/* FINAL MOBILE FOOTER FIX: full-width primary lists, two-column links inside. */
+@media screen and (max-width:700px){
+  footer.footer .footer-main{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:18px!important;row-gap:25px!important;align-items:start!important}
+  footer.footer .footer-brand-block{grid-column:1/-1!important}
+  footer.footer .footer-main>nav[aria-label="Istraži"],
+  footer.footer .footer-main>nav[aria-label="Informacije"]{grid-column:1/-1!important;display:block!important;width:100%!important;min-width:0!important}
+  footer.footer .footer-main>nav[aria-label="Istraži"]>.footer-link-split,
+  footer.footer .footer-main>nav[aria-label="Informacije"]>.footer-link-split{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;width:100%!important;margin-top:9px!important}
+  footer.footer .footer-link-split>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;min-width:0!important}
+  footer.footer .footer-link-split a{display:block!important;width:100%!important;min-height:28px!important;padding:2px 0!important;font-size:12px!important;line-height:1.45!important;overflow-wrap:break-word!important;word-break:normal!important}
+  footer.footer .footer-main>nav[aria-label="Dodatni detalji"],
+  footer.footer .footer-main>nav[aria-label="Podrška i pristupačnost"]{grid-column:auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;min-width:0!important}
+  footer.footer .footer-main>nav[aria-label="Dodatni detalji"] a,
+  footer.footer .footer-main>nav[aria-label="Podrška i pristupačnost"] a{font-size:11px!important;line-height:1.45!important;overflow-wrap:break-word!important}
+  footer.footer .footer-bottom{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;width:100%!important;margin-top:30px!important;padding-top:16px!important;border-top:1px solid rgba(255,255,255,.14)!important}
+}
+@media screen and (max-width:380px){
+  footer.footer .footer-main{column-gap:12px!important}
+  footer.footer .footer-link-split{column-gap:12px!important}
+  footer.footer .footer-link-split a{font-size:11px!important}
+}
