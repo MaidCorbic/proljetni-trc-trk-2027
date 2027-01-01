@@ -18297,3 +18297,32 @@ body.homepage .hero-details .hero-countdown-grid{grid-template-columns:repeat(4,
 @media(prefers-reduced-motion:reduce){
   .radio-dock .header-radio-trigger,.radio-dock .radio-equalizer i{animation:none!important;transition:none!important}
 }
+
+
+/* RIGHT EDGE LOCK — final placement for desktop and mobile */
+html body .radio-dock{
+  display:flex!important;
+  flex-direction:row!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  width:100vw!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding-left:16px!important;
+  padding-right:clamp(16px,5vw,72px)!important;
+}
+html body .radio-dock > .header-radio{
+  flex:0 0 190px!important;
+  margin-left:auto!important;
+  margin-right:0!important;
+  justify-self:end!important;
+}
+html body .radio-dock .header-radio-trigger{margin-left:auto!important}
+@media(max-width:700px){
+  html body .radio-dock{padding-right:14px!important}
+  html body .radio-dock > .header-radio{flex-basis:170px!important}
+}
+@media(max-width:360px){
+  html body .radio-dock > .header-radio{flex-basis:158px!important}
+}
