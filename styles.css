@@ -17408,3 +17408,44 @@ html.a11y-larger body.inner-page .live-loop-plan li{line-height:1.75!important}
   }
   body.inner-page .site-header>.scroll-distance-label{height:38px!important;min-height:38px!important}
 }
+
+/* COUNTER SIZE REFINEMENT — consistent on homepage and every subpage. */
+html body .site-header>.scroll-distance-label{
+  width:124px!important;min-width:124px!important;max-width:124px!important;
+  height:42px!important;min-height:42px!important;
+  padding:6px 8px!important;gap:4px!important;
+  border-radius:7px!important;
+}
+html body .site-header>.scroll-distance-label strong{
+  font-size:22px!important;line-height:1!important;
+}
+html body .site-header>.scroll-distance-label .scroll-distance-unit{
+  font-size:13px!important;line-height:1!important;letter-spacing:-.02em!important;
+}
+@media screen and (max-width:700px){
+  html body .site-header>.scroll-distance-label{
+    width:116px!important;min-width:116px!important;max-width:116px!important;
+    height:38px!important;min-height:38px!important;padding:5px 6px!important;gap:4px!important;
+  }
+  html body .site-header>.scroll-distance-label strong{font-size:14px!important}
+  html body .site-header>.scroll-distance-label .scroll-distance-unit{font-size:7px!important}
+  body.homepage .site-header{
+    grid-template-columns:minmax(0,1fr) minmax(100px,116px) 42px 42px!important;
+  }
+  body.inner-page .site-header{
+    grid-template-columns:minmax(0,1fr) minmax(100px,116px) 42px!important;
+  }
+}
+@media screen and (max-width:380px){
+  html body .site-header>.scroll-distance-label{
+    width:104px!important;min-width:104px!important;max-width:104px!important;
+    height:36px!important;min-height:36px!important;
+  }
+  body.homepage .site-header{
+    grid-template-columns:minmax(0,1fr) minmax(88px,104px) 38px 38px!important;
+  }
+  body.inner-page .site-header{
+    grid-template-columns:minmax(0,1fr) minmax(88px,104px) 38px!important;
+  }
+}
+
