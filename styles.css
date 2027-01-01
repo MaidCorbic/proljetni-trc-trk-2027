@@ -18144,3 +18144,10 @@ html body.homepage .hero-orbit{
     backdrop-filter:blur(10px)!important;
   }
 }
+
+
+/* Remove the mobile bottom navigation; keep the header navigation. */
+@media (max-width:700px){
+  .mobile-bottom-nav{display:none!important;visibility:hidden!important;pointer-events:none!important}
+  body{padding-bottom:0!important}
+}
