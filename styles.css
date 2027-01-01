@@ -15775,3 +15775,13 @@ body.homepage .pricing-card-live ul{position:relative!important;z-index:2!import
 @media(prefers-reduced-motion:reduce){
   .site-header>.nav,.skeleton-header .sk-nav i{transition:none!important}
 }
+
+/* Desktop visibility guard for the compact primary navigation. */
+@media (min-width:701px){
+  body.homepage .site-header>.nav{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;inset:auto!important;flex-direction:row!important;
+    max-height:none!important;overflow:visible!important;
+  }
+  body.homepage .site-header>.menu-toggle{display:none!important}
+}
