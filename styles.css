@@ -17287,3 +17287,53 @@ body.homepage .homepage-registration-footnote{
   body.homepage .homepage-registration-status{scroll-behavior:auto!important;}
 }
 
+
+
+/* REGISTRATION PANEL CLEANUP — one compact status, no duplicate empty block. */
+body.homepage .final-cta .home-registration-entry{
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding:clamp(16px,3vw,26px)!important;
+  overflow:visible!important;
+}
+body.homepage .final-cta .home-registration-note{
+  margin:0!important;
+  padding:14px 16px!important;
+}
+body.homepage .final-cta .home-registration-closed{
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:12px 0 0!important;
+  padding:13px 15px!important;
+  border:1px solid #dce5dc!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  color:#34464a!important;
+  font:500 13px/1.6 "DM Sans",sans-serif!important;
+  text-align:left!important;
+}
+body.homepage .final-cta .home-registration-closed strong{
+  display:block!important;
+  margin:0 0 4px!important;
+  color:#8b3d32!important;
+  font:900 11px/1.45 "DM Sans",sans-serif!important;
+  letter-spacing:.055em!important;
+}
+@media(max-width:600px){
+  body.homepage .final-cta .home-registration-entry{
+    margin-top:18px!important;
+    padding:13px!important;
+  }
+  body.homepage .final-cta .home-registration-note{
+    margin:0!important;
+    padding:12px 13px!important;
+  }
+  body.homepage .final-cta .home-registration-closed{
+    margin-top:10px!important;
+    padding:11px 12px!important;
+    font-size:12px!important;
+  }
+}
