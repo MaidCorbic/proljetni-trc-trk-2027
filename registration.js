@@ -42,7 +42,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
         <div class="reg-payment" style="margin-bottom:18px">
           <strong>IZABERI FORMAT</strong>
           <div class="reg-choice-grid" role="radiogroup" aria-label="Format učešća">
-            <label class="reg-choice"><input type="radio" name="category" value="live" checked><span><strong>LIVE · TUZLA</strong><small>Trčanje na označenoj ruti u Tuzli koju organizator objavi prije početka. Ne bira se druga ruta.</small></span></label>
+            <label class="reg-choice"><input type="radio" name="category" value="live" checked><span><strong>LIVE · TUZLA</strong><small>Trčanje isključivo na označenoj ruti unutar kompleksa Panonskih jezera u Tuzli. Ne bira se druga ruta.</small></span></label>
             <label class="reg-choice"><input type="radio" name="category" value="virtual"><span><strong>VIRTUAL · BILO GDJE</strong><small>Trčanje s lokacije po vlastitom izboru, uz GPS dokaz prema pravilima.</small></span></label>
           </div>
         </div>
