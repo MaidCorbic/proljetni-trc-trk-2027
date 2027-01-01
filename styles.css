@@ -19332,3 +19332,13 @@ body.homepage .hero-details .hero-countdown-grid{grid-template-columns:repeat(4,
 @media(max-width:390px){
   .radio-dock > span[aria-hidden="true"]{display:none!important}
 }
+
+/* COOL FM — final responsive safeguards */
+.radio-dock{isolation:isolate!important;z-index:120!important}
+.radio-dock .header-radio-panel{max-width:calc(100vw - 24px)!important}
+@media(max-width:420px){
+  .radio-dock{min-height:62px!important;padding-left:10px!important;padding-right:10px!important}
+  .radio-dock .header-radio{width:min(190px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;flex:0 1 190px!important}
+  .radio-dock .header-radio-trigger{width:100%!important;min-width:0!important;height:46px!important;padding:0 9px!important;gap:7px!important}
+  .radio-dock .header-radio-panel{width:min(264px,calc(100vw - 24px))!important;left:50%!important;right:auto!important}
+}
