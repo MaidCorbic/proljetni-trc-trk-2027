@@ -15731,3 +15731,34 @@ body.homepage .pricing-card-virtual ul{border-top-color:rgba(33,27,58,.18)!impor
  body.homepage .pricing-card>p{font-size:13px!important;line-height:1.65!important}
  body.homepage .pricing-card ul{padding-top:13px!important;font-size:13px!important}
 }
+
+
+/* LIVE CARD CONTRAST FIX — readable copy and list on deep green. */
+body.homepage .pricing-card-live,
+body.homepage .pricing-card-live h3,
+body.homepage .pricing-card-live .pricing-amount,
+body.homepage .pricing-card-live .pricing-amount small,
+body.homepage .pricing-card-live>p,
+body.homepage .pricing-card-live ul,
+body.homepage .pricing-card-live ul li{
+ color:#ffffff!important;
+ opacity:1!important;
+ text-shadow:none!important;
+}
+body.homepage .pricing-card-live h3{color:#d5f36b!important;text-shadow:2px 2px 0 #102d32!important}
+body.homepage .pricing-card-live .pricing-amount{color:#ffffff!important;text-shadow:3px 3px 0 #102d32!important}
+body.homepage .pricing-card-live .pricing-card-kicker{
+ background:#d5f36b!important;color:#142c35!important;
+ border:1px solid #142c35!important;
+}
+body.homepage .pricing-card-live .pricing-distances{
+ border-bottom:2px dashed rgba(255,255,255,.55)!important;
+}
+body.homepage .pricing-card-live .pricing-distances span{
+ background:#f5f7ef!important;color:#142c35!important;border:2px solid #d5f36b!important;
+ text-shadow:none!important;
+}
+body.homepage .pricing-card-live ul{border-top:1px solid rgba(255,255,255,.5)!important}
+body.homepage .pricing-card-live ul li::marker{color:#d5f36b!important}
+body.homepage .pricing-card-live>p,
+body.homepage .pricing-card-live ul{position:relative!important;z-index:2!important}
