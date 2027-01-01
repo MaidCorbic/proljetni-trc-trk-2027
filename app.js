@@ -92,6 +92,26 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollDistanceValue = $("#scrollDistanceValue");
   }
 
+  // Keep the mobile homepage header pinned during every scroll event.
+  // Some mobile browsers and legacy CSS transitions can otherwise move it out of view.
+  const mobilePinnedHeader = document.querySelector("body.homepage .site-header");
+  function pinMobileHeader() {
+    if (!mobilePinnedHeader || !window.matchMedia("(max-width: 700px)").matches) return;
+    mobilePinnedHeader.style.setProperty("position", "fixed", "important");
+    mobilePinnedHeader.style.setProperty("top", "0px", "important");
+    mobilePinnedHeader.style.setProperty("left", "0px", "important");
+    mobilePinnedHeader.style.setProperty("right", "0px", "important");
+    mobilePinnedHeader.style.setProperty("transform", "none", "important");
+    mobilePinnedHeader.style.setProperty("translate", "none", "important");
+    mobilePinnedHeader.style.setProperty("opacity", "1", "important");
+    mobilePinnedHeader.style.setProperty("visibility", "visible", "important");
+    mobilePinnedHeader.style.setProperty("z-index", "2147483000", "important");
+  }
+  pinMobileHeader();
+  window.addEventListener("scroll", pinMobileHeader, { passive: true });
+  window.addEventListener("resize", pinMobileHeader, { passive: true });
+  window.visualViewport?.addEventListener("scroll", pinMobileHeader, { passive: true });
+
   // Measure the complete document, not an individual section. This keeps
   // the scale correct after responsive reflow, image loading and orientation changes.
   function updateScrollProgress() {
