@@ -15871,3 +15871,37 @@ body.homepage .site-skeleton .sk-loading-label{right:22px!important;bottom:18px!
  body.homepage .site-skeleton .sk-actions{grid-template-columns:1fr!important}
  body.homepage .site-skeleton .sk-actions i{height:125px!important}
 }
+
+
+/* Unified information hub: replaces the separate dark support panel. */
+body.homepage .info-hub-section{
+  padding-top:clamp(58px,7vw,92px)!important;
+  padding-bottom:clamp(58px,7vw,92px)!important;
+}
+body.homepage .info-hub-intro{margin-bottom:clamp(24px,3vw,38px)!important}
+body.homepage .info-hub-support-links{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:10px!important;margin-top:24px!important;padding-top:18px!important;
+  border-top:1px solid rgba(33,27,58,.2)!important;
+}
+body.homepage .info-hub-support-links>span{
+  margin-right:auto!important;color:var(--street-purple)!important;
+  font:900 10px/1.3 var(--display)!important;letter-spacing:.12em!important;
+}
+body.homepage .info-hub-support-links>a{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:42px!important;padding:10px 16px!important;
+  border:1px solid var(--street-ink)!important;background:#fbf8f1!important;
+  color:var(--street-ink)!important;text-decoration:none!important;
+  font:800 10px/1.3 var(--display)!important;letter-spacing:.06em!important;
+  transition:background .2s ease,color .2s ease,transform .2s ease!important;
+}
+body.homepage .info-hub-support-links>a:hover{
+  background:var(--street-ink)!important;color:#fff!important;transform:translateY(-2px)!important;
+}
+@media(max-width:700px){
+ body.homepage .info-hub-section{padding-top:44px!important;padding-bottom:48px!important}
+ body.homepage .info-hub-support-links{align-items:stretch!important;gap:8px!important;margin-top:20px!important}
+ body.homepage .info-hub-support-links>span{flex:1 1 100%!important;margin-bottom:2px!important}
+ body.homepage .info-hub-support-links>a{flex:1 1 100%!important;min-height:44px!important}
+}
