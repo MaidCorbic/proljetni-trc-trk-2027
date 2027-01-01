@@ -14759,3 +14759,80 @@ body.homepage .hero-inner .hero-format-link{
     background:linear-gradient(180deg,rgba(7,10,22,.78),rgba(7,10,22,.69) 50%,rgba(7,10,22,.86))!important;
   }
 }
+
+
+/* LIVE / VIRTUAL CARD COPY — larger, brighter and readable on every screen. */
+body.homepage .hero-inner .hero-format-link{
+  min-height:158px!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  padding:17px 16px!important;
+  background:rgba(7,12,23,.94)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+}
+body.homepage .hero-inner .hero-format-link>span{
+  font-size:11px!important;
+  line-height:1.35!important;
+  font-weight:800!important;
+  letter-spacing:.11em!important;
+  color:#f4f6ef!important;
+}
+body.homepage .hero-inner .hero-format-link>strong{
+  font-size:clamp(30px,3.1vw,42px)!important;
+  line-height:1!important;
+  margin:1px 0!important;
+  color:#fff!important;
+}
+body.homepage .hero-inner .hero-format-link>small{
+  display:block!important;
+  font-size:14px!important;
+  line-height:1.45!important;
+  font-weight:600!important;
+  color:#fff!important;
+  opacity:1!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.9)!important;
+}
+body.homepage .hero-inner .hero-format-link>b{
+  display:block!important;
+  margin-top:auto!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+  font-weight:900!important;
+  letter-spacing:.025em!important;
+  color:#d7f171!important;
+  opacity:1!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.95)!important;
+}
+@media(max-width:700px){
+  body.homepage .hero-inner .hero-format-link{
+    min-height:158px!important;
+    padding:13px 11px!important;
+    gap:8px!important;
+    background:rgba(5,10,20,.96)!important;
+  }
+  body.homepage .hero-inner .hero-format-link>span{
+    font-size:9px!important;
+    letter-spacing:.07em!important;
+  }
+  body.homepage .hero-inner .hero-format-link>strong{
+    font-size:clamp(25px,7vw,34px)!important;
+  }
+  body.homepage .hero-inner .hero-format-link>small{
+    font-size:11px!important;
+    line-height:1.4!important;
+  }
+  body.homepage .hero-inner .hero-format-link>b{
+    font-size:10px!important;
+    line-height:1.5!important;
+    letter-spacing:0!important;
+    white-space:normal!important;
+  }
+}
+@media(max-width:380px){
+  body.homepage .hero-inner .hero-format-link{
+    min-height:144px!important;
+    padding:11px 10px!important;
+  }
+  body.homepage .hero-inner .hero-format-link>small{font-size:10.5px!important}
+  body.homepage .hero-inner .hero-format-link>b{font-size:9.5px!important}
+}
