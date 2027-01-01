@@ -14806,3 +14806,47 @@ footer.footer .footer-bottom a {
     flex-basis:22px!important;
   }
 }
+
+
+/* FOOTER EXPANSION — two new information columns, responsive layout. */
+@media (min-width:1051px){
+  footer.footer .footer-main{
+    grid-template-columns:minmax(190px,1.3fr) repeat(4,minmax(0,.8fr))!important;
+    gap:clamp(16px,2.2vw,30px)!important;
+  }
+}
+@media (min-width:701px) and (max-width:1050px){
+  footer.footer .footer-main{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:26px 22px!important;
+  }
+  footer.footer .footer-brand-block{grid-column:1/-1}
+}
+@media (max-width:700px){
+  footer.footer .footer-main{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:start!important;
+    gap:22px 18px!important;
+  }
+  footer.footer .footer-link-column{
+    min-width:0!important;
+    gap:7px!important;
+  }
+  footer.footer .footer-column-title{
+    max-width:100%;
+    font-size:9px!important;
+    line-height:1.45!important;
+    letter-spacing:.1em!important;
+    overflow-wrap:anywhere;
+  }
+  footer.footer .footer-link-column a{
+    min-height:32px!important;
+    font-size:11px!important;
+    line-height:1.4!important;
+    overflow-wrap:anywhere;
+  }
+}
+@media (max-width:380px){
+  footer.footer .footer-main{column-gap:13px!important;row-gap:19px!important}
+  footer.footer .footer-link-column a{font-size:10px!important}
+}
