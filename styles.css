@@ -14922,3 +14922,35 @@ footer.footer .footer-bottom a {
     border-top:1px solid rgba(255,255,255,.14)!important;
   }
 }
+
+
+/* Explicit footer link wrappers: real two-column lists on small screens. */
+footer.footer .footer-link-split{display:block;min-width:0}
+footer.footer .footer-link-split>div{min-width:0}
+@media(max-width:700px){
+ footer.footer .footer-main>nav[aria-label="Istraži"],
+ footer.footer .footer-main>nav[aria-label="Informacije"]{
+   display:block!important;
+   grid-column:span 1!important;
+   min-width:0!important;
+ }
+ footer.footer .footer-link-split{
+   display:grid!important;
+   grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   gap:12px!important;
+   align-items:start!important;
+ }
+ footer.footer .footer-link-split>div{
+   display:flex!important;
+   flex-direction:column!important;
+   gap:5px!important;
+ }
+ footer.footer .footer-link-split a{
+   display:block!important;
+   min-height:30px!important;
+   padding:4px 0!important;
+   font-size:11px!important;
+   line-height:1.4!important;
+   overflow-wrap:anywhere!important;
+ }
+}
