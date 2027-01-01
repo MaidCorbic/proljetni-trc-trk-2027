@@ -8,34 +8,10 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  /* =======================================================
-     PAGE SKELETON
-     Reveal the real page after initial assets are ready.
-     A short fallback prevents the overlay from getting stuck.
-  ======================================================= */
-  const pageSkeleton = document.getElementById("siteSkeleton");
-  if (pageSkeleton) {
-    const skeletonStartedAt = performance.now();
-    let skeletonFallback;
-    let skeletonDismissed = false;
-
-    const dismissPageSkeleton = () => {
-      if (skeletonDismissed) return;
-      skeletonDismissed = true;
-      window.clearTimeout(skeletonFallback);
-      pageSkeleton.classList.add("is-hidden");
-      document.body.classList.remove("page-loading");
-      window.setTimeout(() => pageSkeleton.remove(), 350);
-    };
-
-    window.addEventListener("load", () => {
-      const elapsed = performance.now() - skeletonStartedAt;
-      window.setTimeout(dismissPageSkeleton, Math.max(0, 2600 - elapsed));
-    }, { once: true });
-
-    skeletonFallback = window.setTimeout(dismissPageSkeleton, 8500);
-  }
-
+  // Render real content immediately; the delayed skeleton caused layout shifts
+  // after refresh, particularly on slower mobile connections.
+  document.getElementById("siteSkeleton")?.remove();
+  document.body.classList.remove("page-loading");
 
   /* =======================================================
      HELPERS
@@ -137,13 +113,10 @@ const prefersReducedMotion = window.matchMedia(
   window.visualViewport?.addEventListener("resize", onPageScroll, { passive: true });
   window.visualViewport?.addEventListener("scroll", onPageScroll, { passive: true });
   window.addEventListener("load", onPageScroll, { once: true });
+  window.addEventListener("pageshow", onPageScroll, { passive: true });
 
-  if ("ResizeObserver" in window) {
-    const pageSizeObserver = new ResizeObserver(onPageScroll);
-    pageSizeObserver.observe(document.documentElement);
-    if (document.body) pageSizeObserver.observe(document.body);
-  }
-
+  // Avoid observing all document size changes; viewport/load events refresh
+  // the progress indicator without repeated layout measurements.
   updateScrollProgress();
 
   /* =======================================================
