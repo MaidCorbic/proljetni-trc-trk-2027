@@ -17779,3 +17779,9 @@ html body .guide-next .button-lime *{
   color:#211b3a!important;
   -webkit-text-fill-color:#211b3a!important;
 }
+
+
+/* Hard override for bottom guide CTA blocks. */
+html body .guide-next h2 span.heading-first-word{color:#ff826e!important;-webkit-text-fill-color:#ff826e!important}
+html body .guide-next h2 em span.heading-coral-word{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .guide-next>a.button.button-lime{background:#ff826e!important;background-color:#ff826e!important;border-color:#ff826e!important;color:#211b3a!important;-webkit-text-fill-color:#211b3a!important;box-shadow:4px 4px 0 #a83f38!important}
