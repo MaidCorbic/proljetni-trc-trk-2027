@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=support-heading-contrast-20270101-17">
+  <link rel="stylesheet" href="./styles.css?v=homepage-skeleton-20270101-18">
 
 
   <style>
@@ -323,6 +323,42 @@ body.homepage #dopunske-informacije .completion-card a{font-size:13px!important;
 body.homepage #podrska #support-title{color:#d5f36b!important;text-shadow:0 2px 0 rgba(0,0,0,.18)!important}
 body.homepage #podrska #support-title em{color:#fff!important;font-style:normal!important}
 </style>
+<style id="homepage-skeleton-loading-label">
+.site-skeleton .sk-loading-label{
+  position:fixed!important;
+  right:22px!important;
+  bottom:18px!important;
+  z-index:100000!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:38px!important;
+  padding:0 16px!important;
+  border:1px solid rgba(215,241,113,.5)!important;
+  border-radius:3px!important;
+  background:#211b3a!important;
+  color:#d7f171!important;
+  font:900 12px/1 var(--display,"Barlow Condensed",sans-serif)!important;
+  letter-spacing:1.5px!important;
+  box-shadow:4px 4px 0 #ff826e!important;
+}
+.site-skeleton .sk-loading-label::after{
+  content:""!important;
+  display:inline-block!important;
+  width:5px!important;height:5px!important;
+  margin-left:9px!important;
+  border-radius:50%!important;
+  background:#fff!important;
+  animation:sk-loading-dot .8s ease-in-out infinite alternate!important;
+}
+@keyframes sk-loading-dot{from{opacity:.25}to{opacity:1}}
+@media(max-width:700px){
+ .site-skeleton .skeleton-header{height:82px!important;padding:0 22px!important}
+ .site-skeleton .skeleton-hero{padding:38px 22px 34px!important;gap:22px!important}
+ .site-skeleton .sk-loading-label{right:14px!important;bottom:14px!important;min-height:36px!important;font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){.site-skeleton .sk-loading-label::after{animation:none!important}}
+</style>
 </head>
 <body class="page-loading homepage">
   <div class="site-skeleton" id="siteSkeleton" aria-hidden="true">
@@ -350,7 +386,7 @@ body.homepage #podrska #support-title em{color:#fff!important;font-style:normal!
       <div class="sk-section-heading sk-heading-lower"><i></i><b></b><span></span></div>
       <div class="sk-card-row sk-card-row-wide"><i></i><i></i></div>
     </div>
-    <span class="sk-loading-label">SLUŽBENE INFORMACIJE</span>
+    <span class="sk-loading-label">UČITAVANJE</span>
   </div>
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
   <div class="scroll-progress" id="scrollProgress">
@@ -1019,7 +1055,7 @@ body.homepage #podrska #support-title em{color:#fff!important;font-style:normal!
   </button>
 </nav>
 
-<script type="module" src="./app.js?v=participation-guide-20270101-11"></script>
+<script type="module" src="./app.js?v=homepage-skeleton-20270101-18"></script>
 <script type="module" src="./results-calculator.js?v=participation-guide-20270101-11"></script>
 
 <script type="module">
