@@ -16265,3 +16265,24 @@ body.homepage #novosti.news-section .news-note{
     opacity:1!important;visibility:visible!important;
   }
 }
+
+/* FINAL MOBILE HERO CLEARANCE + SKELETON HEADER REMOVAL
+   Keep the fixed live header and all menu/scroll behavior unchanged. */
+@media (max-width:700px){
+  html body.homepage .hero{
+    padding-top:clamp(112px,25vw,132px)!important;
+    scroll-margin-top:84px!important;
+  }
+  html body.homepage .site-skeleton .skeleton-header{
+    display:none!important;
+    visibility:hidden!important;
+    height:0!important;
+    min-height:0!important;
+    padding:0!important;
+    border:0!important;
+    overflow:hidden!important;
+  }
+  html body.homepage .site-skeleton .skeleton-hero{
+    padding-top:clamp(42px,10vw,58px)!important;
+  }
+}
