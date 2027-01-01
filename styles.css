@@ -17358,25 +17358,3 @@ html.a11y-larger body.inner-page .discipline-list article strong{font-size:clamp
 html.a11y-larger body.inner-page .discipline-format-head p,
 html.a11y-larger body.inner-page .live-loop-plan p,
 html.a11y-larger body.inner-page .live-loop-plan li{line-height:1.75!important}
-
-
-/* Inner-page header distance indicator: same 0–42 KM tracker as homepage. */
-.inner-page .site-header>.scroll-distance-label{
-  position:absolute!important;top:50%!important;right:112px!important;left:auto!important;bottom:auto!important;
-  transform:translateY(-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;
-  width:138px!important;min-width:138px!important;max-width:138px!important;height:48px!important;min-height:48px!important;
-  padding:7px 9px!important;gap:5px!important;margin:0!important;border:0!important;border-radius:8px!important;
-  background:#211b38!important;color:#d5f36b!important;box-shadow:0 4px 0 #ff765f!important;white-space:nowrap!important;
-  z-index:1004!important;pointer-events:none!important;
-}
-.inner-page .site-header>.scroll-distance-label .scroll-distance-caption{display:none!important}
-.inner-page .site-header>.scroll-distance-label strong{color:#d5f36b!important;font-size:21px!important;line-height:1!important;font-weight:900!important}
-.inner-page .site-header>.scroll-distance-label .scroll-distance-unit{color:#d5f36b!important;font-size:10px!important;line-height:1!important;font-weight:900!important}
-@media(max-width:700px){
-  .inner-page .site-header>.scroll-distance-label{right:112px!important;width:138px!important;min-width:138px!important;max-width:138px!important;height:48px!important;min-height:48px!important}
-}
-@media(max-width:390px){
-  .inner-page .site-header>.scroll-distance-label{right:104px!important;width:116px!important;min-width:116px!important;max-width:116px!important;height:42px!important;min-height:42px!important}
-  .inner-page .site-header>.scroll-distance-label strong{font-size:18px!important}
-  .inner-page .site-header>.scroll-distance-label .scroll-distance-unit{font-size:9px!important}
-}
