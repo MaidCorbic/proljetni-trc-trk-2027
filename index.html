@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=pricing-clean-73">
+  <link rel="stylesheet" href="./styles.css?v=pricing-clean-74">
 
 
   
@@ -748,6 +748,49 @@ body.homepage .homepage-main {
     width:100% !important;
     max-width:100% !important;
   }
+}
+</style>
+<style id="pricing-cards-final-render-fix">
+/* Final pricing appearance: scoped after all other homepage styles. */
+body.homepage #kotizacija .pricing-cards .pricing-card-live{
+  background:#174b49!important;color:#f5f7ef!important;
+  border:2px solid #142c35!important;border-top:9px solid #d5f36b!important;
+  box-shadow:7px 7px 0 #d5f36b,0 18px 34px rgba(20,44,53,.16)!important;
+}
+body.homepage #kotizacija .pricing-cards .pricing-card-virtual{
+  background:#fff1e9!important;color:#342b43!important;
+  border:2px solid #142c35!important;border-top:9px solid #ff765f!important;
+  box-shadow:7px 7px 0 #66517f,0 18px 34px rgba(20,44,53,.13)!important;
+}
+body.homepage #kotizacija .pricing-card-live h3{color:#d5f36b!important}
+body.homepage #kotizacija .pricing-card-live .pricing-amount,
+body.homepage #kotizacija .pricing-card-live .pricing-amount small{color:#fff!important}
+body.homepage #kotizacija .pricing-card-live>p,
+body.homepage #kotizacija .pricing-card-live ul,
+body.homepage #kotizacija .pricing-card-live ul li{color:#f5f7ef!important}
+body.homepage #kotizacija .pricing-card-live .pricing-card-kicker{background:#d5f36b!important;color:#142c35!important}
+body.homepage #kotizacija .pricing-card-live .pricing-distances{display:flex!important;flex-wrap:wrap!important;gap:8px!important;border-bottom:2px dashed rgba(255,255,255,.55)!important}
+body.homepage #kotizacija .pricing-card-live .pricing-distances span{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:48px!important;height:34px!important;padding:0 10px!important;
+  border:2px solid #d5f36b!important;background:#f5f7ef!important;color:#142c35!important;
+}
+body.homepage #kotizacija .pricing-card-virtual h3{color:#66517f!important}
+body.homepage #kotizacija .pricing-card-virtual .pricing-amount{color:#66517f!important}
+body.homepage #kotizacija .pricing-card-virtual .pricing-amount small{color:#66517f!important}
+body.homepage #kotizacija .pricing-card-virtual>p,
+body.homepage #kotizacija .pricing-card-virtual ul,
+body.homepage #kotizacija .pricing-card-virtual ul li{color:#342b43!important}
+body.homepage #kotizacija .pricing-card-virtual .pricing-card-kicker{background:#211b3a!important;color:#fff!important}
+body.homepage #kotizacija .pricing-card-virtual .pricing-distances{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+body.homepage #kotizacija .pricing-card-virtual .pricing-distances span{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:48px!important;height:34px!important;padding:0 10px!important;
+  border:2px solid #66517f!important;background:#fff!important;color:#44345f!important;
+}
+@media(max-width:700px){
+  body.homepage #kotizacija .pricing-cards{grid-template-columns:minmax(0,1fr)!important;gap:19px!important}
+  body.homepage #kotizacija .pricing-cards .pricing-card{padding:22px 18px 24px!important}
 }
 </style>
 </head>
