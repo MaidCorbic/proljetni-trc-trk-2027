@@ -16251,3 +16251,17 @@ body.homepage #novosti.news-section .news-note{
     width:40px!important;min-width:40px!important;max-width:40px!important;
   }
 }
+
+
+/* FINAL MOBILE HEADER PIN — highest-priority mobile rule */
+@media (max-width:700px){
+  html body.homepage .site-header{
+    position:fixed!important;
+    top:0!important;left:0!important;right:0!important;
+    z-index:2147483000!important;
+    transform:translate3d(0,0,0)!important;
+    translate:none!important;
+    transition-property:background-color,box-shadow,border-color!important;
+    opacity:1!important;visibility:visible!important;
+  }
+}
