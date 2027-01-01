@@ -158,6 +158,24 @@
     html body .radio-dock .radio-strip-left strong,html body .radio-dock .radio-strip-center strong{font-size:7px!important}
     html body .radio-dock .radio-strip-left small,html body .radio-dock .radio-strip-center small{font-size:5px!important}
   }
+
+  /* Keep accessibility and menu controls on one exact horizontal line */
+  @media(max-width:700px){
+    html body .site-header>.mobile-a11y-toggle,
+    html body .site-header>.menu-toggle{
+      position:absolute!important;
+      top:50%!important;
+      bottom:auto!important;
+      transform:translateY(-50%)!important;
+      box-sizing:border-box!important;
+      width:42px!important;min-width:42px!important;
+      height:42px!important;min-height:42px!important;
+      margin:0!important;
+      display:flex!important;align-items:center!important;justify-content:center!important;
+    }
+    html body .site-header>.mobile-a11y-toggle{right:58px!important;left:auto!important}
+    html body .site-header>.menu-toggle{right:10px!important;left:auto!important}
+  }
 </style>
   <link rel="stylesheet" href="./medal-fix.css?v=mobile-static-medal-20270101-61">
 
