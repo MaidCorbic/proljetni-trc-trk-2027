@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=responsive-footer-20270101-32">
+  <link rel="stylesheet" href="./styles.css?v=responsive-footer-20270101-33">
 
 
   <style>
@@ -1009,6 +1009,29 @@ footer.footer .footer-bottom{display:flex!important;justify-content:space-betwee
 @media(max-width:1050px){footer.footer .footer-main{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px 22px!important}footer.footer .footer-brand-block{grid-column:1/-1!important}footer.footer .footer-tagline{max-width:520px!important}}
 @media(max-width:700px){footer.footer{padding:29px 20px calc(98px + env(safe-area-inset-bottom))!important}footer.footer .footer-topline{align-items:flex-start!important;flex-direction:column!important;gap:5px!important;margin-bottom:24px!important;font-size:9px!important}footer.footer .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 18px!important}footer.footer .footer-brand-block{grid-column:1/-1!important}footer.footer .footer-brand{max-width:165px!important}footer.footer .footer-tagline{max-width:100%!important;margin:13px 0!important;font-size:13px!important;line-height:1.65!important}footer.footer .footer-column-title{margin:0 0 9px!important;font-size:9px!important}footer.footer .footer-link-column a{font-size:11px!important;line-height:1.55!important}footer.footer .footer-bottom{align-items:flex-start!important;flex-direction:column!important;gap:7px!important;margin-top:26px!important}}
 @media(max-width:380px){footer.footer{padding-left:15px!important;padding-right:15px!important}footer.footer .footer-main{column-gap:12px!important;row-gap:23px!important}footer.footer .footer-link-column a{font-size:10px!important}}
+
+/* Footer green headings — align to the top-left of each column and use a sharper display font. */
+footer.footer .footer-column-title{
+  align-self:flex-start!important;
+  text-align:left!important;
+  margin:0 0 12px!important;
+  padding:0!important;
+  color:#d7f171!important;
+  font-family:"Barlow Condensed","Manrope",sans-serif!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  letter-spacing:.09em!important;
+  line-height:1.2!important;
+}
+footer.footer .footer-location{
+  font-family:"Barlow Condensed","Manrope",sans-serif!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  letter-spacing:.08em!important;
+}
+@media(max-width:700px){
+  footer.footer .footer-column-title{margin:0 0 10px!important;font-size:13px!important}
+}
 </style>
 <footer class="footer" aria-label="Podnožje stranice">
   <div class="footer-topline">
