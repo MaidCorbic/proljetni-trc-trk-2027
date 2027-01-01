@@ -17571,3 +17571,104 @@ body.inner-page .live-route-details-body a{
   body.inner-page .live-route-details-body td{padding:9px 8px!important}
   body.inner-page .live-route-details-body td:first-child{width:54px!important}
 }
+
+
+/* LIVE route disclosure — replace native triangle with a clear custom chevron. */
+body.inner-page details.live-route-details>summary{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:8px 14px!important;
+  min-height:58px!important;
+  padding:13px 48px 13px 16px!important;
+  border-radius:10px!important;
+  background:rgba(255,255,255,.045)!important;
+  color:#fff!important;
+  cursor:pointer!important;
+  list-style:none!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  font-family:"Manrope","DM Sans",sans-serif!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1.45!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+body.inner-page details.live-route-details>summary::-webkit-details-marker{display:none!important}
+body.inner-page details.live-route-details>summary::marker{content:""!important;font-size:0!important}
+body.inner-page details.live-route-details>summary:before{
+  content:none!important;
+  display:none!important;
+}
+body.inner-page details.live-route-details>summary:after{
+  content:""!important;
+  position:absolute!important;
+  right:19px!important;
+  top:50%!important;
+  width:10px!important;
+  height:10px!important;
+  margin:0!important;
+  border-right:2px solid var(--lime,#d5f36b)!important;
+  border-bottom:2px solid var(--lime,#d5f36b)!important;
+  transform:translateY(-68%) rotate(45deg)!important;
+  transition:transform .18s ease!important;
+}
+body.inner-page details.live-route-details[open]>summary:after{
+  transform:translateY(-28%) rotate(225deg)!important;
+}
+body.inner-page details.live-route-details>summary .route-summary-title{
+  flex:1 1 100%!important;
+  min-width:0!important;
+  color:var(--lime,#d5f36b)!important;
+  font-family:"Manrope","DM Sans",sans-serif!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1.45!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+body.inner-page details.live-route-details>summary .route-summary-action{
+  flex:0 0 auto!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  margin:0!important;
+  padding:5px 10px!important;
+  border:1px solid rgba(213,243,107,.38)!important;
+  border-radius:6px!important;
+  background:rgba(213,243,107,.09)!important;
+  color:#f2eff8!important;
+  font-family:"Manrope","DM Sans",sans-serif!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+  letter-spacing:.01em!important;
+  text-transform:none!important;
+  white-space:nowrap!important;
+}
+body.inner-page details.live-route-details>summary:hover{
+  background:rgba(255,255,255,.075)!important;
+}
+body.inner-page details.live-route-details>summary:focus-visible{
+  outline:2px solid var(--lime,#d5f36b)!important;
+  outline-offset:3px!important;
+}
+@media(max-width:600px){
+  body.inner-page details.live-route-details>summary{
+    min-height:64px!important;
+    padding:12px 42px 12px 13px!important;
+    gap:7px!important;
+  }
+  body.inner-page details.live-route-details>summary .route-summary-title{
+    flex:1 1 100%!important;
+    font-size:13px!important;
+    line-height:1.45!important;
+  }
+  body.inner-page details.live-route-details>summary .route-summary-action{
+    font-size:10px!important;
+    padding:5px 9px!important;
+  }
+  body.inner-page details.live-route-details>summary:after{right:16px!important}
+}
