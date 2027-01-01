@@ -16256,3 +16256,74 @@ body.homepage #medal-viewer{
     margin:10px auto 0!important;
   }
 }
+
+
+/* GUARANTEED MEDAL AUTOPLAY — CSS starts the turn without waiting for JavaScript */
+#medal-viewer .medal-viewer-scene{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  overflow:visible!important;
+  perspective:1600px!important;
+  perspective-origin:50% 48%!important;
+}
+#medal-viewer .medal-3d{
+  position:relative!important;
+  display:block!important;
+  transform-style:preserve-3d!important;
+  transform-origin:50% 50%!important;
+  animation:medal-front-back-loop 12s linear infinite!important;
+  -webkit-animation:medal-front-back-loop 12s linear infinite!important;
+  will-change:transform;
+}
+#medal-viewer .medal-face{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  overflow:visible!important;
+  backface-visibility:hidden!important;
+  -webkit-backface-visibility:hidden!important;
+}
+#medal-viewer .medal-face-front{
+  transform:rotateY(0deg) translateZ(8px)!important;
+}
+#medal-viewer .medal-face-back{
+  transform:rotateY(180deg) translateZ(8px)!important;
+}
+#medal-viewer .medal-photo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  clip-path:none!important;
+  filter:drop-shadow(0 18px 20px rgba(0,0,0,.35));
+}
+@keyframes medal-front-back-loop{
+  0%{transform:rotateY(0deg)}
+  46%{transform:rotateY(180deg)}
+  54%{transform:rotateY(180deg)}
+  100%{transform:rotateY(360deg)}
+}
+@-webkit-keyframes medal-front-back-loop{
+  0%{-webkit-transform:rotateY(0deg)}
+  46%{-webkit-transform:rotateY(180deg)}
+  54%{-webkit-transform:rotateY(180deg)}
+  100%{-webkit-transform:rotateY(360deg)}
+}
+@media screen and (max-width:700px){
+  #medal-viewer .medal-viewer-scene{
+    width:100%!important;
+    height:clamp(540px,145vw,680px)!important;
+    min-height:540px!important;
+  }
+  #medal-viewer .medal-3d{
+    width:min(92vw,390px)!important;
+    height:auto!important;
+    aspect-ratio:3 / 4!important;
+  }
+  body.homepage .homepage-main .medal-section{
+    overflow:visible!important;
+    height:auto!important;
+    padding-bottom:90px!important;
+  }
+}
