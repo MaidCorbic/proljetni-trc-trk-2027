@@ -16167,63 +16167,60 @@ body.homepage #novosti.news-section .news-note{
   }
 }
 
-/* MOBILE HEADER — sticky in document flow to prevent overlap with page text. */
+
+/* GLOBAL MOBILE HEADER — same layout and behavior on homepage and every subpage. */
 @media screen and (max-width:700px){
-  html body.homepage{padding-top:0!important}
-  html body.homepage .site-header{
-    position:sticky!important;top:0!important;left:auto!important;right:auto!important;
-    inset:auto!important;z-index:2147483000!important;
-    display:grid!important;grid-template-columns:minmax(0,1fr) auto 42px!important;
-    grid-template-rows:68px!important;align-items:center!important;
-    width:100%!important;height:calc(68px + env(safe-area-inset-top,0px))!important;
-    min-height:calc(68px + env(safe-area-inset-top,0px))!important;
+  html body .site-header{
+    position:sticky!important;top:0!important;left:auto!important;right:auto!important;inset:auto!important;
+    z-index:2147483000!important;display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto 44px!important;
+    grid-template-rows:70px auto!important;align-items:center!important;
+    width:100%!important;height:auto!important;min-height:70px!important;
     box-sizing:border-box!important;margin:0!important;
-    padding:env(safe-area-inset-top,0px) calc(12px + env(safe-area-inset-right,0px)) 0 calc(12px + env(safe-area-inset-left,0px))!important;
-    gap:0 8px!important;background:rgba(247,246,242,.99)!important;
+    padding:0 calc(5% + env(safe-area-inset-right,0px)) 0 calc(5% + env(safe-area-inset-left,0px))!important;
+    gap:0 9px!important;background:rgba(247,246,242,.99)!important;
     border-bottom:2px solid #211b3a!important;box-shadow:0 5px 18px rgba(20,16,42,.16)!important;
     transform:none!important;translate:none!important;opacity:1!important;visibility:visible!important;
     pointer-events:auto!important;transition-property:background-color,box-shadow,border-color!important;
     contain:initial!important;will-change:auto!important;
     backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
   }
-  html body.homepage .site-header>.brand{
+  html body .site-header>.brand{
     grid-column:1!important;grid-row:1!important;display:flex!important;align-items:center!important;
     min-width:0!important;max-width:100%!important;overflow:hidden!important;
     opacity:1!important;visibility:visible!important;
   }
-  html body.homepage .site-header>.brand-logo img{
-    display:block!important;width:clamp(100px,31vw,132px)!important;max-width:100%!important;
-    height:auto!important;max-height:40px!important;object-fit:contain!important;
+  html body .site-header>.brand-logo img{
+    display:block!important;width:clamp(100px,31vw,142px)!important;max-width:100%!important;
+    height:auto!important;max-height:42px!important;object-fit:contain!important;
   }
-  html body.homepage .site-header>.scroll-distance-label{
+  html body .site-header>.scroll-distance-label{
     grid-column:2!important;grid-row:1!important;position:static!important;display:flex!important;
-    align-items:center!important;justify-self:end!important;min-width:0!important;max-width:118px!important;
+    align-items:center!important;justify-self:end!important;min-width:0!important;max-width:112px!important;
     min-height:40px!important;margin:0!important;padding:7px 8px!important;gap:5px!important;
     opacity:1!important;visibility:visible!important;transform:none!important;
   }
-  html body.homepage .site-header>.scroll-distance-label .scroll-distance-caption{display:none!important}
-  html body.homepage .site-header>.menu-toggle{
+  html body .site-header>.scroll-distance-label .scroll-distance-caption{display:none!important}
+  html body .site-header>.menu-toggle{
     grid-column:3!important;grid-row:1!important;position:relative!important;inset:auto!important;
     display:flex!important;align-items:center!important;justify-content:center!important;
-    width:42px!important;min-width:42px!important;max-width:42px!important;
-    height:42px!important;min-height:42px!important;margin:0!important;
+    width:44px!important;min-width:44px!important;max-width:44px!important;
+    height:44px!important;min-height:44px!important;margin:0!important;
     opacity:1!important;visibility:visible!important;z-index:2!important;
   }
-  html body.homepage .site-header>.nav{
-    grid-column:1/-1!important;grid-row:1!important;position:absolute!important;
-    top:100%!important;left:0!important;right:0!important;bottom:auto!important;
+  html body .site-header>.nav{
+    grid-column:1/-1!important;grid-row:2!important;position:static!important;
     display:none!important;flex-direction:column!important;align-items:stretch!important;
-    width:100%!important;max-width:none!important;
-    max-height:calc(100dvh - 68px - env(safe-area-inset-top,0px))!important;
+    width:100%!important;max-width:none!important;max-height:calc(100dvh - 70px)!important;
     overflow-y:auto!important;overscroll-behavior:contain!important;margin:0!important;
-    padding:12px 15px 16px!important;background:#f5f7ef!important;
-    border-top:1px solid #dce5dc!important;box-shadow:0 18px 30px rgba(20,44,53,.18)!important;
+    padding:12px 0 16px!important;background:transparent!important;
+    border-top:1px solid #dce5dc!important;box-shadow:none!important;
     opacity:1!important;visibility:visible!important;z-index:1!important;transform:none!important;
   }
-  html body.homepage .site-header>.nav.open{display:flex!important}
+  html body .site-header>.nav.open{display:flex!important}
   html body.homepage .hero{
     padding-top:clamp(24px,7vw,40px)!important;
-    scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))!important;overflow:visible!important;
+    scroll-margin-top:76px!important;overflow:visible!important;
   }
   html body.homepage .hero .hero-inner{
     position:relative!important;z-index:5!important;padding-top:8px!important;overflow:visible!important;
@@ -16238,10 +16235,10 @@ body.homepage #novosti.news-section .news-note{
   html body.homepage .site-skeleton .skeleton-hero{padding-top:clamp(42px,10vw,58px)!important}
 }
 @media screen and (max-width:380px){
-  html body.homepage .site-header{
-    grid-template-columns:minmax(0,1fr) auto 40px!important;
+  html body .site-header{
+    grid-template-columns:minmax(0,1fr) auto 42px!important;
     padding-left:calc(8px + env(safe-area-inset-left,0px))!important;
     padding-right:calc(8px + env(safe-area-inset-right,0px))!important;column-gap:5px!important;
   }
-  html body.homepage .site-header>.menu-toggle{width:40px!important;min-width:40px!important;max-width:40px!important}
+  html body .site-header>.menu-toggle{width:42px!important;min-width:42px!important;max-width:42px!important}
 }
