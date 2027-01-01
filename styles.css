@@ -18542,3 +18542,6 @@ body.homepage .hero-details .hero-countdown-grid{grid-template-columns:repeat(4,
 @media(prefers-reduced-motion:reduce){
   .site-header > .scroll-distance-label::after{animation:none!important;display:none!important}
 }
+
+/* RADIO DOCK POSITION RESET — normal flow directly below the site header. */
+.radio-dock{position:relative!important;top:auto!important;z-index:120!important;}
