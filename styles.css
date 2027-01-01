@@ -10512,10 +10512,6 @@ body { overflow-x: clip; }
   .roadmap-item::before { left:0; }
   .roadmap-stats article { min-height:112px; padding:15px; }
 }
-@media (prefers-reduced-motion:reduce) {
-}
-
-
 /* MOBILE FINISH — retain the gallery's normal-flow image sizing on phones.
    The previous absolute-position override collapsed the photo area into a narrow strip. */
 @media (max-width:700px) {
@@ -15784,10 +15780,6 @@ body.homepage .info-hub-support-links>a:hover{
  body.homepage .info-hub-support-links>span{flex:1 1 100%!important;margin-bottom:2px!important}
  body.homepage .info-hub-support-links>a{flex:1 1 100%!important;min-height:44px!important}
 }
-@media(max-width:700px){
-}
-@media(prefers-reduced-motion:reduce){
-}
 @keyframes medal-front-back-loop{
   0%{transform:rotateY(0deg)}
   46%{transform:rotateY(180deg)}
@@ -15818,10 +15810,6 @@ body.homepage .info-hub-support-links>a:hover{
     overflow:visible!important;
   }
 }
-@media(prefers-reduced-motion:reduce){
-}
-
-
 /* DESKTOP + MOBILE MEDAL FINAL OVERRIDE — remove inherited 410px stage cap */
 .homepage-main .medal-section{
   height:auto!important;
