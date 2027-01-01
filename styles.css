@@ -16535,3 +16535,17 @@ html > .site-header>.scroll-distance-label{
   body.homepage .hero{padding:0 14px 58px!important}
   body.homepage .hero-inner{padding-top:58px!important}
 }
+
+
+/* ROOT-PORTALED HEADER: remove the old body spacer.
+   The fixed header now lives directly under <html>, so body padding creates
+   an empty band before the hero on mobile and desktop. */
+html body,
+html body.homepage{
+  padding-top:0!important;
+  margin-top:0!important;
+}
+html body.homepage .homepage-main{
+  margin-top:0!important;
+  padding-top:0!important;
+}
