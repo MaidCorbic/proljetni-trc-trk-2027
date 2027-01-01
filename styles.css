@@ -18335,3 +18335,40 @@ body.homepage .hero-details .hero-countdown-grid{grid-template-columns:repeat(4,
     margin-top: 10px;
   }
 }
+
+
+@media (max-width: 700px) {
+  .site-header {
+    height: 116px !important;
+    min-height: 116px !important;
+  }
+  .header-radio {
+    position: absolute !important;
+    top: 66px !important;
+    left: 50% !important;
+    right: auto !important;
+    z-index: 1006 !important;
+    width: auto !important;
+    margin: 0 !important;
+    transform: translateX(-50%) !important;
+    order: initial !important;
+  }
+  .header-radio-trigger {
+    width: 142px !important;
+    min-width: 142px !important;
+    height: 39px !important;
+    min-height: 39px !important;
+    justify-content: center !important;
+    padding: 0 10px !important;
+    transform: rotate(-1deg) !important;
+  }
+  .header-radio-panel {
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    left: 50% !important;
+    right: auto !important;
+    width: 232px !important;
+    margin: 0 !important;
+    transform: translateX(-50%) !important;
+  }
+}
