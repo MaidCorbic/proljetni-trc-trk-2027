@@ -17719,3 +17719,32 @@ html body h4 .heading-first-word{
   color:#ff826e!important;
   -webkit-text-fill-color:#ff826e!important;
 }
+
+
+/* BOTTOM GUIDE CTA — white first line, coral second line, coral action button. */
+html body .guide-next h2,
+html body .guide-next h2 .heading-first-word{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body .guide-next h2 em,
+html body .guide-next h2 em .heading-coral-word{
+  color:#ff826e!important;
+  -webkit-text-fill-color:#ff826e!important;
+}
+html body .guide-next .button,
+html body .guide-next .button-lime,
+html body .guide-next a.button{
+  background:#ff826e!important;
+  border-color:#ff826e!important;
+  color:#211b3a!important;
+  -webkit-text-fill-color:#211b3a!important;
+  box-shadow:4px 4px 0 #a83f38!important;
+}
+html body .guide-next .button:hover,
+html body .guide-next .button-lime:hover,
+html body .guide-next a.button:hover{
+  background:#ff9a89!important;
+  border-color:#ff9a89!important;
+  transform:translateY(-2px)!important;
+}
