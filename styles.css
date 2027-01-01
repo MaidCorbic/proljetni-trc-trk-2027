@@ -16478,3 +16478,60 @@ html > .site-header>.scroll-distance-label{
   html > .site-header{grid-template-columns:minmax(0,1fr) auto 42px!important;padding-inline:8px!important;column-gap:5px!important}
   html > .site-header>.menu-toggle{width:42px!important;min-width:42px!important}
 }
+
+
+/* MOBILE HERO VIDEO — full-bleed layer, content offset only.
+   The previous negative z-index placed the video behind the hero's own
+   background on some mobile browsers, exposing a solid purple strip. */
+@media (max-width:700px){
+  body.homepage .hero{
+    position:relative!important;
+    isolation:isolate!important;
+    overflow:hidden!important;
+    padding:0 20px 92px!important;
+    background:#211b3a!important;
+  }
+  body.homepage .hero-video-layer{
+    position:absolute!important;
+    z-index:0!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    overflow:hidden!important;
+    background:#211b3a!important;
+    pointer-events:none!important;
+  }
+  body.homepage .hero-background-video{
+    position:absolute!important;
+    z-index:0!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:100%!important;
+    min-height:100%!important;
+    object-fit:cover!important;
+    object-position:55% center!important;
+  }
+  body.homepage .hero-video-layer:after{
+    z-index:1!important;
+    background:linear-gradient(180deg,rgba(7,10,22,.72),rgba(7,10,22,.58) 48%,rgba(7,10,22,.82))!important;
+  }
+  body.homepage .hero:before{
+    z-index:1!important;
+    pointer-events:none!important;
+  }
+  body.homepage .hero-inner{
+    position:relative!important;
+    z-index:2!important;
+    padding-top:78px!important;
+  }
+  body.homepage .hero-bottom{
+    z-index:3!important;
+  }
+}
+@media (max-width:380px){
+  body.homepage .hero{padding:0 14px 58px!important}
+  body.homepage .hero-inner{padding-top:58px!important}
+}
