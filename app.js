@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ======================================================= */
 
   const $ = (selector, root = document) => root.querySelector(selector);
-  const $ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
   // Portal the shared header to <html>. A fixed element nested inside page
   // wrappers/body can stop tracking the viewport when an ancestor clips,
