@@ -51,14 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (viewportHeader && viewportHeader.parentElement !== document.documentElement) {
     document.documentElement.insertBefore(viewportHeader, document.body);
   }
-  document.body.style.setProperty(
-    "padding-top",
-    window.matchMedia("(max-width: 700px)").matches ? "70px" : "82px",
-    "important"
-  );
-
-
-  const prefersReducedMotion = window.matchMedia(
+const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
