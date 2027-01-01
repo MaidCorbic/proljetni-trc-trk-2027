@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=header-cache-refresh-20270101-86">
+  <link rel="stylesheet" href="./styles.css?v=registration-status-panel-20270101-87">
   <link rel="stylesheet" href="./medal-fix.css?v=ticker-box-unify-20270101-60">
 
 
@@ -1627,16 +1627,19 @@ html body .site-header>.mobile-a11y-panel[hidden]{display:none!important;visibil
   <h2>IZABERI FORMAT<br><em>SVOG STARTA.</em></h2>
   <p>Odaberi LIVE ili VIRTUAL format i jednu od pet distanci. Javne prijave su trenutno zatvorene; uplate i predaja GPS zapisa nisu aktivirani.</p>
   <div class="home-registration-card home-registration-entry">
-    <div class="home-registration-note"><strong>PRVI KORAK · E-MAIL ADRESA</strong> Unesi svoju adresu e-maila. Prihvataju se adrese svih uobičajenih servisa — Gmail, Outlook, Yahoo i druge. Ne moraš imati posebnu ili unaprijed odobrenu domenu.</div>
-    <form id="homepage-email-form" class="homepage-email-form" action="./registration.html" method="get">
-      <label for="homepage-email">TVOJA E-MAIL ADRESA</label>
-      <div class="homepage-email-row">
-        <input id="homepage-email" name="email" disabled type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="160" placeholder="npr. ime@gmail.com" required>
-        <button class="homepage-email-submit" type="submit" disabled>PRIJAVE ZATVORENE </button>
+    <div class="home-registration-note">
+      <strong>STATUS PRIJAVA · 2027</strong>
+      <span>Prijave još nisu otvorene. Trenutno nije potrebno unositi e-mail adresu niti slati bilo kakve podatke.</span>
+    </div>
+    <div class="homepage-registration-status" role="status" aria-live="polite">
+      <span class="homepage-registration-status-mark" aria-hidden="true">!</span>
+      <div class="homepage-registration-status-copy">
+        <strong>PRIJAVE SU TRENUTNO ZATVORENE</strong>
+        <p>Registracija, uplate i predaja GPS zapisa bit će omogućeni nakon zvanične objave organizatora.</p>
       </div>
-      <p class="homepage-email-help">Adresa se koristi za potvrdu prijave. Samo upisivanje ovdje ne šalje niti čuva podatke.</p>
-      <p class="homepage-email-closed" role="status">Javne prijave su trenutno zatvorene. Unos adrese ne predstavlja prijavu niti šalje e-mail.</p>
-    </form>
+      <span class="homepage-registration-status-tag">USKORO</span>
+    </div>
+    <p class="homepage-registration-footnote">Ova stranica trenutno prikazuje informacije o događaju. Nijedan podatak se ne prikuplja kroz ovaj blok.</p>
   </div>
 </section>
 </main>
