@@ -90,7 +90,7 @@ const prefersReducedMotion = window.matchMedia(
     const distanceLabel = document.createElement("div");
     distanceLabel.className = "scroll-distance-label";
     distanceLabel.setAttribute("aria-label", "Vizuelni napredak kroz stranicu");
-    // The shared stylesheet controls size and placement on every page.
+    distanceLabel.setAttribute("style", "position:absolute!important;right:112px!important;top:50%!important;left:auto!important;bottom:auto!important;transform:translateY(-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;width:138px!important;min-width:138px!important;max-width:138px!important;height:48px!important;min-height:48px!important;padding:8px 10px!important;gap:6px!important;margin:0!important;border-radius:9px!important;background:#211b38!important;color:#d5f36b!important;box-shadow:0 4px 0 #ff765f!important;white-space:nowrap!important;");
     distanceLabel.innerHTML =
       '<span class="scroll-distance-caption">PUT KROZ SAJT</span>' +
       '<strong id="scrollDistanceValue">0,0</strong>' +
