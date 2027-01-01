@@ -17748,3 +17748,34 @@ html body .guide-next a.button:hover{
   border-color:#ff9a89!important;
   transform:translateY(-2px)!important;
 }
+
+
+/* CORRECTED BOTTOM CTA PALETTE — first line coral, second line white. */
+html body .guide-next h2 .heading-first-word{
+  color:#ff826e!important;
+  -webkit-text-fill-color:#ff826e!important;
+}
+html body .guide-next h2 em,
+html body .guide-next h2 em *,
+html body .guide-next h2 .heading-coral-word{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+html body .guide-next a.button,
+html body .guide-next a.button-lime,
+html body .guide-next .button,
+html body .guide-next .button-lime{
+  background:#ff826e!important;
+  background-color:#ff826e!important;
+  border:2px solid #ff826e!important;
+  color:#211b3a!important;
+  -webkit-text-fill-color:#211b3a!important;
+  box-shadow:4px 4px 0 #a83f38!important;
+}
+html body .guide-next a.button *,
+html body .guide-next a.button-lime *,
+html body .guide-next .button *,
+html body .guide-next .button-lime *{
+  color:#211b3a!important;
+  -webkit-text-fill-color:#211b3a!important;
+}
