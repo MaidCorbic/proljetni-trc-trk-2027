@@ -14065,3 +14065,47 @@ body.homepage .homepage-main :is(.quick-card small,.distance-option small,
   .homepage .hero-format-links{grid-template-columns:1fr!important}
   .homepage .hero-format-link{min-height:0!important}
 }
+
+
+/* FINAL MOBILE HERO FIX — readable details, tighter transition, no washed-out facts */
+.homepage .hero-details .hero-facts{
+  color:#fff!important;
+  background:#102d32;
+  border:1px solid rgba(20,44,53,.12);
+  border-radius:16px;
+  padding:12px;
+  box-shadow:0 12px 28px rgba(16,45,50,.10);
+}
+.homepage .hero-details .hero-facts>div{
+  color:#fff!important;
+  border-color:rgba(255,255,255,.18)!important;
+  border-left:2px solid #d5f36b!important;
+}
+.homepage .hero-details .hero-facts small{color:rgba(255,255,255,.68)!important}
+.homepage .hero-details .hero-facts b{color:#fff!important}
+.homepage .hero-details .hero-countdown{
+  box-shadow:0 12px 28px rgba(16,45,50,.10);
+}
+@media(max-width:700px){
+  .homepage .hero{
+    padding-top:42px!important;
+    padding-bottom:48px!important;
+    gap:0!important;
+  }
+  .homepage .hero-inner{gap:12px!important}
+  .homepage .hero h1{margin-top:2px!important}
+  .homepage .hero-video-credit{bottom:12px!important;top:auto!important}
+  .homepage .hero-details{
+    margin:0 auto 24px!important;
+    padding-top:12px;
+    gap:12px!important;
+  }
+  .homepage .hero-details .hero-facts{
+    padding:10px!important;
+    border-radius:12px;
+  }
+  .homepage .hero-details .hero-facts>div{
+    padding:10px!important;
+    border-radius:8px;
+  }
+}
