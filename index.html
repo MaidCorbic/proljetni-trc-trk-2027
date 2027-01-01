@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=scoreboard-event-table-20270101-1">
+  <link rel="stylesheet" href="./styles.css?v=event-table-readable-20270101-1">
 
 
   <style>
@@ -136,7 +136,7 @@ body.homepage .hero-details .hero-facts small{
   font-weight:900!important;letter-spacing:.08em!important;line-height:1.35!important;
 }
 body.homepage .hero-details .hero-facts b{
-  display:block!important;color:#fff!important;font-size:12px!important;
+  display:block!important;color:#fff!important;font-size:clamp(14px,1.15vw,16px)!important;
   font-weight:800!important;line-height:1.45!important;text-align:right!important;
   overflow-wrap:anywhere!important;
 }
@@ -158,8 +158,8 @@ body.homepage .hero-details .hero-facts b{
 }
 @media(max-width:360px){
  body.homepage .hero-details .hero-facts>div{grid-template-columns:92px minmax(0,1fr)!important}
- body.homepage .hero-details .hero-facts small{font-size:8px!important}
- body.homepage .hero-details .hero-facts b{font-size:10px!important}
+ body.homepage .hero-details .hero-facts small{font-size:9px!important}
+ body.homepage .hero-details .hero-facts b{font-size:13px!important}
 }
 @media(prefers-reduced-motion:reduce){
  body.homepage .hero-details .hero-countdown-grid strong{animation:none!important}
