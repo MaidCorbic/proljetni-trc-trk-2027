@@ -983,3 +983,21 @@ const prefersReducedMotion = window.matchMedia(
   );
 
 });
+
+
+/* COOL FM: show in the strip below the header, hide after page scrolling. */
+(function(){
+  const dock=document.querySelector('.radio-dock');
+  if(!dock) return;
+  let scheduled=false;
+  const updateRadioDock=()=>{
+    dock.classList.toggle('is-scroll-hidden',window.scrollY>12);
+    scheduled=false;
+  };
+  updateRadioDock();
+  window.addEventListener('scroll',()=>{
+    if(scheduled) return;
+    scheduled=true;
+    window.requestAnimationFrame(updateRadioDock);
+  },{passive:true});
+})();
