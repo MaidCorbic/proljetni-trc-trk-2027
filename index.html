@@ -16,6 +16,74 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=radio-right-edge-20270102-09">
+  <style id="radio-critical-position">
+    html body .radio-dock{
+      display:flex!important;
+      flex-direction:row!important;
+      justify-content:flex-end!important;
+      align-items:center!important;
+      position:relative!important;
+      width:100%!important;
+      min-height:64px!important;
+      padding:8px 14px!important;
+      margin:0!important;
+      box-sizing:border-box!important;
+      background:#211b3a!important;
+      border-top:2px solid #d5f36b!important;
+      border-bottom:3px solid #ff765f!important;
+      overflow:visible!important;
+      z-index:120!important;
+    }
+    html body .radio-dock #headerRadio{
+      display:block!important;
+      position:relative!important;
+      flex:0 0 170px!important;
+      width:170px!important;
+      margin:0 0 0 auto!important;
+      inset:auto!important;
+      transform:none!important;
+    }
+    html body .radio-dock #radioToggle{
+      display:flex!important;
+      align-items:center!important;
+      justify-content:center!important;
+      gap:8px!important;
+      width:100%!important;
+      height:46px!important;
+      padding:0 9px!important;
+      border:2px solid #171329!important;
+      border-radius:7px!important;
+      background:#d5f36b!important;
+      color:#211b3a!important;
+      box-shadow:5px 5px 0 #ff765f!important;
+      font:900 20px/1 "Barlow Condensed",sans-serif!important;
+    }
+    html body .radio-dock .radio-brand{color:#211b3a!important;font:900 20px/.95 "Barlow Condensed",sans-serif!important}
+    html body .radio-dock .radio-brand b{color:#ff765f!important}
+    html body .radio-dock .radio-live{margin-left:auto!important;color:#211b3a!important;font:900 7px/1 Manrope,sans-serif!important}
+    html body .radio-dock .header-radio-panel{
+      position:absolute!important;
+      top:calc(100% + 10px)!important;
+      right:0!important;
+      left:auto!important;
+      z-index:9999!important;
+      width:min(264px,calc(100vw - 24px))!important;
+      max-width:calc(100vw - 24px)!important;
+      padding:20px!important;
+      border:2px solid #d5f36b!important;
+      border-radius:10px!important;
+      background:#211b3a!important;
+      color:#fff!important;
+      box-shadow:6px 6px 0 #ff765f!important;
+      transform:none!important;
+    }
+    html body .radio-dock .header-radio-panel[hidden]{display:none!important}
+    html body .radio-dock .header-radio-panel:not([hidden]){display:block!important}
+    @media(max-width:360px){
+      html body .radio-dock{padding-right:12px!important}
+      html body .radio-dock #headerRadio{flex-basis:158px!important;width:158px!important}
+    }
+  </style>
   <link rel="stylesheet" href="./medal-fix.css?v=mobile-static-medal-20270101-61">
 
 
