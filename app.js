@@ -903,6 +903,115 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =======================================================
+     INTERACTIVE MEDAL — pointer drag, inertia and side toggle
+  ======================================================= */
+  const medalViewer = document.querySelector("#medal-viewer");
+  const medalObject = document.querySelector("#medal-3d");
+  const medalTurnButton = document.querySelector("#medal-turn-button");
+  const medalSideButton = document.querySelector("#medal-side-button");
+
+  if (medalViewer && medalObject) {
+    let angle = 0;
+    let dragging = false;
+    let lastX = 0;
+    let lastTime = 0;
+    let velocity = 0;
+    let animationFrame = 0;
+    let pointerId = null;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const renderMedal = () => {
+      medalObject.style.transform = "rotateY(" + angle + "deg)";
+      if (medalSideButton) {
+        const reverse = Math.abs(((angle % 360) + 360) % 360) > 90 &&
+          Math.abs(((angle % 360) + 360) % 360) < 270;
+        medalSideButton.textContent = reverse ? "PREDNJA STRANA" : "POLEĐINA";
+        medalSideButton.setAttribute("aria-pressed", String(reverse));
+      }
+    };
+
+    const stopInertia = () => {
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+    };
+
+    const coast = () => {
+      if (reducedMotion.matches || Math.abs(velocity) < 0.08) {
+        velocity = 0;
+        renderMedal();
+        return;
+      }
+      angle += velocity;
+      velocity *= 0.94;
+      renderMedal();
+      animationFrame = requestAnimationFrame(coast);
+    };
+
+    medalViewer.addEventListener("pointerdown", event => {
+      if (event.target.closest("button")) return;
+      dragging = true;
+      pointerId = event.pointerId;
+      lastX = event.clientX;
+      lastTime = performance.now();
+      velocity = 0;
+      stopInertia();
+      medalViewer.classList.add("is-dragging");
+      try { medalViewer.setPointerCapture(pointerId); } catch (_) {}
+    });
+
+    medalViewer.addEventListener("pointermove", event => {
+      if (!dragging || event.pointerId !== pointerId) return;
+      const now = performance.now();
+      const delta = event.clientX - lastX;
+      angle += delta * 0.85;
+      velocity = delta * 0.85 * Math.min(1.5, 16 / Math.max(8, now - lastTime));
+      lastX = event.clientX;
+      lastTime = now;
+      renderMedal();
+    });
+
+    const releaseMedal = event => {
+      if (!dragging || (event && event.pointerId !== pointerId)) return;
+      dragging = false;
+      pointerId = null;
+      medalViewer.classList.remove("is-dragging");
+      animationFrame = requestAnimationFrame(coast);
+    };
+    medalViewer.addEventListener("pointerup", releaseMedal);
+    medalViewer.addEventListener("pointercancel", releaseMedal);
+    medalViewer.addEventListener("lostpointercapture", releaseMedal);
+
+    medalTurnButton?.addEventListener("click", () => {
+      stopInertia();
+      velocity = 0;
+      medalObject.style.transition = reducedMotion.matches ? "none" : "transform 1.35s cubic-bezier(.18,.72,.2,1)";
+      angle += 360;
+      renderMedal();
+      window.setTimeout(() => { medalObject.style.transition = ""; }, 1400);
+    });
+
+    medalSideButton?.addEventListener("click", () => {
+      stopInertia();
+      velocity = 0;
+      medalObject.style.transition = reducedMotion.matches ? "none" : "transform .8s cubic-bezier(.2,.7,.2,1)";
+      angle += 180;
+      renderMedal();
+      window.setTimeout(() => { medalObject.style.transition = ""; }, 850);
+    });
+
+    medalViewer.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        stopInertia();
+        angle += event.key === "ArrowRight" ? 25 : -25;
+        renderMedal();
+      }
+    });
+
+    renderMedal();
+  }
+
+  /* =======================================================
      INITIAL STATE
   ======================================================= */
 
