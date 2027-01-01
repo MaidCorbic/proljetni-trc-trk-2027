@@ -42,7 +42,21 @@ document.addEventListener("DOMContentLoaded", () => {
   ======================================================= */
 
   const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const $ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  // Portal the shared header to <html>. A fixed element nested inside page
+  // wrappers/body can stop tracking the viewport when an ancestor clips,
+  // transforms or creates a containing block (notably on mobile browsers).
+  const viewportHeader = document.querySelector(".site-header");
+  if (viewportHeader && viewportHeader.parentElement !== document.documentElement) {
+    document.documentElement.insertBefore(viewportHeader, document.body);
+  }
+  document.body.style.setProperty(
+    "padding-top",
+    window.matchMedia("(max-width: 700px)").matches ? "70px" : "82px",
+    "important"
+  );
+
 
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
