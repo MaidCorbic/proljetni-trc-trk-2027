@@ -18930,3 +18930,32 @@ body.homepage .hero-details .hero-countdown-grid{grid-template-columns:repeat(4,
  .radio-dock .header-radio-trigger{width:158px!important;min-width:158px!important;height:43px!important;padding:0 6px!important;gap:5px!important;}
  .radio-dock .radio-side-tag-left,.radio-dock .radio-side-tag-right{display:inline-flex!important;max-width:58px!important;padding:4px 3px!important;font-size:5px!important;letter-spacing:0!important;}
 }
+
+
+/* SIDE LABELS: pin them to opposite edges of the strip, not beside the button */
+.radio-dock .radio-side-tag-left{
+  position:absolute!important;
+  left:12px!important;
+  right:auto!important;
+  top:50%!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  transform:translateY(-50%) rotate(-2deg)!important;
+}
+.radio-dock .radio-side-tag-right{
+  position:absolute!important;
+  right:12px!important;
+  left:auto!important;
+  top:50%!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  transform:translateY(-50%) rotate(2deg)!important;
+}
+@media(max-width:760px){
+  .radio-dock .radio-side-tag-left{left:7px!important;}
+  .radio-dock .radio-side-tag-right{right:7px!important;}
+}
+@media(max-width:390px){
+  .radio-dock .radio-side-tag-left{left:5px!important;max-width:54px!important;}
+  .radio-dock .radio-side-tag-right{right:5px!important;max-width:54px!important;}
+}
