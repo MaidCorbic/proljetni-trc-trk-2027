@@ -94,6 +94,70 @@
     html body .radio-strip-left strong,html body .radio-strip-center strong{font-size:7px!important}
     html body .radio-strip-left small,html body .radio-strip-center small{font-size:5px!important}
   }
+
+  /* Refined compact mobile header */
+  @media(max-width:700px){
+    html body .site-header{
+      height:82px!important;min-height:82px!important;
+      padding:0 10px!important;gap:8px!important;
+      display:flex!important;align-items:center!important;
+      background:rgba(247,246,242,.97)!important;
+      box-shadow:0 5px 18px rgba(33,27,58,.09)!important;
+    }
+    html body .site-header .brand-logo{
+      width:clamp(142px,29vw,166px)!important;
+      min-width:0!important;max-width:166px!important;
+      margin-right:auto!important;
+    }
+    html body .site-header .brand-logo img{
+      width:100%!important;max-height:70px!important;
+      object-fit:contain!important;object-position:left center!important;
+    }
+    html body .site-header .scroll-distance-label{
+      position:absolute!important;top:50%!important;right:108px!important;left:auto!important;
+      transform:translateY(-50%)!important;
+      display:flex!important;gap:3px!important;padding:7px 8px!important;
+      border-radius:8px!important;white-space:nowrap!important;
+      background:linear-gradient(120deg,#ff826e,#75b8d5)!important;
+      border:1px solid rgba(33,27,58,.18)!important;
+      box-shadow:0 4px 0 #211b3a!important;
+    }
+    html body .site-header .scroll-distance-caption{display:none!important}
+    html body .site-header .scroll-distance-label strong{font-size:14px!important;color:#fff!important}
+    html body .site-header .scroll-distance-unit{font-size:8px!important;color:#fff!important}
+    html body .site-header>.mobile-a11y-toggle{right:58px!important;width:42px!important;height:42px!important}
+    html body .site-header>.menu-toggle{right:10px!important;width:42px!important;height:42px!important}
+    html body .radio-dock{
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr) 164px!important;
+      min-height:58px!important;height:58px!important;padding:4px 10px!important;
+      column-gap:7px!important;
+    }
+    html body .radio-dock .radio-strip-left,
+    html body .radio-dock .radio-strip-center{
+      display:flex!important;visibility:visible!important;opacity:1!important;
+      min-width:0!important;overflow:hidden!important;
+    }
+    html body .radio-dock .radio-strip-left strong,
+    html body .radio-dock .radio-strip-center strong{
+      font-size:9px!important;letter-spacing:.025em!important;
+    }
+    html body .radio-dock .radio-strip-left small,
+    html body .radio-dock .radio-strip-center small{
+      font-size:6px!important;letter-spacing:0!important;
+    }
+    html body .radio-dock #headerRadio{width:164px!important;flex-basis:164px!important}
+    html body .radio-dock #radioToggle{height:40px!important;min-height:40px!important}
+  }
+  @media(max-width:390px){
+    html body .site-header .brand-logo{width:128px!important}
+    html body .site-header .scroll-distance-label{right:104px!important;padding:6px!important}
+    html body .site-header .scroll-distance-label strong{font-size:12px!important}
+    html body .site-header .scroll-distance-unit{font-size:7px!important}
+    html body .radio-dock{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 145px!important;column-gap:4px!important;padding-left:7px!important;padding-right:8px!important}
+    html body .radio-dock #headerRadio{width:145px!important;flex-basis:145px!important}
+    html body .radio-dock .radio-strip-left strong,html body .radio-dock .radio-strip-center strong{font-size:7px!important}
+    html body .radio-dock .radio-strip-left small,html body .radio-dock .radio-strip-center small{font-size:5px!important}
+  }
 </style>
   <link rel="stylesheet" href="./medal-fix.css?v=mobile-static-medal-20270101-61">
 
