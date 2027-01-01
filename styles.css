@@ -18819,3 +18819,24 @@ body.homepage .hero-details .hero-countdown-grid{grid-template-columns:repeat(4,
   .radio-dock{grid-template-columns:minmax(0,1fr) 160px minmax(0,1fr)!important;}
   .radio-dock .header-radio{grid-column:2!important;width:160px!important;}
 }
+
+
+/* RADIO HARD FIX: centered player + visible panel state */
+.radio-dock{display:flex!important;justify-content:center!important;align-items:center!important;position:relative!important;}
+.radio-dock .header-radio{position:relative!important;left:auto!important;right:auto!important;top:auto!important;margin-left:auto!important;margin-right:auto!important;transform:none!important;flex:0 0 190px!important;width:190px!important;}
+.radio-dock .radio-side-tag-left{position:absolute!important;left:12px!important;right:auto!important;top:50%!important;transform:translateY(-50%) rotate(-2deg)!important;}
+.radio-dock .radio-side-tag-right{position:absolute!important;right:12px!important;left:auto!important;top:50%!important;transform:translateY(-50%) rotate(2deg)!important;}
+.header-radio-panel[hidden]{display:none!important;}
+.header-radio-panel:not([hidden]){display:block!important;}
+@media(max-width:760px){
+ .radio-dock .header-radio{width:184px!important;flex-basis:184px!important;}
+ .radio-dock .header-radio-trigger{width:184px!important;min-width:184px!important;}
+ .radio-dock .radio-side-tag-left{left:7px!important;font-size:6px!important;letter-spacing:.1px!important;padding:4px 3px!important;}
+ .radio-dock .radio-side-tag-right{right:7px!important;font-size:7px!important;padding:4px 4px!important;}
+}
+@media(max-width:390px){
+ .radio-dock .header-radio{width:160px!important;flex-basis:160px!important;}
+ .radio-dock .header-radio-trigger{width:160px!important;min-width:160px!important;}
+ .radio-dock .radio-side-tag-left{display:none!important;}
+ .radio-dock .radio-side-tag-right{display:none!important;}
+}
