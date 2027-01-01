@@ -14771,3 +14771,38 @@ footer.footer .footer-bottom a {
   letter-spacing:1.1px;
   line-height:1.25;
 }
+
+
+/* MOBILE BOTTOM NAV — larger, clearer labels and icons. */
+@media screen and (max-width:700px){
+  body.homepage .mobile-bottom-nav{
+    min-height:78px!important;
+    padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important;
+    gap:2px!important;
+  }
+  body.homepage .mobile-bottom-nav .mobile-bottom-link{
+    min-height:62px!important;
+    padding:5px 1px!important;
+    gap:4px!important;
+    font-size:10px!important;
+    line-height:1.15!important;
+    font-weight:700!important;
+  }
+  body.homepage .mobile-bottom-nav .mobile-bottom-link svg{
+    width:24px!important;
+    height:24px!important;
+    flex:0 0 24px!important;
+    stroke-width:1.9!important;
+  }
+}
+@media screen and (max-width:380px){
+  body.homepage .mobile-bottom-nav .mobile-bottom-link{
+    font-size:9px!important;
+    gap:3px!important;
+  }
+  body.homepage .mobile-bottom-nav .mobile-bottom-link svg{
+    width:22px!important;
+    height:22px!important;
+    flex-basis:22px!important;
+  }
+}
