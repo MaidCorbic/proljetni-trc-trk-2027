@@ -18800,3 +18800,22 @@ body.homepage .hero-details .hero-countdown-grid{grid-template-columns:repeat(4,
   .radio-dock .radio-side-tag-left{max-width:62px!important;white-space:normal!important;line-height:1.1!important;text-align:center!important;font-size:5px!important;}
   .radio-dock .radio-side-tag-right{font-size:6px!important;padding:4px 3px!important;}
 }
+
+
+/* FINAL MOBILE RADIO CENTERING — three-column strip */
+.radio-dock{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr)!important;
+  justify-items:stretch!important;
+}
+.radio-dock .radio-side-tag-left{grid-column:1!important;justify-self:start!important;}
+.radio-dock .header-radio{grid-column:2!important;justify-self:center!important;left:auto!important;right:auto!important;transform:none!important;}
+.radio-dock .radio-side-tag-right{grid-column:3!important;justify-self:end!important;}
+@media(max-width:760px){
+  .radio-dock{grid-template-columns:minmax(0,1fr) 184px minmax(0,1fr)!important;}
+  .radio-dock .header-radio{grid-column:2!important;justify-self:center!important;width:184px!important;}
+}
+@media(max-width:390px){
+  .radio-dock{grid-template-columns:minmax(0,1fr) 160px minmax(0,1fr)!important;}
+  .radio-dock .header-radio{grid-column:2!important;width:160px!important;}
+}
