@@ -913,7 +913,8 @@ const prefersReducedMotion = window.matchMedia(
 
 
   /* =======================================================
-     MOBILE ACCESSIBILITY QUICK PANEL
+     SHARED ACCESSIBILITY SETTINGS
+     Same controls on mobile and desktop; persist across pages.
   ======================================================= */
   const a11yToggle = $(".mobile-a11y-toggle");
   const a11yPanel = $("#mobile-a11y-panel");
@@ -925,6 +926,29 @@ const prefersReducedMotion = window.matchMedia(
     links: "a11y-links",
     motion: "a11y-motion"
   };
+  const a11yStorageKey = "proljetni-trc-trk-a11y-settings-v1";
+  const readA11ySettings = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(a11yStorageKey) || "{}");
+      return Object.fromEntries(Object.keys(a11yClasses).map(key => [key, saved[key] === true]));
+    } catch {
+      return Object.fromEntries(Object.keys(a11yClasses).map(key => [key, false]));
+    }
+  };
+  let a11ySettings = readA11ySettings();
+
+  const applyA11ySettings = (save = true) => {
+    Object.entries(a11yClasses).forEach(([key, className]) => {
+      const active = a11ySettings[key] === true;
+      document.documentElement.classList.toggle(className, active);
+      a11yActions.filter(control => control.dataset.a11yAction === key)
+        .forEach(control => control.setAttribute("aria-pressed", String(active)));
+    });
+    if (save) {
+      try { localStorage.setItem(a11yStorageKey, JSON.stringify(a11ySettings)); } catch {}
+    }
+  };
+  applyA11ySettings(false);
 
   if (a11yToggle && a11yPanel) {
     const closeA11y = () => {
@@ -942,18 +966,16 @@ const prefersReducedMotion = window.matchMedia(
       a11yToggle.focus();
     });
     a11yActions.forEach(control => {
-      control.setAttribute("aria-pressed", "false");
       control.addEventListener("click", () => {
         const action = control.dataset.a11yAction;
         if (action === "reset") {
-          Object.values(a11yClasses).forEach(className => document.documentElement.classList.remove(className));
-          a11yActions.forEach(item => item.setAttribute("aria-pressed", "false"));
+          Object.keys(a11yClasses).forEach(key => { a11ySettings[key] = false; });
+        } else if (Object.hasOwn(a11yClasses, action)) {
+          a11ySettings[action] = !a11ySettings[action];
+        } else {
           return;
         }
-        const className = a11yClasses[action];
-        if (!className) return;
-        const active = document.documentElement.classList.toggle(className);
-        control.setAttribute("aria-pressed", String(active));
+        applyA11ySettings();
       });
     });
     document.addEventListener("keydown", event => {
@@ -966,6 +988,13 @@ const prefersReducedMotion = window.matchMedia(
       if (!a11yPanel.hidden && !a11yPanel.contains(event.target) && !a11yToggle.contains(event.target)) closeA11y();
     });
   }
+
+  // Keep preferences in sync when another tab or page changes them.
+  window.addEventListener("storage", event => {
+    if (event.key !== a11yStorageKey && event.key !== null) return;
+    a11ySettings = readA11ySettings();
+    applyA11ySettings(false);
+  });
 
   /* =======================================================
      INITIAL STATE
