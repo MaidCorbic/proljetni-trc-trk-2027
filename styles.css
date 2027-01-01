@@ -17423,3 +17423,44 @@ html body .site-header>.scroll-distance-label strong{
 html body .site-header>.scroll-distance-label .scroll-distance-unit{
   font-size:17px!important;line-height:1!important;
 }
+
+
+/* DISCIPLINES — compact overview with expandable route technicalities. */
+body.inner-page .discipline-format{padding:clamp(18px,3vw,30px)!important;margin-bottom:16px!important}
+body.inner-page .discipline-format-head{gap:18px!important;margin-bottom:18px!important}
+body.inner-page .discipline-format-head p{max-width:760px!important;font-size:12px!important;line-height:1.6!important}
+body.inner-page .discipline-list{gap:8px!important}
+body.inner-page .discipline-list article{min-height:116px!important;padding:14px!important}
+body.inner-page .discipline-list article strong{font-size:clamp(36px,4vw,48px)!important;line-height:.9!important;margin:0 0 4px!important}
+body.inner-page .discipline-list article small{position:static!important;inset:auto!important;display:block!important;margin:0 0 7px!important;font-size:12px!important;line-height:1!important}
+body.inner-page .discipline-list article b{margin:0!important;font-size:9px!important}
+body.inner-page .live-route-details{margin:12px 0 16px!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:12px!important;background:rgba(255,255,255,.045)!important;overflow:hidden!important}
+body.inner-page .live-route-details>summary{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;cursor:pointer!important;padding:14px 16px!important;color:var(--lime,#d5f36b)!important;font-size:11px!important;font-weight:900!important;letter-spacing:.06em!important;list-style:none!important}
+body.inner-page .live-route-details>summary::-webkit-details-marker{display:none!important}
+body.inner-page .live-route-details>summary:after{content:"+"!important;font-size:20px!important;line-height:1!important}
+body.inner-page .live-route-details[open]>summary:after{content:"−"!important}
+body.inner-page .live-route-details>summary span{margin-left:auto;color:#c7c1d4!important;font-size:8px!important;letter-spacing:.08em!important}
+body.inner-page .live-route-details-body{padding:0 16px 16px!important}
+body.inner-page .live-route-details-body h3{margin:6px 0 8px!important}
+body.inner-page .live-route-details-body p{font-size:12px!important;line-height:1.65!important}
+body.inner-page .live-route-details-body figure{margin:12px 0!important}
+body.inner-page .live-route-details-body table{width:100%!important;font-size:12px!important}
+body.inner-page .discipline-pricing{margin:26px 0!important;padding:clamp(20px,4vw,34px)!important}
+body.inner-page .discipline-price-note{margin-top:14px!important;font-size:12px!important}
+@media(max-width:700px){
+  html body .site-header>.scroll-distance-label{width:116px!important;min-width:116px!important;max-width:116px!important;height:42px!important;min-height:42px!important}
+  html body .site-header>.scroll-distance-label strong{font-size:18px!important}
+  html body .site-header>.scroll-distance-label .scroll-distance-unit{font-size:11px!important}
+  body.inner-page .discipline-format{padding:18px 14px!important}
+  body.inner-page .discipline-format-head{margin-bottom:14px!important}
+  body.inner-page .discipline-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  body.inner-page .discipline-list article{min-height:104px!important;padding:12px!important}
+  body.inner-page .discipline-list article:last-child{grid-column:auto!important}
+  body.inner-page .discipline-list article strong{font-size:42px!important}
+  body.inner-page .discipline-pricing{margin:22px 0!important}
+  body.inner-page .discipline-price-grid article{padding:16px!important}
+}
+@media(min-width:701px){
+  html body .site-header>.scroll-distance-label strong{font-size:31px!important}
+  html body .site-header>.scroll-distance-label .scroll-distance-unit{font-size:19px!important}
+}
