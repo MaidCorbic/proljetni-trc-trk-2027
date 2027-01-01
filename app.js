@@ -474,13 +474,14 @@ const prefersReducedMotion = window.matchMedia(
   /* =======================================================
      COUNTDOWN
      LIVE starts 1 March 2027 at 00:00 Europe/Sarajevo time.
-     Minute precision keeps mobile updates light.
+     One-second precision keeps all four displayed units live.
   ======================================================= */
 
   const countdownNodes = {
     days: $("#count-days"),
     hours: $("#count-hours"),
-    minutes: $("#count-minutes")
+    minutes: $("#count-minutes"),
+    seconds: $("#count-seconds")
   };
 
   // Explicit Bosnia and Herzegovina time zone (CET, UTC+1).
@@ -506,12 +507,13 @@ const prefersReducedMotion = window.matchMedia(
       return;
     }
 
-    const totalMinutes = Math.ceil(remaining / 60000);
+    const totalSeconds = Math.floor(remaining / 1000);
 
     const values = {
-      days: Math.floor(totalMinutes / 1440),
-      hours: Math.floor((totalMinutes % 1440) / 60),
-      minutes: totalMinutes % 60
+      days: Math.floor(totalSeconds / 86400),
+      hours: Math.floor((totalSeconds % 86400) / 3600),
+      minutes: Math.floor((totalSeconds % 3600) / 60),
+      seconds: totalSeconds % 60
     };
 
     Object.entries(values).forEach(([key, value]) => {
@@ -529,7 +531,7 @@ const prefersReducedMotion = window.matchMedia(
   updateCountdown();
 
   if (Object.values(countdownNodes).some(Boolean)) {
-    countdownInterval = setInterval(updateCountdown, 60000);
+    countdownInterval = setInterval(updateCountdown, 1000);
   }
 
   /* =======================================================
