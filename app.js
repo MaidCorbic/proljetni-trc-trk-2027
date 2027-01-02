@@ -89,7 +89,7 @@ const prefersReducedMotion = window.matchMedia(
     const mobile = window.matchMedia("(max-width:700px)").matches;
     if (mobile) {
       imp(headerRoot,"display","grid");
-      imp(headerRoot,"grid-template-columns","minmax(0,1fr) minmax(96px,116px) 42px 42px");
+      imp(headerRoot,"grid-template-columns","minmax(0,1fr) auto 42px 42px");
       imp(headerRoot,"grid-template-rows","64px"); imp(headerRoot,"align-items","center");
       imp(headerRoot,"column-gap","6px"); imp(headerRoot,"height","64px");
       imp(headerRoot,"min-height","64px"); imp(headerRoot,"padding","0 10px");
@@ -97,10 +97,10 @@ const prefersReducedMotion = window.matchMedia(
       imp(distanceLabel,"grid-column","2"); imp(distanceLabel,"grid-row","1");
       imp(distanceLabel,"position","static"); imp(distanceLabel,"transform","none");
       imp(distanceLabel,"display","inline-flex"); imp(distanceLabel,"align-items","baseline");
-      imp(distanceLabel,"justify-content","center"); imp(distanceLabel,"width","100%");
-      imp(distanceLabel,"min-width","0"); imp(distanceLabel,"max-width","none");
+      imp(distanceLabel,"justify-content","flex-end"); imp(distanceLabel,"justify-self","end"); imp(distanceLabel,"width","max-content");
+      imp(distanceLabel,"min-width","76px"); imp(distanceLabel,"max-width","88px");
       imp(distanceLabel,"height","40px"); imp(distanceLabel,"min-height","40px");
-      imp(distanceLabel,"padding","0"); imp(distanceLabel,"margin","0"); imp(distanceLabel,"gap","5px");
+      imp(distanceLabel,"padding","0"); imp(distanceLabel,"margin","0"); imp(distanceLabel,"gap","4px");
       imp(distanceLabel,"background","transparent"); imp(distanceLabel,"background-image","none");
       imp(distanceLabel,"border","0"); imp(distanceLabel,"border-radius","0"); imp(distanceLabel,"box-shadow","none");
       imp(distanceLabel,"backdrop-filter","none"); imp(distanceLabel,"overflow","visible");
