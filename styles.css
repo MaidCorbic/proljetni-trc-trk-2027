@@ -18937,3 +18937,28 @@ html body .radio-dock .header-radio-panel{
     max-height:55svh!important;
   }
 }
+
+
+/* HERO FORMAT TYPE — larger VIRTUAL title and distance labels. */
+html body.homepage .hero-inner .hero-format-link>strong{
+  font-size:clamp(44px,5.2vw,62px)!important;
+  line-height:.92!important;
+  letter-spacing:-.035em!important;
+}
+html body.homepage .hero-inner .hero-format-link>b{
+  display:block!important;
+  font-size:clamp(12px,1.35vw,15px)!important;
+  line-height:1.35!important;
+  font-weight:900!important;
+  letter-spacing:.035em!important;
+}
+@media(max-width:700px){
+  html body.homepage .hero-inner .hero-format-link>strong{
+    font-size:clamp(45px,12vw,58px)!important;
+  }
+  html body.homepage .hero-inner .hero-format-link>b{
+    font-size:clamp(12px,3.35vw,15px)!important;
+    line-height:1.4!important;
+    letter-spacing:.015em!important;
+  }
+}
