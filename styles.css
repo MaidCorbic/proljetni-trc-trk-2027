@@ -19727,3 +19727,15 @@ html body.inner-page .results-live-dot {
   display:none!important;
   visibility:hidden!important;
 }
+
+/* GLOBAL CLEANUP — remove decorative green circular rings from inner-page hero sections without changing media or layout. */
+html body.inner-page section.inner-hero::after{
+  content:none!important;
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:none!important;
+}
