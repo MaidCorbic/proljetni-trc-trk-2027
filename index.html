@@ -1750,6 +1750,28 @@ html body.homepage #pocetna.hero>.hero-bottom{display:flex!important;position:re
     <div class="pace-splits"><div class="pace-splits-head"><h4><span class="heading-first-word" style="color:#ff826e!important;-webkit-text-fill-color:#ff826e!important">Okvirna</span> prolazna vremena</h4><span id="pace-splits-caption">10K · tempo 6:00 / km</span></div>
       <div class="pace-splits-scroll"><table class="pace-splits-table"><thead><tr><th scope="col">Kilometar</th><th scope="col">Prolazno vrijeme</th></tr></thead><tbody id="pace-splits-body"><tr><th scope="row">1 km</th><td>00:06:00</td></tr><tr><th scope="row">2 km</th><td>00:12:00</td></tr></tbody></table></div>
     </div>
+
+    <div class="pace-target" aria-labelledby="pace-target-title">
+      <div class="pace-target-intro">
+        <span class="city-kicker">OBRNUTI KALKULATOR</span>
+        <h3 id="pace-target-title">Imaš ciljno vrijeme? Izračunaj potreban tempo.</h3>
+        <p>Odaberi distancu i upiši vrijeme za koje želiš završiti. Kalkulator će prikazati prosječan tempo i brzinu.</p>
+      </div>
+      <div class="pace-target-grid">
+        <div class="pace-target-fields">
+          <label for="pace-target-distance">Distanca<select id="pace-target-distance"><option value="5" selected>5K</option><option value="10">10K</option><option value="15">15K</option><option value="21">21K</option><option value="42">42K</option></select></label>
+          <label for="pace-target-hours">Sati<input id="pace-target-hours" type="number" inputmode="numeric" min="0" max="24" step="1" value="0"></label>
+          <label for="pace-target-minutes">Minute<input id="pace-target-minutes" type="number" inputmode="numeric" min="0" max="59" step="1" value="30"></label>
+          <label for="pace-target-seconds">Sekunde<input id="pace-target-seconds" type="number" inputmode="numeric" min="0" max="59" step="1" value="0"></label>
+        </div>
+        <div class="pace-target-result" aria-live="polite">
+          <span>POTREBAN PROSJEČAN TEMPO</span>
+          <strong id="pace-target-pace">6:00 <small>/ km</small></strong>
+          <p id="pace-target-speed">Prosječna brzina: 10,0 km/h</p>
+          <p class="pace-target-error" id="pace-target-error" role="alert"></p>
+        </div>
+      </div>
+    </div>
     <p class="pace-tool-note">Ovo je matematička procjena na osnovu unesenog tempa, a ne prognoza rezultata. Stvarno vrijeme može biti drugačije zbog uslova, terena i individualnih okolnosti. Alat ne šalje niti pohranjuje unesene vrijednosti.</p>
   </section>
 
@@ -2224,7 +2246,7 @@ footer.footer .footer-bottom>a{
 
 
 
-<script type="module" src="./app.js?v=counter-size-26-v21-20270102"></script>
+<script type="module" src="./app.js?v=pace-reverse-20270102"></script>
 <script type="module" src="./results-calculator.js?v=site-unified-20270101-109" defer></script>
 
 <script type="module">
