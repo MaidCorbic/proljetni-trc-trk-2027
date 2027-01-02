@@ -2133,5 +2133,27 @@ footer.footer .footer-bottom>a{
 <script type="module" src="./registration.js?v=site-unified-20270101-109" defer></script>
 
 <script src="./radio.js?v=radio-one-tap-20270102-08" defer></script>
+
+<style id="header-km-counter-final-fix">
+/* FINAL: header KM counter is plain text, never a coloured pill. */
+html>.site-header .scroll-distance-label,
+html>.site-header .scroll-distance-label:hover{
+  position:static!important;inset:auto!important;transform:none!important;
+  display:inline-flex!important;align-items:baseline!important;justify-content:center!important;
+  gap:4px!important;width:auto!important;min-width:0!important;max-width:max-content!important;
+  height:auto!important;min-height:0!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  background-image:none!important;box-shadow:none!important;filter:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;white-space:nowrap!important;
+}
+html>.site-header .scroll-distance-label .scroll-distance-caption{display:none!important}
+html>.site-header .scroll-distance-label strong{color:#2f8069!important;-webkit-text-fill-color:#2f8069!important;font-size:19px!important;font-weight:900!important;line-height:1!important}
+html>.site-header .scroll-distance-label .scroll-distance-unit{color:#142c35!important;-webkit-text-fill-color:#142c35!important;font-size:10px!important;font-weight:900!important;line-height:1!important}
+@media(max-width:700px){
+ html>.site-header .scroll-distance-label{justify-self:stretch!important;align-self:center!important}
+ html>.site-header .scroll-distance-label strong{font-size:17px!important}
+ html>.site-header .scroll-distance-label .scroll-distance-unit{font-size:9px!important}
+}
+</style>
 </body>
 </html>
