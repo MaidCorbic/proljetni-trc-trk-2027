@@ -180,6 +180,40 @@ html body .radio-dock #radioToggle{
 }
 
 </style>
+
+<style id="discipline-hero-photo-height-final">
+/* Restore a clean, full-height lake photo hero without text or decorative content. */
+html body.inner-page main#glavni-sadrzaj > section.inner-hero.discipline-hero.hero-photo-lakes{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:440px!important;
+  min-height:440px!important;
+  max-height:440px!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+}
+html body.inner-page main#glavni-sadrzaj > section.inner-hero.discipline-hero.hero-photo-lakes > img.inner-hero-photo{
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+}
+html body.inner-page main#glavni-sadrzaj > section.inner-hero.discipline-hero.hero-photo-lakes::before,
+html body.inner-page main#glavni-sadrzaj > section.inner-hero.discipline-hero.hero-photo-lakes::after{
+  pointer-events:none!important;
+}
+@media(max-width:700px){
+  html body.inner-page main#glavni-sadrzaj > section.inner-hero.discipline-hero.hero-photo-lakes{
+    height:300px!important;
+    min-height:300px!important;
+    max-height:300px!important;
+  }
+}
+</style>
+
 </head>
 <body class="inner-page">
 <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
