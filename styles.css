@@ -19192,3 +19192,173 @@ html body.homepage #pocetna.hero .hero-background-video{
 .pace-target-result>p{margin:7px 0 0;color:#fff;font-size:13px}
 .pace-target-error{min-height:0!important;color:#ffb5a8!important;font-weight:700}
 @media(max-width:760px){.pace-target{padding:17px 14px}.pace-target-grid{grid-template-columns:1fr}.pace-target-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.pace-target-fields input,.pace-target-fields select{min-height:50px;font-size:19px}}
+
+
+/* PACE TOOL — refined intro and input panel */
+html body.homepage #tempo.pace-tool{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #dcd7e8;
+  border-radius:20px;
+  background:linear-gradient(150deg,#fff 0%,#fbfaff 58%,#f1eff7 100%);
+  box-shadow:0 18px 48px rgba(33,27,58,.09);
+}
+html body.homepage #tempo.pace-tool:before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:5px;
+  background:linear-gradient(90deg,#ff765f 0%,#d5f36b 52%,#2f8069 100%);
+}
+html body.homepage #tempo .pace-tool-head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:18px 28px;
+  margin-bottom:28px;
+}
+html body.homepage #tempo .pace-tool-head>div:first-child{max-width:760px}
+html body.homepage #tempo .pace-tool-head .city-kicker{
+  display:inline-flex;
+  align-items:center;
+  padding:9px 13px;
+  border:1px solid rgba(33,27,58,.12);
+  border-radius:6px;
+  background:#d5f36b;
+  color:#211b3a;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.1em;
+}
+html body.homepage #tempo .pace-tool h2{
+  margin:17px 0 12px;
+  font-size:clamp(34px,4.6vw,54px);
+  line-height:.98;
+  letter-spacing:-.055em;
+}
+html body.homepage #tempo .pace-tool-head p{
+  max-width:610px;
+  color:#696477;
+  font-size:15px;
+  line-height:1.7;
+}
+html body.homepage #tempo .pace-tool-tag{
+  align-self:end;
+  padding:12px 15px;
+  border:1px solid #e2deeb;
+  border-radius:8px;
+  background:#fff;
+  color:#514b62;
+  font-size:10px;
+  letter-spacing:.075em;
+  box-shadow:0 4px 12px rgba(33,27,58,.04);
+}
+html body.homepage #tempo .pace-input-panel{
+  padding:23px;
+  border:1px solid #e1ddea;
+  border-radius:15px;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 7px 20px rgba(33,27,58,.045);
+}
+html body.homepage #tempo .pace-input-panel h3{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin:0 0 19px;
+  font-size:21px;
+}
+html body.homepage #tempo .pace-fields{gap:13px}
+html body.homepage #tempo .pace-fields label{
+  gap:8px;
+  color:#625d70;
+  font-size:12px;
+  font-weight:800;
+}
+html body.homepage #tempo .pace-fields input,
+html body.homepage #tempo .pace-fields select{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:53px;
+  padding:10px 13px;
+  border:1px solid #d9d4e2;
+  border-radius:9px;
+  background:#fbfaff;
+  color:#211b3a;
+  font:800 20px/1.2 var(--display);
+  box-shadow:inset 0 1px 2px rgba(33,27,58,.025);
+}
+html body.homepage #tempo .pace-fields input:focus-visible,
+html body.homepage #tempo .pace-fields select:focus-visible{
+  outline:3px solid rgba(213,243,107,.75);
+  outline-offset:2px;
+  border-color:#66866d;
+}
+html body.homepage #tempo .pace-help{
+  margin-top:15px;
+  color:#777184;
+  font-size:13px!important;
+  line-height:1.65;
+}
+@media(max-width:760px){
+  html body.homepage #tempo.pace-tool{
+    width:92%!important;
+    padding:23px 16px 20px!important;
+    margin-bottom:48px!important;
+    border-radius:16px!important;
+  }
+  html body.homepage #tempo .pace-tool-head{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:14px;
+    margin-bottom:22px;
+  }
+  html body.homepage #tempo .pace-tool h2{
+    max-width:100%;
+    margin:16px 0 11px;
+    font-size:clamp(35px,9.5vw,47px);
+    line-height:.98;
+  }
+  html body.homepage #tempo .pace-tool-head p{
+    font-size:14px;
+    line-height:1.65;
+  }
+  html body.homepage #tempo .pace-tool-tag{
+    align-self:flex-start;
+    padding:9px 12px;
+    font-size:9px;
+  }
+  html body.homepage #tempo .pace-input-panel{
+    padding:19px 15px;
+    border-radius:13px;
+  }
+  html body.homepage #tempo .pace-input-panel h3{
+    margin-bottom:16px;
+    font-size:20px;
+  }
+  html body.homepage #tempo .pace-fields{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px 11px;
+  }
+  html body.homepage #tempo .pace-fields label{
+    min-width:0;
+    font-size:12px;
+  }
+  html body.homepage #tempo .pace-fields input,
+  html body.homepage #tempo .pace-fields select{
+    min-height:50px;
+    padding:9px 10px;
+    font-size:19px;
+  }
+  html body.homepage #tempo .pace-help{
+    margin-top:15px;
+    font-size:13px!important;
+    line-height:1.6;
+  }
+}
+@media(max-width:390px){
+  html body.homepage #tempo.pace-tool{width:94%!important;padding:20px 12px 17px!important}
+  html body.homepage #tempo .pace-tool h2{font-size:35px}
+  html body.homepage #tempo .pace-fields{gap:12px 9px}
+}
