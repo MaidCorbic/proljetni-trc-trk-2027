@@ -19153,3 +19153,23 @@ html body.homepage #pocetna.hero .hero-format-link>b{
     margin-top:24px!important;
   }
 }
+
+
+/* HERO VIDEO — always show the real HD video on mobile, including reduced-motion devices. */
+html body.homepage #pocetna.hero .hero-video-layer,
+html body.homepage #pocetna.hero .hero-background-video{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+html body.homepage #pocetna.hero .hero-background-video{
+  width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+}
+@media(max-width:767px){
+  html body.homepage #pocetna.hero .hero-background-video{
+    object-position:55% center!important;
+  }
+}
