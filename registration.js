@@ -42,7 +42,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
         <div class="reg-payment" style="margin-bottom:18px">
           <strong>IZABERI FORMAT</strong>
           <div class="reg-choice-grid" role="radiogroup" aria-label="Format učešća">
-            <label class="reg-choice"><input type="radio" name="category" value="live" checked><span><strong>LIVE · TUZLA</strong><small>Trčanje isključivo na označenoj ruti unutar kompleksa Panonskih jezera u Tuzli. Ne bira se druga ruta.</small></span></label>
+            <label class="reg-choice"><input type="radio" name="category" value="live" checked><span><strong>LIVE · TUZLA</strong><small>Trčanje na službenoj crvenoj Stazi 3 oko Panonskih jezera ili na vlastitoj sigurnoj i javno dostupnoj ruti u Tuzli. Staza 3 nije obavezna.</small></span></label>
             <label class="reg-choice"><input type="radio" name="category" value="virtual"><span><strong>VIRTUAL · BILO GDJE</strong><small>Trčanje s lokacije po vlastitom izboru, uz GPS dokaz prema pravilima.</small></span></label>
           </div>
         </div>
@@ -75,15 +75,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
               </select>
             </div>
           </div>
-          <div class="reg-payment reg-medal-choice" style="margin-top:18px">
-            <strong>MEDALJA</strong>
-            <label class="reg-choice"><input id="reg-medal" type="checkbox"><span><strong>ŽELIM MEDALJU</strong><small>Označi ako želiš medalju. Adresa se traži samo za prijave koje odaberu medalju.</small></span></label>
-            <div class="reg-field full" id="reg-address-wrap" hidden style="margin-top:12px">
-              <label for="reg-address">ADRESA ZA DOSTAVU / PREUZIMANJE</label>
-              <input id="reg-address" type="text" maxlength="240" autocomplete="street-address" placeholder="Ulica i broj, naselje">
-              <span class="reg-help">Unesi adresu samo ako tražiš medalju. Organizator će objaviti način dostave ili preuzimanja.</span>
-            </div>
-          </div>
+
           <div class="reg-age" style="margin-top:18px">
             <span class="reg-age-mark" aria-hidden="true">18+</span>
             <label style="display:flex;gap:10px;align-items:flex-start"><input id="reg-adult" type="checkbox" required style="margin-top:4px"><span><strong>POTVRDA PUNOLJETNOSTI</strong>Potvrđujem da imam najmanje 18 godina na dan početka odabranog formata.</span></label>
@@ -94,7 +86,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
           <div class="reg-age" style="margin-top:12px">
             <label style="display:flex;gap:10px;align-items:flex-start"><input id="reg-privacy" type="checkbox" required style="margin-top:4px"><span>Pročitao/la sam obavijest o <a href="./privatnost.html" target="_blank" rel="noopener">privatnosti</a> i razumijem obradu podataka potrebnu za prijavu.</span></label>
           </div>
-          <p class="reg-help" style="margin-top:12px">U ovoj fazi ne tražimo adresu za dostavu medalje. Organizator će naknadno objaviti način preuzimanja ili dostave.</p>
+          <p class="reg-help" style="margin-top:12px">Finišerska medalja uključena je u kotizaciju za oba formata. Način ličnog preuzimanja i dostave, kao i posebna poštarina za dostavu, bit će objavljeni prije otvaranja prijava. Adresa se neće tražiti u ovom obrascu.</p>
           <div class="reg-actions">
             <span class="reg-help">Uplata nije uključena. Status uplate ostaje „na čekanju”.</span>
             <button class="reg-btn primary" id="reg-submit" type="submit">POŠALJI PRIJAVU</button>
@@ -184,8 +176,8 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
         email: user.email.toLowerCase(),
         city: form.querySelector("#reg-city").value.trim(),
         country: form.querySelector("#reg-country").value.trim(),
-        address: form.querySelector("#reg-medal").checked ? form.querySelector("#reg-address").value.trim() : null,
-        medal_requested: form.querySelector("#reg-medal").checked,
+        address: null,
+        medal_requested: true,
         birth_year: null,
         age: Number(form.querySelector("#reg-age").value),
         club: form.querySelector("#reg-club").value.trim() || null,
