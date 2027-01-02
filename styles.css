@@ -20282,3 +20282,31 @@ body.homepage .final-cta .home-registration-closed *{opacity:1!important;text-sh
  }
  body.homepage .final-cta .home-registration-closed strong{font-size:25px!important}
 }
+
+
+/* FAQ search: quick filters and clearer interactive feedback. */
+.faq-search-suggestions{
+  display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:11px 0 4px;
+}
+.faq-search-suggestions>span{
+  color:var(--muted,#647579);font-size:11px;font-weight:800;letter-spacing:.04em;
+}
+.faq-search-suggestions button{
+  appearance:none;border:1px solid rgba(33,27,58,.16);border-radius:999px;
+  padding:7px 11px;background:#fff;color:#211b3a;font:700 11px/1.2 "DM Sans",sans-serif;
+  cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.faq-search-suggestions button:hover{
+  background:#d5f36b;border-color:#211b3a;transform:translateY(-1px);
+}
+.faq-search-suggestions button:focus-visible{
+  outline:3px solid #ff826e;outline-offset:3px;
+}
+.faq-search-controls input{
+  min-width:0;
+}
+.faq-list details[hidden],.faq-list .faq-group[hidden]{display:none!important}
+@media(max-width:700px){
+  .faq-search-suggestions{gap:6px}
+  .faq-search-suggestions button{padding:7px 9px;font-size:10px}
+}
