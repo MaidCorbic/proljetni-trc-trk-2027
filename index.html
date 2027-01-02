@@ -1414,6 +1414,43 @@ body.homepage .hero-format-links .hero-format-live:hover .hero-format-action{
 }
 </style>
 
+
+<style id="live-section-clarity-redesign-v1">
+body.homepage #live .live-grid{align-items:start!important;gap:clamp(28px,4vw,58px)!important}
+body.homepage #live .live-intro-copy{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+body.homepage #live .live-intro-copy h2{margin:0 0 18px!important;max-width:10ch!important}
+body.homepage #live .live-intro-copy p{max-width:560px!important;margin:0 0 16px!important;line-height:1.7!important}
+body.homepage #live .live-intro-copy p.lead{margin-bottom:12px!important;font-size:clamp(17px,1.4vw,20px)!important;line-height:1.45!important}
+body.homepage #live .live-intro-copy .status-note{box-sizing:border-box!important;width:100%!important;max-width:560px!important;display:flex!important;align-items:flex-start!important;gap:13px!important;margin-top:8px!important;padding:17px 18px!important;border-left:4px solid #ff826e!important;border-radius:0 9px 9px 0!important;background:#f0edf7!important;color:#211b3a!important}
+body.homepage #live .live-intro-copy .status-note b{display:block!important;margin-bottom:5px!important;color:#211b3a!important;font-size:12px!important;letter-spacing:.045em!important}
+body.homepage #live .live-intro-copy .status-note small{display:block!important;color:#655f72!important;font-size:12px!important;line-height:1.5!important}
+body.homepage #live .live-status-board{box-sizing:border-box!important;min-width:0!important;padding:clamp(18px,2.2vw,26px)!important;border:1px solid rgba(213,243,107,.25)!important;border-radius:15px!important;background:linear-gradient(145deg,#211b3a 0%,#19152d 100%)!important;box-shadow:0 16px 38px rgba(12,9,28,.24),inset 0 1px 0 rgba(255,255,255,.06)!important}
+body.homepage #live .live-status-board-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:0 0 17px!important;border-bottom:1px solid rgba(255,255,255,.13)!important}
+body.homepage #live .live-status-board-head span{color:#d5f36b!important;font-size:10px!important;font-weight:900!important;letter-spacing:.11em!important;line-height:1.45!important}
+body.homepage #live .live-status-board-head b{flex:0 0 auto!important;padding:9px 11px!important;border-radius:5px!important;background:#ff826e!important;color:#211b3a!important;font-size:10px!important;font-weight:900!important;letter-spacing:.04em!important}
+body.homepage #live .live-status-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px!important;padding:17px 0!important;border-bottom:1px solid rgba(255,255,255,.12)!important}
+body.homepage #live .live-status-row>span{color:#aaa3bb!important;font-size:9px!important;font-weight:900!important;letter-spacing:.12em!important}
+body.homepage #live .live-status-row>strong{display:block!important;color:#d5f36b!important;font-family:"Barlow Condensed",sans-serif!important;font-size:clamp(17px,1.7vw,21px)!important;font-weight:900!important;line-height:1.2!important;letter-spacing:.015em!important;overflow-wrap:anywhere!important}
+body.homepage #live .live-status-row>small{display:block!important;color:#d1ccdc!important;font-size:13px!important;line-height:1.6!important}
+body.homepage #live .live-status-row.live-route-option{position:relative!important;padding-left:13px!important;border-left:3px solid #ff826e!important}
+body.homepage #live .live-status-row.live-route-option:nth-of-type(3){border-left-color:#d5f36b!important}
+body.homepage #live .live-status-foot{margin:17px 0 0!important;color:#d5f36b!important;font-size:9px!important;font-weight:900!important;line-height:1.6!important;letter-spacing:.07em!important}
+@media(max-width:700px){
+ body.homepage #live .live-grid{gap:25px!important}
+ body.homepage #live .live-intro-copy h2{max-width:none!important;margin-bottom:16px!important}
+ body.homepage #live .live-intro-copy p{font-size:15px!important;line-height:1.65!important;margin-bottom:13px!important}
+ body.homepage #live .live-intro-copy p.lead{font-size:17px!important;line-height:1.45!important}
+ body.homepage #live .live-intro-copy .status-note{padding:15px 14px!important;margin-top:6px!important}
+ body.homepage #live .live-status-board{padding:17px 15px!important;border-radius:13px!important}
+ body.homepage #live .live-status-board-head{align-items:flex-start!important;gap:9px!important;padding-bottom:14px!important}
+ body.homepage #live .live-status-board-head span{max-width:190px!important;font-size:9px!important}
+ body.homepage #live .live-status-board-head b{padding:8px 10px!important;font-size:9px!important}
+ body.homepage #live .live-status-row{padding:15px 0!important;gap:6px!important}
+ body.homepage #live .live-status-row>strong{font-size:18px!important;line-height:1.18!important}
+ body.homepage #live .live-status-row>small{font-size:13px!important;line-height:1.55!important}
+ body.homepage #live .live-status-foot{font-size:9px!important;line-height:1.55!important}
+}
+</style>
 </head>
 <body class="homepage">
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
@@ -1594,14 +1631,14 @@ body.homepage .hero-format-links .hero-format-live:hover .hero-format-action{
   <section class="section live-section" id="live">
     <div class="section-label"><span>03</span> / LIVE TUZLA</div>
     <div class="live-grid">
-      <div><h2><span class="heading-first-word" style="color:#ff826e!important;-webkit-text-fill-color:#ff826e!important">TVOJ</span> KORAK.<br>TVOJ <em><span class="heading-coral-word">START.</span></em></h2><p class="lead">Više distanci, jedan grad i dvije mogućnosti za LIVE rutu.</p><p>Odaberi službenu crvenu Stazu 3 u kompleksu Panonskih jezera ili vlastitu sigurnu i javno dostupnu rutu u Tuzli. U oba slučaja ukupna GPS distanca mora odgovarati prijavljenoj kategoriji.</p><div class="status-note"><span class="status-dot"></span><div><b>STAZA 3 ILI VLASTITA RUTA</b><small>Ista prijavljena distanca i isti uslovi verifikacije.</small></div></div></div>
-      <div class="live-status-board" aria-label="Status informacija za LIVE format">
-        <div class="live-status-board-head"><span>LIVE TUZLA / STATUS INFORMACIJA</span><b>IZBOR RUTE</b></div>
-        <div class="live-status-row"><span>01 / OPCIJA A</span><strong>CRVENA STAZA 3 · 2,1 KM</strong><small>Mapirana ruta oko Panonskih jezera, Slanih slapova i Centralnog gradskog parka.</small></div>
-        <div class="live-status-row"><span>02 / OPCIJA B</span><strong>VLASTITA RUTA U TUZLI</strong><small>Učesnik bira sigurnu i javno dostupnu trasu po želji.</small></div>
-        <div class="live-status-row"><span>03 / SATNICA</span><strong>U PRIPREMI</strong><small>Vrijeme starta i raspored disciplina još nisu potvrđeni.</small></div>
-        <div class="live-status-row"><span>04 / INFORMACIJE</span><strong>DETALJI U PRIPREMI</strong><small>Dodatne informacije o načinu učešća bit će objavljene prije početka.</small></div>
-        <p class="live-status-foot">OBJE OPCIJE VAŽE ZA SVE DISTANCE · GPS DISTANCA MORA ODGOVARATI PRIJAVLJENOJ KATEGORIJI</p>
+      <div class="live-intro-copy"><h2><span class="heading-first-word" style="color:#ff826e!important;-webkit-text-fill-color:#ff826e!important">TVOJ</span> KORAK.<br>TVOJ <em><span class="heading-coral-word">START.</span></em></h2><p class="lead">Dvije LIVE rute. Pet distanci. Jedan cilj — tvoj proljetni izazov u Tuzli.</p><p>Izaberi službenu crvenu Stazu 3 u kompleksu Panonskih jezera ili svoju sigurnu, javno dostupnu rutu u Tuzli. Koju god opciju odabereš, potrebno je završiti distancu za koju si prijavljen/a i sačuvati GPS zapis.</p><div class="status-note"><span class="status-dot"></span><div><b>ISTI USLOVI ZA OBJE RUTE</b><small>Izbor trase ne mijenja distancu, provjeru rezultata ni uslove za medalju.</small></div></div></div>
+      <div class="live-status-board" aria-label="LIVE Tuzla: dvije mogućnosti rute i osnovne informacije">
+        <div class="live-status-board-head"><span>LIVE TUZLA · IZABERI SVOJU RUTU</span><b>2 MOGUĆNOSTI</b></div>
+        <div class="live-status-row live-route-option"><span>OPCIJA 01</span><strong>SLUŽBENA CRVENA STAZA 3</strong><small>Označena ruta oko Panonskih jezera, Slanih slapova i Centralnog gradskog parka. Jedan krug iznosi približno 2,1 km.</small></div>
+        <div class="live-status-row live-route-option"><span>OPCIJA 02</span><strong>VLASTITA RUTA U TUZLI</strong><small>Odaberi drugu sigurnu i javno dostupnu trasu u Tuzli. Nije obavezno trčati na Stazi 3.</small></div>
+        <div class="live-status-row"><span>PERIOD UČEŠĆA</span><strong>1. MART – 20. APRIL 2027.</strong><small>LIVE učešće je individualno; zajednički start nije predviđen.</small></div>
+        <div class="live-status-row"><span>DISTANCE I GPS PROVJERA</span><strong>5K · 10K · 15K · 21K · 42K</strong><small>GPS zapis mora potvrditi ukupnu distancu izabrane kategorije. Detaljne tehničke upute bit će objavljene prije aktivacije prijava.</small></div>
+        <p class="live-status-foot">STAZU BIRAŠ TI · DISTANCA I USLOVI VERIFIKACIJE OSTAJU ISTI</p>
       </div>
     </div>
   </section>
