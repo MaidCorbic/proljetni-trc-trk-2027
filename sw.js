@@ -1,5 +1,5 @@
 /* Proljetni Trč-Trk Tuzla 2027 — reliable network-first cache, offline fallback. */
-const CACHE_NAME = "trc-trk-shell-v12";
+const CACHE_NAME = "trc-trk-shell-v13";
 const CACHE_PREFIX = "trc-trk-shell-";
 const SHELL_URLS = ["./", "./styles.css", "./medal-fix.css"];
 
