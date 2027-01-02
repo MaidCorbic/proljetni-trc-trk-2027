@@ -140,6 +140,16 @@ html body .radio-dock #radioToggle{
 }
 
 </style>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
+          .then(function (registration) { return registration.update(); })
+          .catch(function () {});
+      }, { once: true });
+    }
+  </script>
 </head>
 <body class="inner-page">
 <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
