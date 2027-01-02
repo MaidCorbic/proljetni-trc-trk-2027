@@ -184,6 +184,16 @@
     }
     @media(max-width:370px){.admin-mobile-nav a{font-size:9px}.admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
+          .then(function (registration) { return registration.update(); })
+          .catch(function () {});
+      }, { once: true });
+    }
+  </script>
 </head>
 <body>
   <main class="admin-page">
