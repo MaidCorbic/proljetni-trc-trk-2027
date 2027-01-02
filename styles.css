@@ -18913,3 +18913,27 @@ html body.homepage .hero-inner>.hero-buttons>a.button-outline::after {
   font-size:11px!important;
  }
 }
+
+
+/* COOL FM PANEL — keep the player clear of the hero heading and video content. */
+html body .radio-dock .header-radio-panel{
+  position:fixed!important;
+  top:auto!important;
+  right:12px!important;
+  bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;
+  left:auto!important;
+  z-index:99999!important;
+  width:min(320px,calc(100vw - 24px))!important;
+  max-height:min(58svh,440px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.38),6px 6px 0 #ff765f!important;
+}
+@media(max-width:700px){
+  html body .radio-dock .header-radio-panel{
+    right:12px!important;
+    bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;
+    width:min(320px,calc(100vw - 24px))!important;
+    max-height:55svh!important;
+  }
+}
