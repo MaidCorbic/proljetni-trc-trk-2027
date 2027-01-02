@@ -104,8 +104,8 @@ const prefersReducedMotion = window.matchMedia(
       imp(distanceLabel,"background","transparent"); imp(distanceLabel,"background-image","none");
       imp(distanceLabel,"border","0"); imp(distanceLabel,"border-radius","0"); imp(distanceLabel,"box-shadow","none");
       imp(distanceLabel,"backdrop-filter","none"); imp(distanceLabel,"overflow","visible");
-      imp(a11yButton,"grid-column","3"); imp(a11yButton,"grid-row","1");
-      imp(menuToggle,"grid-column","4"); imp(menuToggle,"grid-row","1");
+      imp(menuToggle,"grid-column","3"); imp(menuToggle,"grid-row","1");
+      imp(a11yButton,"grid-column","4"); imp(a11yButton,"grid-row","1");
       for (const control of [a11yButton,menuToggle]) {
         imp(control,"position","static"); imp(control,"transform","none");
         imp(control,"width","42px"); imp(control,"min-width","42px"); imp(control,"height","42px");
