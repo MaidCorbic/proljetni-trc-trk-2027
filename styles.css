@@ -19827,3 +19827,37 @@ html body.inner-page main section.inner-hero > .inner-hero-number {
     transform:none!important;
   }
 }
+
+/* FINAL INNER HERO CORRECTION — remove BOTH decorative pseudo-elements and restore the tall photo hero. */
+html body.inner-page section.inner-hero::before,
+html body.inner-page section.inner-hero:before,
+html body.inner-page section.inner-hero::after,
+html body.inner-page section.inner-hero:after {
+  content:none!important;
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:none!important;
+}
+html body.inner-page section.inner-hero {
+  height:clamp(480px,68svh,600px)!important;
+  min-height:clamp(480px,68svh,600px)!important;
+  max-height:600px!important;
+  padding:0!important;
+}
+html body.inner-page section.inner-hero > img.inner-hero-photo {
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  filter:none!important;
+  transform:none!important;
+}
