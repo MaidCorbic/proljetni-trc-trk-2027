@@ -183,6 +183,11 @@
       .admin-btn{min-height:46px}
     }
     @media(max-width:370px){.admin-mobile-nav a{font-size:9px}.admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+    .admin-toolbar-extended{grid-template-columns:minmax(220px,1.5fr) repeat(2,minmax(145px,.8fr));}
+    .admin-toolbar-extended .admin-btn{align-self:end;min-height:42px}
+    #admin-sync-status{margin-left:auto;text-align:right}
+    @media(max-width:760px){.admin-toolbar-extended{grid-template-columns:1fr}#admin-sync-status{margin-left:0;text-align:left}}
   </style>
 
   <script>
@@ -260,12 +265,16 @@
             </div>
             <p class="admin-help" id="payment-overview">Pregled uplata će se prikazati nakon učitavanja podataka.</p>
           </section>
-          <div id="admin-list" class="admin-toolbar" aria-label="Filteri prijava">
+          <div id="admin-list" class="admin-toolbar admin-toolbar-extended" aria-label="Filteri prijava">
             <label class="admin-filter">Pretraga učesnika<input id="admin-search" type="search" placeholder="Ime, grad ili email…" autocomplete="off"></label>
             <label class="admin-filter">Format<select id="admin-category"><option value="">Svi formati</option><option value="live">LIVE Tuzla</option><option value="virtual">VIRTUAL</option></select></label>
-            <label class="admin-filter">Status<select id="admin-status-filter"><option value="">Svi statusi</option><option value="pending">Zaprimljeno</option><option value="confirmed">Prijava potvrđena</option><option value="verified">Rezultat verifikovan</option><option value="rejected">Odbijeno</option></select></label>
+            <label class="admin-filter">Status prijave<select id="admin-status-filter"><option value="">Svi statusi</option><option value="pending">Zaprimljeno</option><option value="confirmed">Prijava potvrđena</option><option value="verified">Rezultat verifikovan</option><option value="rejected">Odbijeno</option></select></label>
+            <label class="admin-filter">Status uplate<select id="admin-payment-filter"><option value="">Sve uplate</option><option value="pending">Nije evidentirano</option><option value="paid">Plaćeno</option><option value="refunded">Vraćeno</option></select></label>
+            <label class="admin-filter">Status medalje<select id="admin-medal-filter"><option value="">Sve medalje</option><option value="not_ready">Nije spremna</option><option value="ready">Spremna</option><option value="sent">Poslana</option><option value="collected">Preuzeta</option></select></label>
+            <label class="admin-filter">Vrijeme prijave<select id="admin-date-filter"><option value="">Sve prijave</option><option value="7">Zadnjih 7 dana</option><option value="30">Zadnjih 30 dana</option><option value="90">Zadnjih 90 dana</option></select></label>
+            <button id="admin-reset-filters" class="admin-btn secondary" type="button">Poništi filtere</button>
           </div>
-          <div class="admin-results-line"><span id="dashboard-message" class="admin-status" role="status">Učitavanje…</span><span id="admin-visible-count">0 prikazanih</span></div>
+          <div class="admin-results-line"><span id="dashboard-message" class="admin-status" role="status">Učitavanje…</span><span id="admin-visible-count">0 prikazanih</span><span id="admin-sync-status" class="admin-status">Baza još nije osvježena.</span></div>
           <div class="admin-note admin-export-note"><strong>IZVOZ</strong><span>CSV izvoz preuzima trenutno filtriranu listu. Sadrži lične podatke i namijenjen je samo ovlaštenom organizatoru — čuvaj ga privatno.</span></div>
           <div class="table-wrap">
             <table>
@@ -282,6 +291,6 @@
       </section>
     </div>
   </main>
-  <script type="module" src="./admin.js?v=release-20270102-cachefix-01"></script>
+  <script type="module" src="./admin.js?v=admin-db-tools-20270102-1"></script>
 </body>
 </html>
