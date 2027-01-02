@@ -982,7 +982,7 @@ const prefersReducedMotion = window.matchMedia(
     .toLocaleLowerCase("bs")
     .replace(/đ/g, "d")
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
@@ -1024,7 +1024,7 @@ const prefersReducedMotion = window.matchMedia(
     const filterFaq = () => {
       const rawQuery = faqSearch.value.trim();
       const normalizedQuery = normalizeFaqText(rawQuery);
-      const terms = normalizedQuery.split(/\\s+/).filter(Boolean);
+      const terms = normalizedQuery.split(/\s+/).filter(Boolean);
       let visible = 0;
 
       indexedFaq.forEach(({ item, text }) => {
