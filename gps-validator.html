@@ -63,6 +63,16 @@ html body .site-header .mobile-a11y-actions button,html>.site-header .mobile-a11
 html body .site-header .mobile-a11y-actions button span,html>.site-header .mobile-a11y-actions button span{color:#fff!important;font:700 10px/1.3 "DM Sans",sans-serif!important}
 }
 </style>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
+          .then(function (registration) { return registration.update(); })
+          .catch(function () {});
+      }, { once: true });
+    }
+  </script>
 </head>
 <body>
 <header class="site-header"><a class="brand brand-logo" href="./index.html"><img src="./logo.svg?v=shared-footer-final-20270101-62" alt="Proljetni Trč-Trk Tuzla 2027"></a>
