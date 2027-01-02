@@ -2110,6 +2110,59 @@ footer.footer .footer-bottom>a{
     background:#211b3a!important;
   }
 }
+
+/* MOBILE FOOTER — readable type and no artificial empty tail */
+@media(max-width:700px){
+  html body footer.footer{
+    height:auto!important;
+    min-height:0!important;
+    flex:0 0 auto!important;
+    margin-bottom:0!important;
+    padding:26px 18px calc(14px + env(safe-area-inset-bottom))!important;
+  }
+  html body footer.footer .footer-topline{
+    font-size:11px!important;
+    line-height:1.55!important;
+    margin-bottom:20px!important;
+    padding-bottom:15px!important;
+  }
+  html body footer.footer .footer-tagline{
+    font-size:14px!important;
+    line-height:1.65!important;
+  }
+  html body footer.footer .footer-location{
+    font-size:13px!important;
+    line-height:1.5!important;
+  }
+  html body footer.footer .footer-column-title{
+    font-size:14px!important;
+    line-height:1.3!important;
+    margin-bottom:11px!important;
+  }
+  html body footer.footer .footer-link-column{
+    gap:10px!important;
+  }
+  html body footer.footer .footer-link-column a{
+    font-size:14px!important;
+    line-height:1.55!important;
+  }
+  html body footer.footer .footer-bottom{
+    min-height:0!important;
+    margin-top:22px!important;
+    padding-top:14px!important;
+    padding-bottom:0!important;
+    font-size:12px!important;
+    line-height:1.5!important;
+  }
+  html body footer.footer .footer-bottom>a{
+    top:14px!important;
+    font-size:12px!important;
+  }
+}
+@media(max-width:380px){
+  html body footer.footer .footer-link-column a{font-size:13px!important}
+}
+
 </style>
 <footer class="footer" aria-label="Podnožje stranice">
   <div class="footer-topline">
