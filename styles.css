@@ -19752,3 +19752,18 @@ section.inner-hero:after {
   box-shadow:none!important;
   background:none!important;
 }
+
+/* PRAVILA HERO — ukloni samo dekorativni zeleni krug; fotografija, tekst i raspored ostaju netaknuti. */
+html body.inner-page section.inner-hero.hero-photo-square::before,
+html body.inner-page section.inner-hero.hero-photo-square::after,
+html body.inner-page section.inner-hero.hero-photo-square:before,
+html body.inner-page section.inner-hero.hero-photo-square:after {
+  content:none!important;
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:none!important;
+}
