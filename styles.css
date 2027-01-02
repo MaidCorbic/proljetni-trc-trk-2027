@@ -18477,3 +18477,20 @@ html body .site-header .mobile-a11y-actions{display:grid!important;grid-template
 html body .site-header .mobile-a11y-actions button{min-height:56px!important;padding:12px!important;border:1px solid #d5f36b!important;border-radius:10px!important;background:#302747!important;color:#d5f36b!important;font-size:16px!important;font-weight:900!important}
 html body .site-header .mobile-a11y-actions button span{color:#fff!important;font-size:12px!important}
 @media(max-width:520px){html body .site-header>.mobile-a11y-panel{top:72px!important;right:10px!important;width:calc(100vw - 20px)!important;max-height:calc(100dvh - 90px)!important}html body .site-header .mobile-a11y-actions{grid-template-columns:1fr!important}}
+
+
+/* FINAL A11Y BUTTON FIX — header is portalled to <html>, so body-based selectors miss it. */
+html>.site-header>.mobile-a11y-toggle,body .site-header>.mobile-a11y-toggle{
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
+ width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important;min-height:42px!important;margin:0!important;padding:4px!important;
+ border:2px solid #142c35!important;border-radius:9px!important;background:linear-gradient(145deg,#e5ff83 0%,#c9ed5c 100%)!important;
+ color:#142c35!important;box-shadow:3px 3px 0 #ff765f,0 5px 14px rgba(20,44,53,.12)!important;
+ font:900 8px/1 "Manrope",sans-serif!important;letter-spacing:.06em!important;cursor:pointer!important;opacity:1!important;filter:none!important;
+}
+html>.site-header>.mobile-a11y-toggle svg,body .site-header>.mobile-a11y-toggle svg{
+ display:block!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;flex:0 0 19px!important;
+ fill:none!important;stroke:#142c35!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html>.site-header>.mobile-a11y-toggle span,body .site-header>.mobile-a11y-toggle span{display:block!important;color:#142c35!important;font:900 8px/1 "Manrope",sans-serif!important}
+html>.site-header>.mobile-a11y-toggle:hover,body .site-header>.mobile-a11y-toggle:hover{transform:translateY(-1px)!important;box-shadow:3px 4px 0 #ff765f!important}
+html>.site-header>.mobile-a11y-toggle:focus-visible,body .site-header>.mobile-a11y-toggle:focus-visible{outline:3px solid #705a9b!important;outline-offset:3px!important}
