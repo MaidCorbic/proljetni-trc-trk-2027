@@ -37,7 +37,7 @@ if (form && supabaseUrl && supabaseAnonKey && !supabaseUrl.includes("YOUR_")) {
       <section class="reg-official-preview">
         <p class="reg-step-label">PRIJAVA / PROLJETNI TRČ-TRK 2027</p>
         <h2>Prijavi svoje učešće.</h2>
-        <p class="reg-intro">Prvo potvrdi e-mail adresu. Nakon potvrde popuni prijavu. Nema online naplate.</p>
+        <p class="reg-intro">Prvo potvrdi e-mail adresu. Nakon potvrde popuni prijavu. Planirana kotizacija: 25 KM za LIVE i 20 KM za VIRTUAL, jednako za sve distance. Finišerska medalja je uključena; eventualna poštarina za dostavu obračunava se posebno. Online naplata nije aktivna.</p>
 
         <div class="reg-payment" style="margin-bottom:18px">
           <strong>IZABERI FORMAT</strong>
