@@ -19914,3 +19914,120 @@ html body.inner-page section.inner-hero.info-page-hero > img.inner-hero-photo {
     min-height: 520px !important;
   }
 }
+
+/* RESULTS GUIDE — clear step badges and aligned cards on desktop and mobile. */
+.results-help-grid {
+  align-items: stretch !important;
+  gap: 16px !important;
+}
+.results-help-card {
+  grid-template-columns: 76px minmax(0, 1fr) !important;
+  column-gap: 18px !important;
+  row-gap: 12px !important;
+  align-items: start !important;
+  min-height: 190px !important;
+  padding: 25px 24px !important;
+  border: 1px solid #e4e7df !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 8px 24px rgba(20, 44, 53, .055) !important;
+}
+.results-help-card > .results-step-badge {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  width: 70px !important;
+  min-width: 70px !important;
+  height: 66px !important;
+  padding: 7px 5px !important;
+  border-radius: 12px !important;
+  background: #eeedf4 !important;
+  color: #514b70 !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+}
+.results-help-card > .results-step-badge b {
+  display: block !important;
+  color: #ff765f !important;
+  font: 900 19px/1 var(--display, sans-serif) !important;
+  letter-spacing: -.03em !important;
+}
+.results-help-card > .results-step-badge small {
+  display: block !important;
+  max-width: 100% !important;
+  color: #514b70 !important;
+  font: 900 10px/1.12 var(--display, sans-serif) !important;
+  letter-spacing: .035em !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+.results-help-card h3 {
+  align-self: center !important;
+  margin: 2px 0 8px !important;
+  font-size: clamp(19px, 1.6vw, 22px) !important;
+  line-height: 1.16 !important;
+  overflow-wrap: anywhere !important;
+}
+.results-help-card p {
+  grid-column: 2 !important;
+  margin: 0 !important;
+  font-size: 14px !important;
+  line-height: 1.75 !important;
+}
+@media (max-width: 760px) {
+  .results-help-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 13px !important;
+  }
+  .results-help-card {
+    grid-template-columns: 66px minmax(0, 1fr) !important;
+    column-gap: 14px !important;
+    row-gap: 10px !important;
+    min-height: 0 !important;
+    padding: 18px 16px !important;
+    border-radius: 16px !important;
+  }
+  .results-help-card > .results-step-badge {
+    width: 62px !important;
+    min-width: 62px !important;
+    height: 60px !important;
+    border-radius: 11px !important;
+  }
+  .results-help-card > .results-step-badge b {
+    font-size: 18px !important;
+  }
+  .results-help-card > .results-step-badge small {
+    font-size: 9px !important;
+    letter-spacing: .02em !important;
+  }
+  .results-help-card h3 {
+    align-self: center !important;
+    margin: 0 0 5px !important;
+    font-size: clamp(18px, 5vw, 21px) !important;
+    line-height: 1.15 !important;
+  }
+  .results-help-card p {
+    grid-column: 2 !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+  }
+}
+@media (max-width: 380px) {
+  .results-help-card {
+    grid-template-columns: 58px minmax(0, 1fr) !important;
+    column-gap: 11px !important;
+    padding: 16px 13px !important;
+  }
+  .results-help-card > .results-step-badge {
+    width: 56px !important;
+    min-width: 56px !important;
+    height: 56px !important;
+  }
+  .results-help-card > .results-step-badge small {
+    font-size: 8px !important;
+  }
+}
