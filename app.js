@@ -1214,3 +1214,104 @@ const prefersReducedMotion = window.matchMedia(
     window.requestAnimationFrame(updateRadioDock);
   },{passive:true});
 })();
+
+
+/* Previous-event aggregate stats: fetch accurate totals, animate on first scroll reveal. */
+(function initLegacyRaceStats(){
+  const root=document.querySelector("[data-legacy-stats]");
+  if(!root) return;
+  const status=document.querySelector("[data-legacy-status]");
+  const nodes={
+    participants:root.querySelector('[data-legacy-count="participants"]'),
+    kilometres:root.querySelector('[data-legacy-count="kilometres"]'),
+    pace:root.querySelector('[data-legacy-count="pace"]')
+  };
+  const locale="bs-BA";
+  let values=null;
+  let started=false;
+  const formatInt=new Intl.NumberFormat(locale,{maximumFractionDigits:0});
+  const formatKm=new Intl.NumberFormat(locale,{minimumFractionDigits:1,maximumFractionDigits:1});
+  function paceLabel(seconds){
+    if(!Number.isFinite(seconds)||seconds<=0) return "—";
+    const whole=Math.round(seconds);
+    const minutes=Math.floor(whole/60);
+    const remainder=String(whole%60).padStart(2,"0");
+    return minutes+":"+remainder;
+  }
+  function animateNumber(node,target,formatter,duration=1450){
+    if(!node) return;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      node.textContent=formatter(target);return;
+    }
+    const start=performance.now();
+    const tick=now=>{
+      const progress=Math.min(1,(now-start)/duration);
+      const eased=1-Math.pow(1-progress,4);
+      node.textContent=formatter(target*eased);
+      if(progress<1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  function reveal(){
+    if(started||!values) return;
+    started=true;
+    animateNumber(nodes.participants,values.participants,n=>formatInt.format(Math.round(n)));
+    animateNumber(nodes.kilometres,values.kilometres,n=>formatKm.format(n));
+    if(nodes.pace) nodes.pace.textContent=paceLabel(values.paceSeconds);
+  }
+  const observer=("IntersectionObserver" in window)
+    ? new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting)){reveal();observer.disconnect();}
+      },{threshold:.28})
+    : null;
+  if(observer) observer.observe(root);
+  else window.addEventListener("load",reveal,{once:true});
+
+  async function load(){
+    try{
+      const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2.49.1");
+      const config=await import("./supabase-config.js");
+      if(!config.supabaseUrl||!config.supabaseAnonKey||config.supabaseUrl.includes("YOUR_")) throw new Error("Javni izvor nije konfigurisan.");
+      const client=createClient(config.supabaseUrl,config.supabaseAnonKey);
+      const {data:participants,error:participantError}=await client
+        .from("participants").select("id",{count:"exact",head:true}).eq("registration_status","approved");
+      if(participantError) throw participantError;
+      const {data:activities,error:activityError}=await client
+        .from("activity_submissions")
+        .select("distance_km,duration_seconds,activity_type")
+        .eq("review_status","approved")
+        .in("activity_type",["running","walking"]);
+      if(activityError) throw activityError;
+      const {data:allStats,error:statsError}=await client.rpc("get_public_event_stats");
+      if(statsError) throw statsError;
+      const kilometres=Number(allStats?.kilometres);
+      if(!Number.isFinite(kilometres)||kilometres<0) throw new Error("Statistika kilometara nije validna.");
+      let timedKm=0,timedSeconds=0,paceActivityCount=0,timedActivityCount=0;
+      (Array.isArray(activities)?activities:[]).forEach(item=>{
+        const km=Number(item.distance_km),seconds=Number(item.duration_seconds);
+        if(!Number.isFinite(km)||km<=0) return;
+        paceActivityCount++;
+        if(Number.isFinite(seconds)&&seconds>0){timedKm+=km;timedSeconds+=seconds;timedActivityCount++;}
+      });
+      const paceSeconds=paceActivityCount>0&&timedActivityCount===paceActivityCount&&timedKm>0?timedSeconds/timedKm:null;
+      values={
+        participants:Number(participants?.length||0),
+        kilometres,
+        paceSeconds
+      };
+      if(!Number.isFinite(values.participants)) throw new Error("Broj prijava nije validan.");
+      if(!values.paceSeconds) {
+        if(nodes.pace) nodes.pace.textContent="N/D";
+        if(status) status.textContent="Prijave i kilometri učitani su iz potvrđenih podataka; ponderisani pace nije moguće prikazati jer nemaju sve uključene aktivnosti validno vrijeme.";
+      } else if(status){
+        status.textContent="Podaci iz potvrđenih prijava i aktivnosti. Pace = zbir trajanja ÷ zbir kilometara (trčanje i hodanje).";
+      }
+      if(!started&&root.getBoundingClientRect().top<window.innerHeight) reveal();
+    }catch(error){
+      console.warn("Previous race public summary unavailable:",error);
+      if(status) status.textContent="Zbirna statistika trenutno nije dostupna. Ne prikazujemo probne ni izmišljene vrijednosti.";
+      Object.values(nodes).forEach(node=>{if(node) node.textContent="—";});
+    }
+  }
+  load();
+})();
