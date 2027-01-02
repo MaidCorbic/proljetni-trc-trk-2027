@@ -7,7 +7,7 @@
   <title>Rezultati i verifikacija | Proljetni Trč-Trk Tuzla 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=rezultati-ring-off-20270102">
+  <link rel="stylesheet" href="./styles.css?v=rezultati-gps-height-20270102">
 
   <script>document.documentElement.classList.add("site-access-checking");</script>
 <style id="shared-footer-hardfix">
@@ -173,6 +173,58 @@ html body.inner-page section.inner-hero.hero-photo-lakes:after {
   pointer-events: none !important;
 }
 </style>
+
+<style id="results-photo-hero-final">
+/* Rezultati: fotografija iste visine kao GPS hero; ukloniti sav tekst i dekoracije iznad fotografije. */
+html body.inner-page #results-photo-hero {
+  position: relative !important;
+  display: block !important;
+  height: 560px !important;
+  min-height: 560px !important;
+  max-height: none !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+html body.inner-page #results-photo-hero > img.inner-hero-photo {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html body.inner-page #results-photo-hero > :not(img.inner-hero-photo) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+html body.inner-page #results-photo-hero::before,
+html body.inner-page #results-photo-hero:before,
+html body.inner-page #results-photo-hero::after,
+html body.inner-page #results-photo-hero:after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+@media (max-width: 700px) {
+  html body.inner-page #results-photo-hero {
+    height: 520px !important;
+    min-height: 520px !important;
+  }
+}
+</style>
 </head>
 <body class="inner-page">
 <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
@@ -229,7 +281,7 @@ html body.inner-page section.inner-hero.hero-photo-lakes:after {
 </div>
 
 <main id="glavni-sadrzaj">
-<section class="inner-hero info-page-hero hero-photo-lakes" style="position:relative!important;isolation:isolate!important;overflow:hidden!important;background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Tuzla_-_slana_jezera.jpg/960px-Tuzla_-_slana_jezera.jpg')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important" aria-label="Fotografija događaja">
+<section id="results-photo-hero" class="inner-hero info-page-hero hero-photo-lakes" style="position:relative!important;isolation:isolate!important;overflow:hidden!important;background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Tuzla_-_slana_jezera.jpg/960px-Tuzla_-_slana_jezera.jpg')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important" aria-label="Fotografija događaja">
     <img class="inner-hero-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Tuzla_-_slana_jezera.jpg/960px-Tuzla_-_slana_jezera.jpg" alt="Panonska slana jezera u Tuzli" fetchpriority="high" decoding="async" style="position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center center!important;z-index:0!important;opacity:1!important;visibility:visible!important;pointer-events:none!important">
 </section>
 
