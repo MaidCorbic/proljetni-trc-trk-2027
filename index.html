@@ -2155,5 +2155,34 @@ html>.site-header .scroll-distance-label .scroll-distance-unit{color:#142c35!imp
  html>.site-header .scroll-distance-label .scroll-distance-unit{font-size:9px!important}
 }
 </style>
+
+<style id="header-km-no-shimmer-and-readable-size">
+/* Remove the animated shine pseudo-element that was still visible over the KM counter. */
+html>.site-header>.scroll-distance-label::before,
+html>.site-header>.scroll-distance-label::after{
+  content:none!important;display:none!important;animation:none!important;
+  background:none!important;opacity:0!important;
+}
+html>.site-header>.scroll-distance-label{
+  width:116px!important;min-width:116px!important;max-width:116px!important;
+  height:40px!important;min-height:40px!important;
+  background:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:0!important;gap:5px!important;overflow:visible!important;
+}
+html>.site-header>.scroll-distance-label strong{
+  font-size:23px!important;font-weight:900!important;letter-spacing:-.04em!important;
+  color:#2f8069!important;-webkit-text-fill-color:#2f8069!important;
+}
+html>.site-header>.scroll-distance-label .scroll-distance-unit{
+  font-size:11px!important;font-weight:900!important;
+  color:#142c35!important;-webkit-text-fill-color:#142c35!important;
+}
+@media(max-width:390px){
+ html>.site-header>.scroll-distance-label{width:104px!important;min-width:104px!important;max-width:104px!important}
+ html>.site-header>.scroll-distance-label strong{font-size:21px!important}
+ html>.site-header>.scroll-distance-label .scroll-distance-unit{font-size:10px!important}
+}
+</style>
 </body>
 </html>
