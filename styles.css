@@ -18494,3 +18494,34 @@ html>.site-header>.mobile-a11y-toggle svg,body .site-header>.mobile-a11y-toggle 
 html>.site-header>.mobile-a11y-toggle span,body .site-header>.mobile-a11y-toggle span{display:block!important;color:#142c35!important;font:900 8px/1 "Manrope",sans-serif!important}
 html>.site-header>.mobile-a11y-toggle:hover,body .site-header>.mobile-a11y-toggle:hover{transform:translateY(-1px)!important;box-shadow:3px 4px 0 #ff765f!important}
 html>.site-header>.mobile-a11y-toggle:focus-visible,body .site-header>.mobile-a11y-toggle:focus-visible{outline:3px solid #705a9b!important;outline-offset:3px!important}
+
+
+/* TRUE CENTER — anchor the complete COOL FM control to viewport center. */
+html body .radio-dock{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+html body .radio-dock > #headerRadio{
+  position:absolute!important;
+  left:50%!important;
+  right:auto!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  margin:0!important;
+  width:190px!important;
+  max-width:calc(100vw - 28px)!important;
+  flex:none!important;
+}
+html body .radio-dock #radioToggle{
+  width:100%!important;
+  margin:0!important;
+}
+@media(max-width:700px){
+  html body .radio-dock > #headerRadio{width:170px!important}
+}
+@media(max-width:360px){
+  html body .radio-dock > #headerRadio{width:158px!important}
+}
