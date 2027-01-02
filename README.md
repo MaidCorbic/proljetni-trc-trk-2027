@@ -6,7 +6,7 @@ Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 - LIVE Tuzla: individualni izazov bez zajedničkog okupljanja, planirani period 1. mart – 20. april 2027.
 - VIRTUAL BiH: 5. mart – 25. april 2027.
 - Pet utvrđenih distanci za oba formata: 5K, 10K, 15K, 21K i 42K.
-- Projektna pravila verzije 1.0 su nacrt i čekaju konačno usvajanje. LIVE je individualni izazov u Tuzli i odvija se isključivo na službenoj crvenoj Stazi 3 u kompleksu Panonskih jezera. Vlastita alternativna ruta nije dozvoljena. Za obje mogućnosti važi ista prijavljena distanca (5K, 10K, 15K, 21K ili 42K) i GPS dokaz prema konačnim tehničkim uputama. Događaj nije klasična ulična utrka sa zajedničkim startom, policijskom pratnjom ili zatvaranjem saobraćaja. Prijava i učešće planirani su isključivo za punoljetne osobe (18+); način provjere punoljetnosti, sigurnosne smjernice i konačna politika privatnosti još zahtijevaju potvrdu.
+- Projektna pravila verzije 1.0 su nacrt i čekaju konačno usvajanje. LIVE je individualni izazov u Tuzli. Učesnik može koristiti službenu crvenu Stazu 3 u kompleksu Panonskih jezera ili drugu vlastitu sigurnu i javno dostupnu rutu u Tuzli. Ova alternativna ruta je dozvoljena odlukom organizatora. Za obje mogućnosti važi ista prijavljena distanca (5K, 10K, 15K, 21K ili 42K) i GPS dokaz prema konačnim tehničkim uputama. Događaj nije klasična ulična utrka sa zajedničkim startom, policijskom pratnjom ili zatvaranjem saobraćaja. Prijava i učešće planirani su isključivo za punoljetne osobe (18+); način provjere punoljetnosti, sigurnosne smjernice i konačna politika privatnosti još zahtijevaju potvrdu.
 - Potvrđene kotizacije za prvo izdanje: LIVE 25 KM i VIRTUAL 20 KM, iste za sve distance. Finišerska medalja uključena je u oba formata; poštarina za dostavu izvan područja ličnog uručenja obračunava se posebno.
 - **Prijave i uplate su zatvorene po početnoj postavci.** Obrazac se može otvoriti iz admin centra; potvrda e-maila je obavezna, a naplata nije implementirana.
 
@@ -66,10 +66,10 @@ Za tehničku integraciju Monri traži testni merchant račun i pristupne API pos
 - Prije otvaranja javnih prijava odgovorna punoljetna osoba treba provjeriti konačnu obavijest o privatnosti, ovlaštenje za obradu podataka, pravila događaja i podešavanja e-mail potvrde. Ne koristiti service_role ključ u browseru.
 
 
-### LIVE ruta — službena Staza 3 (obavezna)
+### LIVE rute — Staza 3 ili vlastita ruta u Tuzli
 - Službena crvena Staza 3: mapirana rekreativna ruta projekta „Panonika – Zdravo srce Tuzle“, oko Panonskih jezera, Slanih slapova i Centralnog gradskog parka. Javno navedena dužina jednog kruga je približno 2,1 km.
-- Ne postoji alternativna ruta: svi LIVE učesnici koriste isključivo službenu crvenu Stazu 3.
-- Za sve LIVE učesnike važi prijavljena distanca: 5K, 10K, 15K, 21K ili 42K. GPS dokaz i postupak provjere moraju pratiti konačne tehničke upute.
-- Orijentacioni obračun krugova odnosi se samo na Stazu 3: 5K = 2 kruga + oko 0,8 km; 10K = 4 kruga + oko 1,6 km; 15K = 7 krugova + oko 0,3 km; 21K = 10 krugova; 42K = 20 krugova. Svi LIVE učesnici koriste ovaj obračun krugova; konačnu dionicu i način mjerenja treba potvrditi tehničkim uputama.
+- Alternativna ruta: učesnik može izabrati drugu vlastitu sigurnu i javno dostupnu rutu u Tuzli; Staza 3 nije obavezna.
+- Za obje mogućnosti važi ista prijavljena distanca: 5K, 10K, 15K, 21K ili 42K. GPS dokaz i postupak provjere moraju pratiti konačne tehničke upute.
+- Obračun krugova važi samo za Stazu 3: 5K = 2 kruga + oko 0,8 km; 10K = 4 kruga + oko 1,6 km; 15K = 7 krugova + oko 0,3 km; 21K = 10 krugova; 42K = 20 krugova. Na vlastitoj ruti mjerodavna je ukupna GPS distanca.
 - Izvor dužine obavezne Staze 3: Turistička zajednica grada Tuzle, https://tztz.ba/ba/setajte-trcite-stazama-oko-panonskih-jezera/. Objavljena dužina je referenca postojeće rekreativne staze, ne novo GPS mjerenje događaja.
 - Prije početka aktivnosti potrebno je potvrditi dostupnost, sigurnost i uslove korištenja odabrane rute te objaviti konačne tehničke upute.
