@@ -188,6 +188,29 @@ html body.inner-page main#glavni-sadrzaj > section.inner-hero.info-page-hero.her
  }
 }
 </style>
+
+<style id="contact-hero-remove-circle-overlay-v1">
+/* Ukloni dekorativni kružni element preko hero fotografije. */
+html body.inner-page main#glavni-sadrzaj > section.inner-hero.info-page-hero.hero-photo-square::before,
+html body.inner-page main#glavni-sadrzaj > section.inner-hero.info-page-hero.hero-photo-square::after{
+  content:none!important;
+  display:none!important;
+  width:0!important;
+  height:0!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:none!important;
+  -webkit-mask:none!important;
+  mask:none!important;
+}
+html body.inner-page main#glavni-sadrzaj > section.inner-hero.info-page-hero.hero-photo-square{
+  border-radius:0!important;
+  clip-path:none!important;
+  -webkit-clip-path:none!important;
+  box-shadow:none!important;
+}
+</style>
 </head>
 <body class="inner-page">
 <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
