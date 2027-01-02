@@ -18463,3 +18463,17 @@ body .site-header>.scroll-distance-label .scroll-distance-unit{
  html body.inner-page .site-header>.scroll-distance-label strong,html>.site-header>.scroll-distance-label strong{font-size:21px!important}
  html body.inner-page .site-header>.scroll-distance-label .scroll-distance-unit,html>.site-header>.scroll-distance-label .scroll-distance-unit{font-size:10px!important}
 }
+
+
+/* ACCESSIBILITY CONTROL — same spring treatment on homepage and every inner page. */
+html body .site-header>.mobile-a11y-toggle{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important;min-height:42px!important;margin:0!important;padding:4px!important;border:1px solid rgba(213,243,107,.65)!important;border-radius:9px!important;background:#174b49!important;color:#d5f36b!important;box-shadow:3px 3px 0 #ff765f!important;font:900 8px/1 Manrope,sans-serif!important}
+html body .site-header>.mobile-a11y-toggle svg{display:block!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;stroke:currentColor!important;fill:none!important}
+html body .site-header>.mobile-a11y-panel{position:fixed!important;top:82px!important;right:12px!important;left:auto!important;z-index:2147483000!important;width:min(390px,calc(100vw - 24px))!important;max-height:calc(100dvh - 100px)!important;overflow:auto!important;box-sizing:border-box!important;padding:20px!important;border:2px solid #d5f36b!important;border-radius:16px!important;background:#211b38!important;color:#fff!important;box-shadow:0 18px 55px #0008,6px 6px 0 #ff765f!important}
+html body .site-header>.mobile-a11y-panel[hidden]{display:none!important}
+html body .site-header>.mobile-a11y-panel.is-open{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+html body .site-header .mobile-a11y-panel-head{display:flex!important;justify-content:space-between!important;align-items:center!important;color:#d5f36b!important;font-size:12px!important;font-weight:900!important}
+html body .site-header .mobile-a11y-panel>p{color:#fff!important;font-size:14px!important}
+html body .site-header .mobile-a11y-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+html body .site-header .mobile-a11y-actions button{min-height:56px!important;padding:12px!important;border:1px solid #d5f36b!important;border-radius:10px!important;background:#302747!important;color:#d5f36b!important;font-size:16px!important;font-weight:900!important}
+html body .site-header .mobile-a11y-actions button span{color:#fff!important;font-size:12px!important}
+@media(max-width:520px){html body .site-header>.mobile-a11y-panel{top:72px!important;right:10px!important;width:calc(100vw - 20px)!important;max-height:calc(100dvh - 90px)!important}html body .site-header .mobile-a11y-actions{grid-template-columns:1fr!important}}
