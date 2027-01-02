@@ -426,14 +426,26 @@ const prefersReducedMotion = window.matchMedia(
     const type = card.dataset.raceType;
     const distance = card.dataset.distance;
     const label = distanceNames[distance] || `${distance}K`;
-
+    const descriptions = {
+      LIVE: {
+        "5": "5 kilometara kroz Tuzlu. Izaberi preporučenu crvenu Stazu 3 na Panonskim jezerima ili vlastitu sigurnu i javno dostupnu rutu. Cilj je završiti prijavljenih 5 km i dostaviti GPS dokaz prema konačnim uputama.",
+        "10": "10 kilometara u LIVE formatu u Tuzli. Trči Stazu 3 ili odaberi vlastitu sigurnu i javno dostupnu trasu. Ruta je tvoj izbor, a prijavljena GPS distanca ostaje ista za sve učesnike.",
+        "15": "15 kilometara za duži proljetni izazov u Tuzli. Možeš koristiti mapiranu Stazu 3 ili vlastitu sigurnu i javno dostupnu rutu. Važno je ostvariti punih 15 km i pratiti službene GPS upute.",
+        "21": "21 kilometar — polumaratonska distanca u LIVE formatu. Odaberi Stazu 3 na Panonskim jezerima ili vlastitu sigurnu i javno dostupnu rutu u Tuzli. Za obje opcije važi ista prijavljena distanca i GPS provjera.",
+        "42": "42 kilometra — maratonska distanca u LIVE formatu. Učestvuj na preporučenoj Stazi 3 ili na vlastitoj sigurnoj i javno dostupnoj ruti u Tuzli. Planiraj trasu pažljivo i završi prijavljenih 42 km uz GPS dokaz."
+      },
+      VIRTUAL: {
+        "5": "5 kilometara — proljetni izazov koji možeš završiti na lokaciji po izboru, u BiH ili inostranstvu. Odaberi sigurnu rutu, zabilježi aktivnost i prati konačne GPS upute organizatora.",
+        "10": "10 kilometara gdje god da se nalaziš. VIRTUAL format ti omogućava da odabereš vlastitu lokaciju u BiH ili inostranstvu i završiš prijavljenih 10 km u objavljenom periodu.",
+        "15": "15 kilometara na tvojoj lokaciji. Pridruži se iz BiH ili inostranstva, odaberi sigurnu trasu i ostvari prijavljenu distancu. Način GPS potvrde bit će preciziran u konačnim uputama.",
+        "21": "21 kilometar — VIRTUAL polumaratonski izazov bez obzira na tvoju lokaciju. Trči u BiH ili inostranstvu, na sigurnoj ruti po izboru, i zabilježi prijavljenu distancu prema konačnim pravilima.",
+        "42": "42 kilometra — VIRTUAL maratonski izazov koji možeš ostvariti na lokaciji po izboru u BiH ili inostranstvu. Isplaniraj sigurnu trasu i prati službene upute za evidentiranje rezultata."
+      }
+    };
     safeText(selectionTitle, `${type} · ${label} (${distance} km)`);
-    safeText(
-      selectionText,
-      "Ovo je informativni izbor. Prijave još nisu otvorene i odabir ne rezerviše mjesto."
-    );
-
+    safeText(selectionText, descriptions[type]?.[distance] || "Odabrana distanca je dio planiranog programa događaja.");
     if (selectionResult) {
+      selectionResult.dataset.raceType = type;
       selectionResult.hidden = false;
       selectionResult.classList.remove("selection-animation");
       void selectionResult.offsetWidth;
