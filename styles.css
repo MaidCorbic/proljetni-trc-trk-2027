@@ -19767,3 +19767,63 @@ html body.inner-page section.inner-hero.hero-photo-square:after {
   box-shadow:none!important;
   background:none!important;
 }
+
+/* INNER PAGE PHOTO RESET — keep the added-page hero photos large and crisp, with no text overlay. */
+html body.inner-page main section.inner-hero {
+  min-height:480px!important;
+  height:480px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  position:relative!important;
+  isolation:isolate!important;
+}
+html body.inner-page main section.inner-hero > img.inner-hero-photo {
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  filter:none!important;
+  transform:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  z-index:0!important;
+}
+html body.inner-page main section.inner-hero::after,
+html body.inner-page main section.inner-hero:after {
+  content:none!important;
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:none!important;
+}
+html body.inner-page main section.inner-hero > .inner-hero-content,
+html body.inner-page main section.inner-hero > .inner-hero-number {
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+}
+@media(max-width:700px) {
+  html body.inner-page main section.inner-hero {
+    min-height:390px!important;
+    height:390px!important;
+  }
+  html body.inner-page main section.inner-hero > img.inner-hero-photo {
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center center!important;
+    filter:none!important;
+    transform:none!important;
+  }
+}
