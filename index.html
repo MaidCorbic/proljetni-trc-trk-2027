@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=header-counter-sitewide-20270102-10">
+  <link rel="stylesheet" href="./styles.css?v=counter-unified-v11-20270102">
   <style id="radio-critical-position">
   html body .radio-dock{
     display:grid!important;
@@ -1157,34 +1157,6 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
 </style>
 
 
-<style id="header-meter-final-override">
-.site-header>.scroll-distance-label{
- position:absolute!important;right:112px!important;top:50%!important;left:auto!important;bottom:auto!important;
- transform:translateY(-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;
- width:166px!important;min-width:166px!important;max-width:166px!important;height:46px!important;min-height:46px!important;
- padding:8px 12px!important;gap:7px!important;margin:0!important;border:1.5px solid rgba(255,255,255,.78)!important;
- border-radius:12px!important;background:linear-gradient(112deg,#ff765f 0%,#f28a83 37%,#54b9e8 100%)!important;
- color:#fff!important;box-shadow:0 5px 0 #174b68,0 9px 20px rgba(37,117,159,.22),inset 0 1px 0 rgba(255,255,255,.65)!important;
- isolation:isolate!important;overflow:hidden!important;white-space:nowrap!important;
-}
-.site-header>.scroll-distance-label:after{
- content:"";position:absolute;z-index:0;top:-55%;left:-58%;width:34%;height:210%;transform:rotate(22deg);
- background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);
- animation:header-meter-shine 3.8s ease-in-out infinite;pointer-events:none;
-}
-.site-header>.scroll-distance-label>*{position:relative!important;z-index:1!important}
-.site-header>.scroll-distance-label strong{color:#fff!important;font:900 18px/1 "Barlow Condensed",sans-serif!important}
-.site-header>.scroll-distance-label .scroll-distance-unit{color:#fff!important;font:900 9px/1 Manrope,sans-serif!important}
-@media(max-width:700px){
- .site-header>.scroll-distance-label{right:112px!important;width:116px!important;min-width:116px!important;max-width:116px!important;height:40px!important;min-height:40px!important;padding:6px 8px!important;gap:5px!important}
- .site-header>.scroll-distance-label .scroll-distance-caption{display:none!important}
- .site-header>.scroll-distance-label strong{font-size:17px!important}
-}
-@media(max-width:390px){.site-header>.scroll-distance-label{right:104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;height:38px!important;min-height:38px!important}}
-@keyframes header-meter-shine{0%,12%{left:-58%;opacity:0}20%{opacity:1}58%{left:132%;opacity:.9}72%,100%{left:132%;opacity:0}}
-@media(prefers-reduced-motion:reduce){.site-header>.scroll-distance-label:after{animation:none!important;display:none!important}}
-</style>
-
 <style id="header-a11y-menu-final-alignment">
 @media(max-width:700px){
   html body.homepage .site-header>.mobile-a11y-toggle,
@@ -2088,7 +2060,7 @@ footer.footer .footer-bottom>a{
 
 
 
-<script type="module" src="./app.js?v=radio-single-controller-no-clip-20270102-03"></script>
+<script type="module" src="./app.js?v=counter-unified-v11-20270102"></script>
 <script type="module" src="./results-calculator.js?v=site-unified-20270101-109" defer></script>
 
 <script type="module">
@@ -2182,6 +2154,34 @@ html>.site-header>.scroll-distance-label .scroll-distance-unit{
  html>.site-header>.scroll-distance-label{width:104px!important;min-width:104px!important;max-width:104px!important}
  html>.site-header>.scroll-distance-label strong{font-size:23px!important}
  html>.site-header>.scroll-distance-label .scroll-distance-unit{font-size:11px!important;color:#ff765f!important;-webkit-text-fill-color:#ff765f!important}
+}
+</style>
+
+<style id="single-sitewide-header-counter-final">
+/* One canonical header progress counter. No duplicate section counters or shine effects. */
+html>.site-header>.scroll-distance-label{
+ position:static!important;inset:auto!important;transform:none!important;
+ display:inline-flex!important;align-items:baseline!important;justify-content:center!important;
+ width:116px!important;min-width:116px!important;max-width:116px!important;
+ height:40px!important;min-height:40px!important;margin:0!important;padding:0!important;
+ gap:5px!important;overflow:visible!important;white-space:nowrap!important;
+ border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;
+ box-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html>.site-header>.scroll-distance-label::before,html>.site-header>.scroll-distance-label::after{
+ content:none!important;display:none!important;animation:none!important;background:none!important;
+}
+html>.site-header>.scroll-distance-label .scroll-distance-caption{display:none!important}
+html>.site-header>.scroll-distance-label strong{
+ color:#2f8069!important;-webkit-text-fill-color:#2f8069!important;font-size:23px!important;font-weight:900!important;line-height:1!important;
+}
+html>.site-header>.scroll-distance-label .scroll-distance-unit{
+ color:#ff765f!important;-webkit-text-fill-color:#ff765f!important;font-size:11px!important;font-weight:900!important;line-height:1!important;
+}
+@media(max-width:390px){
+ html>.site-header>.scroll-distance-label{width:104px!important;min-width:104px!important;max-width:104px!important}
+ html>.site-header>.scroll-distance-label strong{font-size:21px!important}
+ html>.site-header>.scroll-distance-label .scroll-distance-unit{font-size:10px!important}
 }
 </style>
 </body>
