@@ -1,5 +1,5 @@
 /* Proljetni Trč-Trk Tuzla 2027 — instant same-origin cache */
-const CACHE_NAME = "trc-trk-shell-v2";
+const CACHE_NAME = "trc-trk-shell-v3";
 const SHELL = ["./", "./styles.css", "./medal-fix.css"];
 
 self.addEventListener("install", event => {
