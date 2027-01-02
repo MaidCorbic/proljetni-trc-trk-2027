@@ -18383,3 +18383,83 @@ body .site-header>.scroll-distance-label .scroll-distance-unit{
  html>.site-header>.scroll-distance-label strong,body .site-header>.scroll-distance-label strong{font-size:21px!important}
  html>.site-header>.scroll-distance-label .scroll-distance-unit,body .site-header>.scroll-distance-label .scroll-distance-unit{font-size:10px!important}
 }
+
+
+/* FINAL MOBILE HEADER GRID: logo | progress | accessibility | menu.
+   The previous inner-page grid omitted the accessibility button, which pushed
+   the injected progress counter onto a second row. */
+@media(max-width:700px){
+ html body.inner-page .site-header,
+ html>.site-header{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(104px,116px) 42px 42px!important;
+  grid-template-rows:64px!important;
+  align-items:center!important;
+  align-content:center!important;
+  column-gap:6px!important;
+  width:100%!important;height:64px!important;min-height:64px!important;
+  padding:0 10px!important;overflow:visible!important;
+ }
+ html body.inner-page .site-header>.brand,
+ html>.site-header>.brand{
+  grid-column:1!important;grid-row:1!important;justify-self:start!important;
+  align-self:center!important;min-width:0!important;max-width:100%!important;
+ }
+ html body.inner-page .site-header>.scroll-distance-label,
+ html>.site-header>.scroll-distance-label{
+  grid-column:2!important;grid-row:1!important;
+  position:static!important;inset:auto!important;transform:none!important;
+  display:inline-flex!important;align-items:baseline!important;justify-content:center!important;
+  justify-self:stretch!important;align-self:center!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:40px!important;min-height:40px!important;margin:0!important;padding:0!important;
+  gap:5px!important;white-space:nowrap!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;
+  box-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ }
+ html body.inner-page .site-header>.mobile-a11y-toggle,
+ html>.site-header>.mobile-a11y-toggle{
+  grid-column:3!important;grid-row:1!important;position:static!important;inset:auto!important;transform:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  justify-self:stretch!important;align-self:center!important;
+  width:42px!important;min-width:42px!important;max-width:42px!important;
+  height:42px!important;min-height:42px!important;margin:0!important;
+ }
+ html body.inner-page .site-header>.menu-toggle,
+ html>.site-header>.menu-toggle{
+  grid-column:4!important;grid-row:1!important;position:static!important;inset:auto!important;transform:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  justify-self:stretch!important;align-self:center!important;
+  width:42px!important;min-width:42px!important;max-width:42px!important;
+  height:42px!important;min-height:42px!important;margin:0!important;
+ }
+ html body.inner-page .site-header>.scroll-distance-label::before,
+ html body.inner-page .site-header>.scroll-distance-label::after,
+ html>.site-header>.scroll-distance-label::before,
+ html>.site-header>.scroll-distance-label::after{content:none!important;display:none!important;animation:none!important}
+ html body.inner-page .site-header>.scroll-distance-label .scroll-distance-caption,
+ html>.site-header>.scroll-distance-label .scroll-distance-caption{display:none!important}
+ html body.inner-page .site-header>.scroll-distance-label strong,
+ html>.site-header>.scroll-distance-label strong{
+  color:#2f8069!important;-webkit-text-fill-color:#2f8069!important;
+  font-size:23px!important;font-weight:900!important;line-height:1!important;letter-spacing:-.04em!important;
+ }
+ html body.inner-page .site-header>.scroll-distance-label .scroll-distance-unit,
+ html>.site-header>.scroll-distance-label .scroll-distance-unit{
+  color:#ff765f!important;-webkit-text-fill-color:#ff765f!important;
+  font-size:11px!important;font-weight:900!important;line-height:1!important;
+ }
+}
+@media(max-width:390px){
+ html body.inner-page .site-header,html>.site-header{
+  grid-template-columns:minmax(0,1fr) minmax(96px,104px) 40px 40px!important;
+  column-gap:4px!important;padding-inline:7px!important;
+ }
+ html body.inner-page .site-header>.mobile-a11y-toggle,html>.site-header>.mobile-a11y-toggle,
+ html body.inner-page .site-header>.menu-toggle,html>.site-header>.menu-toggle{
+  width:40px!important;min-width:40px!important;max-width:40px!important;
+  height:40px!important;min-height:40px!important;
+ }
+ html body.inner-page .site-header>.scroll-distance-label strong,html>.site-header>.scroll-distance-label strong{font-size:21px!important}
+ html body.inner-page .site-header>.scroll-distance-label .scroll-distance-unit,html>.site-header>.scroll-distance-label .scroll-distance-unit{font-size:10px!important}
+}
