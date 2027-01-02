@@ -7,7 +7,7 @@
   <title>Vodič za učesnike | Proljetni Trč-Trk Tuzla 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=a11y-portal-fix-v16-20270102">
+  <link rel="stylesheet" href="./styles.css?v=coolfm-all-pages-center-20270102">
 
   <script>document.documentElement.classList.add("site-access-checking");</script>
 <style id="shared-footer-hardfix">
@@ -63,6 +63,23 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
     <a class="nav-cta" href="./index.html#prijava">Prijave zatvorene <span>↗</span></a>
   </nav>
 </header>
+<div class="radio-dock" aria-label="COOL FM radio">
+  <div class="header-radio" id="headerRadio">
+    <button class="header-radio-trigger" id="radioToggle" type="button" aria-expanded="false" aria-controls="radioPanel">
+      <span class="radio-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="radio-brand">COOL <b>FM</b></span>
+      <span class="radio-live"><i></i> LIVE</span>
+    </button>
+    <div class="header-radio-panel" id="radioPanel" hidden>
+      <div class="radio-panel-top"><span class="radio-panel-kicker">STREET SOUND / TUZLA</span><span class="radio-onair">● ON AIR</span></div>
+      <strong>COOL FM</strong>
+      <span class="radio-panel-subtitle">Today's hits · Uživo</span>
+      <button class="radio-play-button" id="radioPlay" type="button"><span aria-hidden="true">▶</span> PUSTI RADIO</button>
+      <p class="radio-status" id="radioStatus" aria-live="polite">Spremno za slušanje</p>
+      <audio id="coolFmAudio" preload="none" src="https://live.coolradio.rs/cool128"></audio>
+    </div>
+  </div>
+</div>
 
 <main id="glavni-sadrzaj">
   <section class="inner-hero hero-photo-park" style="position:relative!important;isolation:isolate!important;overflow:hidden!important;background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Tuzla_-_Centralni_park_1_%282019%29.jpg/960px-Tuzla_-_Centralni_park_1_%282019%29.jpg')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important">
@@ -191,4 +208,5 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
     showMaintenance();
   }
 </script>
+  <script src="./radio.js?v=coolfm-all-pages-center-20270102" defer></script>
 </body></html>
