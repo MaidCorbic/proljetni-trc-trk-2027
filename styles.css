@@ -19436,3 +19436,12 @@ html body.homepage #tempo .pace-help{
  .gps-block-heading h3,.gps-status-block h3{font-size:22px}
  .gps-accordion-list summary,.gps-checklist summary{padding:14px 38px 14px 13px;font-size:13px}
 }
+
+
+/* Results page link to the dedicated GPS guide */
+.gps-link-card{display:grid;grid-template-columns:minmax(0,1.2fr) auto;align-items:center;gap:24px;margin:34px 0;padding:clamp(22px,4vw,38px);border:1px solid rgba(33,27,58,.12);border-radius:18px;background:linear-gradient(125deg,#f0eaf4 0%,#fff 78%);box-shadow:0 12px 32px rgba(33,27,58,.07)}
+.gps-link-card h2{margin:9px 0 10px;color:var(--deep);font:900 clamp(24px,3vw,34px)/1.05 var(--display)}
+.gps-link-card p{max-width:650px;margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+.gps-link-card>a{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 18px;border:2px solid var(--deep);border-radius:8px;background:var(--lime);color:var(--deep);font-size:11px;font-weight:900;letter-spacing:.06em;text-decoration:none;box-shadow:4px 4px 0 var(--coral);white-space:nowrap}
+.gps-link-card>a span{font-size:17px}
+@media(max-width:700px){.gps-link-card{grid-template-columns:1fr;gap:18px;margin:24px 0;padding:21px 17px}.gps-link-card>a{justify-content:space-between;width:100%;white-space:normal}}
