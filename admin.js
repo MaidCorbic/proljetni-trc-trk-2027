@@ -477,12 +477,17 @@ document.querySelector("#refresh")?.addEventListener("click",async () => {
   await loadMaintenanceSetting();
   await loadGpsEvidence();
 });
-document.addEventListener("visibilitychange",() => {
-  if (document.visibilityState === "visible" && signedIn) loadRows();
-});
-window.setInterval(() => {
-  if (document.visibilityState === "visible" && signedIn) loadRows();
-},60000);
+function refreshRowsIfIdle() {
+  if (!signedIn || document.visibilityState !== "visible") return;
+  const active = document.activeElement;
+  if (body && active && body.contains(active)) {
+    say(syncStatus,"Automatsko osvježavanje pauzirano dok uređuješ prijavu.");
+    return;
+  }
+  loadRows();
+}
+document.addEventListener("visibilitychange",refreshRowsIfIdle);
+window.setInterval(refreshRowsIfIdle,60000);
 document.querySelector("#logout")?.addEventListener("click",async () => {
   await client?.auth.signOut();
   signedIn = false;
