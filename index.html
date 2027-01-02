@@ -1399,6 +1399,21 @@ html body.homepage #pocetna.hero>.hero-bottom{display:flex!important;position:re
 @media(max-width:390px){html body.homepage #pocetna.hero{padding:28px 16px 46px!important;min-height:740px!important}html body.homepage #pocetna.hero>.hero-inner{gap:12px!important}html body.homepage #pocetna.hero>.hero-inner>h1{font-size:clamp(52px,14vw,64px)!important}html body.homepage #pocetna.hero>.hero-inner>.hero-copy{font-size:14px!important}html body.homepage #pocetna.hero>.hero-inner>.hero-format-links{gap:8px!important}html body.homepage #pocetna.hero>.hero-inner>.hero-format-links>.hero-format-link{min-height:138px!important;padding:11px!important}}
 @media(prefers-reduced-motion:reduce){html body.homepage #pocetna.hero .hero-background-video{display:block!important}}
 </style>
+
+<style id="hero-live-action-v1">
+body.homepage .hero-format-links .hero-format-live .hero-format-action{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  align-self:flex-start!important;margin-top:auto!important;padding:9px 12px!important;
+  border:1px solid rgba(255,255,255,.72)!important;border-radius:6px!important;
+  background:#d5f36b!important;color:#211b3a!important;
+  font:900 10px/1.2 "DM Sans",sans-serif!important;letter-spacing:.055em!important;
+  box-shadow:0 3px 0 rgba(0,0,0,.2)!important;
+}
+body.homepage .hero-format-links .hero-format-live:hover .hero-format-action{
+  background:#fff!important;transform:translateY(-1px)!important;
+}
+</style>
+
 </head>
 <body class="homepage">
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
@@ -1479,7 +1494,7 @@ html body.homepage #pocetna.hero>.hero-bottom{display:flex!important;position:re
       <p class="hero-copy">Pet distanci. Dva formata učešća. Jedan proljetni sportski izazov koji povezuje Tuzlu i učesnike iz cijele Bosne i Hercegovine.</p>
       <div class="hero-format-links" aria-label="Formati planiranog događaja">
         <a class="hero-format-link hero-format-live" href="./discipline.html">
-          <span>01 / U TUZLI</span><strong>LIVE</strong><small>Staza 3 ili vlastita ruta u Tuzli</small><b>5K · 10K · 15K · 21K · 42K</b>
+          <span>01 / U TUZLI</span><strong>LIVE</strong><small>Staza 3 ili vlastita ruta u Tuzli</small><b>5K · 10K · 15K · 21K · 42K</b><span class="hero-format-action">POGLEDAJ LIVE OPCIJE ↗</span>
         </a>
         <a class="hero-format-link hero-format-virtual" href="./discipline.html">
           <span>02 / BILO GDJE</span><strong>VIRTUAL</strong><small>Učešće na lokaciji po izboru</small><b>5K · 10K · 15K · 21K · 42K</b>
