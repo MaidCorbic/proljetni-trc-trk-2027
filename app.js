@@ -76,6 +76,57 @@ const prefersReducedMotion = window.matchMedia(
     scrollDistanceValue = $("#scrollDistanceValue");
   }
 
+
+  // Canonical mobile header layout, applied after the header is moved to <html>.
+  const headerRoot = document.querySelector(".site-header");
+  const a11yButton = headerRoot?.querySelector(":scope > .mobile-a11y-toggle");
+  const menuToggle = headerRoot?.querySelector(":scope > .menu-toggle");
+  const brand = headerRoot?.querySelector(":scope > .brand");
+  const distanceLabel = headerRoot?.querySelector(":scope > .scroll-distance-label");
+  if (headerRoot && distanceLabel) {
+    if (a11yButton && distanceLabel.nextElementSibling !== a11yButton) headerRoot.insertBefore(distanceLabel, a11yButton);
+    const imp = (el, prop, value) => el?.style.setProperty(prop, value, "important");
+    const mobile = window.matchMedia("(max-width:700px)").matches;
+    if (mobile) {
+      imp(headerRoot,"display","grid");
+      imp(headerRoot,"grid-template-columns","minmax(0,1fr) minmax(96px,116px) 42px 42px");
+      imp(headerRoot,"grid-template-rows","64px"); imp(headerRoot,"align-items","center");
+      imp(headerRoot,"column-gap","6px"); imp(headerRoot,"height","64px");
+      imp(headerRoot,"min-height","64px"); imp(headerRoot,"padding","0 10px");
+      imp(brand,"grid-column","1"); imp(brand,"grid-row","1");
+      imp(distanceLabel,"grid-column","2"); imp(distanceLabel,"grid-row","1");
+      imp(distanceLabel,"position","static"); imp(distanceLabel,"transform","none");
+      imp(distanceLabel,"display","inline-flex"); imp(distanceLabel,"align-items","baseline");
+      imp(distanceLabel,"justify-content","center"); imp(distanceLabel,"width","100%");
+      imp(distanceLabel,"min-width","0"); imp(distanceLabel,"max-width","none");
+      imp(distanceLabel,"height","40px"); imp(distanceLabel,"min-height","40px");
+      imp(distanceLabel,"padding","0"); imp(distanceLabel,"margin","0"); imp(distanceLabel,"gap","5px");
+      imp(distanceLabel,"background","transparent"); imp(distanceLabel,"background-image","none");
+      imp(distanceLabel,"border","0"); imp(distanceLabel,"border-radius","0"); imp(distanceLabel,"box-shadow","none");
+      imp(distanceLabel,"backdrop-filter","none"); imp(distanceLabel,"overflow","visible");
+      imp(a11yButton,"grid-column","3"); imp(a11yButton,"grid-row","1");
+      imp(menuToggle,"grid-column","4"); imp(menuToggle,"grid-row","1");
+      for (const control of [a11yButton,menuToggle]) {
+        imp(control,"position","static"); imp(control,"transform","none");
+        imp(control,"width","42px"); imp(control,"min-width","42px"); imp(control,"height","42px");
+        imp(control,"min-height","42px"); imp(control,"margin","0"); imp(control,"justify-self","stretch");
+        imp(control,"align-self","center");
+      }
+    }
+    imp(distanceLabel.querySelector("strong"),"color","#2f8069");
+    imp(distanceLabel.querySelector("strong"),"-webkit-text-fill-color","#2f8069");
+    imp(distanceLabel.querySelector("strong"),"font-size",mobile?"23px":"23px");
+    imp(distanceLabel.querySelector(".scroll-distance-unit"),"color","#ff765f");
+    imp(distanceLabel.querySelector(".scroll-distance-unit"),"-webkit-text-fill-color","#ff765f");
+    imp(distanceLabel.querySelector(".scroll-distance-unit"),"font-size","11px");
+    imp(distanceLabel.querySelector(".scroll-distance-caption"),"display","none");
+  }
+  if (!document.getElementById("header-counter-no-shimmer")) {
+    const style=document.createElement("style"); style.id="header-counter-no-shimmer";
+    style.textContent=".site-header>.scroll-distance-label:before,.site-header>.scroll-distance-label:after{content:none!important;display:none!important;animation:none!important;background:none!important}";
+    document.head.appendChild(style);
+  }
+
   // Header positioning is controlled centrally in styles.css for every page and viewport.
 
   // Measure the complete document, not an individual section. This keeps
