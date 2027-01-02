@@ -1223,18 +1223,12 @@ const prefersReducedMotion = window.matchMedia(
   const status=document.querySelector("[data-legacy-status]");
   const nodes={
     participants:root.querySelector('[data-legacy-count="participants"]'),
-    kilometres:root.querySelector('[data-legacy-count="kilometres"]'),
-    pace:root.querySelector('[data-legacy-count="pace"]')
+    kilometres:root.querySelector('[data-legacy-count="kilometres"]')
   };
   const locale="bs-BA";
   let values=null,started=false;
   const intFormat=new Intl.NumberFormat(locale,{maximumFractionDigits:0});
   const kmFormat=new Intl.NumberFormat(locale,{minimumFractionDigits:1,maximumFractionDigits:1});
-  const paceFormat=seconds=>{
-    if(!Number.isFinite(seconds)||seconds<=0) return "N/D";
-    const rounded=Math.round(seconds);
-    return Math.floor(rounded/60)+":"+String(rounded%60).padStart(2,"0");
-  };
   function animate(node,target,formatter){
     if(!node) return;
     if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){node.textContent=formatter(target);return;}
@@ -1251,7 +1245,6 @@ const prefersReducedMotion = window.matchMedia(
     started=true;
     animate(nodes.participants,values.participants,n=>intFormat.format(Math.round(n)));
     animate(nodes.kilometres,values.kilometres,n=>kmFormat.format(n));
-    if(nodes.pace) nodes.pace.textContent=paceFormat(values.paceSeconds);
   }
   let observer=null;
   if("IntersectionObserver" in window){
@@ -1264,51 +1257,21 @@ const prefersReducedMotion = window.matchMedia(
   }
   async function load(){
     try{
-      const config=await import("./supabase-config.js");
-      if(!config.supabaseUrl||!config.supabaseAnonKey||config.supabaseUrl.includes("YOUR_")) throw new Error("Javni izvor nije konfigurisan.");
-      const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2.49.1");
+      // Historical statistics belong to the previous race Supabase project.
+      const config=await import("./legacy-stats-config.js");
+      if(!config.supabaseUrl||!config.supabaseAnonKey) throw new Error("Javni izvor nije konfigurisan.");
+      const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2.57.4");
       const client=createClient(config.supabaseUrl,config.supabaseAnonKey);
       const {data,error}=await client.rpc("get_public_event_stats");
       if(error) throw error;
       const participants=Number(data?.participants),kilometres=Number(data?.kilometres);
       if(!Number.isFinite(participants)||participants<0||!Number.isFinite(kilometres)||kilometres<0) throw new Error("Zbirna statistika nije validna.");
-
-      // Paginate the existing public leaderboard to include all approved registrations,
-      // then calculate a genuinely distance-weighted pace from the public per-person pace.
-      const pageSize=50,people=[];
-      let offset=0,totalCount=null;
-      do{
-        const {data:page,error:pageError}=await client.rpc("get_public_rankings",{p_sort_by:"km",p_limit:pageSize,p_offset:offset});
-        if(pageError) throw pageError;
-        if(!Array.isArray(page)) throw new Error("Javni podaci o paceu nisu validni.");
-        if(totalCount===null) totalCount=Number(page[0]?.total_count ?? page.length);
-        people.push(...page);
-        if(page.length<pageSize||people.length>=totalCount) break;
-        offset+=pageSize;
-      }while(offset<50000);
-      let weightedSeconds=0,weightedKm=0,paceRows=0;
-      for(const person of people){
-        const pace=Number(person.average_pace_seconds_per_km);
-        const distance=Number(person.total_km);
-        if(Number.isFinite(pace)&&pace>0&&Number.isFinite(distance)&&distance>0){
-          weightedSeconds+=pace*distance;
-          weightedKm+=distance;
-          paceRows++;
-        }
-      }
-      // Pace coverage is partial if some approved participants have no complete valid timed run.
-      // The stored per-person pace is itself weighted over approved running/walking submissions.
-      const paceSeconds=weightedKm>0&&paceRows>0?weightedSeconds/weightedKm:null;
-      values={participants,kilometres,paceSeconds};
-      if(status){
-        status.textContent=paceSeconds
-          ? "Prijave i kilometri su zvanični zbir iz baze. Ponderisani pace je izračunat iz potvrđenih tempo-podataka učesnika; prikazana je pokrivenost " + paceRows + " učesnika."
-          : "Prijave i kilometri učitani su iz zvanične statistike. Za ponderisani pace nema dovoljno javno dostupnih validnih podataka.";
-      }
+      values={participants,kilometres};
+      if(status) status.textContent="Zvanični zbir odobrenih prijava i potvrđenih kilometara iz Novogodišnje virtualne trke.";
       if(root.getBoundingClientRect().top<window.innerHeight) reveal();
     }catch(error){
       console.warn("Previous race public statistics unavailable:",error);
-      if(status) status.textContent="Zbirna statistika trenutno nije dostupna. Ne prikazujemo probne ni izmišljene vrijednosti.";
+      if(status) status.textContent="Zvanična statistika trenutno nije dostupna. Pokušaj ponovo kasnije.";
       Object.values(nodes).forEach(node=>{if(node) node.textContent="—";});
     }
   }
