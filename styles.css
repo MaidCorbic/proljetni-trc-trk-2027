@@ -19699,3 +19699,31 @@ html body.inner-page section.inner-hero.info-page-hero > img.inner-hero-photo {
     object-position:center center;
   }
 }
+
+
+/* FINAL CLEANUP — image-only GPS/results heroes */
+html body.inner-page section.inner-hero.info-page-hero > :not(img.inner-hero-photo) {
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+}
+html body.inner-page section.inner-hero.info-page-hero::before,
+html body.inner-page section.inner-hero.info-page-hero::after {
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:none!important;
+}
+html body.inner-page section.inner-hero.info-page-hero {
+  background-image:none!important;
+}
+html body.inner-page section.inner-hero.info-page-hero > img.inner-hero-photo {
+  display:block!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+html body.inner-page .results-live-dot {
+  display:none!important;
+  visibility:hidden!important;
+}
