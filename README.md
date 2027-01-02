@@ -7,7 +7,7 @@ Informativna web-stranica planiranog događaja Proljetni Trč-Trk Tuzla 2027.
 - VIRTUAL BiH: 5. mart – 25. april 2027.
 - Pet utvrđenih distanci za oba formata: 5K, 10K, 15K, 21K i 42K.
 - Projektna pravila verzije 1.0 su nacrt i čekaju konačno usvajanje. LIVE je individualni izazov u Tuzli i odvija se isključivo na službenoj crvenoj Stazi 3 u kompleksu Panonskih jezera. Vlastita alternativna ruta nije dozvoljena. Za obje mogućnosti važi ista prijavljena distanca (5K, 10K, 15K, 21K ili 42K) i GPS dokaz prema konačnim tehničkim uputama. Događaj nije klasična ulična utrka sa zajedničkim startom, policijskom pratnjom ili zatvaranjem saobraćaja. Prijava i učešće planirani su isključivo za punoljetne osobe (18+); način provjere punoljetnosti, sigurnosne smjernice i konačna politika privatnosti još zahtijevaju potvrdu.
-- Objavljene planirane kotizacije za prvo izdanje: LIVE 25 KM i VIRTUAL 20 KM, iste za sve distance. Jedna finišerska medalja uključena je u kotizaciju; dostava VIRTUAL medalje obračunava se posebno.
+- Potvrđene kotizacije za prvo izdanje: LIVE 25 KM i VIRTUAL 20 KM, iste za sve distance. Finišerska medalja uključena je u oba formata; poštarina za dostavu izvan područja ličnog uručenja obračunava se posebno.
 - **Prijave i uplate su zatvorene po početnoj postavci.** Obrazac se može otvoriti iz admin centra; potvrda e-maila je obavezna, a naplata nije implementirana.
 
 ## Struktura sajta
@@ -43,7 +43,7 @@ Workflow `.github/workflows/pages.yml` objavljuje sajt pri push-u na `main`.
 
 https://maidcorbic.github.io/proljetni-trc-trk-2027/
 
-Ne objavljivati konačne pravne uslove, kontakt podatke, rute ili medicinsko-sigurnosne detalje dok ih odgovorni organizator ne potvrdi. Objavljene kotizacije su 25 KM LIVE i 20 KM VIRTUAL; VIRTUAL dostava medalje obračunava se posebno.
+Ne objavljivati konačne pravne uslove, kontakt podatke, rute ili medicinsko-sigurnosne detalje dok ih odgovorni organizator ne potvrdi. Potvrđene kotizacije su 25 KM LIVE i 20 KM VIRTUAL; medalja je uključena u oba formata, a dostava izvan područja ličnog uručenja obračunava se posebno.
 
 ## Buduća registracija i Monri
 
@@ -66,7 +66,7 @@ Za tehničku integraciju Monri traži testni merchant račun i pristupne API pos
 - Prije otvaranja javnih prijava odgovorna punoljetna osoba treba provjeriti konačnu obavijest o privatnosti, ovlaštenje za obradu podataka, pravila događaja i podešavanja e-mail potvrde. Ne koristiti service_role ključ u browseru.
 
 
-### LIVE ruta — službena Staza 3
+### LIVE ruta — službena Staza 3 (obavezna)
 - Opcija 1 — službena crvena Staza 3: mapirana rekreativna ruta projekta „Panonika – Zdravo srce Tuzle“, oko Panonskih jezera, Slanih slapova i Centralnog gradskog parka. Javno navedena dužina jednog kruga je približno 2,1 km.
 - Ne postoji alternativna ruta: svi LIVE učesnici koriste isključivo službenu crvenu Stazu 3.
 - Za obje opcije važi ista prijavljena distanca: 5K, 10K, 15K, 21K ili 42K. GPS dokaz i postupak provjere moraju pratiti konačne tehničke upute.
