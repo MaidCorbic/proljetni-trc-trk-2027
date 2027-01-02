@@ -19739,3 +19739,16 @@ html body.inner-page section.inner-hero::after{
   box-shadow:none!important;
   background:none!important;
 }
+
+/* REMOVE THE GREEN DECORATIVE CIRCLE FROM EVERY INNER-PAGE HERO. Keep all photos, sizing and positioning unchanged. */
+section.inner-hero::after,
+section.inner-hero:after {
+  content:none!important;
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:none!important;
+}
