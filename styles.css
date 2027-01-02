@@ -20080,3 +20080,24 @@ html body.inner-page section.inner-hero.info-page-hero > img.inner-hero-photo {
     font-size: 8px !important;
   }
 }
+
+
+/* LIVE / VIRTUAL cards: useful route and participation details, not decorative GPS stats. */
+.gps-route-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:26px 0 18px}
+.gps-route-options>div{display:grid;gap:7px;align-content:start;min-height:112px;padding:16px;border:1px solid rgba(215,241,113,.3);background:rgba(255,255,255,.055)}
+.gps-route-options span{color:var(--lime);font-size:9px;font-weight:900;letter-spacing:1.2px}
+.gps-route-options strong{color:#fff;font-size:15px;font-weight:900;letter-spacing:.02em}
+.gps-route-options small{color:#d9d4e7;font-size:11px;line-height:1.5}
+.gps-virtual-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:26px 0 18px}
+.gps-virtual-steps>div{display:grid;gap:8px;align-content:start;min-height:112px;padding:15px;border:1px solid rgba(20,44,53,.16);background:rgba(255,255,255,.46)}
+.gps-virtual-steps b{color:var(--green);font-size:25px;font-weight:900;line-height:1}
+.gps-virtual-steps strong{color:var(--ink);font-size:11px;font-weight:900;letter-spacing:.03em}
+.gps-virtual-steps small{color:var(--muted);font-size:11px;line-height:1.5}
+@media(max-width:600px){
+ .gps-route-options{grid-template-columns:1fr;gap:8px;margin:20px 0 15px}
+ .gps-route-options>div{min-height:0;padding:13px}
+ .gps-virtual-steps{grid-template-columns:1fr;gap:8px;margin:20px 0 15px}
+ .gps-virtual-steps>div{grid-template-columns:34px 1fr;column-gap:9px;min-height:0;padding:12px}
+ .gps-virtual-steps b{grid-row:span 2;font-size:23px}
+ .gps-virtual-steps strong{align-self:end}
+}
