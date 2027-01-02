@@ -1304,6 +1304,16 @@ html body.homepage .spring-ticker i{color:#d5f36b!important;font-size:20px!impor
 @media(prefers-reduced-motion:reduce){html body.homepage .spring-ticker .ticker-track{animation:none!important}}
 </style>
 
+
+<style id="remove-obsolete-event-strip-everywhere">
+html body .radio-dock .radio-strip-left,html body .radio-dock .radio-strip-center,
+html body .radio-strip-left,html body .radio-strip-center{
+ display:none!important;visibility:hidden!important;opacity:0!important;
+ width:0!important;height:0!important;min-width:0!important;max-width:0!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+}
+html body .radio-dock{display:flex!important;justify-content:flex-end!important;align-items:center!important;grid-template-columns:none!important}
+</style>
 </head>
 <body class="homepage">
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
