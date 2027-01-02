@@ -3190,5 +3190,51 @@ html body.homepage section#tempo.pace-tool .pace-splits-head>span{
   }
 }
 </style>
+<style id="distance-detail-polish-v1">
+/* Polished interactive distance detail panel */
+body.homepage #utrke .selection-result{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;
+  margin:18px 0 4px!important;padding:clamp(20px,3vw,29px)!important;
+  border:1px solid rgba(33,27,58,.16)!important;border-left:6px solid #ff765f!important;
+  border-radius:15px!important;
+  background:linear-gradient(135deg,#fff 0%,#f5f3f8 58%,#eef5ec 100%)!important;
+  color:#211b3a!important;box-shadow:0 13px 32px rgba(33,27,58,.10)!important;
+}
+body.homepage #utrke .selection-result:before{
+  content:"";position:absolute;z-index:-1;right:-38px;top:-62px;width:170px;height:170px;
+  border:24px solid rgba(213,243,107,.24);border-radius:50%;
+}
+body.homepage #utrke .selection-result>span{
+  color:#477563!important;font-size:10px!important;font-weight:900!important;
+  letter-spacing:.15em!important;
+}
+body.homepage #utrke .selection-result strong{
+  display:block!important;color:#211b3a!important;
+  font:900 clamp(25px,3vw,34px)/1.05 "Barlow Condensed",sans-serif!important;
+  letter-spacing:-.015em!important;
+}
+body.homepage #utrke .selection-result p{
+  max-width:850px!important;margin:2px 0 0!important;padding-top:11px!important;
+  border-top:1px solid rgba(33,27,58,.13)!important;
+  color:#575267!important;font:500 14px/1.75 "DM Sans",sans-serif!important;
+}
+body.homepage #utrke .selection-result[data-race-type="LIVE"]{border-left-color:#ff765f!important}
+body.homepage #utrke .selection-result[data-race-type="VIRTUAL"]{
+  border-left-color:#a8e4c8!important;
+  background:linear-gradient(135deg,#fff 0%,#f1f7f3 58%,#edf4f7 100%)!important;
+}
+body.homepage #utrke .selection-result[data-race-type="VIRTUAL"]>span{color:#26745e!important}
+body.homepage #utrke .selection-result.selection-animation{animation:distanceDetailIn .32s ease-out both!important}
+@keyframes distanceDetailIn{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:700px){
+  body.homepage #utrke .selection-result{margin-top:15px!important;padding:19px 16px!important;border-radius:12px!important}
+  body.homepage #utrke .selection-result strong{font-size:27px!important}
+  body.homepage #utrke .selection-result p{font-size:13px!important;line-height:1.7!important}
+}
+</style>
 </body>
 </html>
