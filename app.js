@@ -98,7 +98,7 @@ const prefersReducedMotion = window.matchMedia(
       imp(distanceLabel,"position","static"); imp(distanceLabel,"transform","translateY(9px)");
       imp(distanceLabel,"display","inline-flex"); imp(distanceLabel,"align-items","baseline");
       imp(distanceLabel,"justify-content","flex-end"); imp(distanceLabel,"justify-self","end"); imp(distanceLabel,"width","max-content");
-      imp(distanceLabel,"min-width","76px"); imp(distanceLabel,"max-width","88px");
+      imp(distanceLabel,"min-width","88px"); imp(distanceLabel,"max-width","104px");
       imp(distanceLabel,"height","40px"); imp(distanceLabel,"min-height","40px");
       imp(distanceLabel,"padding","0"); imp(distanceLabel,"margin","0 3px 0 0"); imp(distanceLabel,"gap","4px");
       imp(distanceLabel,"background","transparent"); imp(distanceLabel,"background-image","none");
@@ -115,10 +115,10 @@ const prefersReducedMotion = window.matchMedia(
     }
     imp(distanceLabel.querySelector("strong"),"color","#2f8069");
     imp(distanceLabel.querySelector("strong"),"-webkit-text-fill-color","#2f8069");
-    imp(distanceLabel.querySelector("strong"),"font-size",mobile?"23px":"23px");
+    imp(distanceLabel.querySelector("strong"),"font-size",mobile?"26px":"26px");
     imp(distanceLabel.querySelector(".scroll-distance-unit"),"color","#ff765f");
     imp(distanceLabel.querySelector(".scroll-distance-unit"),"-webkit-text-fill-color","#ff765f");
-    imp(distanceLabel.querySelector(".scroll-distance-unit"),"font-size","11px");
+    imp(distanceLabel.querySelector(".scroll-distance-unit"),"font-size","12px");
     imp(distanceLabel.querySelector(".scroll-distance-caption"),"display","none");
   }
   if (!document.getElementById("header-counter-no-shimmer")) {
