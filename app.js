@@ -522,6 +522,49 @@ const prefersReducedMotion = window.matchMedia(
   });
   updatePaceEstimate();
 
+
+  /* Reverse pace calculator: target finish time -> average pace and speed. */
+  const targetDistanceInput = $("#pace-target-distance");
+  const targetHoursInput = $("#pace-target-hours");
+  const targetMinutesInput = $("#pace-target-minutes");
+  const targetSecondsInput = $("#pace-target-seconds");
+  const targetPaceOutput = $("#pace-target-pace");
+  const targetSpeedOutput = $("#pace-target-speed");
+  const targetErrorOutput = $("#pace-target-error");
+
+  function updateTargetPace() {
+    if (!targetDistanceInput || !targetHoursInput || !targetMinutesInput || !targetSecondsInput) return;
+    const distance = Number(targetDistanceInput.value);
+    const hours = Number(targetHoursInput.value);
+    const minutes = Number(targetMinutesInput.value);
+    const seconds = Number(targetSecondsInput.value);
+    const valid = [5, 10, 15, 21, 42].includes(distance)
+      && Number.isInteger(hours) && hours >= 0 && hours <= 24
+      && Number.isInteger(minutes) && minutes >= 0 && minutes <= 59
+      && Number.isInteger(seconds) && seconds >= 0 && seconds <= 59
+      && (hours * 3600 + minutes * 60 + seconds) > 0;
+    if (!valid) {
+      safeText(targetErrorOutput, "Unesi ispravno ciljno vrijeme veće od nule.");
+      safeText(targetPaceOutput, "— / km");
+      safeText(targetSpeedOutput, "Prosječna brzina: —");
+      return;
+    }
+    safeText(targetErrorOutput, "");
+    const totalSeconds = hours * 3600 + minutes * 60 + seconds;
+    const paceSeconds = totalSeconds / distance;
+    const roundedPace = Math.round(paceSeconds);
+    const paceLabel = `${Math.floor(roundedPace / 60)}:${String(roundedPace % 60).padStart(2, "0")}`;
+    const speed = distance / (totalSeconds / 3600);
+    safeText(targetPaceOutput, `${paceLabel} / km`);
+    safeText(targetSpeedOutput, `Prosječna brzina: ${speed.toFixed(1).replace(".", ",")} km/h`);
+  }
+
+  [targetDistanceInput, targetHoursInput, targetMinutesInput, targetSecondsInput].forEach(control => {
+    control?.addEventListener("input", updateTargetPace);
+    control?.addEventListener("change", updateTargetPace);
+  });
+  updateTargetPace();
+
   /* =======================================================
      COUNTDOWN
      LIVE starts 1 March 2027 at 00:00 Europe/Sarajevo time.
