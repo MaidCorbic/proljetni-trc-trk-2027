@@ -95,7 +95,7 @@ const prefersReducedMotion = window.matchMedia(
       imp(headerRoot,"min-height","64px"); imp(headerRoot,"padding","0 10px");
       imp(brand,"grid-column","1"); imp(brand,"grid-row","1");
       imp(distanceLabel,"grid-column","2"); imp(distanceLabel,"grid-row","1");
-      imp(distanceLabel,"position","static"); imp(distanceLabel,"transform","none");
+      imp(distanceLabel,"position","static"); imp(distanceLabel,"transform","translateY(9px)");
       imp(distanceLabel,"display","inline-flex"); imp(distanceLabel,"align-items","baseline");
       imp(distanceLabel,"justify-content","flex-end"); imp(distanceLabel,"justify-self","end"); imp(distanceLabel,"width","max-content");
       imp(distanceLabel,"min-width","76px"); imp(distanceLabel,"max-width","88px");
