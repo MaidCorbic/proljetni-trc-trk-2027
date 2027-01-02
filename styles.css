@@ -20031,3 +20031,52 @@ html body.inner-page section.inner-hero.info-page-hero > img.inner-hero-photo {
     font-size: 8px !important;
   }
 }
+/* RESULTS STEP LABELS — keep each label on one readable horizontal line. */
+.results-help-card {
+  grid-template-columns: 112px minmax(0, 1fr) !important;
+  column-gap: 16px !important;
+}
+.results-help-card > .results-step-badge {
+  width: 104px !important;
+  min-width: 104px !important;
+  height: 66px !important;
+  padding: 7px 8px !important;
+  white-space: nowrap !important;
+}
+.results-help-card > .results-step-badge small {
+  display: block !important;
+  width: 100% !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  font-size: 9px !important;
+  letter-spacing: .015em !important;
+}
+@media (max-width: 760px) {
+  .results-help-card {
+    grid-template-columns: 108px minmax(0, 1fr) !important;
+    column-gap: 13px !important;
+  }
+  .results-help-card > .results-step-badge {
+    width: 100px !important;
+    min-width: 100px !important;
+    height: 62px !important;
+  }
+  .results-help-card > .results-step-badge small {
+    white-space: nowrap !important;
+    font-size: 9px !important;
+  }
+}
+@media (max-width: 380px) {
+  .results-help-card {
+    grid-template-columns: 100px minmax(0, 1fr) !important;
+    column-gap: 10px !important;
+  }
+  .results-help-card > .results-step-badge {
+    width: 94px !important;
+    min-width: 94px !important;
+  }
+  .results-help-card > .results-step-badge small {
+    font-size: 8px !important;
+  }
+}
