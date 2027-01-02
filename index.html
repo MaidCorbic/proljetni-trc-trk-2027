@@ -4,6 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#211B3A">
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+      }, { once: true });
+    }
+  </script>
   <style id="first-paint-stability">html,body{background:#17363a!important}body.homepage{background:#17363a!important}body.homepage .hero{background:#17363a!important;background-image:none!important}body.homepage .hero-video-layer{background:#17363a!important}body.homepage .hero-background-video{background:#17363a!important}</style>
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
@@ -16,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=first-paint-stable-20270102-08">
+  <link rel="stylesheet" href="./styles.css?v=instant-refresh-cache-20270102-09">
   <style id="radio-critical-position">
   html body .radio-dock{
     display:grid!important;
