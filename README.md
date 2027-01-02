@@ -13,7 +13,7 @@ Službena informativna web-stranica događaja **Proljetni Trč-Trk Tuzla 2027**.
 - **Distance u oba formata:** 5K, 10K, 15K, 21K i 42K.
 - **LIVE rute:** učesnik može izabrati službenu crvenu Stazu 3 na području Panonskih jezera (približno 2,1 km po krugu) ili vlastitu sigurnu i javno dostupnu rutu u Tuzli. Staza 3 nije obavezna. Obračun krugova primjenjuje se samo na Stazi 3; na vlastitoj ruti mjerodavna je ukupna GPS distanca.
 - **Kotizacije:** 25 KM za LIVE i 20 KM za VIRTUAL, jedinstveno za sve distance.
-- **Medalja:** finišerska medalja uključena je u oba formata. Troškovi i način dostave/preuzimanja moraju biti jasno navedeni prije registracije.
+- **Medalja:** finišerska medalja uključena je u planiranu kotizaciju za oba formata. Planirano je lično uručenje na području Tuzlanskog kantona, a za ostala mjesta dostava poštom uz posebnu poštarinu. Konačni termini, lokacija i postupak uručenja te tačan iznos poštarine moraju biti potvrđeni i objavljeni prije otvaranja prijava.
 - **Sigurnost:** nema zajedničkog starta, zatvaranja saobraćaja ni policijske pratnje. Učesnici moraju poštovati lokalne propise i birati sigurnu rutu.
 - **Dobni uslov:** prijava je predviđena za punoljetne osobe (18+), uz potvrdu punoljetnosti u obrascu.
 
@@ -76,7 +76,7 @@ Workflow `.github/workflows/pages.yml` objavljuje promjene nakon push-a na `main
 1. Odgovorna organizacijska osoba potvrđuje konačna pravila, identitet kontrolora podataka i službeni kontakt.
 2. Obavijest o privatnosti uskladiti sa stvarnim Supabase/GitHub postavkama, ugovorima, podobrađivačima, lokacijama pohrane, rezervnim kopijama i rokovima brisanja.
 3. Potvrditi tehničke kriterije, kanal i rok predaje GPS dokaza te kontrolu pristupa originalnim GPS zapisima.
-4. Objaviti jasne uslove medalje, dostave/preuzimanja, kotizacije, otkazivanja i eventualnog povrata prije naplate.
+4. Potvrditi konačne uslove dodjele medalje, termine i lokaciju ličnog uručenja, postupak poštanske dostave i iznos poštarine, kao i uslove kotizacije, otkazivanja i eventualnog povrata prije naplate.
 5. Provjeriti Supabase Auth Redirect URL i potvrdu e-maila.
 6. Javno otvaranje prijava obaviti tek nakon završetka svih prethodnih provjera i odgovarajućeg odobrenja.
 
