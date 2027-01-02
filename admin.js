@@ -11,6 +11,10 @@ const dashboardMessage = document.querySelector("#dashboard-message");
 const searchInput = document.querySelector("#admin-search");
 const categoryFilter = document.querySelector("#admin-category");
 const statusFilter = document.querySelector("#admin-status-filter");
+const paymentFilter = document.querySelector("#admin-payment-filter");
+const medalFilter = document.querySelector("#admin-medal-filter");
+const dateFilter = document.querySelector("#admin-date-filter");
+const syncStatus = document.querySelector("#admin-sync-status");
 const say = (el, message) => { if (el) el.textContent = message; };
 const statusLabels = {pending:"Zaprimljeno",confirmed:"Prijava potvrđena",verified:"Rezultat verifikovan",rejected:"Odbijeno"};
 const visibilityLabel = row => row.registration_status === "verified" && row.public_results_opt_in && row.public_display_name
@@ -112,6 +116,7 @@ async function loadRows() {
   allRows = data ?? [];
   updateSummary();
   renderRows();
+  say(syncStatus,"Zadnje osvježenje: " + new Date().toLocaleTimeString("bs-BA") + " · automatski svakih 60 sekundi.");
 }
 
 function updateSummary() {
@@ -133,15 +138,27 @@ function updateSummary() {
   set("#payment-overview", "Evidentirane uplate: " + paid.length + " · Statusi: " + (paymentBreakdown || "nema podataka") + ". Status uplate se prikazuje onako kako je zapisan u bazi.");
 }
 
-function renderRows() {
-  if (!body) return;
+function getFilteredRows() {
   const query = (searchInput?.value || "").trim().toLocaleLowerCase("bs");
   const category = categoryFilter?.value || "";
   const status = statusFilter?.value || "";
-  const rows = allRows.filter(row => {
-    const matchesText = !query || [row.full_name,row.city,row.country,row.address,row.email].some(value => String(value || "").toLocaleLowerCase("bs").includes(query));
-    return matchesText && (!category || row.category === category) && (!status || row.registration_status === status);
+  const payment = paymentFilter?.value || "";
+  const medal = medalFilter?.value || "";
+  const days = Number(dateFilter?.value || 0);
+  const cutoff = days ? Date.now() - days * 86400000 : 0;
+  return allRows.filter(row => {
+    const matchesText = !query || [row.full_name,row.city,row.country,row.address,row.email,row.club].some(value => String(value || "").toLocaleLowerCase("bs").includes(query));
+    const matchesDate = !cutoff || (row.created_at && new Date(row.created_at).getTime() >= cutoff);
+    return matchesText && (!category || row.category === category) &&
+      (!status || row.registration_status === status) &&
+      (!payment || (row.payment_status || "pending") === payment) &&
+      (!medal || (row.medal_status || "not_ready") === medal) && matchesDate;
   });
+}
+
+function renderRows() {
+  if (!body) return;
+  const rows = getFilteredRows();
   body.replaceChildren();
   if (!rows.length) {
     const tr = document.createElement("tr");
@@ -155,16 +172,6 @@ function renderRows() {
   rows.forEach(row => body.append(createRow(row)));
   say(document.querySelector("#admin-visible-count"), rows.length + (rows.length === 1 ? " prikazana prijava" : " prikazanih prijava"));
   say(dashboardMessage, allRows.length + (allRows.length === 1 ? " prijava u evidenciji." : " prijava u evidenciji."));
-}
-
-function getFilteredRows() {
-  const query = (searchInput?.value || "").trim().toLocaleLowerCase("bs");
-  const category = categoryFilter?.value || "";
-  const status = statusFilter?.value || "";
-  return allRows.filter(row => {
-    const matchesText = !query || [row.full_name,row.city,row.email].some(value => String(value || "").toLocaleLowerCase("bs").includes(query));
-    return matchesText && (!category || row.category === category) && (!status || row.registration_status === status);
-  });
 }
 function exportCsv() {
   if (!signedIn) return;
@@ -459,8 +466,23 @@ function createRow(row) {
   return tr;
 }
 
-[searchInput,categoryFilter,statusFilter].forEach(control => control?.addEventListener("input",renderRows));
-document.querySelector("#refresh")?.addEventListener("click",loadRows);
+[searchInput,categoryFilter,statusFilter,paymentFilter,medalFilter,dateFilter].forEach(control => control?.addEventListener("input",renderRows));
+document.querySelector("#admin-reset-filters")?.addEventListener("click",() => {
+  [searchInput,categoryFilter,statusFilter,paymentFilter,medalFilter,dateFilter].forEach(control => { if (control) control.value = ""; });
+  renderRows();
+});
+document.querySelector("#refresh")?.addEventListener("click",async () => {
+  await loadRows();
+  await loadRegistrationSetting();
+  await loadMaintenanceSetting();
+  await loadGpsEvidence();
+});
+document.addEventListener("visibilitychange",() => {
+  if (document.visibilityState === "visible" && signedIn) loadRows();
+});
+window.setInterval(() => {
+  if (document.visibilityState === "visible" && signedIn) loadRows();
+},60000);
 document.querySelector("#logout")?.addEventListener("click",async () => {
   await client?.auth.signOut();
   signedIn = false;
