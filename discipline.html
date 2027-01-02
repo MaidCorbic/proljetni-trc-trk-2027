@@ -35,6 +35,21 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
     <img src="./logo.svg?v=discipline-mobile-fix-20270101-111" alt="Proljetni Trč-Trk Tuzla 2027">
   </a>
   
+  <button class="mobile-a11y-toggle" type="button" aria-label="Otvori postavke pristupačnosti" aria-expanded="false" aria-controls="mobile-a11y-panel" style="box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important;min-height:42px!important;margin:0!important;padding:4px!important;border:2px solid #142c35!important;border-radius:9px!important;background:linear-gradient(145deg,#e5ff83 0%,#c9ed5c 100%)!important;color:#142c35!important;box-shadow:3px 3px 0 #ff765f,0 5px 14px rgba(20,44,53,.12)!important;font:900 8px/1 Manrope,sans-serif!important;letter-spacing:.06em!important;cursor:pointer!important;opacity:1!important;filter:none!important">
+    <svg width="20" height="20" style="display:block!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;max-width:19px!important;max-height:19px!important;flex:0 0 19px!important;fill:none!important;stroke:#142c35!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5h16M12 8.5v11m-5-7 5 3 5-3M8 20l4-5 4 5"/></svg>
+    <span style="display:block!important;color:#142c35!important;font:900 8px/1 Manrope,sans-serif!important">A11Y</span>
+  </button>
+  <section class="mobile-a11y-panel" id="mobile-a11y-panel" aria-label="Postavke pristupačnosti" hidden>
+    <div class="mobile-a11y-panel-head"><span>PRISTUPAČNOST / STREET MODE</span><button type="button" class="mobile-a11y-close" aria-label="Zatvori postavke pristupačnosti">×</button></div>
+    <p>Prilagodi prikaz prema svojim potrebama.</p>
+    <div class="mobile-a11y-actions">
+      <button type="button" data-a11y-action="larger">A+ <span>Veći tekst</span></button>
+      <button type="button" data-a11y-action="contrast">◐ <span>Jači kontrast</span></button>
+      <button type="button" data-a11y-action="links">↗ <span>Podvuci linkove</span></button>
+      <button type="button" data-a11y-action="motion">Ⅱ <span>Smanji animacije</span></button>
+      <button type="button" data-a11y-action="reset">↺ <span>Vrati početno</span></button>
+    </div>
+  </section>
   <button class="menu-toggle" type="button" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
   <nav class="nav" id="main-navigation" aria-label="Glavna navigacija">
     <a href="./index.html">Početna</a>
@@ -135,7 +150,7 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
     <a href="./index.html#pocetna">NA VRH ↑</a>
   </div>
 </footer>
-<script type="module" src="./app.js?v=counter-vertical-align-v19-20270102"></script>
+<script type="module" src="./app.js?v=header-nav-a11y-right-v20-20270102"></script>
 
 <script type="module">
   const showMaintenance = () => {
