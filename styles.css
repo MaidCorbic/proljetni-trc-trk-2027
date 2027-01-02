@@ -18962,3 +18962,32 @@ html body.homepage .hero-inner .hero-format-link>b{
     letter-spacing:.015em!important;
   }
 }
+
+
+/* HERO TYPOGRAPHY — force larger format title and green distance row. */
+html body.homepage .hero .hero-inner .hero-format-links .hero-format-link > strong{
+  display:block!important;
+  font-size:clamp(48px,6vw,68px)!important;
+  line-height:.9!important;
+  font-weight:1000!important;
+  letter-spacing:-.045em!important;
+}
+html body.homepage .hero .hero-inner .hero-format-links .hero-format-link > b{
+  display:block!important;
+  margin-top:12px!important;
+  font-size:clamp(15px,1.7vw,19px)!important;
+  line-height:1.35!important;
+  font-weight:950!important;
+  letter-spacing:.025em!important;
+}
+@media(max-width:700px){
+  html body.homepage .hero .hero-inner .hero-format-links .hero-format-link > strong{
+    font-size:clamp(50px,14vw,64px)!important;
+  }
+  html body.homepage .hero .hero-inner .hero-format-links .hero-format-link > b{
+    margin-top:14px!important;
+    font-size:clamp(15px,4.1vw,18px)!important;
+    line-height:1.4!important;
+    letter-spacing:0!important;
+  }
+}
