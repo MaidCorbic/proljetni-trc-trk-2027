@@ -2539,25 +2539,97 @@ html body.homepage section.pace-tool#tempo .pace-target{
 }
 </style>
 
-<style>
-/* Mobile layout for the reverse pace calculator */
-html body.homepage #tempo .pace-target{box-sizing:border-box!important;width:100%!important;min-width:0!important}
-html body.homepage #tempo .pace-target-fields{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;align-items:end!important}
-html body.homepage #tempo .pace-target-fields label{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;min-width:0!important;white-space:normal!important;font-size:12px!important;line-height:1.3!important}
-html body.homepage #tempo .pace-target-fields input,
-html body.homepage #tempo .pace-target-fields select{box-sizing:border-box!important;display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:48px!important;margin:0!important;padding:9px 10px!important;font-size:18px!important}
-html body.homepage #tempo .pace-target-result{min-width:0!important;overflow-wrap:anywhere!important}
-@media(max-width:760px){
- html body.homepage #tempo .pace-target{margin-top:20px!important;padding:18px 15px!important}
- html body.homepage #tempo .pace-target-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
- html body.homepage #tempo .pace-target-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px 11px!important}
- html body.homepage #tempo .pace-target-fields label{font-size:13px!important}
- html body.homepage #tempo .pace-target-result{padding:16px!important}
- html body.homepage #tempo .pace-target-result>strong{font-size:clamp(27px,8vw,34px)!important}
+<style id="pace-target-mobile-layout-v2">
+/* Reverse calculator: stable field layout on narrow screens */
+html body.homepage #tempo .pace-target{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
 }
-@media(max-width:360px){
- html body.homepage #tempo .pace-target{padding:15px 11px!important}
- html body.homepage #tempo .pace-target-fields{gap:11px 8px!important}
+html body.homepage #tempo .pace-target-fields{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px!important;
+  align-items:start!important;
+}
+html body.homepage #tempo .pace-target-fields label{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto 50px!important;
+  align-content:start!important;
+  align-items:stretch!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  white-space:normal!important;
+  font-size:12px!important;
+  line-height:1.35!important;
+}
+html body.homepage #tempo .pace-target-fields input,
+html body.homepage #tempo .pace-target-fields select{
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  height:50px!important;
+  min-height:50px!important;
+  margin:0!important;
+  padding:8px 10px!important;
+  font-size:18px!important;
+  line-height:1.2!important;
+}
+html body.homepage #tempo .pace-target-result{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:800px){
+  html body.homepage #tempo .pace-target{
+    margin-top:20px!important;
+    padding:18px 15px!important;
+  }
+  html body.homepage #tempo .pace-target-grid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:15px!important;
+  }
+  html body.homepage #tempo .pace-target-fields{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:14px 12px!important;
+  }
+  html body.homepage #tempo .pace-target-fields label{
+    grid-template-rows:auto 52px!important;
+    font-size:13px!important;
+  }
+  html body.homepage #tempo .pace-target-fields input,
+  html body.homepage #tempo .pace-target-fields select{
+    height:52px!important;
+    min-height:52px!important;
+    font-size:19px!important;
+  }
+  html body.homepage #tempo .pace-target-result{
+    padding:17px!important;
+    border-radius:10px!important;
+  }
+  html body.homepage #tempo .pace-target-result>span{
+    font-size:10px!important;
+    line-height:1.5!important;
+  }
+  html body.homepage #tempo .pace-target-result>strong{
+    font-size:clamp(28px,8vw,36px)!important;
+  }
+  html body.homepage #tempo .pace-target-result>p{
+    font-size:14px!important;
+    line-height:1.5!important;
+  }
+}
+@media(max-width:380px){
+  html body.homepage #tempo .pace-target{padding:15px 11px!important}
+  html body.homepage #tempo .pace-target-fields{gap:12px 9px!important}
+  html body.homepage #tempo .pace-target-fields label{font-size:12px!important}
 }
 </style>
 
