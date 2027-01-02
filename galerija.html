@@ -214,6 +214,19 @@ body.inner-page main#glavni-sadrzaj .gallery-status{
 }
 </style>
 
+
+<style id="gallery-hero-size-final">
+/* Taller photo hero; preserve the existing image crop and position. */
+html body.inner-page main#glavni-sadrzaj>.inner-hero.hero-photo-square{
+ min-height:590px!important;height:590px!important;
+}
+@media(max-width:700px){
+ html body.inner-page main#glavni-sadrzaj>.inner-hero.hero-photo-square{
+  min-height:520px!important;height:520px!important;
+ }
+}
+</style>
+
 </head>
 <body class="inner-page">
 <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
