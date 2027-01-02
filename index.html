@@ -1218,6 +1218,88 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
 }
 </style>
 
+
+<style id="mobile-header-and-homepage-cleanup">
+/* Single source of truth for the mobile header: four aligned cells. */
+@media(max-width:700px){
+ html body.homepage .site-header{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(104px,116px) 42px 42px!important;
+  grid-template-rows:64px!important;
+  align-items:center!important;
+  column-gap:6px!important;
+  height:64px!important;min-height:64px!important;
+  padding:0 10px!important;
+  overflow:visible!important;
+ }
+ html body.homepage .site-header>.brand{
+  grid-column:1!important;grid-row:1!important;
+  position:static!important;transform:none!important;
+  justify-self:start!important;align-self:center!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+ }
+ html body.homepage .site-header>.brand img{
+  display:block!important;width:100%!important;max-width:100%!important;
+  max-height:42px!important;object-fit:contain!important;object-position:left center!important;
+ }
+ html body.homepage .site-header>.scroll-distance-label{
+  position:static!important;inset:auto!important;transform:none!important;
+  grid-column:2!important;grid-row:1!important;
+  justify-self:stretch!important;align-self:center!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:40px!important;min-height:40px!important;padding:6px 7px!important;
+ }
+ html body.homepage .site-header>.mobile-a11y-toggle,
+ html body.homepage .site-header>.menu-toggle{
+  position:static!important;inset:auto!important;transform:none!important;
+  grid-row:1!important;align-self:center!important;justify-self:stretch!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:42px!important;min-width:42px!important;
+  height:42px!important;min-height:42px!important;margin:0!important;
+ }
+ html body.homepage .site-header>.mobile-a11y-toggle{
+  grid-column:3!important;padding:4px!important;gap:2px!important;
+ }
+ html body.homepage .site-header>.menu-toggle{
+  grid-column:4!important;padding:9px!important;gap:5px!important;
+ }
+ html body.homepage .site-header>.mobile-a11y-toggle svg{
+  width:19px!important;height:19px!important;min-width:19px!important;
+  min-height:19px!important;flex:0 0 19px!important;
+ }
+ html body.homepage .site-header>.nav{display:none!important}
+}
+@media(max-width:380px){
+ html body.homepage .site-header{
+  grid-template-columns:minmax(0,1fr) minmax(88px,100px) 38px 38px!important;
+  column-gap:4px!important;padding:0 7px!important;
+ }
+ html body.homepage .site-header>.mobile-a11y-toggle,
+ html body.homepage .site-header>.menu-toggle{
+  width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;
+ }
+ html body.homepage .site-header>.scroll-distance-label{height:38px!important;min-height:38px!important}
+}
+/* Spring palette ticker, matching the event identity. */
+html body.homepage .spring-ticker{
+ overflow:hidden!important;padding:13px 0!important;
+ background:linear-gradient(105deg,#211b3a,#3a3260 58%,#6755a5)!important;
+ color:#d7f171!important;border-top:2px solid #ff826e!important;
+ border-bottom:2px solid #d7f171!important;
+}
+html body.homepage .spring-ticker .ticker-group{
+ display:flex!important;align-items:center!important;gap:18px!important;
+ padding:7px 14px!important;border:1px solid rgba(215,241,113,.35)!important;
+ border-radius:7px!important;background:rgba(255,255,255,.07)!important;
+ box-shadow:none!important;color:#fff!important;
+}
+html body.homepage .spring-ticker span,
+html body.homepage .spring-ticker span b{color:#fff!important}
+html body.homepage .spring-ticker i{color:#ff826e!important}
+/* Hide the future finisher directory until verified results exist. */
+html body.homepage #finiseri{display:none!important}
+</style>
+
 </head>
 <body class="homepage">
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
@@ -1336,7 +1418,7 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
       </div>
   </section>
 
-  <section class="ticker" style="background-color:#171717!important;background-image:repeating-linear-gradient(135deg,#171717 0,#171717 18px,#F5D400 18px,#F5D400 36px)!important;border-top:2px solid #171717!important;border-bottom:2px solid #171717!important;" aria-label="Informacije o planiranim trkama"><div class="ticker-track"><div class="ticker-group" style="background:#171717!important;color:#F5D400!important;border:3px solid #F5D400!important;box-shadow:4px 4px 0 rgba(0,0,0,.3)!important;"><span style="color:#F5D400!important;font-size:14px!important;">LIVE TUZLA <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">VIRTUAL BILO GDJE <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">01.03. – 20.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">05.03. – 25.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;font-size:14px!important;">PROLJEĆE POČINJE KORAKOM</span><i aria-hidden="true" style="color:#F5D400!important;">•</i></div><div class="ticker-group" aria-hidden="true" style="background:#171717!important;color:#F5D400!important;border:2px solid #F5D400!important;box-shadow:3px 3px 0 rgba(0,0,0,.3)!important;"><span style="color:#F5D400!important;">LIVE TUZLA <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">VIRTUAL BILO GDJE <b style="color:#F5D400!important;">5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">01.03. – 20.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">05.03. – 25.04.2027.</span><i aria-hidden="true" style="color:#F5D400!important;">•</i><span style="color:#F5D400!important;">PROLJEĆE POČINJE KORAKOM</span><i aria-hidden="true" style="color:#F5D400!important;">•</i></div></div></section>
+  <section class="ticker spring-ticker" aria-label="Informacije o planiranim trkama"><div class="ticker-track"><div class="ticker-group"><span>LIVE TUZLA <b>5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true">•</i><span>VIRTUAL BILO GDJE <b>5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true">•</i><span>01.03. – 20.04.2027.</span><i aria-hidden="true">•</i><span>05.03. – 25.04.2027.</span><i aria-hidden="true">•</i><span>PROLJEĆE POČINJE KORAKOM</span><i aria-hidden="true">•</i></div><div class="ticker-group" aria-hidden="true"><span>LIVE TUZLA <b>5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true">•</i><span>VIRTUAL BILO GDJE <b>5K · 10K · 15K · 21K · 42K</b></span><i aria-hidden="true">•</i><span>01.03. – 20.04.2027.</span><i aria-hidden="true">•</i><span>05.03. – 25.04.2027.</span><i aria-hidden="true">•</i><span>PROLJEĆE POČINJE KORAKOM</span><i aria-hidden="true">•</i></div></div></section>
 
     
 
@@ -1401,20 +1483,7 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
     </div>
   </section>
 
-  <section class="why-section section" id="zasto" aria-labelledby="why-title">
-    <div class="why-spray" aria-hidden="true">MOVE<br>TOGETHER</div>
-    <div class="section-label"><span>02</span> / ZAŠTO TRČ-TRK?</div>
-    <div class="why-heading">
-      <div><span class="city-kicker">VIŠE OD KILOMETARA</span><h2 id="why-title"><span class="heading-first-word" style="color:#ff826e!important;-webkit-text-fill-color:#ff826e!important">POKRENI</span> SE.<br><em><span class="heading-coral-word">POVEŽI</span> SE.</em></h2></div>
-      <p>Trč-Trk spaja gradski duh Tuzle i ideju da se kretanje može dijeliti — bilo da samostalno učestvuješ u LIVE izazovu u Tuzli ili u VIRTUAL formatu.</p>
-    </div>
-    <div class="why-poster-grid">
-      <article class="why-poster why-poster-lime"><span class="why-number">01 / GRAD</span><strong>TUZLA<br>U POKRETU.</strong><p>U centru priče je Tuzla, a službena LIVE ruta nalazi se u kompleksu Panonskih jezera.</p><span class="why-stamp">TUZLA · 2027</span></article>
-      <article class="why-poster why-poster-coral"><span class="why-number">02 / IZBOR</span><strong>TVOJA<br>DISTANCA.</strong><p>Pet utvrđenih distanci u LIVE i VIRTUAL formatu.</p><span class="why-stamp">5K — 42K</span></article>
-      <article class="why-poster why-poster-violet"><span class="why-number">03 / ZAJEDNO</span><strong>JEDNA<br>PRIČA.</strong><p>Učešće iz Tuzle ili svog grada u BiH, uz isti proljetni motiv: napraviti svoj korak.</p><span class="why-stamp">LIVE + VIRTUAL</span></article>
-    </div>
-    <p class="why-footnote">Ovo je predstavljanje ideje i planiranog koncepta događaja. Konačni program zavisi od potvrde organizacionih i sigurnosnih uslova.</p>
-  </section>
+  
 
   <section class="section live-section" id="live">
     <div class="section-label"><span>03</span> / LIVE TUZLA</div>
@@ -1552,7 +1621,7 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
   </section>
 
   <section class="pricing-section section" id="kotizacija" aria-labelledby="pricing-title">
-    <div class="section-label"><span>07</span> / KOTIZACIJE</div>
+    <div class="section-label"><span>08</span> / KOTIZACIJE</div>
     <div class="pricing-heading"><div><span class="city-kicker">PRVO IZDANJE · PRISTUPAČNO UČEŠĆE</span><h2 id="pricing-title"><span class="heading-first-word" style="color:#ff826e!important;-webkit-text-fill-color:#ff826e!important">JEDNA</span> MEDALJA.<br><em><span class="heading-coral-word">DVIJE</span> CIJENE.</em></h2></div><p>Kotizacija je ista za sve distance. Odaberi LIVE koncept u Tuzli ili VIRTUAL učešće na lokaciji po izboru u BiH ili inostranstvu.</p></div>
     <div class="pricing-cards">
       <article class="pricing-card pricing-card-live"><span class="pricing-card-kicker">01 / UČEŠĆE U TUZLI</span><h3><span class="heading-first-word" style="color:#ff826e!important;-webkit-text-fill-color:#ff826e!important">LIVE</span></h3><div class="pricing-amount">25 <small>KM</small></div><div class="pricing-distances" aria-label="Dostupne distance" style="display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;padding:12px 0 16px;border-bottom:1px solid rgba(33,27,58,.15)"><span>5K</span><span>10K</span><span>15K</span><span>21K</span><span>42K</span></div><p>LIVE ruta u kompleksu Panonskih jezera u Tuzli, uz individualno izvođenje izazova.</p><ul><li>Planirana finišerska medalja</li><li>Digitalna potvrda učešća</li><li>Izbor jedne od pet distanci</li></ul></article>
@@ -1757,7 +1826,7 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
   </section>
 
 <section class="section faq-section" id="pitanja">
-    <div class="section-label"><span>08</span> / DOBRO JE ZNATI</div>
+    <div class="section-label"><span>09</span> / DOBRO JE ZNATI</div>
     <div class="faq-grid">
       <div class="faq-heading">
         <h2><span class="heading-first-word" style="color:#ff826e!important;-webkit-text-fill-color:#ff826e!important">IMAŠ</span><br><em><span class="heading-coral-word">PITANJE?</span></em></h2>
@@ -1831,7 +1900,7 @@ html body footer.footer .footer-bottom a{color:#d7f171!important;font-weight:900
 
   <section class="final-cta" id="prijava">
   <div class="final-mark">T<span>·</span>T</div>
-  <div class="section-label light-label">09 / PRIJAVA I STATUS</div>
+  <div class="section-label light-label">10 / PRIJAVA I STATUS</div>
   <h2><span class="heading-first-word" style="color:#ff826e!important;-webkit-text-fill-color:#ff826e!important">IZABERI</span> FORMAT<br><em><span class="heading-coral-word">SVOG</span> STARTA.</em></h2>
   <p>Odaberi LIVE ili VIRTUAL format i jednu od pet distanci. Javne prijave su trenutno zatvorene; uplate i predaja GPS zapisa nisu aktivirani.</p>
   <div class="home-registration-card home-registration-entry">
