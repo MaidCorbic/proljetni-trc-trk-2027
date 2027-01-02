@@ -1,5 +1,5 @@
-/* Proljetni Trč-Trk Tuzla 2027 — instant same-origin cache */
-const CACHE_NAME = "trc-trk-shell-v4";
+/* Proljetni Trč-Trk Tuzla 2027 — refreshed shell cache */
+const CACHE_NAME = "trc-trk-shell-v5";
 const SHELL = ["./", "./styles.css", "./medal-fix.css"];
 
 self.addEventListener("install", event => {
@@ -24,18 +24,21 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Always request video and CSS from the network so old cached versions cannot hide the hero.
+  if (request.destination === "video" || /\/styles\.css$/.test(url.pathname)) {
+    event.respondWith(fetch(request, {cache:"no-store"}));
+    return;
+  }
+
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request, {ignoreSearch:true});
-
     const refresh = fetch(request).then(response => {
       if (response && response.ok && (response.type === "basic" || response.type === "default")) {
         cache.put(request, response.clone());
       }
       return response;
     }).catch(() => cached);
-
-    // Return the saved page/assets immediately; update the cache in the background.
     return cached || await refresh;
   })());
 });
