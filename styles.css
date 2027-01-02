@@ -20245,3 +20245,40 @@ body.homepage .homepage-main .gps-mode-card .gps-virtual-steps>div>small{
     grid-row:2!important;
   }
 }
+
+/* Premium closed-registration status panel */
+body.homepage .final-cta .home-registration-closed{
+  position:relative!important;isolation:isolate!important;display:flex!important;
+  flex-direction:column!important;gap:9px!important;width:100%!important;
+  margin:16px 0 0!important;padding:21px 23px 21px 25px!important;
+  overflow:hidden!important;border:1px solid rgba(255,255,255,.14)!important;
+  border-left:5px solid #ff765f!important;border-radius:14px!important;
+  background:linear-gradient(125deg,#142c35 0%,#211b3a 100%)!important;
+  color:#e1e5e1!important;box-shadow:0 12px 28px rgba(10,18,28,.17)!important;
+  font:500 13px/1.7 "DM Sans",sans-serif!important;text-align:left!important;
+}
+body.homepage .final-cta .home-registration-closed:after{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  width:125px!important;height:125px!important;right:-45px!important;top:-55px!important;
+  border:18px solid rgba(213,243,107,.12)!important;border-radius:50%!important;
+  pointer-events:none!important;
+}
+body.homepage .final-cta .home-registration-closed:before{
+  content:"STATUS DOGAĐAJA  ·  PRIJAVE ZATVORENE"!important;display:block!important;
+  color:#d5f36b!important;font:900 9px/1.4 "DM Sans",sans-serif!important;
+  letter-spacing:.14em!important;
+}
+body.homepage .final-cta .home-registration-closed strong{
+  display:block!important;margin:0!important;color:#fff!important;
+  font:900 clamp(22px,4vw,29px)/1.12 "Barlow Condensed",sans-serif!important;
+  letter-spacing:.015em!important;text-transform:uppercase!important;
+}
+body.homepage .final-cta .home-registration-closed,
+body.homepage .final-cta .home-registration-closed *{opacity:1!important;text-shadow:none!important}
+@media(max-width:700px){
+ body.homepage .final-cta .home-registration-closed{
+  gap:8px!important;margin-top:12px!important;padding:18px 16px 18px 19px!important;
+  border-radius:11px!important;font-size:12px!important;line-height:1.65!important;
+ }
+ body.homepage .final-cta .home-registration-closed strong{font-size:25px!important}
+}
