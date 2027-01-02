@@ -7,7 +7,7 @@
   <title>Rezultati i verifikacija | Proljetni Trč-Trk Tuzla 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=release-20270102-cachefix-01">
+  <link rel="stylesheet" href="./styles.css?v=rezultati-ring-off-20270102">
 
   <script>document.documentElement.classList.add("site-access-checking");</script>
 <style id="shared-footer-hardfix">
@@ -153,6 +153,26 @@ html body .radio-dock #radioToggle{
       }, { once: true });
     }
   </script>
+
+<style id="rezultati-no-green-ring">
+/* Uklanja samo kružni dekor sa fotografije na stranici Rezultati. */
+html body.inner-page section.inner-hero.info-page-hero::after,
+html body.inner-page section.inner-hero.info-page-hero:after,
+html body.inner-page section.inner-hero.hero-photo-lakes::after,
+html body.inner-page section.inner-hero.hero-photo-lakes:after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+</style>
 </head>
 <body class="inner-page">
 <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
