@@ -19,7 +19,7 @@
   <style id="radio-critical-position">
   html body .radio-dock{
     display:grid!important;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 170px!important;
+    grid-template-columns:minmax(0,1fr) 170px!important;
     align-items:center!important;
     column-gap:clamp(8px,2vw,28px)!important;
     position:relative!important;
@@ -40,18 +40,18 @@
     min-width:0!important;gap:5px!important;line-height:1.1!important;
   }
   html body .radio-strip-left{align-items:flex-start!important;text-align:left!important}
-  html body .radio-strip-center{align-items:center!important;text-align:center!important}
+  html body .radio-strip-center{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;align-items:center!important;text-align:center!important;width:max-content!important;max-width:calc(100% - 360px)!important;}
   html body .radio-strip-left strong,html body .radio-strip-center strong{
-    display:block!important;color:#fff!important;font:900 11px/1.1 Manrope,sans-serif!important;
+    display:block!important;color:#fff!important;font:900 12px/1.1 Manrope,sans-serif!important;
     letter-spacing:.08em!important;white-space:nowrap!important;
   }
   html body .radio-strip-left strong span{color:#d5f36b!important}
   html body .radio-strip-left small,html body .radio-strip-center small{
     display:block!important;color:rgba(255,255,255,.68)!important;
-    font:800 7px/1.2 Manrope,sans-serif!important;letter-spacing:.1em!important;
+    font:800 8px/1.2 Manrope,sans-serif!important;letter-spacing:.09em!important;
     white-space:nowrap!important;
   }
-  html body .radio-strip-center strong{color:#d5f36b!important;font-size:12px!important}
+  html body .radio-strip-center strong{color:#d5f36b!important;font-size:13px!important}
   html body .radio-dock #headerRadio{
     display:block!important;position:relative!important;flex:0 0 170px!important;
     width:170px!important;margin:0 0 0 auto!important;inset:auto!important;transform:none!important;
@@ -77,22 +77,23 @@
   html body .radio-dock .header-radio-panel:not([hidden]){display:block!important}
   @media(max-width:700px){
     html body .radio-dock{
-      grid-template-columns:minmax(0,1fr) minmax(0,1fr) 164px!important;
+      grid-template-columns:minmax(0,1fr) 164px!important;
       column-gap:5px!important;height:60px!important;min-height:60px!important;padding:4px 10px!important;
     }
     html body .radio-dock #headerRadio{flex-basis:164px!important;width:164px!important}
     html body .radio-dock #radioToggle{height:42px!important;min-height:42px!important;gap:6px!important;padding:0 7px!important}
     html body .radio-strip-left,html body .radio-strip-center{gap:4px!important}
+    html body .radio-strip-center{left:50%!important;max-width:calc(100% - 330px)!important}
     html body .radio-strip-left strong,html body .radio-strip-center strong{font-size:8px!important;letter-spacing:.035em!important}
     html body .radio-strip-left small,html body .radio-strip-center small{font-size:6px!important;letter-spacing:.035em!important}
-    html body .radio-strip-center strong{font-size:10px!important}
+    html body .radio-strip-center strong{font-size:11px!important}
   }
   @media(max-width:360px){
     html body .radio-dock{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 150px!important;column-gap:4px!important;padding:4px 8px!important}
     html body .radio-dock #headerRadio{flex-basis:150px!important;width:150px!important}
     html body .radio-dock #radioToggle{gap:4px!important;padding:0 5px!important}
-    html body .radio-strip-left strong,html body .radio-strip-center strong{font-size:7px!important}
-    html body .radio-strip-left small,html body .radio-strip-center small{font-size:5px!important}
+    html body .radio-strip-left strong,html body .radio-strip-center strong{font-size:8px!important}
+    html body .radio-strip-left small,html body .radio-strip-center small{font-size:6px!important}
   }
 
   /* Refined compact mobile header */
