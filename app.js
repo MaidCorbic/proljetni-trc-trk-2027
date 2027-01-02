@@ -972,16 +972,63 @@ const prefersReducedMotion = window.matchMedia(
   const faqSearch = $("#faq-search-input");
   const faqClear = $("#faq-search-clear");
   const faqStatus = $("#faq-search-status");
-  const faqItems = $(".faq-list details");
-  const faqGroups = $(".faq-list .faq-group");
+  const faqItems = $$(".faq-list details");
+  const faqGroups = $$(".faq-list .faq-group");
+  const faqQuickSearches = $$(".faq-search [data-faq-query]");
+
+  // Normalize Bosnian/Croatian/Serbian diacritics so "trcanje" also
+  // finds "trčanje", and ignore punctuation and repeated whitespace.
+  const normalizeFaqText = value => String(value || "")
+    .toLocaleLowerCase("bs")
+    .replace(/đ/g, "d")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+  // Helpful alternative words people may type instead of the exact FAQ wording.
+  const faqAliases = {
+    6: "treadmill sprava traka trcanje unutra",
+    7: "grupa tim grupni timski popust deset posto 10%",
+    8: "vise distanci prijava kategorija",
+    11: "zamjena promjena formata live virtual",
+    12: "maraton zbir sabiranje vise treninga aktivnosti 42k",
+    19: "prekid greska problem aplikacije snimanje",
+    20: "poredak plasman tabela rangiranje ukupno",
+    22: "aplikacija strava garmin sat uredaj",
+    23: "slika fotografija screenshot snimak ekrana gpx tcx dokaz",
+    24: "kad datum objava plasman",
+    25: "garmin sportski sat pametni sat uredaj",
+    26: "sacuvati obrisati datoteka fajl gpx",
+    28: "cijena iznos novac placanje",
+    32: "otkazivanje odgoda novi termin promjena",
+    33: "refundacija vracanje novca odustajanje povrat",
+    34: "zamjena promjena kilometraza kilometra distance",
+    35: "potvrda uplata evidencija tabela registracija",
+    36: "slanje dostava postom licno urucenje",
+    37: "postarina posta cijena slanje",
+    38: "preuzimanje urucenje lokacija dogovor",
+    39: "punoljetni punoljetnost maloljetni dob godina",
+    42: "vrijeme kisa snijeg nevrijeme odgoda sigurnost",
+    43: "pocetnik pocetnici poceti motivacija hodanje",
+    44: "kontakt pomoc podrska problem tehnicki",
+    46: "hodanje hodati kombinacija tempo"
+  };
 
   if (faqSearch && faqItems.length) {
+    const indexedFaq = faqItems.map((item, index) => ({
+      item,
+      text: normalizeFaqText(item.textContent + " " + (faqAliases[index + 1] || ""))
+    }));
+
     const filterFaq = () => {
-      const query = faqSearch.value.trim().toLocaleLowerCase("bs");
+      const rawQuery = faqSearch.value.trim();
+      const normalizedQuery = normalizeFaqText(rawQuery);
+      const terms = normalizedQuery.split(/\\s+/).filter(Boolean);
       let visible = 0;
 
-      faqItems.forEach(item => {
-        const matches = !query || item.textContent.toLocaleLowerCase("bs").includes(query);
+      indexedFaq.forEach(({ item, text }) => {
+        const matches = !terms.length || terms.every(term => text.includes(term));
         item.hidden = !matches;
         if (matches) visible += 1;
       });
@@ -991,14 +1038,14 @@ const prefersReducedMotion = window.matchMedia(
       });
 
       if (faqStatus) {
-        faqStatus.textContent = query
-          ? (visible
-              ? "Pronađeno " + visible + (visible === 1 ? " pitanje." : " pitanja.")
-              : "Nema pitanja koja odgovaraju pretrazi.")
-          : "Prikazano svih " + faqItems.length + " pitanja.";
+        faqStatus.textContent = !terms.length
+          ? "Prikazano svih " + faqItems.length + " pitanja."
+          : visible
+            ? "Pronađeno " + visible + (visible === 1 ? " pitanje." : " pitanja.") + " · Pojmovi se mogu kombinovati."
+            : "Nema rezultata. Pokušaj kraći pojam, npr. GPS, medalja, grupa ili prijava.";
       }
 
-      if (faqClear) faqClear.disabled = !query;
+      if (faqClear) faqClear.disabled = !rawQuery;
     };
 
     faqSearch.addEventListener("input", filterFaq);
@@ -1007,6 +1054,21 @@ const prefersReducedMotion = window.matchMedia(
       filterFaq();
       faqSearch.focus();
     });
+    faqSearch.addEventListener("keydown", event => {
+      if (event.key === "Escape" && faqSearch.value) {
+        faqSearch.value = "";
+        filterFaq();
+      }
+    });
+    faqQuickSearches.forEach(button => {
+      button.addEventListener("click", () => {
+        faqSearch.value = button.dataset.faqQuery || "";
+        filterFaq();
+        faqSearch.focus();
+      });
+    });
+
+    filterFaq();
   }
 
   /* =======================================================
