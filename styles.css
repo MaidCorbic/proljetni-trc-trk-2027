@@ -19394,3 +19394,45 @@ html body.homepage #tempo .pace-help{
  .gps-rules-panel{padding:17px 15px}
  .gps-section-heading h2{font-size:32px}
 }
+
+
+/* GPS standard: six-section participant guide */
+.gps-standard-section{display:grid;gap:24px}
+.gps-block{padding:22px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(33,27,58,.045)}
+.gps-block-heading{margin-bottom:16px}
+.gps-block-heading h3,.gps-status-block h3{margin:0 0 8px;color:var(--deep);font:800 clamp(21px,2.5vw,27px)/1.15 var(--display)}
+.gps-block-heading p,.gps-status-block p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.gps-live-summary{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);padding:22px;background:linear-gradient(135deg,#f7f5fa,#fff)}
+.gps-distance-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.gps-criteria-grid{margin:0}
+.gps-accordion-list{display:grid;gap:9px}
+.gps-accordion-list details,.gps-checklist{border:1px solid var(--line);border-radius:9px;background:#fbfaff;overflow:hidden}
+.gps-accordion-list summary,.gps-checklist summary{position:relative;cursor:pointer;list-style:none;padding:15px 42px 15px 16px;color:var(--deep);font-weight:800;font-size:14px}
+.gps-accordion-list summary::-webkit-details-marker,.gps-checklist summary::-webkit-details-marker{display:none}
+.gps-accordion-list summary:after,.gps-checklist summary:after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--green);font-size:21px;font-weight:700}
+.gps-accordion-list details[open] summary:after,.gps-checklist[open] summary:after{content:"−"}
+.gps-accordion-list details>ul,.gps-checklist>ul{margin:0;padding:0 18px 15px 34px}
+.gps-accordion-list li,.gps-checklist li{margin:0 0 9px;line-height:1.6}
+.gps-process-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0;counter-reset:gpsstep}
+.gps-process-list li{display:flex;flex-direction:column;gap:7px;padding:16px;border-radius:9px;background:#f7f5fa;counter-increment:gpsstep}
+.gps-process-list li:before{content:"0" counter(gpsstep);color:var(--coral);font:900 18px var(--display)}
+.gps-process-list b{color:var(--deep);font-size:14px}
+.gps-process-list span{color:var(--muted);font-size:12px;line-height:1.55}
+.gps-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gps-two-col article{padding:16px;border:1px solid var(--line);border-radius:9px;background:#fbfaff}
+.gps-two-col h4{margin:0 0 7px;color:var(--deep);font-size:15px}
+.gps-two-col p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.gps-status-block{display:grid;gap:15px;border-color:#d7e3c1;background:linear-gradient(135deg,#f7faef,#fff)}
+.gps-checklist{background:#fff}
+.gps-standard-section .info-disclaimer{margin:14px 0 0}
+@media(max-width:760px){
+ .gps-standard-section{gap:15px}
+ .gps-block{padding:17px 14px;border-radius:12px}
+ .gps-live-summary{grid-template-columns:1fr;gap:14px}
+ .gps-distance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gps-distance-grid>div:last-child{grid-column:1/-1}
+ .gps-process-list,.gps-two-col{grid-template-columns:1fr}
+ .gps-process-list li{padding:14px}
+ .gps-block-heading h3,.gps-status-block h3{font-size:22px}
+ .gps-accordion-list summary,.gps-checklist summary{padding:14px 38px 14px 13px;font-size:13px}
+}
