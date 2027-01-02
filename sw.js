@@ -1,5 +1,5 @@
 /* Proljetni Trč-Trk Tuzla 2027 — refreshed shell cache */
-const CACHE_NAME = "trc-trk-shell-v5";
+const CACHE_NAME = "trc-trk-shell-v6";
 const SHELL = ["./", "./styles.css", "./medal-fix.css"];
 
 self.addEventListener("install", event => {
@@ -24,21 +24,30 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Always request video and CSS from the network so old cached versions cannot hide the hero.
+  // Navigation is network-first: do not serve a stale homepage ahead of the current hero.
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request, {cache:"no-store"});
+        if (response && response.ok && (response.type === "basic" || response.type === "default")) await cache.put(request, response.clone());
+        return response;
+      } catch (error) {
+        return await cache.match(request) || await cache.match(new URL("./", self.registration.scope).href);
+      }
+    })());
+    return;
+  }
   if (request.destination === "video" || /\/styles\.css$/.test(url.pathname)) {
     event.respondWith(fetch(request, {cache:"no-store"}));
     return;
   }
-
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request, {ignoreSearch:true});
-    const refresh = fetch(request).then(response => {
-      if (response && response.ok && (response.type === "basic" || response.type === "default")) {
-        cache.put(request, response.clone());
-      }
-      return response;
-    }).catch(() => cached);
-    return cached || await refresh;
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response && response.ok && (response.type === "basic" || response.type === "default")) await cache.put(request, response.clone());
+    return response;
   })());
 });
