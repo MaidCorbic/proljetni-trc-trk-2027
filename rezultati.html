@@ -7,7 +7,7 @@
   <title>Rezultati i verifikacija | Proljetni Trč-Trk Tuzla 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=rezultati-gps-height-20270102">
+  <link rel="stylesheet" href="./styles.css?v=rezultati-disclosure-ui-20270102">
 
   <script>document.documentElement.classList.add("site-access-checking");</script>
 <style id="shared-footer-hardfix">
@@ -223,6 +223,76 @@ html body.inner-page #results-photo-hero:after {
     height: 520px !important;
     min-height: 520px !important;
   }
+}
+</style>
+
+<style id="results-disclosure-design">
+/* Jedinstven CSS izgled za sve otvarajuće/zatvarajuće dijelove na stranici Rezultati. */
+html body.inner-page main details {
+  display: block !important;
+  margin: 14px 0 !important;
+  border: 1px solid #dce5dc !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  box-shadow: 0 8px 24px rgba(20,44,53,.06) !important;
+  overflow: hidden !important;
+}
+html body.inner-page main details > summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  min-height: 64px !important;
+  padding: 17px 20px !important;
+  list-style: none !important;
+  cursor: pointer !important;
+  color: #142c35 !important;
+  background: #f5f7ef !important;
+  border-left: 5px solid #ff765f !important;
+  font-family: var(--body, sans-serif) !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.45 !important;
+  transition: background .2s ease, color .2s ease !important;
+}
+html body.inner-page main details > summary::-webkit-details-marker { display: none !important; }
+html body.inner-page main details > summary::marker { content: "" !important; }
+html body.inner-page main details > summary:hover,
+html body.inner-page main details > summary:focus-visible {
+  background: #eaf2d8 !important;
+  outline: 2px solid #2f8069 !important;
+  outline-offset: -2px !important;
+}
+html body.inner-page main details > summary:focus-visible { border-radius: 0 !important; }
+html body.inner-page main details > summary > span { display: grid !important; gap: 5px !important; min-width: 0 !important; }
+html body.inner-page main details > summary b { color: #142c35 !important; font-size: 14px !important; letter-spacing: .06em !important; }
+html body.inner-page main details > summary small { color: #647579 !important; font-size: 12px !important; font-weight: 500 !important; letter-spacing: 0 !important; }
+html body.inner-page main details > summary > i {
+  display: grid !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  background: #d5f36b !important;
+  color: #142c35 !important;
+  font-size: 23px !important;
+  font-style: normal !important;
+  line-height: 1 !important;
+  transition: transform .2s ease, background .2s ease !important;
+}
+html body.inner-page main details[open] > summary > i { transform: rotate(45deg) !important; background: #a8e4c8 !important; }
+html body.inner-page main details[open] > summary { border-bottom: 1px solid #dce5dc !important; }
+html body.inner-page main details > :not(summary) { box-sizing: border-box !important; }
+html body.inner-page main .results-faq details > summary { min-height: 58px !important; padding: 15px 18px !important; }
+html body.inner-page main .results-faq details > p { margin: 0 !important; padding: 17px 20px 20px !important; color: #647579 !important; font-size: 14px !important; line-height: 1.75 !important; }
+html body.inner-page main details.results-pace-details { margin: 28px 0 !important; }
+html body.inner-page main details.results-pace-details > summary { min-height: 76px !important; padding: 18px 20px !important; }
+html body.inner-page main details.results-pace-details[open] > summary { background: #eaf2d8 !important; }
+@media (max-width: 700px) {
+  html body.inner-page main details > summary { gap: 10px !important; padding: 15px 14px !important; font-size: 14px !important; }
+  html body.inner-page main details > summary b { font-size: 12px !important; }
+  html body.inner-page main details > summary small { font-size: 11px !important; }
 }
 </style>
 </head>
