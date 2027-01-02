@@ -7,7 +7,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+        navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).then(function (registration) { return registration.update(); }).catch(function () {});
       }, { once: true });
     }
   </script>
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=pace-redesign-20270102-18">
+  <link rel="stylesheet" href="./styles.css?v=release-20270102-cachefix-01">
   <style id="radio-critical-position">
   html body .radio-dock{
     display:grid!important;
@@ -188,7 +188,7 @@
     html body .site-header>.menu-toggle{right:10px!important;left:auto!important}
   }
 </style>
-  <link rel="stylesheet" href="./medal-fix.css?v=mobile-static-medal-20270101-61">
+  <link rel="stylesheet" href="./medal-fix.css?v=release-20270102-cachefix-01">
 
 
   
@@ -2246,8 +2246,8 @@ footer.footer .footer-bottom>a{
 
 
 
-<script type="module" src="./app.js?v=pace-reverse-20270102"></script>
-<script type="module" src="./results-calculator.js?v=site-unified-20270101-109" defer></script>
+<script type="module" src="./app.js?v=release-20270102-cachefix-01"></script>
+<script type="module" src="./results-calculator.js?v=release-20270102-cachefix-01" defer></script>
 
 <script type="module">
   const showMaintenance = () => {
@@ -2288,9 +2288,9 @@ footer.footer .footer-bottom>a{
   }
 </script>
 
-<script type="module" src="./registration.js?v=site-unified-20270101-109" defer></script>
+<script type="module" src="./registration.js?v=release-20270102-cachefix-01" defer></script>
 
-<script src="./radio.js?v=radio-one-tap-20270102-08" defer></script>
+<script src="./radio.js?v=release-20270102-cachefix-01" defer></script>
 
 <style id="header-km-counter-final-fix">
 /* FINAL: header KM counter is plain text, never a coloured pill. */
