@@ -384,28 +384,50 @@ const prefersReducedMotion = window.matchMedia(
     "42": "Maraton"
   };
 
+  let selectedDistanceCard = null;
+  let selectionHistoryAdded = false;
+
+  function clearDistanceSelection() {
+    selectedDistanceCard = null;
+    distanceCards.forEach(item => {
+      item.setAttribute("aria-pressed", "false");
+      item.classList.remove("is-selected");
+    });
+
+    if (selectionResult) selectionResult.hidden = true;
+    safeText(selectionTitle, "");
+    safeText(selectionText, "");
+  }
+
   function selectDistance(card) {
     if (!card) return;
+
+    // A single choice across LIVE and VIRTUAL; clicking it again clears it.
+    if (selectedDistanceCard === card) {
+      clearDistanceSelection();
+      if (selectionHistoryAdded) {
+        selectionHistoryAdded = false;
+        history.replaceState(
+          { ...(history.state || {}), distanceChoice: false },
+          "",
+          location.href
+        );
+      }
+      return;
+    }
+
+    selectedDistanceCard = card;
+    distanceCards.forEach(item => {
+      const selected = item === card;
+      item.setAttribute("aria-pressed", String(selected));
+      item.classList.toggle("is-selected", selected);
+    });
 
     const type = card.dataset.raceType;
     const distance = card.dataset.distance;
     const label = distanceNames[distance] || `${distance}K`;
 
-    // Only one selection per race type.
-    distanceCards
-      .filter(item => item.dataset.raceType === type)
-      .forEach(item => {
-        const selected = item === card;
-
-        item.setAttribute("aria-pressed", String(selected));
-        item.classList.toggle("is-selected", selected);
-      });
-
-    safeText(
-      selectionTitle,
-      `${type} · ${label} (${distance} km)`
-    );
-
+    safeText(selectionTitle, `${type} · ${label} (${distance} km)`);
     safeText(
       selectionText,
       "Ovo je informativni izbor. Prijave još nisu otvorene i odabir ne rezerviše mjesto."
@@ -414,29 +436,52 @@ const prefersReducedMotion = window.matchMedia(
     if (selectionResult) {
       selectionResult.hidden = false;
       selectionResult.classList.remove("selection-animation");
-
-      // Restart the small result animation.
       void selectionResult.offsetWidth;
       selectionResult.classList.add("selection-animation");
+    }
+
+    if (!selectionHistoryAdded) {
+      history.pushState(
+        { ...(history.state || {}), distanceChoice: true },
+        "",
+        location.href
+      );
+      selectionHistoryAdded = true;
     }
   }
 
   distanceCards.forEach(card => {
-    card.setAttribute(
-      "aria-pressed",
-      card.getAttribute("aria-pressed") === "true" ? "true" : "false"
-    );
+    card.setAttribute("aria-pressed", "false");
+    card.classList.remove("is-selected");
 
-    card.addEventListener("click", () => {
-      selectDistance(card);
-    });
-
+    card.addEventListener("click", () => selectDistance(card));
     card.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         selectDistance(card);
       }
     });
+  });
+
+  // Clicking anywhere outside the selector clears the current choice.
+  document.addEventListener("click", event => {
+    if (selectedDistanceCard && !event.target.closest(".distance-option")) {
+      clearDistanceSelection();
+      selectionHistoryAdded = false;
+    }
+  });
+
+  // Browser Back and Escape also clear the selection.
+  window.addEventListener("popstate", () => {
+    clearDistanceSelection();
+    selectionHistoryAdded = false;
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && selectedDistanceCard) {
+      clearDistanceSelection();
+      selectionHistoryAdded = false;
+    }
   });
 
   /* =======================================================
