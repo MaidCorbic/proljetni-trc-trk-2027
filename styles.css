@@ -20439,3 +20439,84 @@ body.homepage .spring-legacy-link:focus-visible{
 @media(prefers-reduced-motion:reduce){
  body.homepage .spring-legacy-stat,body.homepage .spring-legacy-link{transition:none}
 }
+
+
+/* MOBILE VIEWPORT RECOVERY — 2027-01-02
+   Keep the existing visual design; remove fixed-width overflow on narrow screens. */
+@media (max-width: 700px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body.homepage,
+  body.homepage > header,
+  body.homepage > .radio-dock,
+  body.homepage > main,
+  body.homepage main.homepage-main,
+  body.homepage .hero,
+  body.homepage .hero-details,
+  body.homepage .ticker,
+  body.homepage .spring-legacy-stats,
+  body.homepage .section,
+  body.homepage footer {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  body.homepage .hero {
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+  body.homepage .hero > .hero-inner,
+  body.homepage .spring-legacy-stats-inner,
+  body.homepage .spring-legacy-heading,
+  body.homepage .spring-legacy-stat-grid {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  body.homepage .hero .hero-buttons {
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.homepage .hero .hero-buttons > a,
+  body.homepage .hero-registration-link {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  body.homepage .hero-format-links {
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body.homepage .hero-format-link,
+  body.homepage .hero-format-link * {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+  body.homepage .spring-legacy-stat-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.homepage .spring-legacy-heading h2,
+  body.homepage .spring-legacy-heading p,
+  body.homepage .spring-legacy-footnote,
+  body.homepage .spring-legacy-link {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+  body.homepage .section,
+  body.homepage .about-grid,
+  body.homepage .about-copy,
+  body.homepage .about-copy p {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+  }
+}
