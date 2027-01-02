@@ -1280,6 +1280,33 @@ html body.homepage #finiseri{display:none!important}
 }
 </style>
 
+
+<style id="spring-ticker-red-black-final">
+/* Running event ticker: restore the moving dark + coral strip, with no boxes around text. */
+html body.homepage .spring-ticker{
+  display:block!important;position:relative!important;overflow:hidden!important;
+  padding:14px 0!important;
+  background:#142c35!important;color:#fff!important;
+  border-top:3px solid #ff765f!important;border-bottom:3px solid #ff765f!important;
+}
+html body.homepage .spring-ticker .ticker-track{
+  display:flex!important;width:max-content!important;align-items:center!important;
+  gap:26px!important;white-space:nowrap!important;
+  animation:tickerMove 30s linear infinite!important;
+}
+html body.homepage .spring-ticker .ticker-group{
+  display:flex!important;align-items:center!important;gap:18px!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+html body.homepage .spring-ticker span{color:#fff!important}
+html body.homepage .spring-ticker span b{color:#d5f36b!important}
+html body.homepage .spring-ticker i{color:#ff765f!important;font-size:20px!important}
+@media(prefers-reduced-motion:reduce){
+ html body.homepage .spring-ticker .ticker-track{animation:none!important}
+}
+</style>
+
 </head>
 <body class="homepage">
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
