@@ -69,7 +69,7 @@ Za tehničku integraciju Monri traži testni merchant račun i pristupne API pos
 ### LIVE rute — Staza 3 ili vlastita ruta u Tuzli
 - Službena crvena Staza 3: mapirana rekreativna ruta projekta „Panonika – Zdravo srce Tuzle“, oko Panonskih jezera, Slanih slapova i Centralnog gradskog parka. Javno navedena dužina jednog kruga je približno 2,1 km.
 - Alternativna ruta: učesnik može izabrati drugu vlastitu sigurnu i javno dostupnu rutu u Tuzli; Staza 3 nije obavezna.
-- Za obje mogućnosti važi ista prijavljena distanca: 5K, 10K, 15K, 21K ili 42K. GPS dokaz i postupak provjere moraju pratiti konačne tehničke upute.
+- Za obje LIVE mogućnosti važi ista prijavljena distanca: 5K, 10K, 15K, 21K ili 42K. GPS dokaz i postupak provjere moraju pratiti konačne tehničke upute.
 - Obračun krugova važi samo za Stazu 3: 5K = 2 kruga + oko 0,8 km; 10K = 4 kruga + oko 1,6 km; 15K = 7 krugova + oko 0,3 km; 21K = 10 krugova; 42K = 20 krugova. Na vlastitoj ruti mjerodavna je ukupna GPS distanca.
 - Izvor dužine obavezne Staze 3: Turistička zajednica grada Tuzle, https://tztz.ba/ba/setajte-trcite-stazama-oko-panonskih-jezera/. Objavljena dužina je referenca postojeće rekreativne staze, ne novo GPS mjerenje događaja.
 - Prije početka aktivnosti potrebno je potvrditi dostupnost, sigurnost i uslove korištenja odabrane rute te objaviti konačne tehničke upute.
