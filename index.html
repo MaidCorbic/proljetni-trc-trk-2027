@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=hero-pair-final-20270102-05">
+  <link rel="stylesheet" href="./styles.css?v=hero-cta-hardfix-20270102-06">
   <style id="radio-critical-position">
   html body .radio-dock{
     display:grid!important;
@@ -1347,6 +1347,21 @@ html body .radio-dock #radioToggle{
 }
 
 </style>
+<style id="hero-cta-hardfix">
+#hero-cta-disciplines,#hero-cta-about{box-sizing:border-box!important;position:relative!important;display:grid!important;grid-template-columns:44px minmax(0,1fr) 38px!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:76px!important;padding:10px 15px!important;border-radius:18px!important;text-decoration:none!important;text-align:center!important;font-family:Manrope,'DM Sans',sans-serif!important;font-size:clamp(13px,3.3vw,17px)!important;font-weight:900!important;letter-spacing:.035em!important;line-height:1.15!important;overflow:hidden!important;transform:none!important;transition:filter .2s ease,box-shadow .2s ease!important}
+#hero-cta-disciplines{color:#142c35!important;-webkit-text-fill-color:#142c35!important;background:linear-gradient(110deg,#eaff9b 0%,#d5f36b 52%,#bde64e 100%)!important;border:1px solid #f0ffbd!important;box-shadow:0 5px 0 #f07862,0 13px 25px rgba(0,0,0,.2)!important}
+#hero-cta-about{color:#f5fff9!important;-webkit-text-fill-color:#f5fff9!important;background:linear-gradient(115deg,#103d3b 0%,#17323c 100%)!important;border:2px solid #d5f36b!important;box-shadow:0 5px 0 rgba(5,20,25,.55),0 13px 25px rgba(0,0,0,.2)!important}
+#hero-cta-disciplines .hero-cta-icon,#hero-cta-about .hero-cta-icon{display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;border-radius:13px!important;font-size:20px!important;line-height:1!important}
+#hero-cta-disciplines .hero-cta-icon{color:#d5f36b!important;background:#142c35!important}
+#hero-cta-about .hero-cta-icon{color:#142c35!important;background:#d5f36b!important}
+#hero-cta-disciplines .hero-cta-label,#hero-cta-about .hero-cta-label{display:block!important;min-width:0!important;text-align:center!important;color:inherit!important;-webkit-text-fill-color:inherit!important}
+#hero-cta-disciplines .hero-cta-arrow,#hero-cta-about .hero-cta-arrow{display:flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border-radius:12px!important;font-size:21px!important;font-weight:800!important;line-height:1!important}
+#hero-cta-disciplines .hero-cta-arrow{color:#d5f36b!important;background:#142c35!important}
+#hero-cta-about .hero-cta-arrow{color:#fff!important;background:rgba(255,255,255,.09)!important}
+#hero-cta-disciplines:before,#hero-cta-disciplines:after,#hero-cta-about:before,#hero-cta-about:after{content:none!important;display:none!important}
+.hero-buttons-final{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;width:100%!important;margin:28px 0 0!important}
+@media(max-width:640px){#hero-cta-disciplines,#hero-cta-about{min-height:68px!important;padding:9px 12px!important;grid-template-columns:40px minmax(0,1fr) 34px!important;gap:8px!important;border-radius:15px!important;font-size:12px!important}.hero-buttons-final{gap:12px!important}}
+</style>
 </head>
 <body class="homepage">
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
@@ -1433,7 +1448,7 @@ html body .radio-dock #radioToggle{
           <span>02 / BILO GDJE</span><strong>VIRTUAL</strong><small>Učešće na lokaciji po izboru</small><b>5K · 10K · 15K · 21K · 42K</b>
         </a>
       </div>
-      <div class="hero-buttons"><a class="button button-lime" href="#utrke">PREGLEDAJ DISCIPLINE</a><a class="button button-outline" href="#dogadjaj">O DOGAĐAJU</a></div>
+      <div class="hero-buttons hero-buttons-final"><a id="hero-cta-disciplines" class="button button-lime" href="#utrke"><span class="hero-cta-icon" aria-hidden="true">▶</span><span class="hero-cta-label">PREGLEDAJ DISCIPLINE</span><span class="hero-cta-arrow" aria-hidden="true">↗</span></a><a id="hero-cta-about" class="button button-outline" href="#dogadjaj"><span class="hero-cta-icon" aria-hidden="true">✳</span><span class="hero-cta-label">O DOGAĐAJU</span><span class="hero-cta-arrow" aria-hidden="true">↗</span></a></div>
       <a class="hero-registration-link" href="#prijava" aria-label="Registracija: prijave su zatvorene"><span class="hero-registration-title">REGISTRACIJA</span><strong class="hero-registration-status">PRIJAVE ZATVORENE</strong><span class="hero-registration-arrow" aria-hidden="true">↗</span></a>
 
     </div>
