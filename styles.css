@@ -19362,3 +19362,35 @@ html body.homepage #tempo .pace-help{
   html body.homepage #tempo .pace-tool h2{font-size:35px}
   html body.homepage #tempo .pace-fields{gap:12px 9px}
 }
+
+
+/* GPS standard section — compact, scannable hierarchy */
+.gps-standard-section{display:grid;gap:22px}
+.gps-section-heading{max-width:780px;margin-bottom:2px}
+.gps-section-heading h2{margin:10px 0 12px;color:var(--deep);font:800 clamp(30px,4vw,42px)/1.05 var(--display);letter-spacing:-.045em}
+.gps-section-heading p,.gps-live-summary p,.gps-virtual-heading p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.gps-live-summary{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:20px;align-items:center;padding:22px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,#f7f5fa,#fff)}
+.gps-mini-label{display:inline-block;margin-bottom:9px;color:var(--green);font-size:10px;font-weight:900;letter-spacing:.1em}
+.gps-live-summary h3,.gps-virtual-heading h3,.gps-rules-panel h3{margin:0 0 8px;color:var(--deep);font:800 22px/1.15 var(--display)}
+.gps-distance-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.gps-distance-grid>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.gps-distance-grid b{color:var(--deep);font:900 20px/1 var(--display)}
+.gps-distance-grid span{color:#625d70;font-size:11px;line-height:1.4}
+.gps-virtual-heading{margin-top:2px}
+.gps-virtual-heading h3{font-size:26px}
+.gps-criteria-grid{margin-top:0}
+.gps-criteria-grid .info-card{height:100%}
+.gps-rules-panel{padding:22px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.gps-rules-panel h3{margin-bottom:14px}
+.gps-rules-panel .info-check-list{margin:0}
+.gps-rules-panel .info-check-list li{margin:0 0 11px}
+.gps-rules-panel .info-check-list li:last-child{margin-bottom:0}
+@media(max-width:760px){
+ .gps-standard-section{gap:17px}
+ .gps-live-summary{grid-template-columns:1fr;gap:15px;padding:17px}
+ .gps-distance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gps-distance-grid>div:last-child{grid-column:1/-1}
+ .gps-virtual-heading h3{font-size:23px}
+ .gps-rules-panel{padding:17px 15px}
+ .gps-section-heading h2{font-size:32px}
+}
