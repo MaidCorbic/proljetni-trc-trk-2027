@@ -20520,3 +20520,18 @@ body.homepage .spring-legacy-link:focus-visible{
     overflow-wrap: anywhere !important;
   }
 }
+
+
+/* HERO FACTS BOX — stronger, cleaner typography */
+html body.homepage .hero-details .hero-facts small{
+  font-family:"Barlow Condensed","DM Sans",sans-serif!important;
+  font-weight:900!important;
+  letter-spacing:.075em!important;
+  text-shadow:0 1px 0 rgba(0,0,0,.18)!important;
+}
+html body.homepage .hero-details .hero-facts b{
+  font-family:"Barlow Condensed","DM Sans",sans-serif!important;
+  font-weight:900!important;
+  letter-spacing:.015em!important;
+  text-shadow:0 1px 0 rgba(0,0,0,.2)!important;
+}
