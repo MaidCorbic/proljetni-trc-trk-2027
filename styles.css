@@ -18568,3 +18568,33 @@ body.inner-page .live-route-details>summary span{
   body.inner-page .live-route-details>summary{font-size:15px!important;gap:7px 10px!important}
   body.inner-page .live-route-details>summary span{font-size:10px!important}
 }
+
+
+/* DISCIPLINE HERO — preserve the original full-height photo framing after text removal. */
+html body.inner-page section.discipline-hero{
+  min-height:560px!important;
+  height:560px!important;
+  padding:0!important;
+}
+html body.inner-page section.discipline-hero > img.inner-hero-photo{
+  object-fit:cover!important;
+  object-position:center center!important;
+  filter:none!important;
+  transform:none!important;
+}
+@media(min-width:701px){
+  html body.inner-page section.discipline-hero{
+    min-height:520px!important;
+    height:520px!important;
+  }
+}
+@media(max-width:700px){
+  html body.inner-page section.discipline-hero{
+    min-height:560px!important;
+    height:560px!important;
+    padding:0!important;
+  }
+  html body.inner-page section.discipline-hero > img.inner-hero-photo{
+    object-position:center center!important;
+  }
+}
