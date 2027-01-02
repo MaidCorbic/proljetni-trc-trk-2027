@@ -150,6 +150,44 @@ html body .radio-dock #radioToggle{
       }, { once: true });
     }
   </script>
+
+<style id="contact-organizer-full-hero-image-v1">
+/* Kontakt i organizator — vrati fotografiju u punu, istaknutu hero površinu. */
+html body.inner-page main#glavni-sadrzaj > section.inner-hero.info-page-hero.hero-photo-square{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:560px!important;
+  min-height:560px!important;
+  max-height:none!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background-color:#211b3a!important;
+  background-size:cover!important;
+  background-position:center center!important;
+}
+html body.inner-page main#glavni-sadrzaj > section.inner-hero.info-page-hero.hero-photo-square > img.inner-hero-photo{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+@media(max-width:700px){
+ html body.inner-page main#glavni-sadrzaj > section.inner-hero.info-page-hero.hero-photo-square{
+   height:390px!important;
+   min-height:390px!important;
+ }
+}
+</style>
 </head>
 <body class="inner-page">
 <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
